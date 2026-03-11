@@ -117,4 +117,4 @@ stats.html
 __snapshots__
 
 # CSpell
-.cspellcache
+.cspellcache__pycache__
