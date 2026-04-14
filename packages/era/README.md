@@ -22,7 +22,7 @@ npm install @ethereumjs/era
 All helpers are re-exported from the root level and deep imports are not necessary. So an import can be done like this:
 
 ```ts
-import { formatEntry } from "@ethereumjs/era";
+import { formatEntry } from '@ethereumjs/era';
 ```
 
 ### Export History as Era1
@@ -30,7 +30,7 @@ import { formatEntry } from "@ethereumjs/era";
 Export history in epochs of 8192 blocks as Era1 files
 
 ```ts
-import { exportEpochAsEra1 } from "@ethereumjs/era";
+import { exportEpochAsEra1 } from '@ethereumjs/era';
 
 const dataDir = PATH_TO_ETHEREUMJS_CLIENT_DB;
 const epoch = 0;
@@ -52,7 +52,7 @@ import {
   blockFromTuple,
   getHeaderRecords,
   EpochAccumulator,
-} from "@ethereumjs/era";
+} from '@ethereumjs/era';
 
 const era1File = readBinaryFile(PATH_TO_ERA1_FILE);
 
@@ -77,20 +77,20 @@ const epochAccumulatorRoot = EpochAccumulator.merkleRoot(headerRecords);
 ### Read Era file
 
 ```ts
-import { readBeaconState } from "@ethereumjs/era";
+import { readBeaconState } from '@ethereumjs/era';
 
 const eraFile = readBinaryFile(PATH_TO_ERA_FILE);
 
 // Extract BeaconState
 const state = await readBeaconState(eraFile);
-console.log(state.slot)
+console.log(state.slot);
 
 // Read Beacon Blocks from era file
-let count = 0
+let count = 0;
 for await (const block of readBlocksFromEra(eraFile)) {
-  console.log(block.message.slot)
-  count++
-  if (count > 10) break
+  console.log(block.message.slot);
+  count++;
+  if (count > 10) break;
 }
 ```
 

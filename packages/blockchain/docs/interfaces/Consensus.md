@@ -44,8 +44,8 @@ Initialize genesis for consensus mechanism
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name           | Type    | Description   |
+| :------------- | :------ | :------------ |
 | `genesisBlock` | `Block` | genesis block |
 
 #### Returns
@@ -56,7 +56,7 @@ Initialize genesis for consensus mechanism
 
 [types.ts:198](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L198)
 
-___
+---
 
 ### newBlock
 
@@ -66,10 +66,10 @@ Update consensus on new block
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `block` | `Block` | new block |
-| `commonAncestor?` | `BlockHeader` | common ancestor block header (optional) |
+| Name              | Type            | Description                                |
+| :---------------- | :-------------- | :----------------------------------------- |
+| `block`           | `Block`         | new block                                  |
+| `commonAncestor?` | `BlockHeader`   | common ancestor block header (optional)    |
 | `ancientHeaders?` | `BlockHeader`[] | array of ancestor block headers (optional) |
 
 #### Returns
@@ -80,7 +80,7 @@ Update consensus on new block
 
 [types.ts:219](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L219)
 
-___
+---
 
 ### setup
 
@@ -90,8 +90,8 @@ Set up consensus mechanism
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name                | Type                                      |
+| :------------------ | :---------------------------------------- |
 | `__namedParameters` | [`ConsensusOptions`](ConsensusOptions.md) |
 
 #### Returns
@@ -102,7 +102,7 @@ Set up consensus mechanism
 
 [types.ts:203](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L203)
 
-___
+---
 
 ### validateConsensus
 
@@ -112,8 +112,8 @@ Validate block consensus parameters
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name    | Type    | Description           |
+| :------ | :------ | :-------------------- |
 | `block` | `Block` | block to be validated |
 
 #### Returns
@@ -124,7 +124,7 @@ Validate block consensus parameters
 
 [types.ts:209](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L209)
 
-___
+---
 
 ### validateDifficulty
 
@@ -132,8 +132,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type          |
+| :------- | :------------ |
 | `header` | `BlockHeader` |
 
 #### Returns

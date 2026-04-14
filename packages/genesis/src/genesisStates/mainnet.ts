@@ -1,4 +1,4 @@
-import type { GenesisState } from '@ethereumjs/util'
+import type { GenesisState } from '@ethereumjs/util';
 
 export const mainnetGenesis: GenesisState = {
   '0x000d836201318ec6899a67540690382780743280': '0xad78ebc5ac6200000',
@@ -8894,4 +8894,4 @@ export const mainnetGenesis: GenesisState = {
   '0xfff33a3bd36abdbd412707b8e310d6011454a7ae': '0x1b1ae4d6e2ef5000000',
   '0xfff4bad596633479a2a29f9a8b3f78eefd07e6ee': '0x56bc75e2d63100000',
   '0xfff7ac99c8e4feb60c9750054bdc14ce1857f181': '0x3635c9adc5dea00000',
-}
+};

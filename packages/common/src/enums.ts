@@ -1,4 +1,4 @@
-import { BIGINT_0, hexToBytes } from '@ethereumjs/util'
+import { BIGINT_0, hexToBytes } from '@ethereumjs/util';
 
 export enum Chain {
   Mainnet = 1,
@@ -11,12 +11,12 @@ export enum Chain {
  * Genesis state meta info which is decoupled from common's genesis params
  */
 type GenesisState = {
-  name: string
+  name: string;
   /* blockNumber that can be used to update and track the regenesis marker */
-  blockNumber: bigint
+  blockNumber: bigint;
   /* stateRoot of the chain at the blockNumber */
-  stateRoot: Uint8Array
-}
+  stateRoot: Uint8Array;
+};
 
 // Having this info as record will force typescript to make sure no chain is missed
 /**
@@ -43,7 +43,7 @@ export const ChainGenesis: Record<Chain, GenesisState> = {
     blockNumber: BIGINT_0,
     stateRoot: hexToBytes('0x1fbf85345a3cbba9a6d44f991b721e55620a22397c2a93ee8d5011136ac300ee'),
   },
-}
+};
 
 export enum Hardfork {
   Chainstart = 'chainstart',

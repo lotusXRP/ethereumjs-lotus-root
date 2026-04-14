@@ -30,11 +30,11 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `dpt` | [`DPT`](DPT.md) |
-| `privateKey` | `Uint8Array` |
-| `options` | [`DPTServerOptions`](../interfaces/DPTServerOptions.md) |
+| Name         | Type                                                    |
+| :----------- | :------------------------------------------------------ |
+| `dpt`        | [`DPT`](DPT.md)                                         |
+| `privateKey` | `Uint8Array`                                            |
+| `options`    | [`DPTServerOptions`](../interfaces/DPTServerOptions.md) |
 
 #### Defined in
 
@@ -54,13 +54,13 @@
 
 ### \_handler
 
-▸ **_handler**(`msg`, `rinfo`): `void`
+▸ **\_handler**(`msg`, `rinfo`): `void`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `msg` | `Uint8Array` |
+| Name    | Type         |
+| :------ | :----------- |
+| `msg`   | `Uint8Array` |
 | `rinfo` | `RemoteInfo` |
 
 #### Returns
@@ -71,11 +71,11 @@
 
 [packages/devp2p/src/dpt/server.ts:139](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/server.ts#L139)
 
-___
+---
 
 ### \_isAliveCheck
 
-▸ **_isAliveCheck**(): `void`
+▸ **\_isAliveCheck**(): `void`
 
 #### Returns
 
@@ -85,19 +85,19 @@ ___
 
 [packages/devp2p/src/dpt/server.ts:120](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/server.ts#L120)
 
-___
+---
 
 ### \_send
 
-▸ **_send**(`peer`, `typename`, `data`): `Uint8Array`
+▸ **\_send**(`peer`, `typename`, `data`): `Uint8Array`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `peer` | [`PeerInfo`](../interfaces/PeerInfo.md) |
-| `typename` | `string` |
-| `data` | `any` |
+| Name       | Type                                    |
+| :--------- | :-------------------------------------- |
+| `peer`     | [`PeerInfo`](../interfaces/PeerInfo.md) |
+| `typename` | `string`                                |
+| `data`     | `any`                                   |
 
 #### Returns
 
@@ -107,7 +107,7 @@ ___
 
 [packages/devp2p/src/dpt/server.ts:124](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/server.ts#L124)
 
-___
+---
 
 ### bind
 
@@ -115,8 +115,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type    |
+| :-------- | :------ |
 | `...args` | `any`[] |
 
 #### Returns
@@ -127,7 +127,7 @@ ___
 
 [packages/devp2p/src/dpt/server.ts:62](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/server.ts#L62)
 
-___
+---
 
 ### destroy
 
@@ -135,8 +135,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type    |
+| :-------- | :------ |
 | `...args` | `any`[] |
 
 #### Returns
@@ -147,7 +147,7 @@ ___
 
 [packages/devp2p/src/dpt/server.ts:69](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/server.ts#L69)
 
-___
+---
 
 ### findneighbours
 
@@ -155,10 +155,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                    |
+| :----- | :-------------------------------------- |
 | `peer` | [`PeerInfo`](../interfaces/PeerInfo.md) |
-| `id` | `Uint8Array` |
+| `id`   | `Uint8Array`                            |
 
 #### Returns
 
@@ -168,7 +168,7 @@ ___
 
 [packages/devp2p/src/dpt/server.ts:115](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/server.ts#L115)
 
-___
+---
 
 ### ping
 
@@ -176,8 +176,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                    |
+| :----- | :-------------------------------------- |
 | `peer` | [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns

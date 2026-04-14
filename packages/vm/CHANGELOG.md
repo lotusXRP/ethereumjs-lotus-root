@@ -40,12 +40,12 @@ There is a new Common API for simplification and better tree shaking, see PR [#3
 
 ```ts
 // old
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 
 // new
-import { Common, Mainnet } from '@ethereumjs/common'
-const common = new Common({ chain: Mainnet })
+import { Common, Mainnet } from '@ethereumjs/common';
+const common = new Common({ chain: Mainnet });
 ```
 
 ### Pure JavaScript EVM (no default WASM)
@@ -67,13 +67,13 @@ The VM now experimentally supports running [EIP-7702](https://eips.ethereum.org/
 The following is an example on how to create an EIP-7702 tx (note that you need to replace the `authorizationList` parameters with real-world tx and signature values):
 
 ```ts
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createEOACode7702Tx } from '@ethereumjs/tx'
-import { type PrefixedHexString, createAddressFromPrivateKey, randomBytes } from '@ethereumjs/util'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createEOACode7702Tx } from '@ethereumjs/tx';
+import { type PrefixedHexString, createAddressFromPrivateKey, randomBytes } from '@ethereumjs/util';
 
-const ones32 = `0x${'01'.repeat(32)}` as PrefixedHexString
+const ones32 = `0x${'01'.repeat(32)}` as PrefixedHexString;
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.Cancun, eips: [7702] })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.Cancun, eips: [7702] });
 const tx = createEOACode7702Tx(
   {
     authorizationList: [
@@ -89,7 +89,7 @@ const tx = createEOACode7702Tx(
     to: createAddressFromPrivateKey(randomBytes(32)),
   },
   { common },
-)
+);
 ```
 
 ### Removal of TTD Logic (live-Merge Transition Support)
@@ -174,11 +174,11 @@ The `EVM` direct constructor initialization with `new EVM()` now has been deprec
 An EVM is now initialized like the following:
 
 ```ts
-import { hexToBytes } from '@ethereumjs/util'
-import { EVM } from '@ethereumjs/evm'
+import { hexToBytes } from '@ethereumjs/util';
+import { EVM } from '@ethereumjs/evm';
 
-const evm = await EVM.create()
-const res = await evm.runCode({ code: hexToBytes('0x6001') })
+const evm = await EVM.create();
+const res = await evm.runCode({ code: hexToBytes('0x6001') });
 ```
 
 For the `VM` there has been an async `create()` constructor before already and the main constructor was labelled as `deprecated`. While this main constructor was still working before, along with these releases **the main VM constructor is now "fully out of order" and VM initialization solely work with the async `create()` constructor**.
@@ -198,17 +198,17 @@ This WASM KZG library can now be used for KZG initialization (replacing the old 
 Note that `kzg-wasm` needs to be added manually to your own dependencies and the KZG initialization code needs to be adopted like the following (which you will likely want to do in most cases, so if you deal with post Dencun EVM bytecode and/or 4844 blob txs in any way):
 
 ```typescript
-import { loadKZG } from 'kzg-wasm'
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
+import { loadKZG } from 'kzg-wasm';
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
 
-const kzg = await loadKZG()
+const kzg = await loadKZG();
 
 // Instantiate `common`
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg },
-})
+});
 ```
 
 Manual addition is necessary because we did not want to bundle our libraries with WASM code by default, since some projects are then prevented from using our libraries.
@@ -237,17 +237,17 @@ While all EIPs contained in the upcoming Dencun hardfork run pretty much stable 
 Dencun hardfork on the execution side is called [Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md) and can be activated within the EthereumJS libraries (default hardfork still `Shanghai`) with a following `common` instance:
 
 ```typescript
-import * as kzg from 'c-kzg'
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
-import { initKZG } from '@ethereumjs/util'
+import * as kzg from 'c-kzg';
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
+import { initKZG } from '@ethereumjs/util';
 
-initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt')
+initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt');
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg: kzg },
-})
-console.log(common.customCrypto.kzg) // Should print the initialized KZG interface
+});
+console.log(common.customCrypto.kzg); // Should print the initialized KZG interface
 ```
 
 Note that the `kzg` initialization slightly changed from previous experimental releases and a custom KZG instance is now passed to `Common` by using the `customCrypto` parameter, see PR [#3262](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3262).
@@ -354,15 +354,15 @@ The Shanghai hardfork is now the default HF in `@ethereumjs/common` and therefor
 Also the Merge HF has been renamed to Paris (`Hardfork.Paris`) which is the correct HF name on the execution side, see [#2652](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2652). To set the HF to Paris in Common you can do:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris });
 ```
 
 And third on hardforks 🙂: the upcoming Cancun hardfork is now fully supported and all EIPs are included (see PRs [#2659](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2659) and [#2892](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2892)). The Cancun HF can be activated with:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun });
 ```
 
 Note that not all Cancun EIPs are in a `FINAL` EIP state though and particularly `EIP-4844` will likely still receive some changes.
@@ -384,9 +384,9 @@ Our APIs to (re-)set a a hardfork within a library had grown old over all change
 We therefore removed the outdated `getHardforkByBlockNumber()` and `setHardforkByBlockNumber()` methods in `@ethereumjs/common` (artificially expanded with the option to also pass a `TD` or `timestamp`) with a more adequate `hardforkBy()` method flexibly taking in the adequate value type for a HF change, see PR [#2798](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2798):
 
 ```ts
-common.setHardforkBy({ blockNumber: 5000000n }) // Setting a mainnet common to a Block from `Byzantium` (and so: to `Byzantium` HF)
-common.setHardforkBy({ timestamp: 1681340000n }) // Setting a mainnet common to a post-Shanghai timestamp
-common.setHardforkBy({ blockNumber, timestamp }) // Setting a common with to a not pre-known HF using both block number and timestamp
+common.setHardforkBy({ blockNumber: 5000000n }); // Setting a mainnet common to a Block from `Byzantium` (and so: to `Byzantium` HF)
+common.setHardforkBy({ timestamp: 1681340000n }); // Setting a mainnet common to a post-Shanghai timestamp
+common.setHardforkBy({ blockNumber, timestamp }); // Setting a common with to a not pre-known HF using both block number and timestamp
 ```
 
 There is a third option `td` which is Merge specific and should normally not be used except for a very rare set of dynamic Merge-HF scenarios.
@@ -400,11 +400,11 @@ This release adds support in the underlying EVM for [EIP-5656](https://eips.ethe
 You can initialize an EIP-5656 activated EVM with:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-import { VM } from '@ethereumjs/vm'
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+import { VM } from '@ethereumjs/vm';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun })
-const vm = await VM.create({ common })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun });
+const vm = await VM.create({ common });
 ```
 
 See the EVM [EIP-5656 API test file](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/test/eips/eip-5656.spec.ts) for a respective test scenario on the bytecode level.
@@ -418,11 +418,11 @@ Support for [EIP-6780](https://eips.ethereum.org/EIPS/eip-6780) "SELFDESTRUCT on
 You can initialize an EIP-6780 activated EVM with:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-import { VM } from '@ethereumjs/vm'
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+import { VM } from '@ethereumjs/vm';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun })
-const vm = await VM.create({ common })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun });
+const vm = await VM.create({ common });
 ```
 
 See the VM [EIP-6780 API test file](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/test/api/EIPs/eip-6780-selfdestruct-same-tx.spec.ts) for a respective test scenario on the bytecode level.
@@ -461,11 +461,11 @@ The `initKZG()` method can be used as follows:
 
 ```ts
 // Make the kzg library available globally
-import * as kzg from 'c-kzg'
-import { initKZG } from '@ethereumjs/util'
+import * as kzg from 'c-kzg';
+import { initKZG } from '@ethereumjs/util';
 
 // Initialize the trusted setup
-initKZG(kzg, 'path/to/my/trusted_setup.txt')
+initKZG(kzg, 'path/to/my/trusted_setup.txt');
 ```
 
 For further information on this see the respective section in `@ethereumjs-util` [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/util).
@@ -491,15 +491,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -578,9 +578,9 @@ This release fully supports all EIPs included in the [Shanghai](https://github.c
 You can instantiate a Shanghai-enabled Common instance for your transactions with:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai });
 ```
 
 Note: that this is only a finalizing release by e.g. integrating an updated `@ethereumjs/common` library with an updated Shanghai HF setting and all Shanghai related EIP functionality has been already released in former releases. Do a fulltext search on the EIP numbers in the EVM/VM CHANGELOG files for additional information and usage instructions.
@@ -594,9 +594,9 @@ This release supports an experimental version of the blob transaction type intro
 To run VM/EVM related EIP-4844 functionality you have to active the EIP in the associated `@ethereumjs/common` library:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] });
 ```
 
 EIP-4844 comes with a new opcode `DATAHASH` and adds a new point evaluation precompile at address `0x14` in the underlying `@ethereumjs/evm` package.
@@ -627,8 +627,8 @@ This release comes with experimental [EIP-4895](https://eips.ethereum.org/EIPS/e
 Withdrawals support can be activated by initializing a respective `Common` object, see [@ethereumjs/block](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/block) library README for an example on how to instantiate a withdrawals block:
 
 ```ts
-import { Common, Chain } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, eips: [4895] })
+import { Common, Chain } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, eips: [4895] });
 ```
 
 In the VM withdrawals blocks can now both be executed with `VM.runBlock()` and build with `VM.buildBlock()` (for a more complex example you can have a look at the EIP tests in `test/api/EIPs/eip-4895-withdrawals.spec.ts`).
@@ -660,12 +660,12 @@ For lots of custom chains (for e.g. devnets and testnets), you might come across
 `Common` now has a new constructor `Common.fromGethGenesis()` - see PRs [#2300](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2300) and [#2319](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2319) - which can be used in following manner to instantiate for example a VM run or a tx with a `genesis.json` based Common:
 
 ```ts
-import { Common } from '@ethereumjs/common'
+import { Common } from '@ethereumjs/common';
 // Load geth genesis json file into lets say `genesisJson` and optional `chain` and `genesisHash`
-const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash })
+const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash });
 // If you don't have `genesisHash` while initiating common, you can later configure common (for e.g.
 // calculating it afterwards by using the `@ethereumjs/blockchain` package)
-common.setForkHashes(genesisHash)
+common.setForkHashes(genesisHash);
 ```
 
 ### New Async Event Emitter: async-eventemitter -> eventemitter2
@@ -752,9 +752,9 @@ This means that if this library is instantiated without providing an explicit `C
 If you want to prevent these kind of implicit HF switches in the future it is likely a good practice to just always do your upper-level library instantiations with a `Common` instance setting an explicit HF, e.g.:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London });
 ```
 
 ### Easier Blockchain Customization
@@ -788,17 +788,17 @@ Since our [@ethereumjs/common](https://github.com/ethereumjs/ethereumjs-monorepo
 So Common import and usage is changing from:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 to:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 ### Removed Default Imports in this Library
@@ -806,13 +806,13 @@ const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
 The main `VM` class import has been updated, so import changes from:
 
 ```ts
-import VM from '@ethereumjs/vm'
+import VM from '@ethereumjs/vm';
 ```
 
 to:
 
 ```ts
-import { VM } from '@ethereumjs/vm'
+import { VM } from '@ethereumjs/vm';
 ```
 
 ## Other Changes
@@ -861,9 +861,9 @@ This means that a Block object instantiated without providing an explicit `Commo
 If you want to prevent these kind of implicit HF switches in the future it is likely a good practice to just always do your upper-level library instantiations with a `Common` instance setting an explicit HF, e.g.:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 ### BigInt Introduction / ES2020 Build Target
@@ -940,7 +940,7 @@ Small EIP - see [EIP-3651](https://eips.ethereum.org/EIPS/eip-3651) considered f
 EIP can be activated manually with:
 
 ```ts
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [3651] })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [3651] });
 ```
 
 ### EIP-1153: Transient Storage Opcodes
@@ -954,7 +954,7 @@ Hardfork inclusion of the EIP was extensively discussed during [ACD 135, April 1
 EIP can be activated manually with:
 
 ```ts
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [1153] })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [1153] });
 ```
 
 ### Custom Precompiles (L2 Support)
@@ -971,7 +971,7 @@ const vm = await VM.create({
       function: customPrecompile,
     },
   ],
-})
+});
 ```
 
 ### Other Changes
@@ -988,12 +988,12 @@ This release fully supports the Merge [Kiln](https://kiln.themerge.dev/) testnet
 In the VM the `merge` HF is now activated as being supported and an (experimental) Merge-ready VM can be instantiated with:
 
 ```ts
-import VM from '@ethereumjs/vm'
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import VM from '@ethereumjs/vm';
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
-const vm = new VM({ common })
-vm._common.isActivatedEIP(4399) // true
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
+const vm = new VM({ common });
+vm._common.isActivatedEIP(4399); // true
 ```
 
 - [EIP-4399](https://eips.ethereum.org/EIPS/eip-4399) Support: Supplant DIFFICULTY opcode with PREVRANDAO, PR [#1565](https://
@@ -1008,7 +1008,7 @@ Note that this EIP is not part of a specific hardfork yet and is considered `EXP
 For now the EIP has to be activated manually which can be done by using a respective `Common` instance:
 
 ```ts
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [3540, 3670] })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [3540, 3670] });
 ```
 
 ### EIP-3860 Support: Limit and Meter Initcode
@@ -1018,7 +1018,7 @@ Support for [EIP-3860](https://eips.ethereum.org/EIPS/eip-3860) has been added t
 Also here, implementation still `EXPERIMENTAL` and needs to be manually activated:
 
 ```ts
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [3860] })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [3860] });
 ```
 
 ### L2 Support: Genesis State with Code and Storage
@@ -1093,11 +1093,11 @@ Please note that for backwards-compatibility reasons the associated Common is st
 An ArrowGlacier VM can be instantiated with:
 
 ```ts
-import VM from '@ethereumjs/vm'
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import VM from '@ethereumjs/vm';
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier })
-const vm = new VM({ common })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier });
+const vm = new VM({ common });
 ```
 
 ### Additional Error Context for Error Messages
@@ -1200,10 +1200,10 @@ This release comes with some additional `EIP-1559` checks and functionality:
 This `VM` release comes with full functional support for the `london` hardfork (all EIPs are finalized and integrated and `london` HF can be activated, there are no final block numbers for the HF integrated though yet). Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `VM` with the `london` HF activated:
 
 ```ts
-import VM from '@ethereumjs/vm'
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'london' })
-const vm = new VM({ common })
+import VM from '@ethereumjs/vm';
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'london' });
+const vm = new VM({ common });
 ```
 
 Support for the following EIPs has been added:
@@ -1216,7 +1216,7 @@ Support for the following EIPs has been added:
 It is also possible to run these EIPs in isolation by instantiating a `berlin` common and activate selected EIPs with the `eips` option:
 
 ```ts
-const common = new Common({ chain: 'mainnet', hardfork: 'berlin', eips: [3529] })
+const common = new Common({ chain: 'mainnet', hardfork: 'berlin', eips: [3529] });
 ```
 
 #### EIP-1559: Gas Fee Market
@@ -1295,10 +1295,10 @@ There is a new Block Builder API for creating new blocks on top of the current s
 It can be used like the following:
 
 ```ts
-const blockBuilder = await vm.buildBlock({ parentBlock, blockData, blockOpts })
-const txResult = await blockBuilder.addTransaction(tx)
+const blockBuilder = await vm.buildBlock({ parentBlock, blockData, blockOpts });
+const txResult = await blockBuilder.addTransaction(tx);
 // reset the state with `blockBuilder.revert()`
-const block = await blockBuilder.build()
+const block = await blockBuilder.build();
 ```
 
 When the block is built it becomes fully executed in the vm and its blockchain.
@@ -1323,10 +1323,10 @@ This release is the first VM release with official `berlin` HF support. All `Eth
 Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `VM` instance with a `berlin` HF activated:
 
 ```ts
-import VM from '@ethereumjs/vm'
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'berlin' })
-const vm = new VM({ common })
+import VM from '@ethereumjs/vm';
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'berlin' });
+const vm = new VM({ common });
 ```
 
 There is a relatively broad set of changes since the last VM version `v5.1.0` introducing support for a first set of to-be-expected `berlin` EIPs, here is a summary:
@@ -1345,11 +1345,11 @@ Along with this rework a new `StateManager` interface `EIP2929StateManager` has 
 
 ```ts
 export interface EIP2929StateManager extends StateManager {
-  addWarmedAddress(address: Buffer): void
-  isWarmedAddress(address: Buffer): boolean
-  addWarmedStorage(address: Buffer, slot: Buffer): void
-  isWarmedStorage(address: Buffer, slot: Buffer): boolean
-  clearWarmedAccounts(): void
+  addWarmedAddress(address: Buffer): void;
+  isWarmedAddress(address: Buffer): boolean;
+  addWarmedStorage(address: Buffer, slot: Buffer): void;
+  isWarmedStorage(address: Buffer, slot: Buffer): boolean;
+  clearWarmedAccounts(): void;
 }
 ```
 
@@ -1392,16 +1392,16 @@ This release introduces Clique/PoA support, see the main PR [#1032](https://gith
 Here is a simple example:
 
 ```ts
-import VM from '@ethereumjs/vm'
-import Common from '@ethereumjs/common'
+import VM from '@ethereumjs/vm';
+import Common from '@ethereumjs/common';
 
-const common = new Common({ chain: 'goerli' })
-const hardforkByBlockNumber = true
-const vm = new VM({ common, hardforkByBlockNumber })
+const common = new Common({ chain: 'goerli' });
+const hardforkByBlockNumber = true;
+const vm = new VM({ common, hardforkByBlockNumber });
 
-const serialized = Buffer.from('f901f7a06bfee7294bf4457...', 'hex')
-const block = Block.fromRLPSerializedBlock(serialized, { hardforkByBlockNumber })
-const result = await vm.runBlock(block)
+const serialized = Buffer.from('f901f7a06bfee7294bf4457...', 'hex');
+const block = Block.fromRLPSerializedBlock(serialized, { hardforkByBlockNumber });
+const result = await vm.runBlock(block);
 ```
 
 All the corresponding internal dependencies have been updated to Clique/PoA supporting versions, namely:
@@ -1492,11 +1492,11 @@ The following HFs have been added:
 A VM with the specific HF rules (on the chain provided) can be instantiated by passing in a `Common` instance:
 
 ```ts
-import VM from '@ethereumjs/vm'
-import Common from '@ethereumjs/common'
+import VM from '@ethereumjs/vm';
+import Common from '@ethereumjs/common';
 
-const common = new Common({ chain: 'mainnet', hardfork: 'spuriousDragon' })
-const vm = new VM({ common })
+const common = new Common({ chain: 'mainnet', hardfork: 'spuriousDragon' });
+const vm = new VM({ common });
 ```
 
 **Breaking**: The default HF from the VM has been updated from `petersburg` to `istanbul`. The HF setting is now automatically taken from the HF set for `Common.DEFAULT_HARDFORK`, see PR [#906](https://github.com/ethereumjs/ethereumjs-monorepo/pull/906).
@@ -1518,11 +1518,11 @@ These integrations come along with an API addition to the VM to support the acti
 This API can be used as follows:
 
 ```ts
-import Common from '@ethereumjs/common'
-import VM from '@ethereumjs/vm'
+import Common from '@ethereumjs/common';
+import VM from '@ethereumjs/vm';
 
-const common = new Common({ chain: 'mainnet', eips: [2537] })
-const vm = new VM({ common })
+const common = new Common({ chain: 'mainnet', eips: [2537] });
+const vm = new VM({ common });
 ```
 
 ### API Change: New Major Library Versions
@@ -1645,11 +1645,11 @@ A VM with the specific HF rules (on the chain provided) can be instantiated
 by passing in a `Common` instance:
 
 ```ts
-import VM from '@ethereumjs/vm'
-import Common from '@ethereumjs/common'
+import VM from '@ethereumjs/vm';
+import Common from '@ethereumjs/common';
 
-const common = new Common({ chain: 'mainnet', hardfork: 'spuriousDragon' })
-const vm = new VM({ common })
+const common = new Common({ chain: 'mainnet', hardfork: 'spuriousDragon' });
+const vm = new VM({ common });
 ```
 
 **Breaking**: The default HF from the VM has been updated from `petersburg` to `istanbul`.
@@ -1688,11 +1688,11 @@ PR [#872](https://github.com/ethereumjs/ethereumjs-monorepo/pull/872).
 This API can be used as follows:
 
 ```ts
-import Common from '@ethereumjs/common'
-import VM from '@ethereumjs/vm'
+import Common from '@ethereumjs/common';
+import VM from '@ethereumjs/vm';
 
-const common = new Common({ chain: 'mainnet', eips: [2537] })
-const vm = new VM({ common })
+const common = new Common({ chain: 'mainnet', eips: [2537] });
+const vm = new VM({ common });
 ```
 
 ### API Change: New Major Library Versions
@@ -2053,7 +2053,7 @@ This is the first `TypeScript` release of the VM (yay! 🎉).
 end: cleaner) than `babel` so `require` syntax of the library slightly changes to:
 
 ```javascript
-const VM = require('ethereumjs-monorepo').default
+const VM = require('ethereumjs-monorepo').default;
 ```
 
 The library now also comes with **type declaration files** distributed along
@@ -2192,14 +2192,14 @@ vm.runTx(
     }
     // Do something with the result
   },
-)
+);
 ```
 
 Promisified usage:
 
 ```javascript
 try {
-  let result = await vm.runTx({ tx: tx })
+  let result = await vm.runTx({ tx: tx });
   // Do something with the result
 } catch (err) {
   // handle errors appropriately

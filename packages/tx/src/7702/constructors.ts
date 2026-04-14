@@ -1,19 +1,19 @@
-import { RLP } from '@ethereumjs/rlp'
+import { RLP } from '@ethereumjs/rlp';
 import {
   EthereumJSErrorWithoutCode,
   bytesToBigInt,
   bytesToHex,
   equalsBytes,
   validateNoLeadingZeroes,
-} from '@ethereumjs/util'
+} from '@ethereumjs/util';
 
-import { TransactionType } from '../types.js'
-import { txTypeBytes, validateNotArray } from '../util.js'
+import { TransactionType } from '../types.js';
+import { txTypeBytes, validateNotArray } from '../util.js';
 
-import { EOACode7702Tx } from './tx.js'
+import { EOACode7702Tx } from './tx.js';
 
-import type { TxOptions } from '../types.js'
-import type { TxData, TxValuesArray } from './tx.js'
+import type { TxOptions } from '../types.js';
+import type { TxData, TxValuesArray } from './tx.js';
 
 /**
  * Instantiate a transaction from a data dictionary.
@@ -26,7 +26,7 @@ import type { TxData, TxValuesArray } from './tx.js'
  * - All parameters are optional and have some basic default values
  */
 export function createEOACode7702Tx(txData: TxData, opts: TxOptions = {}) {
-  return new EOACode7702Tx(txData, opts)
+  return new EOACode7702Tx(txData, opts);
 }
 
 /**
@@ -39,7 +39,7 @@ export function createEOACode7702TxFromBytesArray(values: TxValuesArray, opts: T
   if (values.length !== 10 && values.length !== 13) {
     throw EthereumJSErrorWithoutCode(
       'Invalid EIP-7702 transaction. Only expecting 10 values (for unsigned tx) or 13 values (for signed tx).',
-    )
+    );
   }
 
   const [
@@ -56,10 +56,10 @@ export function createEOACode7702TxFromBytesArray(values: TxValuesArray, opts: T
     v,
     r,
     s,
-  ] = values
+  ] = values;
 
-  validateNotArray({ chainId, v })
-  validateNoLeadingZeroes({ nonce, maxPriorityFeePerGas, maxFeePerGas, gasLimit, value, v, r, s })
+  validateNotArray({ chainId, v });
+  validateNoLeadingZeroes({ nonce, maxPriorityFeePerGas, maxFeePerGas, gasLimit, value, v, r, s });
 
   return new EOACode7702Tx(
     {
@@ -78,7 +78,7 @@ export function createEOACode7702TxFromBytesArray(values: TxValuesArray, opts: T
       s,
     },
     opts,
-  )
+  );
 }
 
 /**
@@ -95,14 +95,14 @@ export function createEOACode7702TxFromRLP(serialized: Uint8Array, opts: TxOptio
       `Invalid serialized tx input: not an EIP-7702 transaction (wrong tx type, expected: ${
         TransactionType.EOACodeEIP7702
       }, received: ${bytesToHex(serialized.subarray(0, 1))}`,
-    )
+    );
   }
 
-  const values = RLP.decode(serialized.subarray(1))
+  const values = RLP.decode(serialized.subarray(1));
 
   if (!Array.isArray(values)) {
-    throw EthereumJSErrorWithoutCode('Invalid serialized tx input: must be array')
+    throw EthereumJSErrorWithoutCode('Invalid serialized tx input: must be array');
   }
 
-  return createEOACode7702TxFromBytesArray(values as TxValuesArray, opts)
+  return createEOACode7702TxFromBytesArray(values as TxValuesArray, opts);
 }

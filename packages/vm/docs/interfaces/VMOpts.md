@@ -39,7 +39,7 @@ Default: `false`
 
 [vm/src/types.ts:132](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L132)
 
-___
+---
 
 ### blockchain
 
@@ -51,7 +51,7 @@ A Blockchain object for storing/retrieving blocks
 
 [vm/src/types.ts:118](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L118)
 
-___
+---
 
 ### common
 
@@ -81,7 +81,7 @@ Default setup if no `Common` instance is provided:
 
 [vm/src/types.ts:110](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L110)
 
-___
+---
 
 ### evm
 
@@ -93,7 +93,7 @@ Use a custom EVM to run Messages on. If this is not present, use the default EVM
 
 [vm/src/types.ts:153](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L153)
 
-___
+---
 
 ### genesisState
 
@@ -106,7 +106,7 @@ stateManager not provided for the VM, defaults to an empty state
 
 [vm/src/types.ts:137](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L137)
 
-___
+---
 
 ### profilerOpts
 
@@ -116,7 +116,7 @@ ___
 
 [vm/src/types.ts:155](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L155)
 
-___
+---
 
 ### setHardfork
 
@@ -134,7 +134,7 @@ Default: `false` (HF is set to whatever default HF is set by the Common instance
 
 [vm/src/types.ts:148](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L148)
 
-___
+---
 
 ### stateManager
 

@@ -1,4 +1,4 @@
-import type { ChainConfig } from './types.js'
+import type { ChainConfig } from './types.js';
 
 export const Mainnet: ChainConfig = {
   name: 'mainnet',
@@ -159,7 +159,7 @@ export const Mainnet: ChainConfig = {
   dnsNetworks: [
     'enrtree://AKA3AM6LPBYEUDMVNU3BSVQJ5AD45Y7YPOHJLEF6W26QOE4VTUDPE@all.mainnet.ethdisco.net',
   ],
-}
+};
 
 export const Sepolia: ChainConfig = {
   name: 'sepolia',
@@ -294,7 +294,7 @@ export const Sepolia: ChainConfig = {
   dnsNetworks: [
     'enrtree://AKA3AM6LPBYEUDMVNU3BSVQJ5AD45Y7YPOHJLEF6W26QOE4VTUDPE@all.sepolia.ethdisco.net',
   ],
-}
+};
 
 export const Holesky: ChainConfig = {
   name: 'holesky',
@@ -413,7 +413,7 @@ export const Holesky: ChainConfig = {
   dnsNetworks: [
     'enrtree://AKA3AM6LPBYEUDMVNU3BSVQJ5AD45Y7YPOHJLEF6W26QOE4VTUDPE@all.holesky.ethdisco.net',
   ],
-}
+};
 
 export const Kaustinen6: ChainConfig = {
   name: 'kaustinen6',
@@ -494,4 +494,4 @@ export const Kaustinen6: ChainConfig = {
   ],
   bootstrapNodes: [],
   dnsNetworks: [],
-}
+};

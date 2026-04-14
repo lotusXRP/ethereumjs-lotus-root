@@ -1,17 +1,17 @@
-import { Common, Mainnet } from '@ethereumjs/common'
-import { bytesToHex, hexToBytes } from '@ethereumjs/util'
-import minimist from 'minimist'
-import { assert, describe, it } from 'vitest'
+import { Common, Mainnet } from '@ethereumjs/common';
+import { bytesToHex, hexToBytes } from '@ethereumjs/util';
+import minimist from 'minimist';
+import { assert, describe, it } from 'vitest';
 
-import { createTxFromRLP } from '../src/transactionFactory.js'
+import { createTxFromRLP } from '../src/transactionFactory.js';
 
-import { getTests } from './testLoader.js'
+import { getTests } from './testLoader.js';
 
-import type { ForkName, ForkNamesMap, OfficialTransactionTestData } from './types.js'
-import type { PrefixedHexString } from '@ethereumjs/util'
+import type { ForkName, ForkNamesMap, OfficialTransactionTestData } from './types.js';
+import type { PrefixedHexString } from '@ethereumjs/util';
 
-const argv = minimist(process.argv.slice(2))
-const file: string | undefined = argv.file
+const argv = minimist(process.argv.slice(2));
+const file: string | undefined = argv.file;
 
 const forkNames: readonly ForkName[] = [
   'Prague',
@@ -29,7 +29,7 @@ const forkNames: readonly ForkName[] = [
   'EIP158',
   'Frontier',
   'Homestead',
-]
+];
 
 const forkNameMap: ForkNamesMap = {
   Prague: 'prague',
@@ -47,14 +47,14 @@ const forkNameMap: ForkNamesMap = {
   EIP158: 'spuriousDragon',
   Frontier: 'chainstart',
   Homestead: 'homestead',
-}
+};
 
 const EIPs: Record<string, number[] | undefined> = {
   'London+3860': [3860],
-}
+};
 
 describe('TransactionTests', async () => {
-  const fileFilterRegex = file !== undefined ? new RegExp(file + '[^\\w]') : undefined
+  const fileFilterRegex = file !== undefined ? new RegExp(file + '[^\\w]') : undefined;
   await getTests(
     (
       _filename: string,
@@ -62,50 +62,54 @@ describe('TransactionTests', async () => {
       testName: string,
       testData: OfficialTransactionTestData,
     ) => {
-      it(testName, () => {
-        for (const forkName of forkNames) {
-          if (testData.result[forkName] === undefined) {
-            continue
-          }
-          const forkTestData = testData.result[forkName]
-          const shouldBeInvalid = forkTestData.exception !== undefined
+      it(
+        testName,
+        () => {
+          for (const forkName of forkNames) {
+            if (testData.result[forkName] === undefined) {
+              continue;
+            }
+            const forkTestData = testData.result[forkName];
+            const shouldBeInvalid = forkTestData.exception !== undefined;
 
-          try {
-            const rawTx = hexToBytes(testData.txbytes as PrefixedHexString)
-            const hardfork = forkNameMap[forkName]
-            const common = new Common({ chain: Mainnet, hardfork })
-            const activateEIPs = EIPs[forkName]
-            if (activateEIPs !== undefined) {
-              common.setEIPs(activateEIPs)
-            }
-            const tx = createTxFromRLP(rawTx, { common })
-            const sender = tx.getSenderAddress().toString()
-            const hash = bytesToHex(tx.hash())
-            const txIsValid = tx.isValid()
-            const senderIsCorrect = forkTestData.sender === sender
-            const hashIsCorrect = forkTestData.hash === hash
+            try {
+              const rawTx = hexToBytes(testData.txbytes as PrefixedHexString);
+              const hardfork = forkNameMap[forkName];
+              const common = new Common({ chain: Mainnet, hardfork });
+              const activateEIPs = EIPs[forkName];
+              if (activateEIPs !== undefined) {
+                common.setEIPs(activateEIPs);
+              }
+              const tx = createTxFromRLP(rawTx, { common });
+              const sender = tx.getSenderAddress().toString();
+              const hash = bytesToHex(tx.hash());
+              const txIsValid = tx.isValid();
+              const senderIsCorrect = forkTestData.sender === sender;
+              const hashIsCorrect = forkTestData.hash === hash;
 
-            const hashAndSenderAreCorrect = senderIsCorrect && hashIsCorrect
-            if (shouldBeInvalid) {
-              assert.ok(!txIsValid, `Transaction should be invalid on ${forkName}`)
-            } else {
-              assert.ok(
-                hashAndSenderAreCorrect && txIsValid,
-                `Transaction should be valid on ${forkName}`,
-              )
-            }
-          } catch (e: unknown) {
-            if (shouldBeInvalid) {
-              assert.ok(shouldBeInvalid, `Transaction should be invalid on ${forkName}`)
-            } else {
-              assert.fail(`Transaction should be valid on ${forkName}`)
+              const hashAndSenderAreCorrect = senderIsCorrect && hashIsCorrect;
+              if (shouldBeInvalid) {
+                assert.ok(!txIsValid, `Transaction should be invalid on ${forkName}`);
+              } else {
+                assert.ok(
+                  hashAndSenderAreCorrect && txIsValid,
+                  `Transaction should be valid on ${forkName}`,
+                );
+              }
+            } catch (e: unknown) {
+              if (shouldBeInvalid) {
+                assert.ok(shouldBeInvalid, `Transaction should be invalid on ${forkName}`);
+              } else {
+                assert.fail(`Transaction should be valid on ${forkName}`);
+              }
             }
           }
-        }
-      }, 120000)
+        },
+        120000,
+      );
     },
     fileFilterRegex,
     undefined,
     'TransactionTests',
-  )
-})
+  );
+});

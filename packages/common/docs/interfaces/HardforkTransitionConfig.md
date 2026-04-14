@@ -16,23 +16,23 @@
 
 ### block
 
-• **block**: ``null`` \| `number`
+• **block**: `null` \| `number`
 
 #### Defined in
 
 [types.ts:55](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L55)
 
-___
+---
 
 ### forkHash
 
-• `Optional` **forkHash**: ``null`` \| `string`
+• `Optional` **forkHash**: `null` \| `string`
 
 #### Defined in
 
 [types.ts:58](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L58)
 
-___
+---
 
 ### name
 
@@ -42,7 +42,7 @@ ___
 
 [types.ts:54](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L54)
 
-___
+---
 
 ### timestamp
 
@@ -52,7 +52,7 @@ ___
 
 [types.ts:57](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L57)
 
-___
+---
 
 ### ttd
 

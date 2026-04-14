@@ -1,4 +1,7 @@
-import { thirdparty } from '@ethereumjs/wallet'
+import { thirdparty } from '@ethereumjs/wallet';
 
-const wallet = thirdparty.fromQuorumWallet('mySecretQuorumWalletPassphrase', 'myPublicQuorumUserId')
-console.log(wallet.getAddressString()) // An Ethereum address
+const wallet = thirdparty.fromQuorumWallet(
+  'mySecretQuorumWalletPassphrase',
+  'myPublicQuorumUserId',
+);
+console.log(wallet.getAddressString()); // An Ethereum address

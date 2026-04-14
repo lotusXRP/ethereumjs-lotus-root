@@ -32,7 +32,7 @@ Bloom bitvector
 
 [vm/src/types.ts:21](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L21)
 
-___
+---
 
 ### cumulativeBlockGasUsed
 
@@ -44,7 +44,7 @@ Cumulative gas used in the block including this tx
 
 [vm/src/types.ts:17](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L17)
 
-___
+---
 
 ### logs
 

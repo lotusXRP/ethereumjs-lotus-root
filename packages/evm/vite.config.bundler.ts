@@ -1,7 +1,7 @@
-import wasm from 'vite-plugin-wasm'
-import topLevelAwait from 'vite-plugin-top-level-await'
-import { defineConfig } from 'vitest/config'
-import { visualizer } from 'rollup-plugin-visualizer'
+import wasm from 'vite-plugin-wasm';
+import topLevelAwait from 'vite-plugin-top-level-await';
+import { defineConfig } from 'vitest/config';
+import { visualizer } from 'rollup-plugin-visualizer';
 
 export default defineConfig({
   plugins: [wasm(), topLevelAwait(), visualizer({ open: true, gzipSize: true })],
@@ -18,4 +18,4 @@ export default defineConfig({
       formats: ['es'],
     },
   },
-})
+});

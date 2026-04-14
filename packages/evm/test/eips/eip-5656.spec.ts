@@ -1,18 +1,18 @@
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { bytesToHex, hexToBytes } from '@ethereumjs/util'
-import { assert, describe, it } from 'vitest'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { bytesToHex, hexToBytes } from '@ethereumjs/util';
+import { assert, describe, it } from 'vitest';
 
-import { createEVM } from '../../src/index.js'
+import { createEVM } from '../../src/index.js';
 
-import type { PrefixedHexString } from '@ethereumjs/util'
+import type { PrefixedHexString } from '@ethereumjs/util';
 
 type Situation = {
-  pre: string
-  post: string
-  dst: number
-  src: number
-  length: number
-}
+  pre: string;
+  post: string;
+  dst: number;
+  src: number;
+  length: number;
+};
 
 // Taken from EIP
 
@@ -47,27 +47,27 @@ const situations: readonly Situation[] = [
     src: 0,
     length: 8,
   },
-]
+];
 
 function numToOpcode(num: number) {
-  return num.toString(16).padStart(2, '0')
+  return num.toString(16).padStart(2, '0');
 }
 
-const PUSH1 = '60'
-const MSTORE8 = '53'
-const MCOPY = '5E'
-const STOP = '00'
+const PUSH1 = '60';
+const MSTORE8 = '53';
+const MCOPY = '5E';
+const STOP = '00';
 
 describe('should test mcopy', () => {
   for (const situation of situations) {
     it('should produce correct output', async () => {
       // create bytecode
-      let bytecode: PrefixedHexString = '0x'
+      let bytecode: PrefixedHexString = '0x';
       // prepare the memory
       for (let i = 0; i < situation.pre.length / 2; i++) {
-        const start = i * 2
-        const hexNum = situation.pre.slice(start, start + 2)
-        bytecode += PUSH1 + hexNum + PUSH1 + numToOpcode(i) + MSTORE8
+        const start = i * 2;
+        const hexNum = situation.pre.slice(start, start + 2);
+        bytecode += PUSH1 + hexNum + PUSH1 + numToOpcode(i) + MSTORE8;
       }
       // mcopy
       bytecode +=
@@ -76,32 +76,32 @@ describe('should test mcopy', () => {
         PUSH1 +
         numToOpcode(situation.src) +
         PUSH1 +
-        numToOpcode(situation.dst)
-      bytecode += MCOPY + STOP
+        numToOpcode(situation.dst);
+      bytecode += MCOPY + STOP;
 
       const common = new Common({
         chain: Mainnet,
         hardfork: Hardfork.Shanghai,
         eips: [5656],
-      })
+      });
 
       const evm = await createEVM({
         common,
-      })
+      });
 
-      let currentMem = ''
+      let currentMem = '';
 
       evm.events.on('step', (e) => {
         if (e.opcode.name === 'STOP') {
-          currentMem = bytesToHex(e.memory)
-          assert.equal(currentMem, '0x' + situation.post, 'post-memory correct')
+          currentMem = bytesToHex(e.memory);
+          assert.equal(currentMem, '0x' + situation.post, 'post-memory correct');
         }
-      })
+      });
 
       await evm.runCall({
         data: hexToBytes(bytecode as PrefixedHexString),
         gasLimit: BigInt(0xffffff),
-      })
-    })
+      });
+    });
   }
-})
+});

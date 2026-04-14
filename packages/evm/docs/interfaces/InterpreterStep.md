@@ -30,7 +30,7 @@
 
 [interpreter.ts:118](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L118)
 
-___
+---
 
 ### address
 
@@ -40,7 +40,7 @@ ___
 
 [interpreter.ts:119](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L119)
 
-___
+---
 
 ### codeAddress
 
@@ -50,7 +50,7 @@ ___
 
 [interpreter.ts:122](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L122)
 
-___
+---
 
 ### depth
 
@@ -60,7 +60,7 @@ ___
 
 [interpreter.ts:111](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L111)
 
-___
+---
 
 ### gasLeft
 
@@ -70,7 +70,7 @@ ___
 
 [interpreter.ts:105](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L105)
 
-___
+---
 
 ### gasRefund
 
@@ -80,7 +80,7 @@ ___
 
 [interpreter.ts:106](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L106)
 
-___
+---
 
 ### memory
 
@@ -90,7 +90,7 @@ ___
 
 [interpreter.ts:120](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L120)
 
-___
+---
 
 ### memoryWordCount
 
@@ -100,7 +100,7 @@ ___
 
 [interpreter.ts:121](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L121)
 
-___
+---
 
 ### opcode
 
@@ -108,18 +108,18 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `dynamicFee?` | `bigint` |
-| `fee` | `number` |
-| `isAsync` | `boolean` |
-| `name` | `string` |
+| Name          | Type      |
+| :------------ | :-------- |
+| `dynamicFee?` | `bigint`  |
+| `fee`         | `number`  |
+| `isAsync`     | `boolean` |
+| `name`        | `string`  |
 
 #### Defined in
 
 [interpreter.ts:112](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L112)
 
-___
+---
 
 ### pc
 
@@ -129,7 +129,7 @@ ___
 
 [interpreter.ts:110](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L110)
 
-___
+---
 
 ### returnStack
 
@@ -139,7 +139,7 @@ ___
 
 [interpreter.ts:109](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L109)
 
-___
+---
 
 ### stack
 
@@ -149,7 +149,7 @@ ___
 
 [interpreter.ts:108](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/interpreter.ts#L108)
 
-___
+---
 
 ### stateManager
 

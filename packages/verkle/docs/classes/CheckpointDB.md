@@ -47,8 +47,8 @@ Initialize a DB instance.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                                    |
+| :----- | :------------------------------------------------------ |
 | `opts` | [`CheckpointDBOpts`](../interfaces/CheckpointDBOpts.md) |
 
 #### Defined in
@@ -63,22 +63,22 @@ Initialize a DB instance.
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `cache` | { `hits`: `number` = 0; `reads`: `number` = 0; `writes`: `number` = 0 } |
-| `cache.hits` | `number` |
-| `cache.reads` | `number` |
-| `cache.writes` | `number` |
-| `db` | { `hits`: `number` = 0; `reads`: `number` = 0; `writes`: `number` = 0 } |
-| `db.hits` | `number` |
-| `db.reads` | `number` |
-| `db.writes` | `number` |
+| Name           | Type                                                                    |
+| :------------- | :---------------------------------------------------------------------- |
+| `cache`        | { `hits`: `number` = 0; `reads`: `number` = 0; `writes`: `number` = 0 } |
+| `cache.hits`   | `number`                                                                |
+| `cache.reads`  | `number`                                                                |
+| `cache.writes` | `number`                                                                |
+| `db`           | { `hits`: `number` = 0; `reads`: `number` = 0; `writes`: `number` = 0 } |
+| `db.hits`      | `number`                                                                |
+| `db.reads`     | `number`                                                                |
+| `db.writes`    | `number`                                                                |
 
 #### Defined in
 
 [db/checkpoint.ts:27](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L27)
 
-___
+---
 
 ### cacheSize
 
@@ -88,7 +88,7 @@ ___
 
 [db/checkpoint.ts:14](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L14)
 
-___
+---
 
 ### checkpoints
 
@@ -98,7 +98,7 @@ ___
 
 [db/checkpoint.ts:12](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L12)
 
-___
+---
 
 ### db
 
@@ -118,8 +118,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                                       |
+| :-------- | :----------------------------------------- |
 | `opStack` | `BatchDBOp`<`Uint8Array`, `Uint8Array`\>[] |
 
 #### Returns
@@ -134,7 +134,7 @@ DB.batch
 
 [db/checkpoint.ts:217](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L217)
 
-___
+---
 
 ### checkpoint
 
@@ -144,8 +144,8 @@ Adds a new checkpoint to the stack
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type         |
+| :----- | :----------- |
 | `root` | `Uint8Array` |
 
 #### Returns
@@ -156,7 +156,7 @@ Adds a new checkpoint to the stack
 
 [db/checkpoint.ts:83](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L83)
 
-___
+---
 
 ### commit
 
@@ -172,7 +172,7 @@ Commits the latest checkpoint
 
 [db/checkpoint.ts:90](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L90)
 
-___
+---
 
 ### del
 
@@ -182,8 +182,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type         |
+| :---- | :----------- |
 | `key` | `Uint8Array` |
 
 #### Returns
@@ -198,7 +198,7 @@ DB.del
 
 [db/checkpoint.ts:195](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L195)
 
-___
+---
 
 ### get
 
@@ -208,8 +208,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type         |
+| :---- | :----------- |
 | `key` | `Uint8Array` |
 
 #### Returns
@@ -224,7 +224,7 @@ DB.get
 
 [db/checkpoint.ts:134](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L134)
 
-___
+---
 
 ### hasCheckpoints
 
@@ -240,7 +240,7 @@ Is the DB during a checkpoint phase?
 
 [db/checkpoint.ts:75](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L75)
 
-___
+---
 
 ### open
 
@@ -258,7 +258,7 @@ DB.open
 
 [db/checkpoint.ts:267](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L267)
 
-___
+---
 
 ### put
 
@@ -268,9 +268,9 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `key` | `Uint8Array` |
+| Name    | Type         |
+| :------ | :----------- |
+| `key`   | `Uint8Array` |
 | `value` | `Uint8Array` |
 
 #### Returns
@@ -285,7 +285,7 @@ DB.put
 
 [db/checkpoint.ts:173](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L173)
 
-___
+---
 
 ### revert
 
@@ -301,7 +301,7 @@ Reverts the latest checkpoint
 
 [db/checkpoint.ts:126](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L126)
 
-___
+---
 
 ### setCheckpoints
 
@@ -311,8 +311,8 @@ Flush the checkpoints and use the given checkpoints instead.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                                      |
+| :------------ | :---------------------------------------- |
 | `checkpoints` | [`Checkpoint`](../README.md#checkpoint)[] |
 
 #### Returns
@@ -323,7 +323,7 @@ Flush the checkpoints and use the given checkpoints instead.
 
 [db/checkpoint.ts:61](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L61)
 
-___
+---
 
 ### shallowCopy
 
@@ -343,7 +343,7 @@ DB.shallowCopy
 
 [db/checkpoint.ts:263](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/db/checkpoint.ts#L263)
 
-___
+---
 
 ### stats
 
@@ -351,25 +351,25 @@ ___
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `reset` | `boolean` | `true` |
+| Name    | Type      | Default value |
+| :------ | :-------- | :------------ |
+| `reset` | `boolean` | `true`        |
 
 #### Returns
 
 `Object`
 
-| Name | Type |
-| :------ | :------ |
-| `cache` | { `hits`: `number` = 0; `reads`: `number` = 0; `writes`: `number` = 0 } |
-| `cache.hits` | `number` |
-| `cache.reads` | `number` |
-| `cache.writes` | `number` |
-| `db` | { `hits`: `number` = 0; `reads`: `number` = 0; `writes`: `number` = 0 } |
-| `db.hits` | `number` |
-| `db.reads` | `number` |
-| `db.writes` | `number` |
-| `size` | `number` |
+| Name           | Type                                                                    |
+| :------------- | :---------------------------------------------------------------------- |
+| `cache`        | { `hits`: `number` = 0; `reads`: `number` = 0; `writes`: `number` = 0 } |
+| `cache.hits`   | `number`                                                                |
+| `cache.reads`  | `number`                                                                |
+| `cache.writes` | `number`                                                                |
+| `db`           | { `hits`: `number` = 0; `reads`: `number` = 0; `writes`: `number` = 0 } |
+| `db.hits`      | `number`                                                                |
+| `db.reads`     | `number`                                                                |
+| `db.writes`    | `number`                                                                |
+| `size`         | `number`                                                                |
 
 #### Defined in
 

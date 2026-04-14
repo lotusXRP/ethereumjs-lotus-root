@@ -6,7 +6,7 @@
 
 ### Enumerations
 
-- [MESSAGE\_CODES](../enums/ETH.MESSAGE_CODES.md)
+- [MESSAGE_CODES](../enums/ETH.MESSAGE_CODES.md)
 
 ### Interfaces
 
@@ -24,12 +24,12 @@
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `bestHash` | `Uint8Array` |
-| `genesisHash` | `Uint8Array` |
+| Name           | Type         |
+| :------------- | :----------- |
+| `bestHash`     | `Uint8Array` |
+| `genesisHash`  | `Uint8Array` |
 | `latestBlock?` | `Uint8Array` |
-| `td` | `Uint8Array` |
+| `td`           | `Uint8Array` |
 
 #### Defined in
 

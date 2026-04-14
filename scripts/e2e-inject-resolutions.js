@@ -3,12 +3,12 @@
  * to the versions created from the e2e-resolutions.js script.
  */
 
-const fs = require('fs')
+const fs = require('fs');
 
-const resolutions = require(`${process.cwd()}/resolutions.json`)
+const resolutions = require(`${process.cwd()}/resolutions.json`);
 
-const corePackageJsonLocation = `${process.cwd()}/hardhat/packages/hardhat-core/package.json`
-const corePackageJson = require(corePackageJsonLocation)
+const corePackageJsonLocation = `${process.cwd()}/hardhat/packages/hardhat-core/package.json`;
+const corePackageJson = require(corePackageJsonLocation);
 
 const newCorePackageJson = {
   ...corePackageJson,
@@ -16,9 +16,9 @@ const newCorePackageJson = {
     ...corePackageJson.dependencies,
     ...resolutions,
   },
-}
+};
 
-fs.writeFileSync(corePackageJsonLocation, JSON.stringify(newCorePackageJson, null, 2))
+fs.writeFileSync(corePackageJsonLocation, JSON.stringify(newCorePackageJson, null, 2));
 
 /*
  * resolutions workaround notes:
@@ -36,8 +36,8 @@ fs.writeFileSync(corePackageJsonLocation, JSON.stringify(newCorePackageJson, nul
  * This is likely not portable. A type annotation is necessary.
  * ```
  */
-const rootPackageJsonLocation = `${process.cwd()}/hardhat/package.json`
-const rootPackageJson = require(rootPackageJsonLocation)
+const rootPackageJsonLocation = `${process.cwd()}/hardhat/package.json`;
+const rootPackageJson = require(rootPackageJsonLocation);
 
 const newRootPackageJson = {
   ...rootPackageJson,
@@ -46,6 +46,6 @@ const newRootPackageJson = {
     '@types/node': '^10.17.24',
     '@types/bn.js': '^5.1.0',
   },
-}
+};
 
-fs.writeFileSync(rootPackageJsonLocation, JSON.stringify(newRootPackageJson, null, 2))
+fs.writeFileSync(rootPackageJsonLocation, JSON.stringify(newRootPackageJson, null, 2));

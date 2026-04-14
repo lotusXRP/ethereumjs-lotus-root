@@ -15,7 +15,7 @@ Object that can contain a set of storage keys associated with an account.
 
 ### nextKey
 
-• **nextKey**: ``null`` \| `string`
+• **nextKey**: `null` \| `string`
 
 The next (hashed) storage key after the greatest storage key
 contained in `storage`.
@@ -24,7 +24,7 @@ contained in `storage`.
 
 [interfaces.ts:31](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L31)
 
-___
+---
 
 ### storage
 
@@ -37,7 +37,7 @@ so they are always `null`.
 
 #### Index signature
 
-▪ [key: `string`]: { `key`: `string` \| ``null`` ; `value`: `string`  }
+▪ [key: `string`]: { `key`: `string` \| `null` ; `value`: `string` }
 
 #### Defined in
 

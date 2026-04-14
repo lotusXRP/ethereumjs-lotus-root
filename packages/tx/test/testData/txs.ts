@@ -139,4 +139,4 @@ export const txsData = [
       s: '0x5433f8e1abf886cbec64891f38a2ea6fd9f9ffe078421f5e238b9fec03eea97a',
     },
   },
-]
+];

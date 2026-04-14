@@ -18,7 +18,7 @@ A block's data.
 
 ### executionWitness
 
-• `Optional` **executionWitness**: ``null`` \| [`VerkleExecutionWitness`](VerkleExecutionWitness.md)
+• `Optional` **executionWitness**: `null` \| [`VerkleExecutionWitness`](VerkleExecutionWitness.md)
 
 EIP-6800: Verkle Proof Data (experimental)
 
@@ -26,7 +26,7 @@ EIP-6800: Verkle Proof Data (experimental)
 
 [types.ts:153](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L153)
 
-___
+---
 
 ### header
 
@@ -38,7 +38,7 @@ Header data for the block
 
 [types.ts:146](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L146)
 
-___
+---
 
 ### transactions
 
@@ -48,7 +48,7 @@ ___
 
 [types.ts:147](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L147)
 
-___
+---
 
 ### uncleHeaders
 
@@ -58,7 +58,7 @@ ___
 
 [types.ts:148](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L148)
 
-___
+---
 
 ### withdrawals
 

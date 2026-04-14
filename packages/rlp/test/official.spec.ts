@@ -1,27 +1,27 @@
-import { assert, describe, it } from 'vitest'
+import { assert, describe, it } from 'vitest';
 
-import { RLP, utils } from '../src/index.js'
+import { RLP, utils } from '../src/index.js';
 
-import { rlpTestData } from './fixture/rlptest.js'
-import { numberToBytes } from './utils.js'
+import { rlpTestData } from './fixture/rlptest.js';
+import { numberToBytes } from './utils.js';
 
-const { bytesToHex, hexToBytes } = utils
+const { bytesToHex, hexToBytes } = utils;
 
 describe('official tests', () => {
   for (const [testName, test] of Object.entries(rlpTestData.tests)) {
     it(`should pass ${testName}`, () => {
-      let incoming: unknown = test.in
+      let incoming: unknown = test.in;
       // if we are testing a big number
       if (incoming[0] === '#') {
-        incoming = numberToBytes(BigInt(incoming.slice(1))) // eslint-disable-line
+        incoming = numberToBytes(BigInt(incoming.slice(1))); // eslint-disable-line
       }
 
-      const encoded = RLP.encode(incoming)
-      const out = test.out[0] === '0' && test.out[1] === 'x' ? test.out.slice(2) : test.out
-      assert.deepEqual(encoded, hexToBytes(out))
-    })
+      const encoded = RLP.encode(incoming);
+      const out = test.out[0] === '0' && test.out[1] === 'x' ? test.out.slice(2) : test.out;
+      assert.deepEqual(encoded, hexToBytes(out));
+    });
   }
-})
+});
 
 // The tests below are taken from Geth
 // https://github.com/ethereum/go-ethereum/blob/99be62a9b16fd7b3d1e2e17f1e571d3bef34f122/rlp/decode_test.go
@@ -149,38 +149,38 @@ const gethCases = [
 
   { input: 'C3808005', value: ['', '', '05'] },
   { input: 'C50183040404', value: ['01', '040404'] },
-]
+];
 
 function arrToStringArr(arr: unknown): unknown {
   return arr.map((a: unknown) => {
     if (Array.isArray(a)) {
-      return arrToStringArr(a)
+      return arrToStringArr(a);
     }
-    return bytesToHex(a)
-  })
+    return bytesToHex(a);
+  });
 }
 
 describe('geth tests', () => {
   for (const gethCase of gethCases) {
-    const input = hexToBytes(gethCase.input)
+    const input = hexToBytes(gethCase.input);
     it('should pass Geth test', () => {
       assert.doesNotThrow(() => {
-        const output = RLP.decode(input)
+        const output = RLP.decode(input);
         if (Array.isArray(output)) {
-          const arrayOutput = arrToStringArr(output)
+          const arrayOutput = arrToStringArr(output);
           assert.deepEqual(
             JSON.stringify(arrayOutput),
             JSON.stringify(gethCase.value!),
             `invalid output: ${gethCase.input}`,
-          )
+          );
         } else {
           assert.deepEqual(
             bytesToHex(Uint8Array.from(output as unknown)),
             gethCase.value,
             `invalid output: ${gethCase.input}`,
-          )
+          );
         }
-      }, `should not throw: ${gethCase.input}`)
-    })
+      }, `should not throw: ${gethCase.input}`);
+    });
   }
-})
+});

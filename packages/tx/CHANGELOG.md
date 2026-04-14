@@ -61,13 +61,13 @@ The tx library now support the creation of [EIP-7702](https://eips.ethereum.org/
 The following is an example on how to create an EIP-7702 tx (note that you need to replace the `authorizationList` parameters with real-world tx and signature values):
 
 ```ts
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createEOACode7702Tx } from '@ethereumjs/tx'
-import { type PrefixedHexString, createAddressFromPrivateKey, randomBytes } from '@ethereumjs/util'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createEOACode7702Tx } from '@ethereumjs/tx';
+import { type PrefixedHexString, createAddressFromPrivateKey, randomBytes } from '@ethereumjs/util';
 
-const ones32 = `0x${'01'.repeat(32)}` as PrefixedHexString
+const ones32 = `0x${'01'.repeat(32)}` as PrefixedHexString;
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.Cancun, eips: [7702] })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.Cancun, eips: [7702] });
 const tx = createEOACode7702Tx(
   {
     authorizationList: [
@@ -83,7 +83,7 @@ const tx = createEOACode7702Tx(
     to: createAddressFromPrivateKey(randomBytes(32)),
   },
   { common },
-)
+);
 ```
 
 #### Own Tx Parameter Set
@@ -100,12 +100,12 @@ There is a new Common API for simplification and better tree shaking, see PR [#3
 
 ```ts
 // old
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 
 // new
-import { Common, Mainnet } from '@ethereumjs/common'
-const common = new Common({ chain: Mainnet })
+import { Common, Mainnet } from '@ethereumjs/common';
+const common = new Common({ chain: Mainnet });
 ```
 
 ### JavaScript KZG Support (no more WASM)
@@ -115,17 +115,17 @@ The WASM based KZG integration for 4844 support has been replaced with a pure JS
 KZG is one-time initialized by providing to `Common`, in the updated version now like this:
 
 ```ts
-import { trustedSetup } from '@paulmillr/trusted-setups/fast.js'
-import { KZG as microEthKZG } from 'micro-eth-signer/kzg'
+import { trustedSetup } from '@paulmillr/trusted-setups/fast.js';
+import { KZG as microEthKZG } from 'micro-eth-signer/kzg';
 
-const kzg = new microEthKZG(trustedSetup)
+const kzg = new microEthKZG(trustedSetup);
 // Pass the following Common to the EthereumJS library
 const common = new Common({
   chain: Mainnet,
   customCrypto: {
     kzg,
   },
-})
+});
 ```
 
 ### Other Breaking Changes
@@ -151,13 +151,13 @@ The following is a simple example how to use an `EOACodeEIP7702Transaction` with
 ```ts
 // ./examples/EOACodeTx.ts
 
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-import { EOACodeEIP7702Transaction } from '@ethereumjs/tx'
-import type { PrefixedHexString } from '@ethereumjs/util'
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+import { EOACodeEIP7702Transaction } from '@ethereumjs/tx';
+import type { PrefixedHexString } from '@ethereumjs/util';
 
-const ones32 = `0x${'01'.repeat(32)}` as PrefixedHexString
+const ones32 = `0x${'01'.repeat(32)}` as PrefixedHexString;
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun, eips: [7702] })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun, eips: [7702] });
 const tx = EOACodeEIP7702Transaction.fromTxData(
   {
     authorizationList: [
@@ -172,11 +172,11 @@ const tx = EOACodeEIP7702Transaction.fromTxData(
     ],
   },
   { common },
-)
+);
 
 console.log(
   `EIP-7702 EOA code tx created with ${tx.authorizationList.length} authorization list item(s).`,
-)
+);
 ```
 
 Note: Things move fast with `EIP-7702` and the released implementation is based on [this](https://github.com/ethereum/EIPs/blob/14400434e1199c57d912082127b1d22643788d11/EIPS/eip-7702.md) commit and therefore already outdated. An up-to-date version will be released along our breaking release round planned for early September 2024.
@@ -210,17 +210,17 @@ This WASM KZG library can now be used for KZG initialization (replacing the old 
 Note that `kzg-wasm` needs to be added manually to your own dependencies and the KZG initialization code needs to be adopted like the following (which you will likely want to do in most cases, so if you deal with post Dencun EVM bytecode and/or 4844 blob txs in any way):
 
 ```typescript
-import { loadKZG } from 'kzg-wasm'
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
+import { loadKZG } from 'kzg-wasm';
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
 
-const kzg = await loadKZG()
+const kzg = await loadKZG();
 
 // Instantiate `common`
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg },
-})
+});
 ```
 
 Manual addition is necessary because we did not want to bundle our libraries with WASM code by default, since some projects are then prevented from using our libraries.
@@ -244,17 +244,17 @@ While all EIPs contained in the upcoming Dencun hardfork run pretty much stable 
 Dencun hardfork on the execution side is called [Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md) and can be activated within the EthereumJS libraries (default hardfork still `Shanghai`) with a following `common` instance:
 
 ```typescript
-import * as kzg from 'c-kzg'
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
-import { initKZG } from '@ethereumjs/util'
+import * as kzg from 'c-kzg';
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
+import { initKZG } from '@ethereumjs/util';
 
-initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt')
+initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt');
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg: kzg },
-})
-console.log(common.customCrypto.kzg) // Should print the initialized KZG interface
+});
+console.log(common.customCrypto.kzg); // Should print the initialized KZG interface
 ```
 
 Note that the `kzg` initialization slightly changed from previous experimental releases and a custom KZG instance is now passed to `Common` by using the `customCrypto` parameter, see PR [#3262](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3262).
@@ -360,15 +360,15 @@ The Shanghai hardfork is now the default HF in `@ethereumjs/common` and therefor
 Also the Merge HF has been renamed to Paris (`Hardfork.Paris`) which is the correct HF name on the execution side, see [#2652](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2652). To set the HF to Paris in Common you can do:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris });
 ```
 
 And third on hardforks 🙂: the upcoming Cancun hardfork is now fully supported and all EIPs are included (see PRs [#2659](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2659) and [#2892](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2892)). The Cancun HF can be activated with:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun });
 ```
 
 Note that not all Cancun EIPs are in a `FINAL` EIP state though and particularly `EIP-4844` will likely still receive some changes.
@@ -405,11 +405,11 @@ The `initKZG()` method can be used as follows:
 
 ```ts
 // Make the kzg library available globally
-import * as kzg from 'c-kzg'
-import { initKZG } from '@ethereumjs/util'
+import * as kzg from 'c-kzg';
+import { initKZG } from '@ethereumjs/util';
 
 // Initialize the trusted setup
-initKZG(kzg, 'path/to/my/trusted_setup.txt')
+initKZG(kzg, 'path/to/my/trusted_setup.txt');
 ```
 
 For further information on this see the respective section in `@ethereumjs-util` [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/util).
@@ -421,7 +421,7 @@ We have added a new `blobsData` parameter to `BlobEIP4844TxData` which allows fo
 You can simply pass any arbitrary data to this new data parameter, and separate blobs are automatically extracted and `kzgCommitments` and `versionedHashes` computed for you 🤯:
 
 ```ts
-import { BlobEIP4844Transaction } from '@ethereumjs/tx'
+import { BlobEIP4844Transaction } from '@ethereumjs/tx';
 
 const simpleBlobTx = BlobEIP4844Transaction.fromTxData(
   {
@@ -431,7 +431,7 @@ const simpleBlobTx = BlobEIP4844Transaction.fromTxData(
     to: 0x1122334455667788991011121314151617181920,
   },
   { common },
-)
+);
 ```
 
 #### Library Changes
@@ -455,15 +455,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -591,9 +591,9 @@ This release fully supports all EIPs included in the [Shanghai](https://github.c
 You can instantiate a Shanghai-enabled Common instance for your transactions with:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai });
 ```
 
 ### Experimental EIP-4844 Shard Blob Transactions Support
@@ -607,12 +607,12 @@ This release supports an experimental version of the blob transaction type intro
 See the following code snipped for an example on how to instantiate.
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-import { BlobEIP4844Transaction, initKZG } from '@ethereumjs/tx'
-import * as kzg from 'c-kzg'
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+import { BlobEIP4844Transaction, initKZG } from '@ethereumjs/tx';
+import * as kzg from 'c-kzg';
 
-initKZG(kzg, 'path/to/my/trusted_setup.txt')
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] })
+initKZG(kzg, 'path/to/my/trusted_setup.txt');
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] });
 
 const txData = {
   data: '0x1a8451e600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
@@ -632,9 +632,9 @@ const txData = {
   versionedHashes: ['0xabc...'], // Test with empty array on a first run
   kzgCommitments: ['0xdef...'], // Test with empty array on a first run
   blobs: ['0xghi...'], // Test with empty array on a first run
-}
+};
 
-const tx = BlobEIP4844Transaction.fromTxData(txData, { common })
+const tx = BlobEIP4844Transaction.fromTxData(txData, { common });
 ```
 
 Note that `versionedHashes` and `kzgCommitments` have a real length of 32 bytes and `blobs` have a real length of `4096` bytes and values are trimmed here for brevity.
@@ -654,12 +654,12 @@ For lots of custom chains (for e.g. devnets and testnets), you might come across
 `Common` now has a new constructor `Common.fromGethGenesis()` - see PRs [#2300](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2300) and [#2319](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2319) - which can be used in following manner to instantiate for example a VM run or a tx with a `genesis.json` based Common:
 
 ```ts
-import { Common } from '@ethereumjs/common'
+import { Common } from '@ethereumjs/common';
 // Load geth genesis json file into lets say `genesisJson` and optional `chain` and `genesisHash`
-const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash })
+const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash });
 // If you don't have `genesisHash` while initiating common, you can later configure common (for e.g.
 // calculating it afterwards by using the `@ethereumjs/blockchain` package)
-common.setForkHashes(genesisHash)
+common.setForkHashes(genesisHash);
 ```
 
 ### New Ethers Static Constructor
@@ -707,15 +707,15 @@ This means that if this library is instantiated without providing an explicit `C
 If you want to prevent these kind of implicit HF switches in the future it is likely a good practice to just always do your upper-level library instantiations with a `Common` instance setting an explicit HF, e.g.:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London });
 const tx = LegacyTransaction.fromTxData(
   {
     // Provide your tx data here or use default values
   },
   { common },
-)
+);
 ```
 
 ## 4.0.0-beta.2 - 2022-07-15
@@ -737,17 +737,17 @@ Since our [@ethereumjs/common](https://github.com/ethereumjs/ethereumjs-monorepo
 So Common import and usage is changing from:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 to:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 ### Removed Default Imports in this Library
@@ -779,15 +779,15 @@ This means that a Transaction object instantiated without providing an explicit 
 If you want to prevent these kind of implicit HF switches in the future it is likely a good practice to just always do your upper-level library instantiations with a `Common` instance setting an explicit HF, e.g.:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 const tx = LegacyTransaction.fromTxData(
   {
     // Provide your tx data here or use default values
   },
   { common },
-)
+);
 ```
 
 ### BigInt Introduction / ES2020 Build Target
@@ -864,7 +864,7 @@ Note that this EIP is not part of a specific hardfork yet and is considered `EXP
 For now the EIP has to be activated manually which can be done by using a respective `Common` instance:
 
 ```ts
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [3860] })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London, eips: [3860] });
 ```
 
 ## 3.5.0 - 2022-02-01
@@ -888,11 +888,11 @@ Please note that for backwards-compatibility reasons the associated Common is st
 An ArrowGlacier transaction can be instantiated with:
 
 ```ts
-import { Transaction } from '@ethereumjs/tx'
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import { Transaction } from '@ethereumjs/tx';
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier })
-const tx = LegacyTransaction.fromTxData({}, { common })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier });
+const tx = LegacyTransaction.fromTxData({}, { common });
 ```
 
 ### Additional Error Context for Error Messages
@@ -943,14 +943,14 @@ This tx release bumps the `Common` library dependency version to `v2.4.0` and is
 `Common.custom()` comes with support for predefined custom chains (Arbitrum testnet, Polygon testnet & mainnet, xDai chain), see e.g. the following code example:
 
 ```ts
-import { Transaction } from '@ethereumjs/tx'
-import Common from '@ethereumjs/common'
+import { Transaction } from '@ethereumjs/tx';
+import Common from '@ethereumjs/common';
 
-const from = 'PUBLIC_KEY'
-const PRIV_KEY = process.argv[2]
-const to = 'DESTINATION_ETHEREUM_ADDRESS'
+const from = 'PUBLIC_KEY';
+const PRIV_KEY = process.argv[2];
+const to = 'DESTINATION_ETHEREUM_ADDRESS';
 
-const common = Common.custom(CustomChain.xDaiChain)
+const common = Common.custom(CustomChain.xDaiChain);
 
 const txData = {
   from,
@@ -959,16 +959,16 @@ const txData = {
   gasLimit: 21000,
   to,
   value: 1,
-}
+};
 
-const tx = LegacyTransaction.fromTxData(txData, { common })
-const signedTx = tx.sign(Buffer.from(PRIV_KEY, 'hex'))
+const tx = LegacyTransaction.fromTxData(txData, { common });
+const signedTx = tx.sign(Buffer.from(PRIV_KEY, 'hex'));
 ```
 
 For a non-predefined custom chain it is also possible to just provide a chain ID as well as other parameters to `Common`:
 
 ```ts
-const common = Common.custom({ chainId: 1234 })
+const common = Common.custom({ chainId: 1234 });
 ```
 
 See the tx [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/tx) for some more detailed documentation on the new improved L2 support for the tx library.
@@ -982,7 +982,7 @@ While it sometimes might make sense to do a switch by `tx.type` it is often more
 Such a switch can now be done with the method above
 
 ```ts
-import { Transaction, Capability } from '@ethereumjs/tx'
+import { Transaction, Capability } from '@ethereumjs/tx';
 
 // 1. Instantiate tx
 
@@ -1028,8 +1028,8 @@ We tried to get more intelligent on the instantiation with a default chain if no
 Both these changes with the new default HF rules and the more intelligent chain ID instantiation now allows for an e.g. `EIP-155` tx instantiation without a Common (and generally for a safer non-Common tx instantiation) like this:
 
 ```ts
-import Common from '@ethereumjs/common'
-import { FeeMarketEIP1559Transaction } from '@ethereumjs/tx'
+import Common from '@ethereumjs/common';
+import { FeeMarketEIP1559Transaction } from '@ethereumjs/tx';
 
 const txData = {
   data: '0x1a8451e600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
@@ -1045,9 +1045,9 @@ const txData = {
   chainId: '0x01',
   accessList: [],
   type: '0x02',
-}
+};
 
-const tx = FeeMarketEIP1559Transaction.fromTxData(txData)
+const tx = FeeMarketEIP1559Transaction.fromTxData(txData);
 ```
 
 Note that depending on your usage context it might still be a good idea to instantiate with `Common` since you then have a deterministic state setup, explicitly know what rule set your tx is operating on, and are safe towards eventual future behavioral changes (e.g. on a default HF update along a major version tx library bump).
@@ -1057,15 +1057,15 @@ Note that depending on your usage context it might still be a good idea to insta
 This is just a note on documentation. There has been some confusion around how to use the tx library for signing of a tx with a HW wallet device (e.g. a Ledger) - see Issue [#1228](https://github.com/ethereumjs/ethereumjs-monorepo/issues/1228) - especially around the usage of `tx.getMessageToSign()`. This is now better documented in the code. Dropping here the associated code on how to do for awareness, for some more context have a look into the associated issue:
 
 ```ts
-import { rlp } from 'ethereumjs-util'
-import Common from '@ethereumjs/common'
-import { Transaction } from '@ethereumjs/tx'
+import { rlp } from 'ethereumjs-util';
+import Common from '@ethereumjs/common';
+import { Transaction } from '@ethereumjs/tx';
 
-const common = new Common({ chain: 'goerli', hardfork: 'berlin' })
-const tx = LegacyTransaction.fromTxData({}, { common })
+const common = new Common({ chain: 'goerli', hardfork: 'berlin' });
+const tx = LegacyTransaction.fromTxData({}, { common });
 
-const message = tx.getMessageToSign(false)
-const serializedMessage = rlp.encode(message) // use this for the ledger input
+const message = tx.getMessageToSign(false);
+const serializedMessage = rlp.encode(message); // use this for the ledger input
 ```
 
 ### Other Changes
@@ -1086,10 +1086,10 @@ An `EIP-1559` tx inherits the access list feature from the `AccessListEIP2930Tra
 An `EIP-1559` tx can be instantiated with:
 
 ```ts
-import Common from '@ethereumjs/common'
-import { FeeMarketEIP1559Transaction } from '@ethereumjs/tx'
+import Common from '@ethereumjs/common';
+import { FeeMarketEIP1559Transaction } from '@ethereumjs/tx';
 
-const common = new Common({ chain: 'mainnet', hardfork: 'london' })
+const common = new Common({ chain: 'mainnet', hardfork: 'london' });
 
 const txData = {
   data: '0x1a8451e600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
@@ -1105,9 +1105,9 @@ const txData = {
   chainId: '0x01',
   accessList: [],
   type: '0x02',
-}
+};
 
-const tx = FeeMarketEIP1559Transaction.fromTxData(txData, { common })
+const tx = FeeMarketEIP1559Transaction.fromTxData(txData, { common });
 ```
 
 Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `Tx` instance with a `london` HF activated.
@@ -1161,10 +1161,10 @@ This release comes with full support for the `berlin` hardfork by updating the l
 `EIP-2930` transactions can be instantiated with:
 
 ```ts
-import Common from '@ethereumjs/common'
-import { AccessListEIP2930Transaction } from '@ethereumjs/tx'
+import Common from '@ethereumjs/common';
+import { AccessListEIP2930Transaction } from '@ethereumjs/tx';
 
-const common = new Common({ chain: 'mainnet', hardfork: 'berlin' })
+const common = new Common({ chain: 'mainnet', hardfork: 'berlin' });
 
 const txData = {
   data: '0x1a8451e600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
@@ -1187,9 +1187,9 @@ const txData = {
     },
   ],
   type: '0x01',
-}
+};
 
-const tx = AccessListEIP2930Transaction.fromTxData(txData, { common })
+const tx = AccessListEIP2930Transaction.fromTxData(txData, { common });
 ```
 
 Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `Transaction` instance with a `berlin` HF activated.
@@ -1254,21 +1254,21 @@ Examples:
 
 ```ts
 // Initializing from serialized data
-const s1 = tx1.serialize().toString('hex')
-const tx = Transaction.fromRlpSerializedTx(toBuffer('0x' + s1))
+const s1 = tx1.serialize().toString('hex');
+const tx = Transaction.fromRlpSerializedTx(toBuffer('0x' + s1));
 
 // Initializing with object
 const txData = {
   gasPrice: 1000,
   gasLimit: 10000000,
   value: 42,
-}
-const tx = LegacyTransaction.fromTxData(txData)
+};
+const tx = LegacyTransaction.fromTxData(txData);
 
 // Initializing from array of 0x-prefixed strings.
 // First, convert to array of Buffers.
-const arr = txFixture.raw.map(toBuffer)
-const tx = Transaction.fromValuesArray(arr)
+const arr = txFixture.raw.map(toBuffer);
+const tx = Transaction.fromValuesArray(arr);
 ```
 
 Learn more about the full API in the [docs](./docs/README.md).
@@ -1367,21 +1367,21 @@ Examples:
 
 ```ts
 // Initializing from serialized data
-const s1 = tx1.serialize().toString('hex')
-const tx = Transaction.fromRlpSerializedTx(toBuffer('0x' + s1))
+const s1 = tx1.serialize().toString('hex');
+const tx = Transaction.fromRlpSerializedTx(toBuffer('0x' + s1));
 
 // Initializing with object
 const txData = {
   gasPrice: 1000,
   gasLimit: 10000000,
   value: 42,
-}
-const tx = LegacyTransaction.fromTxData(txData)
+};
+const tx = LegacyTransaction.fromTxData(txData);
 
 // Initializing from array of 0x-prefixed strings.
 // First, convert to array of Buffers.
-const arr = txFixture.raw.map(toBuffer)
-const tx = Transaction.fromValuesArray(arr)
+const arr = txFixture.raw.map(toBuffer);
+const tx = Transaction.fromValuesArray(arr);
 ```
 
 Learn more about the full API in the [docs](./docs/README.md).
@@ -1477,8 +1477,8 @@ This comes along with some changes on the API, Node import of the exposed
 classes now goes like this:
 
 ```javascript
-const EthereumTx = require('ethereumjs-transaction').Transaction
-const FakeEthereumTx = require('ethereumjs-transaction').FakeTransaction
+const EthereumTx = require('ethereumjs-transaction').Transaction;
+const FakeEthereumTx = require('ethereumjs-transaction').FakeTransaction;
 ```
 
 The library now also comes with a **type declaration file** distributed along

@@ -3,24 +3,24 @@ import {
   createBlockFromExecutionPayload,
   createBlockFromRLP,
   executionPayloadFromBeaconPayload,
-} from '@ethereumjs/block'
-import { hexToBytes } from '@ethereumjs/util'
-import { readFileSync } from 'fs'
-import * as verkle from 'micro-eth-signer'
-import * as td from 'testdouble'
-import { assert, describe, it } from 'vitest'
+} from '@ethereumjs/block';
+import { hexToBytes } from '@ethereumjs/util';
+import { readFileSync } from 'fs';
+import * as verkle from 'micro-eth-signer';
+import * as td from 'testdouble';
+import { assert, describe, it } from 'vitest';
 
-import { kaustinen4Data } from '../../testdata/blocks/kaustinen4.js'
-import { kaustinen6Data } from '../../testdata/geth-genesis/kaustinen6.js'
-import { getRPCClient, setupChain } from '../helpers.js'
+import { kaustinen4Data } from '../../testdata/blocks/kaustinen4.js';
+import { kaustinen6Data } from '../../testdata/geth-genesis/kaustinen6.js';
+import { getRPCClient, setupChain } from '../helpers.js';
 
-import type { Chain } from '../../../src/blockchain/index.js'
-import type { BeaconPayloadJSON } from '@ethereumjs/block'
-import type { Common } from '@ethereumjs/common'
-import type { VerkleExecutionWitness } from '@ethereumjs/util'
-import type { HttpClient } from 'jayson/promise'
-const genesisVerkleStateRoot = '0x1fbf85345a3cbba9a6d44f991b721e55620a22397c2a93ee8d5011136ac300ee'
-const genesisVerkleBlockHash = '0x3fe165c03e7a77d1e3759362ebeeb16fd964cb411ce11fbe35c7032fab5b9a8a'
+import type { Chain } from '../../../src/blockchain/index.js';
+import type { BeaconPayloadJSON } from '@ethereumjs/block';
+import type { Common } from '@ethereumjs/common';
+import type { VerkleExecutionWitness } from '@ethereumjs/util';
+import type { HttpClient } from 'jayson/promise';
+const genesisVerkleStateRoot = '0x1fbf85345a3cbba9a6d44f991b721e55620a22397c2a93ee8d5011136ac300ee';
+const genesisVerkleBlockHash = '0x3fe165c03e7a77d1e3759362ebeeb16fd964cb411ce11fbe35c7032fab5b9a8a';
 
 /**
  * One can run this test in this format:
@@ -36,20 +36,20 @@ const genesisVerkleBlockHash = '0x3fe165c03e7a77d1e3759362ebeeb16fd964cb411ce11f
  *     `TEST_GETH_VEC_DIR=test/testdata/gethk5vecs DEBUG=ethjs,vm:*,evm:*,statemanager:verkle* npx vitest run test/rpc/engine/kaustinen6.spec.ts` // cspell:disable-line
  */
 
-const originalValidate = (BlockHeader as unknown).prototype._consensusFormatValidation
+const originalValidate = (BlockHeader as unknown).prototype._consensusFormatValidation;
 
 async function fetchExecutionPayload(
   peerBeaconUrl: string,
   slot: number | string,
 ): Promise<BeaconPayloadJSON | undefined> {
-  let beaconPayload: BeaconPayloadJSON | undefined = undefined
+  let beaconPayload: BeaconPayloadJSON | undefined = undefined;
   try {
-    const beaconBlock = await (await fetch(`${peerBeaconUrl}/eth/v2/beacon/blocks/${slot}`)).json()
-    beaconPayload = beaconBlock.data.message.body.execution_payload
+    const beaconBlock = await (await fetch(`${peerBeaconUrl}/eth/v2/beacon/blocks/${slot}`)).json();
+    beaconPayload = beaconBlock.data.message.body.execution_payload;
     // eslint-disable-next-line no-empty
   } catch (_e) {}
 
-  return beaconPayload
+  return beaconPayload;
 }
 
 async function runBlock(
@@ -58,25 +58,25 @@ async function runBlock(
   isBeaconData: boolean,
   context: unknown,
 ) {
-  const blockCache = chain.blockCache
+  const blockCache = chain.blockCache;
 
   const parentPayload =
-    isBeaconData === true ? executionPayloadFromBeaconPayload(parent as unknown) : parent
+    isBeaconData === true ? executionPayloadFromBeaconPayload(parent as unknown) : parent;
   const parentBlock = await createBlockFromExecutionPayload(parentPayload, {
     common,
-  })
-  blockCache.remoteBlocks.set(parentPayload.blockHash.slice(2), parentBlock)
-  blockCache.executedBlocks.set(parentPayload.blockHash.slice(2), parentBlock)
+  });
+  blockCache.remoteBlocks.set(parentPayload.blockHash.slice(2), parentBlock);
+  blockCache.executedBlocks.set(parentPayload.blockHash.slice(2), parentBlock);
 
   const executePayload =
-    isBeaconData === true ? executionPayloadFromBeaconPayload(execute as unknown) : execute
-  const res = await rpc.request('engine_newPayloadV2', [executePayload])
+    isBeaconData === true ? executionPayloadFromBeaconPayload(execute as unknown) : execute;
+  const res = await rpc.request('engine_newPayloadV2', [executePayload]);
 
   // if the block was not executed mark as skip so it shows in test
   if (res.result.status === 'ACCEPTED') {
-    context.skip()
+    context.skip();
   }
-  assert.equal(res.result.status, 'VALID', 'valid status should be received')
+  assert.equal(res.result.status, 'VALID', 'valid status should be received');
 }
 
 describe.skip(`valid verkle network setup`, async () => {
@@ -84,39 +84,39 @@ describe.skip(`valid verkle network setup`, async () => {
     engine: true,
     genesisStateRoot: genesisVerkleStateRoot,
     customCrypto: { verkle },
-  })
-  const rpc = getRPCClient(server)
+  });
+  const rpc = getRPCClient(server);
   it('genesis should be correctly setup', async () => {
-    const res = await rpc.request('eth_getBlockByNumber', ['0x0', false])
+    const res = await rpc.request('eth_getBlockByNumber', ['0x0', false]);
 
-    const block0 = res.result
-    assert.equal(block0.hash, genesisVerkleBlockHash)
-    assert.equal(block0.stateRoot, genesisVerkleStateRoot)
-  })
+    const block0 = res.result;
+    assert.equal(block0.hash, genesisVerkleBlockHash);
+    assert.equal(block0.stateRoot, genesisVerkleStateRoot);
+  });
 
   // currently it seems the the blocks can't be played one after another as it seems
   // to not do clean init of the statemanager. this isn't a problem in sequential
   // execution, but need to be fixed up in the stateless random execution
   // TEST_SAVED_NUMBERS=353,368,374,479
-  const savedTestCases = process.env.TEST_SAVED_NUMBERS?.split(',') ?? []
+  const savedTestCases = process.env.TEST_SAVED_NUMBERS?.split(',') ?? [];
 
   for (const testCase of savedTestCases) {
     it(`run saved block ${testCase}`, async (context) => {
-      let testData
-      let isBeaconData
+      let testData;
+      let isBeaconData;
       if (process.env.SAVED_DATA_DIR !== undefined) {
-        const fileName = `${process.env.SAVED_DATA_DIR}/${testCase}.json`
-        testData = JSON.parse(readFileSync(fileName, 'utf8'))[testCase]
-        isBeaconData = false
+        const fileName = `${process.env.SAVED_DATA_DIR}/${testCase}.json`;
+        testData = JSON.parse(readFileSync(fileName, 'utf8'))[testCase];
+        isBeaconData = false;
       } else {
-        testData = kaustinen4Data[testCase as keyof typeof kaustinen4Data]
-        isBeaconData = true
+        testData = kaustinen4Data[testCase as keyof typeof kaustinen4Data];
+        isBeaconData = true;
       }
       if (testData === undefined) {
-        throw Error('unavailable data')
+        throw Error('unavailable data');
       }
-      await runBlock({ common, chain, rpc }, testData, isBeaconData, context)
-    })
+      await runBlock({ common, chain, rpc }, testData, isBeaconData, context);
+    });
   }
 
   // we can also test online slots (not numbers because ELs don't provide witnesses
@@ -124,27 +124,27 @@ describe.skip(`valid verkle network setup`, async () => {
   // TEST_ONLINE_SLOTS=345,375,368..467,
   for (const numberOrRange of process.env.TEST_ONLINE_SLOTS?.split(',') ?? []) {
     if (process.env.PEER_BEACON_URL === undefined) {
-      throw Error(`PEER_BEACON_URL env is not defined`)
+      throw Error(`PEER_BEACON_URL env is not defined`);
     }
 
-    const rangeSplit = numberOrRange.split('..')
-    const startSlot = parseInt(rangeSplit[0])
-    const endSlot = parseInt(rangeSplit[1] ?? rangeSplit[0])
-    let parent = await fetchExecutionPayload(process.env.PEER_BEACON_URL, startSlot - 1)
+    const rangeSplit = numberOrRange.split('..');
+    const startSlot = parseInt(rangeSplit[0]);
+    const endSlot = parseInt(rangeSplit[1] ?? rangeSplit[0]);
+    let parent = await fetchExecutionPayload(process.env.PEER_BEACON_URL, startSlot - 1);
     for (let i = startSlot; i <= endSlot; i++) {
-      const execute = await fetchExecutionPayload(process.env.PEER_BEACON_URL, i)
+      const execute = await fetchExecutionPayload(process.env.PEER_BEACON_URL, i);
       if (execute === undefined) {
         // may be there was no block on this slot
-        continue
+        continue;
       }
 
       it(`run fetched block slot: ${i} number: ${execute.block_number}`, async (context) => {
         try {
-          await runBlock({ common, chain, rpc }, { parent, execute }, true, context)
+          await runBlock({ common, chain, rpc }, { parent, execute }, true, context);
         } finally {
-          parent = execute
+          parent = execute;
         }
-      })
+      });
     }
   }
 
@@ -152,28 +152,28 @@ describe.skip(`valid verkle network setup`, async () => {
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     const gethVectors = await loadGethVectors(process.env.TEST_GETH_VEC_DIR, {
       common,
-    })
-    let parent = gethVectors[0]
+    });
+    let parent = gethVectors[0];
     for (let i = 1; i < gethVectors.length; i++) {
-      const execute = gethVectors[i]
+      const execute = gethVectors[i];
       it(`run geth vector: ${execute.blockNumber}`, async (context) => {
-        await runBlock({ common, chain, rpc }, { parent, execute }, false, context)
-        parent = execute
-      })
+        await runBlock({ common, chain, rpc }, { parent, execute }, false, context);
+        parent = execute;
+      });
     }
   }
 
   it(`reset TD`, () => {
-    server.close()
-    BlockHeader.prototype['_consensusFormatValidation'] = originalValidate
-    td.reset()
-  })
-})
+    server.close();
+    BlockHeader.prototype['_consensusFormatValidation'] = originalValidate;
+    td.reset();
+  });
+});
 
 async function loadGethVectors(vectorsDirPath: string, opts: { common: Common }) {
   // set chain id to 1 for geth vectors
-  opts.common['_chainParams'].chainId = 1
-  const stateDiffVec = JSON.parse(readFileSync(`${vectorsDirPath}/statediffs.json`, 'utf8'))
+  opts.common['_chainParams'].chainId = 1;
+  const stateDiffVec = JSON.parse(readFileSync(`${vectorsDirPath}/statediffs.json`, 'utf8'));
   const executionWitness0: VerkleExecutionWitness = {
     parentStateRoot: '0x',
     stateDiff: [],
@@ -188,7 +188,7 @@ async function loadGethVectors(vectorsDirPath: string, opts: { common: Common })
       },
       otherStems: [],
     },
-  }
+  };
 
   const executionWitness1: VerkleExecutionWitness = {
     parentStateRoot: '0x',
@@ -204,7 +204,7 @@ async function loadGethVectors(vectorsDirPath: string, opts: { common: Common })
       },
       otherStems: [],
     },
-  }
+  };
 
   const executionWitness2: VerkleExecutionWitness = {
     parentStateRoot: '0x',
@@ -220,27 +220,27 @@ async function loadGethVectors(vectorsDirPath: string, opts: { common: Common })
       },
       otherStems: [],
     },
-  }
-  const block0RlpHex = readFileSync(`${vectorsDirPath}/block0.rlp.hex`, 'utf8').trim()
+  };
+  const block0RlpHex = readFileSync(`${vectorsDirPath}/block0.rlp.hex`, 'utf8').trim();
   const block0 = createBlockFromRLP(hexToBytes(`0x${block0RlpHex}`), {
     ...opts,
     executionWitness: executionWitness0,
-  })
-  const _block0Payload = block0.toExecutionPayload()
+  });
+  const _block0Payload = block0.toExecutionPayload();
 
-  const block1RlpHex = readFileSync(`${vectorsDirPath}/block1.rlp.hex`, 'utf8').trim()
+  const block1RlpHex = readFileSync(`${vectorsDirPath}/block1.rlp.hex`, 'utf8').trim();
   const block1 = createBlockFromRLP(hexToBytes(`0x${block1RlpHex}`), {
     ...opts,
     executionWitness: executionWitness1,
-  })
-  const block1Payload = block1.toExecutionPayload()
+  });
+  const block1Payload = block1.toExecutionPayload();
 
-  const block2RlpHex = readFileSync(`${vectorsDirPath}/block2.rlp.hex`, 'utf8').trim()
+  const block2RlpHex = readFileSync(`${vectorsDirPath}/block2.rlp.hex`, 'utf8').trim();
   const block2 = createBlockFromRLP(hexToBytes(`0x${block2RlpHex}`), {
     ...opts,
     executionWitness: executionWitness2,
-  })
-  const block2Payload = block2.toExecutionPayload()
+  });
+  const block2Payload = block2.toExecutionPayload();
 
-  return [block1Payload, block2Payload]
+  return [block1Payload, block2Payload];
 }

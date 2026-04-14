@@ -1,49 +1,49 @@
-import { assert, describe, it } from 'vitest'
+import { assert, describe, it } from 'vitest';
 
-import { RLP, utils } from '../src/index.js'
+import { RLP, utils } from '../src/index.js';
 
-import { invalidData } from './fixture/invalid.js'
+import { invalidData } from './fixture/invalid.js';
 
-const { hexToBytes } = utils
+const { hexToBytes } = utils;
 
 describe('invalid tests', () => {
   for (const [testName, test] of Object.entries(invalidData.tests)) {
     it(`should pass ${testName}`, () => {
-      let { out } = test
+      let { out } = test;
       if (out[0] === '0' && out[1] === 'x') {
-        out = out.slice(2)
+        out = out.slice(2);
       }
       assert.throws(
         () => {
-          RLP.decode(hexToBytes(out))
+          RLP.decode(hexToBytes(out));
         },
         undefined,
         undefined,
         `should not decode invalid RLPs, input: ${out}`,
-      )
-    })
+      );
+    });
   }
 
   it('should pass long string sanity check test', function () {
     // long string invalid test; string length > 55
     const longBufferTest = RLP.encode(
       'zoo255zoo255zzzzzzzzzzzzssssssssssssssssssssssssssssssssssssssssssssss', // cspell:disable-line
-    )
+    );
     // sanity checks
-    assert.ok(longBufferTest[0] > 0xb7)
-    assert.ok(longBufferTest[0] <= 0xbf)
+    assert.ok(longBufferTest[0] > 0xb7);
+    assert.ok(longBufferTest[0] <= 0xbf);
 
     // try to decode the partial buffer
     assert.throws(
       () => {
-        RLP.decode(longBufferTest.slice(1, longBufferTest.length - 1))
+        RLP.decode(longBufferTest.slice(1, longBufferTest.length - 1));
       },
       undefined,
       undefined,
       'string longer than 55 bytes: should throw',
-    )
-  })
-})
+    );
+  });
+});
 
 // The tests below are taken from Geth
 // https://github.com/ethereum/go-ethereum/blob/99be62a9b16fd7b3d1e2e17f1e571d3bef34f122/rlp/decode_test.go
@@ -75,20 +75,20 @@ const invalidGethCases: readonly string[] = [
   '8105',
   'B8020004',
   'F8020004',
-]
+];
 
 describe('invalid geth tests', () => {
   for (const gethCase of invalidGethCases) {
-    const input = hexToBytes(gethCase)
+    const input = hexToBytes(gethCase);
     it('should pass Geth test', () => {
       assert.throws(
         () => {
-          RLP.decode(input)
+          RLP.decode(input);
         },
         undefined,
         undefined,
         `should throw: ${gethCase}`,
-      )
-    })
+      );
+    });
   }
-})
+});

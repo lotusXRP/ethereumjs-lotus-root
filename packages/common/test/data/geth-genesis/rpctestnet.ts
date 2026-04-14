@@ -796,4 +796,4 @@ export const rpctestnetData = {
   number: '0x0',
   gasUsed: '0x0',
   parentHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
-}
+};

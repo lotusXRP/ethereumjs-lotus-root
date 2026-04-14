@@ -29,12 +29,12 @@ The `Common` constructor has been simplified and instead of passing in a chain e
 
 ```ts
 // old
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 
 // new
-import { Common, Mainnet } from '@ethereumjs/common'
-const common = new Common({ chain: Mainnet })
+import { Common, Mainnet } from '@ethereumjs/common';
+const common = new Common({ chain: Mainnet });
 ```
 
 This allows to tree-shake out other chain configurations and simplifies custom chain usage.
@@ -44,8 +44,8 @@ This allows to tree-shake out other chain configurations and simplifies custom c
 Parameter topics like `gasConfig` or `gasPrices` have been removed leading to non-sub-structured parameter files, see PR [#3532](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3532). Parameter access changes as follows:
 
 ```ts
-common.param('gasPrices', 'ecAddGas') // old
-common.param('ecAddGas') // new
+common.param('gasPrices', 'ecAddGas'); // old
+common.param('ecAddGas'); // new
 ```
 
 #### No more default Parameter Sets
@@ -129,17 +129,17 @@ This WASM KZG library can now be used for KZG initialization (replacing the old 
 Note that `kzg-wasm` needs to be added manually to your own dependencies and the KZG initialization code needs to be adopted like the following (which you will likely want to do in most cases, so if you deal with post Dencun EVM bytecode and/or 4844 blob txs in any way):
 
 ```typescript
-import { loadKZG } from 'kzg-wasm'
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
+import { loadKZG } from 'kzg-wasm';
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
 
-const kzg = await loadKZG()
+const kzg = await loadKZG();
 
 // Instantiate `common`
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg },
-})
+});
 ```
 
 Manual addition is necessary because we did not want to bundle our libraries with WASM code by default, since some projects are then prevented from using our libraries.
@@ -164,17 +164,17 @@ While all EIPs contained in the upcoming Dencun hardfork run pretty much stable 
 Dencun hardfork on the execution side is called [Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md) and can be activated within the EthereumJS libraries (default hardfork still `Shanghai`) with a following `common` instance:
 
 ```typescript
-import * as kzg from 'c-kzg'
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
-import { initKZG } from '@ethereumjs/util'
+import * as kzg from 'c-kzg';
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
+import { initKZG } from '@ethereumjs/util';
 
-initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt')
+initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt');
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg: kzg },
-})
-console.log(common.customCrypto.kzg) // Should print the initialized KZG interface
+});
+console.log(common.customCrypto.kzg); // Should print the initialized KZG interface
 ```
 
 Note that the `kzg` initialization slightly changed from previous experimental releases and a custom KZG instance is now passed to `Common` by using the `customCrypto` parameter, see PR [#3262](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3262).
@@ -199,23 +199,23 @@ This can e.g. be used to replace time-consuming primitives like the commonly use
 The following is an example using the [@polkadot/wasm-crypto](https://github.com/polkadot-js/wasm/tree/master/packages/wasm-crypto) package:
 
 ```ts
-import { keccak256, waitReady } from '@polkadot/wasm-crypto'
-import { Chain, Common } from '@ethereumjs/common'
-import { Block } from '@ethereumjs/block'
+import { keccak256, waitReady } from '@polkadot/wasm-crypto';
+import { Chain, Common } from '@ethereumjs/common';
+import { Block } from '@ethereumjs/block';
 
 const main = async () => {
   // @polkadot/wasm-crypto specific initialization
-  await waitReady()
+  await waitReady();
 
-  const common = new Common({ chain: Chain.Mainnet, customCrypto: { keccak256 } })
-  const block = Block.fromBlockData({}, { common })
+  const common = new Common({ chain: Chain.Mainnet, customCrypto: { keccak256 } });
+  const block = Block.fromBlockData({}, { common });
 
   // Method invocations within EthereumJS library instantiations where the common
   // instance above is passed will now use the custom keccak256 implementation
-  console.log(block.hash())
-}
+  console.log(block.hash());
+};
 
-main()
+main();
 ```
 
 We internally use this new feature for various crypto overwrites within the client package, see Client [cli.ts](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/client/bin/cli.ts) implementation for guidance on how to setup with other crypto primitives (e.g. ECDSA signature verification).
@@ -317,15 +317,15 @@ The Shanghai hardfork is now the default HF in `@ethereumjs/common` and therefor
 Also the Merge HF has been renamed to Paris (`Hardfork.Paris`) which is the correct HF name on the execution side, see [#2652](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2652). To set the HF to Paris in Common you can do:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris });
 ```
 
 And third on hardforks 🙂: the upcoming Cancun hardfork is now fully supported and all EIPs are included (see PRs [#2659](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2659) and [#2892](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2892)). The Cancun HF can be activated with:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun });
 ```
 
 Note that not all Cancun EIPs are in a `FINAL` EIP state though and particularly `EIP-4844` will likely still receive some changes.
@@ -337,9 +337,9 @@ Our APIs to (re-)set a a hardfork within a library had grown old over all change
 We therefore removed the outdated `getHardforkByBlockNumber()` and `setHardforkByBlockNumber()` methods in `@ethereumjs/common` (artificially expanded with the option to also pass a `TD` or `timestamp`) with a more adequate `hardforkBy()` method flexibly taking in the adequate value type for a HF change, see PR [#2798](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2798):
 
 ```ts
-common.setHardforkBy({ blockNumber: 5000000n }) // Setting a mainnet common to a Block from `Byzantium` (and so: to `Byzantium` HF)
-common.setHardforkBy({ timestamp: 1681340000n }) // Setting a mainnet common to a post-Shanghai timestamp
-common.setHardforkBy({ blockNumber, timestamp }) // Setting a common with to a not pre-known HF using both block number and timestamp
+common.setHardforkBy({ blockNumber: 5000000n }); // Setting a mainnet common to a Block from `Byzantium` (and so: to `Byzantium` HF)
+common.setHardforkBy({ timestamp: 1681340000n }); // Setting a mainnet common to a post-Shanghai timestamp
+common.setHardforkBy({ blockNumber, timestamp }); // Setting a common with to a not pre-known HF using both block number and timestamp
 ```
 
 There is a third option `td` which is Merge specific and should normally not be used except for a very rare set of dynamic Merge-HF scenarios.
@@ -355,15 +355,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -427,9 +427,9 @@ This release fully supports all EIPs included in the [Shanghai](https://github.c
 You can instantiate a Shanghai-enabled Common instance with:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai });
 ```
 
 #### Changes
@@ -446,9 +446,9 @@ This release supports an experimental version of [EIP-4844](https://eips.ethereu
 You can instantiate an `EIP-4844` enabled Common instance with:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] });
 ```
 
 ### Other Changes and Bugfixes
@@ -467,8 +467,8 @@ This release comes with experimental [EIP-4895](https://eips.ethereum.org/EIPS/e
 Withdrawals support can be activated by initializing a respective `Common` object:
 
 ```ts
-import { Common, Chain } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, eips: [4895] })
+import { Common, Chain } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, eips: [4895] });
 ```
 
 ### Hardfork-By-Time Support
@@ -490,12 +490,12 @@ For lots of custom chains (for e.g. devnets and testnets), you might come across
 `Common` now has a new constructor `Common.fromGethGenesis()` - see PRs [#2300](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2300) and [#2319](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2319) - which can be used in following manner to instantiate for example a VM run or a tx with a `genesis.json` based Common:
 
 ```ts
-import { Common } from '@ethereumjs/common'
+import { Common } from '@ethereumjs/common';
 // Load geth genesis json file into lets say `genesisJson` and optional `chain` and `genesisHash`
-const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash })
+const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash });
 // If you don't have `genesisHash` while initiating common, you can later configure common (for e.g.
 // calculating it afterwards by using the `@ethereumjs/blockchain` package)
-common.setForkHashes(genesisHash)
+common.setForkHashes(genesisHash);
 ```
 
 ### Other Changes and Fixes
@@ -547,9 +547,9 @@ Since the Merge HF is getting close we have decided to directly jump on the `Mer
 If you want instantiate the library with an explicit HF set you can do:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London });
 ```
 
 ## Other Changes
@@ -579,17 +579,17 @@ Since our [@ethereumjs/common](https://github.com/ethereumjs/ethereumjs-monorepo
 So Common import and usage is changing from:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 to:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 ## Other Changes
@@ -616,11 +616,11 @@ The `@ethereumjs/common` library is the base library for various upper-level Eth
 A typical usage looks like this:
 
 ```ts
-import VM from '@ethereumjs/vm'
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import VM from '@ethereumjs/vm';
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
-const vm = await VM.create({ common })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
+const vm = await VM.create({ common });
 ```
 
 With the `v3` release the default `Common` hardfork changes from `Istanbul` to `London`, see PR [#1749](https://github.com/ethereumjs/ethereumjs-monorepo/pull/1749).
@@ -775,8 +775,8 @@ Please note that for backwards-compatibility reasons Common is still instantiate
 An ArrowGlacier Common can be instantiated with:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier })
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier });
 ```
 
 ### Optimism L2 Support
@@ -791,7 +791,7 @@ Following Optimism chains are now integrated:
 A Common with Optimism can be instantiated with:
 
 ```ts
-const common = Common.custom(CustomChain.OptimisticEthereum)
+const common = Common.custom(CustomChain.OptimisticEthereum);
 ```
 
 ### Other Changes
@@ -806,18 +806,18 @@ const common = Common.custom(CustomChain.OptimisticEthereum)
 In addition to initializing Common with a custom chain configuration it is now also possible to provide a custom genesis state JSON file, which completes the Common custom chain functionality. The format follows our genesis state file definitions for the built-in chains (see e.g. `src/genesisStates/goerli.json`) and can be used to initialize a Common instance like:
 
 ```ts
-import myCustomChain1 from '[PATH_TO_MY_CHAINS]/myCustomChain1.json'
-import chain1GenesisState from '[PATH_TO_GENESIS_STATES]/chain1GenesisState.json'
+import myCustomChain1 from '[PATH_TO_MY_CHAINS]/myCustomChain1.json';
+import chain1GenesisState from '[PATH_TO_GENESIS_STATES]/chain1GenesisState.json';
 const common = new Common({
   chain: 'myCustomChain1',
   customChains: [[myCustomChain1, chain1GenesisState]],
-})
+});
 ```
 
 Accessing the genesis state is now integrated into the `Common` class and can be accessed in a much more natural way by doing:
 
 ```ts
-const genesisState = common.genesisState()
+const genesisState = common.genesisState();
 ```
 
 This now also provides direct access to custom genesis states passed into `Common` as described above. The old Common-separate `genesisStateByName()` and `genesisStateById()` functions are now `deprecated` and usage should be avoided.
@@ -890,13 +890,13 @@ This release integrates the `london` HF blocks for all networks including `mainn
 This release introduces a new `Common.custom()` static constructor which replaces the now deprecated `Common.forCustomChain()` constructor and allows for an easier instantiation of a Common instance with somewhat adopted chain parameters, with the main use case to adopt on instantiating with a deviating chain ID. Instantiating a custom common instance with its own chain ID and inheriting all other parameters from `mainnet` can now be as easily done as:
 
 ```ts
-const common = Common.custom({ chainId: 1234 })
+const common = Common.custom({ chainId: 1234 });
 ```
 
 Along this refactoring work the `custom()` method now alternatively also takes a string as a first input (instead of a dictionary). This can be used in combination with the new `CustomChain` enum dict which allows for the selection of predefined supported custom chains for an easier `Common` setup of these supported chains:
 
 ```ts
-const common = Common.custom(CustomChain.ArbitrumRinkebyTestnet)
+const common = Common.custom(CustomChain.ArbitrumRinkebyTestnet);
 ```
 
 `Common` instances created with this simplified `custom()` constructor can't be used in all usage contexts (the HF configuration is very likely not matching the actual chain) but can be useful for specific use cases, e.g. for sending a tx with `@ethereumjs/tx` to an L2 network (see the `Tx` library [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/tx) for a complete usage example).
@@ -906,10 +906,10 @@ const common = Common.custom(CustomChain.ArbitrumRinkebyTestnet)
 This `Common` release comes with two new enums `Chain` and `Hardfork`. These contain the currently supported chains and hardforks by the library and can be used for both instantiation and calling various methods where a chain or a hardfork is requested as a parameter, see PR [#1322](https://github.com/ethereumjs/ethereumjs-monorepo/pull/1322).
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London })
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London });
 
-common.hardforkIsActiveOnBlock(Hardfork.Berlin, 5) // false
+common.hardforkIsActiveOnBlock(Hardfork.Berlin, 5); // false
 ```
 
 ### Included Source Files
@@ -934,8 +934,8 @@ Small feature release.
 This `Common` release comes with full functional support for the `london` hardfork (all EIPs are finalized and integrated and `london` HF can be activated, there are no final block numbers for the HF integrated though yet). Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `Common` instance with a `london` HF activated:
 
 ```ts
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'london' })
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'london' });
 ```
 
 ### London HF Changes
@@ -951,8 +951,8 @@ Common now supports settings for the following additional EIPs:
 All new EIPs have their dedicated EIP configuration file and can also be activated separately with the `eips` parameter (and the so-created `common` instance can then e.g. be used within the VM):
 
 ```ts
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'berlin', eips: [3529] })
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'berlin', eips: [3529] });
 ```
 
 ### Bug Fixes
@@ -974,8 +974,8 @@ const common = new Common({ chain: 'mainnet', hardfork: 'berlin', eips: [3529] }
 This `Common` release comes with full support for the `berlin` hardfork. Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `Common` instance with a `berlin` HF activated:
 
 ```ts
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'berlin' })
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'berlin' });
 ```
 
 **Berlin HF Changes**
@@ -1047,17 +1047,17 @@ There is now a more convenient and flexible way to integrate custom chains into 
 This new way adds a new `customChains` constructor option and can be used as following:
 
 ```ts
-import myCustomChain1 from './[PATH]/myCustomChain1.json'
-import myCustomChain2 from './[PATH]/myCustomChain2.json'
+import myCustomChain1 from './[PATH]/myCustomChain1.json';
+import myCustomChain2 from './[PATH]/myCustomChain2.json';
 // Add two custom chains, initial mainnet activation
-const common1 = new Common({ chain: 'mainnet', customChains: [myCustomChain1, myCustomChain2] })
+const common1 = new Common({ chain: 'mainnet', customChains: [myCustomChain1, myCustomChain2] });
 // Somewhat later down the road...
-common1.setChain('customChain1')
+common1.setChain('customChain1');
 // Add two custom chains, activate customChain1
 const common1 = new Common({
   chain: 'customChain1',
   customChains: [myCustomChain1, myCustomChain2],
-})
+});
 ```
 
 The [README section](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/common#working-with-privatecustom-chains) on working with custom chains has been significantly expanded along the way and is a recommended read if you use common for custom chain initialization.
@@ -1099,8 +1099,8 @@ npm i @ethereumjs/common
 Example:
 
 ```ts
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'muirGlacier' })
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'muirGlacier' });
 ```
 
 ### EIP Support
@@ -1108,7 +1108,7 @@ const common = new Common({ chain: 'mainnet', hardfork: 'muirGlacier' })
 EIPs are now native citizens within the `Common` library, see PRs [#856](https://github.com/ethereumjs/ethereumjs-monorepo/pull/856), [#869](https://github.com/ethereumjs/ethereumjs-monorepo/pull/869) and [#872](https://github.com/ethereumjs/ethereumjs-monorepo/pull/872). Supported EIPs have their own configuration file like the [eips/2537.json](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/eips/2537.json) file for the BLS precompile EIP and EIP settings can be activated by passing supported EIP numbers to the constructor:
 
 ```ts
-const c = new Common({ chain: 'mainnet', eips: [2537] })
+const c = new Common({ chain: 'mainnet', eips: [2537] });
 ```
 
 The following EIPs are initially supported within this release:
@@ -1206,8 +1206,8 @@ npm i @ethereumjs/common
 Example:
 
 ```ts
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'muirGlacier' })
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'muirGlacier' });
 ```
 
 ### EIP Support
@@ -1215,7 +1215,7 @@ const common = new Common({ chain: 'mainnet', hardfork: 'muirGlacier' })
 EIPs are now native citizens within the `Common` library, see PRs [#856](https://github.com/ethereumjs/ethereumjs-monorepo/pull/856), [#869](https://github.com/ethereumjs/ethereumjs-monorepo/pull/869) and [#872](https://github.com/ethereumjs/ethereumjs-monorepo/pull/872). Supported EIPs have their own configuration file like the [eips/2537.json](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/eips/2537.json) file for the BLS precompile EIP and EIP settings can be activated by passing supported EIP numbers to the constructor:
 
 ```ts
-const c = new Common({ chain: 'mainnet', eips: [2537] })
+const c = new Common({ chain: 'mainnet', eips: [2537] });
 ```
 
 The following EIPs are initially supported within this release:
@@ -1452,7 +1452,7 @@ so release coming with type declaration files and additional type safety! 😄
 end: cleaner) than `babel` so `require` syntax of the library slightly changes to:
 
 ```javascript
-const Common = require('ethereumjs-common').default
+const Common = require('ethereumjs-common').default;
 ```
 
 **Genesis State Import/Usage**
@@ -1462,15 +1462,15 @@ Import path and usage API of genesis state has changed, see also the
 PR [#39](https://github.com/ethereumjs/ethereumjs-common/pull/39):
 
 ```javascript
-const mainnetGenesisState = require('ethereumjs-common/dist/genesisStates/mainnet')
+const mainnetGenesisState = require('ethereumjs-common/dist/genesisStates/mainnet');
 ```
 
 Or by accessing dynamically:
 
 ```javascript
-const genesisStates = require('ethereumjs-common/dist/genesisStates')
-const mainnetGenesisState = genesisStates.genesisStateByName('mainnet')
-const mainnetGenesisState = genesisStates.genesisStateById(1) // alternative via network Id
+const genesisStates = require('ethereumjs-common/dist/genesisStates');
+const mainnetGenesisState = genesisStates.genesisStateByName('mainnet');
+const mainnetGenesisState = genesisStates.genesisStateById(1); // alternative via network Id
 ```
 
 **Removed `hybridCasper` (draft) hardfork**

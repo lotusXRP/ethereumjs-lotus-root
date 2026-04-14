@@ -18,13 +18,13 @@ An object with the block's data represented as strings.
 
 ### executionWitness
 
-• `Optional` **executionWitness**: ``null`` \| [`VerkleExecutionWitness`](VerkleExecutionWitness.md)
+• `Optional` **executionWitness**: `null` \| [`VerkleExecutionWitness`](VerkleExecutionWitness.md)
 
 #### Defined in
 
 [types.ts:192](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L192)
 
-___
+---
 
 ### header
 
@@ -36,7 +36,7 @@ Header data for the block
 
 [types.ts:188](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L188)
 
-___
+---
 
 ### transactions
 
@@ -46,7 +46,7 @@ ___
 
 [types.ts:189](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L189)
 
-___
+---
 
 ### uncleHeaders
 
@@ -56,7 +56,7 @@ ___
 
 [types.ts:190](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L190)
 
-___
+---
 
 ### withdrawals
 

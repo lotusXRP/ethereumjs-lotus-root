@@ -77,13 +77,13 @@ See PR [#3589](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3589)
 For Verkle or other contexts it can be useful to create partial accounts not containing all the account parameters. This is now supported starting with this release, see PR [#3269](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3269):
 
 ```ts
-import { Account } from '@ethereumjs/util'
+import { Account } from '@ethereumjs/util';
 
 const account = Account.fromPartialAccountData({
   nonce: '0x02',
   balance: '0x0384',
-})
-console.log(`Partial account with nonce=${account.nonce} and balance=${account.balance} created`)
+});
+console.log(`Partial account with nonce=${account.nonce} and balance=${account.balance} created`);
 ```
 
 ### New `requests` Module
@@ -190,15 +190,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -580,14 +580,14 @@ The static factory methods assist in creating an `Account` object from varying d
 Example usage:
 
 ```ts
-import { Account, BN } from 'ethereumjs-util'
+import { Account, BN } from 'ethereumjs-util';
 
 const account = new Account(
   new BN(0), // nonce, default: 0
   new BN(10).pow(new BN(18)), // balance, default: 0
   undefined, // stateRoot, default: KECCAK256_RLP (hash of RLP of null)
   undefined, // codeHash, default: KECCAK256_NULL (hash of null)
-)
+);
 ```
 
 For more info see the documentation, examples of usage in `test/account.spec.ts` or
@@ -620,13 +620,13 @@ with a new `Address` class and type which can be used for creating and represent
 Example usage:
 
 ```ts
-import { Address } from 'ethereumjs-util'
+import { Address } from 'ethereumjs-util';
 
 const pubKey = Buffer.from(
   '3a443d8381a6798a70c6ff9304bdc8cb0163c23211d11628fae52ef9e0dca11a001cf066d56a8156fc201cd5df8a36ef694eecd258903fca7086c1fae7441e1d',
   'hex',
-)
-const address = Address.fromPublicKey(pubKey)
+);
+const address = Address.fromPublicKey(pubKey);
 ```
 
 In `TypeScript` the associated `Address` type can be used to more strictly enforce type checks

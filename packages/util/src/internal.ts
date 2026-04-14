@@ -22,10 +22,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE
  */
 
-import { bytesToUnprefixedHex, utf8ToBytes } from './bytes.js'
-import { EthereumJSErrorWithoutCode } from './errors.js'
+import { bytesToUnprefixedHex, utf8ToBytes } from './bytes.js';
+import { EthereumJSErrorWithoutCode } from './errors.js';
 
-import type { PrefixedHexString } from './types.js'
+import type { PrefixedHexString } from './types.js';
 
 /**
  * Returns a boolean on whether or not the the input starts with '0x' and matches the optional length
@@ -34,11 +34,11 @@ import type { PrefixedHexString } from './types.js'
  * @returns {boolean} Whether or not the string is a valid PrefixedHexString matching the optional length
  */
 export function isHexString(value: string, length?: number): value is PrefixedHexString {
-  if (typeof value !== 'string' || !value.match(/^0x[0-9A-Fa-f]*$/)) return false
+  if (typeof value !== 'string' || !value.match(/^0x[0-9A-Fa-f]*$/)) return false;
 
-  if (typeof length !== 'undefined' && length > 0 && value.length !== 2 + 2 * length) return false
+  if (typeof length !== 'undefined' && length > 0 && value.length !== 2 + 2 * length) return false;
 
-  return true
+  return true;
 }
 
 /**
@@ -50,10 +50,10 @@ export const stripHexPrefix = (str: string): string => {
   if (typeof str !== 'string')
     throw EthereumJSErrorWithoutCode(
       `[stripHexPrefix] input must be type 'string', received ${typeof str}`,
-    )
+    );
 
-  return isHexString(str) ? str.slice(2) : str
-}
+  return isHexString(str) ? str.slice(2) : str;
+};
 
 /**
  * Pads a `String` to have an even length
@@ -61,17 +61,17 @@ export const stripHexPrefix = (str: string): string => {
  * @return output
  */
 export function padToEven(value: string): string {
-  let a = value
+  let a = value;
 
   if (typeof a !== 'string') {
     throw EthereumJSErrorWithoutCode(
       `[padToEven] value must be type 'string', received ${typeof a}`,
-    )
+    );
   }
 
-  if (a.length % 2) a = `0${a}`
+  if (a.length % 2) a = `0${a}`;
 
-  return a
+  return a;
 }
 
 /**
@@ -83,10 +83,10 @@ export function getBinarySize(str: string) {
   if (typeof str !== 'string') {
     throw EthereumJSErrorWithoutCode(
       `[getBinarySize] method requires input type 'string', received ${typeof str}`,
-    )
+    );
   }
 
-  return utf8ToBytes(str).byteLength
+  return utf8ToBytes(str).byteLength;
 }
 
 /**
@@ -105,15 +105,15 @@ export function arrayContainsArray(
   if (Array.isArray(superset) !== true) {
     throw EthereumJSErrorWithoutCode(
       `[arrayContainsArray] method requires input 'superset' to be an array, got type '${typeof superset}'`,
-    )
+    );
   }
   if (Array.isArray(subset) !== true) {
     throw EthereumJSErrorWithoutCode(
       `[arrayContainsArray] method requires input 'subset' to be an array, got type '${typeof subset}'`,
-    )
+    );
   }
 
-  return subset[some === true ? 'some' : 'every']((value) => superset.indexOf(value) >= 0)
+  return subset[some === true ? 'some' : 'every']((value) => superset.indexOf(value) >= 0);
 }
 
 /**
@@ -123,18 +123,18 @@ export function arrayContainsArray(
  * @returns ascii string representation of hex value
  */
 export function toAscii(hex: string): string {
-  let str = ''
-  let i = 0
-  const l = hex.length
+  let str = '';
+  let i = 0;
+  const l = hex.length;
 
-  if (hex.substring(0, 2) === '0x') i = 2
+  if (hex.substring(0, 2) === '0x') i = 2;
 
   for (; i < l; i += 2) {
-    const code = parseInt(hex.substr(i, 2), 16)
-    str += String.fromCharCode(code)
+    const code = parseInt(hex.substr(i, 2), 16);
+    str += String.fromCharCode(code);
   }
 
-  return str
+  return str;
 }
 
 /**
@@ -146,9 +146,9 @@ export function toAscii(hex: string): string {
  * @returns hex representation of input string
  */
 export function fromUtf8(stringValue: string) {
-  const str = utf8ToBytes(stringValue)
+  const str = utf8ToBytes(stringValue);
 
-  return `0x${padToEven(bytesToUnprefixedHex(str)).replace(/^0+|0+$/g, '')}`
+  return `0x${padToEven(bytesToUnprefixedHex(str)).replace(/^0+|0+$/g, '')}`;
 }
 
 /**
@@ -159,14 +159,14 @@ export function fromUtf8(stringValue: string) {
  * @returns  hex representation of input string
  */
 export function fromAscii(stringValue: string) {
-  let hex = ''
+  let hex = '';
   for (let i = 0; i < stringValue.length; i++) {
-    const code = stringValue.charCodeAt(i)
-    const n = code.toString(16)
-    hex += n.length < 2 ? `0${n}` : n
+    const code = stringValue.charCodeAt(i);
+    const n = code.toString(16);
+    hex += n.length < 2 ? `0${n}` : n;
   }
 
-  return `0x${hex}`
+  return `0x${hex}`;
 }
 
 /**
@@ -184,27 +184,27 @@ export function getKeys(params: Record<string, string>[], key: string, allowEmpt
   if (!Array.isArray(params)) {
     throw EthereumJSErrorWithoutCode(
       `[getKeys] method expects input 'params' to be an array, got ${typeof params}`,
-    )
+    );
   }
   if (typeof key !== 'string') {
     throw EthereumJSErrorWithoutCode(
       `[getKeys] method expects input 'key' to be type 'string', got ${typeof params}`,
-    )
+    );
   }
 
-  const result = []
+  const result = [];
 
   for (let i = 0; i < params.length; i++) {
-    let value = params[i][key]
+    let value = params[i][key];
     if (allowEmpty === true && !value) {
-      value = ''
+      value = '';
     } else if (typeof value !== 'string') {
       throw EthereumJSErrorWithoutCode(
         `invalid abi - expected type 'string', received ${typeof value}`,
-      )
+      );
     }
-    result.push(value)
+    result.push(value);
   }
 
-  return result
+  return result;
 }

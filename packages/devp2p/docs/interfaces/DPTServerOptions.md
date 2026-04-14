@@ -24,7 +24,7 @@ Default: dgram-created socket
 
 [packages/devp2p/src/types.ts:127](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L127)
 
-___
+---
 
 ### endpoint
 
@@ -38,7 +38,7 @@ Default: 0.0.0.0, no UDP or TCP port provided
 
 [packages/devp2p/src/types.ts:120](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L120)
 
-___
+---
 
 ### timeout
 

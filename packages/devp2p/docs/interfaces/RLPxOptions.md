@@ -25,7 +25,7 @@
 
 [packages/devp2p/src/types.ts:207](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L207)
 
-___
+---
 
 ### clientId
 
@@ -35,7 +35,7 @@ ___
 
 [packages/devp2p/src/types.ts:200](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L200)
 
-___
+---
 
 ### common
 
@@ -45,27 +45,27 @@ ___
 
 [packages/devp2p/src/types.ts:208](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L208)
 
-___
+---
 
 ### dpt
 
-• `Optional` **dpt**: ``null`` \| [`DPT`](../classes/DPT.md)
+• `Optional` **dpt**: `null` \| [`DPT`](../classes/DPT.md)
 
 #### Defined in
 
 [packages/devp2p/src/types.ts:203](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L203)
 
-___
+---
 
 ### listenPort
 
-• `Optional` **listenPort**: ``null`` \| `number`
+• `Optional` **listenPort**: `null` \| `number`
 
 #### Defined in
 
 [packages/devp2p/src/types.ts:209](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L209)
 
-___
+---
 
 ### maxPeers
 
@@ -75,7 +75,7 @@ ___
 
 [packages/devp2p/src/types.ts:205](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L205)
 
-___
+---
 
 ### remoteClientIdFilter
 
@@ -85,7 +85,7 @@ ___
 
 [packages/devp2p/src/types.ts:206](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L206)
 
-___
+---
 
 ### timeout
 

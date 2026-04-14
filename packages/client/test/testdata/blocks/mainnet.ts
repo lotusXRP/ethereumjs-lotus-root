@@ -1,4 +1,4 @@
-import type { BlockData } from '@ethereumjs/block'
+import type { BlockData } from '@ethereumjs/block';
 
 export const mainnetData: readonly BlockData[] = [
   {
@@ -149,4 +149,4 @@ export const mainnetData: readonly BlockData[] = [
     transactions: [],
     uncleHeaders: [],
   },
-]
+];

@@ -1,8 +1,8 @@
-import { createBlockHeader } from '@ethereumjs/block'
-import { assert, describe, it, vi } from 'vitest'
+import { createBlockHeader } from '@ethereumjs/block';
+import { assert, describe, it, vi } from 'vitest';
 
-import { Chain } from '../../src/blockchain/index.js'
-import { Config } from '../../src/config.js'
+import { Chain } from '../../src/blockchain/index.js';
+import { Config } from '../../src/config.js';
 
 describe('[SnapSynchronizer]', async () => {
   class PeerPool {
@@ -10,74 +10,74 @@ describe('[SnapSynchronizer]', async () => {
     close() {}
     idle() {}
     ban(_peer: unknown) {}
-    peers: unknown[]
+    peers: unknown[];
 
     constructor(_opts = undefined) {
-      this.peers = []
+      this.peers = [];
     }
   }
-  PeerPool.prototype.open = vi.fn()
-  PeerPool.prototype.close = vi.fn()
-  PeerPool.prototype.idle = vi.fn()
+  PeerPool.prototype.open = vi.fn();
+  PeerPool.prototype.close = vi.fn();
+  PeerPool.prototype.idle = vi.fn();
   class AccountFetcher {
-    first: bigint
-    count: bigint
+    first: bigint;
+    count: bigint;
     constructor(opts: unknown) {
-      this.first = opts.first
-      this.count = opts.count
+      this.first = opts.first;
+      this.count = opts.count;
     }
     fetch() {}
     clear() {}
     destroy() {}
   }
-  AccountFetcher.prototype.fetch = vi.fn()
-  AccountFetcher.prototype.clear = vi.fn()
-  AccountFetcher.prototype.destroy = vi.fn()
+  AccountFetcher.prototype.fetch = vi.fn();
+  AccountFetcher.prototype.clear = vi.fn();
+  AccountFetcher.prototype.destroy = vi.fn();
   vi.doMock('../../src/sync/fetcher/index.js', () => {
     return {
       default: () => AccountFetcher,
-    }
-  })
+    };
+  });
 
-  const { SnapSynchronizer } = await import('../../src/sync/snapsync.js')
+  const { SnapSynchronizer } = await import('../../src/sync/snapsync.js');
 
   it('should initialize correctly', async () => {
-    const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as unknown
-    const chain = await Chain.create({ config })
-    const sync = new SnapSynchronizer({ config, pool, chain } as unknown)
-    assert.equal(sync.type, 'snap', 'snap type')
-  })
+    const config = new Config({ accountCache: 10000, storageCache: 1000 });
+    const pool = new PeerPool() as unknown;
+    const chain = await Chain.create({ config });
+    const sync = new SnapSynchronizer({ config, pool, chain } as unknown);
+    assert.equal(sync.type, 'snap', 'snap type');
+  });
 
   it('should open', async () => {
-    const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as unknown
-    const chain = await Chain.create({ config })
-    const sync = new SnapSynchronizer({ config, pool, chain } as unknown)
-    ;(sync as unknown).pool.open = vi.fn().mockResolvedValue(null)
-    ;(sync as unknown).pool.peers = []
-    await sync.open()
-    assert.ok(true, 'opened')
-    await sync.close()
-  })
+    const config = new Config({ accountCache: 10000, storageCache: 1000 });
+    const pool = new PeerPool() as unknown;
+    const chain = await Chain.create({ config });
+    const sync = new SnapSynchronizer({ config, pool, chain } as unknown);
+    (sync as unknown).pool.open = vi.fn().mockResolvedValue(null);
+    (sync as unknown).pool.peers = [];
+    await sync.open();
+    assert.ok(true, 'opened');
+    await sync.close();
+  });
 
   it('should find best', async () => {
-    const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as unknown
-    const chain = await Chain.create({ config })
+    const config = new Config({ accountCache: 10000, storageCache: 1000 });
+    const pool = new PeerPool() as unknown;
+    const chain = await Chain.create({ config });
     const sync = new SnapSynchronizer({
       config,
       interval: 1,
       pool,
       chain,
-    } as unknown)
-    ;(sync as unknown).chain = { blocks: { height: 1 } }
+    } as unknown);
+    (sync as unknown).chain = { blocks: { height: 1 } };
     const getBlockHeaders1 = vi
       .fn()
-      .mockReturnValue([BigInt(1), [createBlockHeader({ number: 1 })]])
+      .mockReturnValue([BigInt(1), [createBlockHeader({ number: 1 })]]);
     const getBlockHeaders2 = vi
       .fn()
-      .mockReturnValue([BigInt(2), [createBlockHeader({ number: 2 })]])
+      .mockReturnValue([BigInt(2), [createBlockHeader({ number: 2 })]]);
     const peers = [
       {
         snap: {},
@@ -87,7 +87,7 @@ describe('[SnapSynchronizer]', async () => {
           return {
             number: BigInt(1),
             hash: () => new Uint8Array(0),
-          }
+          };
         },
       },
       {
@@ -98,12 +98,12 @@ describe('[SnapSynchronizer]', async () => {
           return {
             number: BigInt(2),
             hash: () => new Uint8Array(0),
-          }
+          };
         },
       },
-    ]
-    ;(sync as unknown).pool = { peers }
-    ;(sync as unknown).forceSync = true
-    assert.equal(await sync.best(), peers[1] as unknown, 'found best')
-  })
-})
+    ];
+    (sync as unknown).pool = { peers };
+    (sync as unknown).forceSync = true;
+    assert.equal(await sync.best(), peers[1] as unknown, 'found best');
+  });
+});

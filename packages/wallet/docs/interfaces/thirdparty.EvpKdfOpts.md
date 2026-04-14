@@ -23,7 +23,7 @@
 
 [thirdparty.ts:13](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L13)
 
-___
+---
 
 ### digest
 
@@ -33,7 +33,7 @@ ___
 
 [thirdparty.ts:16](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L16)
 
-___
+---
 
 ### ivsize
 
@@ -43,7 +43,7 @@ ___
 
 [thirdparty.ts:15](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L15)
 
-___
+---
 
 ### keysize
 

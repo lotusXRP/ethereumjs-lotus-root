@@ -32,7 +32,7 @@ The @ethereumjs/block to process
 
 [vm/src/types.ts:220](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L220)
 
-___
+---
 
 ### clearCache
 
@@ -48,7 +48,7 @@ Default: true
 
 [vm/src/types.ts:232](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L232)
 
-___
+---
 
 ### generate
 
@@ -63,7 +63,7 @@ Defaults to `false`.
 
 [vm/src/types.ts:239](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L239)
 
-___
+---
 
 ### reportPreimages
 
@@ -76,7 +76,7 @@ to the `RunTxResult` returned.
 
 [vm/src/types.ts:282](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L282)
 
-___
+---
 
 ### root
 
@@ -88,7 +88,7 @@ Root of the state trie
 
 [vm/src/types.ts:224](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L224)
 
-___
+---
 
 ### setHardfork
 
@@ -106,20 +106,20 @@ Default: `false` (HF is set to whatever default HF is set by the Common instance
 
 [vm/src/types.ts:276](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L276)
 
-___
+---
 
 ### skipBalance
 
 • `Optional` **skipBalance**: `boolean`
 
 If true, checks the balance of the `from` account for the transaction and sets its
-balance equal equal to the upfront cost (gas limit * gas price + transaction value)
+balance equal equal to the upfront cost (gas limit \* gas price + transaction value)
 
 #### Defined in
 
 [vm/src/types.ts:266](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L266)
 
-___
+---
 
 ### skipBlockValidation
 
@@ -133,7 +133,7 @@ the transactions, the transaction trie and the uncle hash.
 
 [vm/src/types.ts:245](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L245)
 
-___
+---
 
 ### skipHardForkValidation
 
@@ -146,7 +146,7 @@ and tx
 
 [vm/src/types.ts:250](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L250)
 
-___
+---
 
 ### skipHeaderValidation
 
@@ -161,7 +161,7 @@ consensus of the chain has moved ahead.
 
 [vm/src/types.ts:257](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L257)
 
-___
+---
 
 ### skipNonce
 

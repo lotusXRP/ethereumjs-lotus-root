@@ -26,7 +26,7 @@ In the current design, it also contains the resulting state of the block executi
 
 [types.ts:105](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L105)
 
-___
+---
 
 ### verkleProof
 

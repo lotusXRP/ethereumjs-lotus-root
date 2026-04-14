@@ -30,7 +30,7 @@ To initialize a verkle tree, we provide an async constructor `createVerkleTree` 
 ```ts
 // ./examples/simple.ts#L7-L7
 
-const tree = await createVerkleTree()
+const tree = await createVerkleTree();
 ```
 
 Note, the current `VerkleCrypto` library we use internally is [`verkle-cryptography-wasm`](https://github.com/ethereumjs/verkle-cryptography-wasm) which is a WASM compilation of the [`rust-verkle`](https://github.com/crate-crypto/rust-verkle) library with some Javascript specific wrappers and helper methods.
@@ -40,12 +40,12 @@ If you prefer to instantiate the verkle tree class directly, you can do so by pa
 ```ts
 // ./examples/diyVerkle.ts
 
-import { MapDB, bytesToHex } from '@ethereumjs/util'
-import { VerkleTree } from '@ethereumjs/verkle'
-import * as verkle from 'micro-eth-signer/verkle'
-const loadVerkleCrypto = () => Promise.resolve(verkle)
+import { MapDB, bytesToHex } from '@ethereumjs/util';
+import { VerkleTree } from '@ethereumjs/verkle';
+import * as verkle from 'micro-eth-signer/verkle';
+const loadVerkleCrypto = () => Promise.resolve(verkle);
 
-const verkleCrypto = await loadVerkleCrypto()
+const verkleCrypto = await loadVerkleCrypto();
 
 const main = async () => {
   const tree = new VerkleTree({
@@ -53,12 +53,12 @@ const main = async () => {
     db: new MapDB<Uint8Array, Uint8Array>(),
     useRootPersistence: false,
     verkleCrypto,
-  })
-  await tree.createRootNode()
-  console.log(bytesToHex(tree.root())) // 0x0000000000000000000000000000000000000000000000000000000000000000
-}
+  });
+  await tree.createRootNode();
+  console.log(bytesToHex(tree.root())); // 0x0000000000000000000000000000000000000000000000000000000000000000
+};
 
-void main()
+void main();
 ```
 
 ### Getting and Putting Values
@@ -80,21 +80,21 @@ See below for a complete example.
 ```ts
 // ./examples/simple.ts
 
-import { bytesToUtf8, createAddressFromString, getVerkleStem, utf8ToBytes } from '@ethereumjs/util'
-import { createVerkleTree } from '@ethereumjs/verkle'
+import { bytesToUtf8, createAddressFromString, getVerkleStem, utf8ToBytes } from '@ethereumjs/util';
+import { createVerkleTree } from '@ethereumjs/verkle';
 
 async function test() {
-  const addrHex = '0x781f1e4238f9de8b4d0ede9932f5a4d08f15dae7'
-  const address = createAddressFromString(addrHex)
-  const tree = await createVerkleTree()
-  const stem = getVerkleStem(tree['verkleCrypto'], address)
-  await tree.put(stem, [0], [utf8ToBytes('test')])
-  const value = await tree.get(stem, [0, 1])
-  console.log(value[0] ? bytesToUtf8(value[0]) : 'not found') // 'test'
-  console.log(value[1] ? bytesToUtf8(value[1]) : 'not found') // 'not found'
+  const addrHex = '0x781f1e4238f9de8b4d0ede9932f5a4d08f15dae7';
+  const address = createAddressFromString(addrHex);
+  const tree = await createVerkleTree();
+  const stem = getVerkleStem(tree['verkleCrypto'], address);
+  await tree.put(stem, [0], [utf8ToBytes('test')]);
+  const value = await tree.get(stem, [0, 1]);
+  console.log(value[0] ? bytesToUtf8(value[0]) : 'not found'); // 'test'
+  console.log(value[1] ? bytesToUtf8(value[1]) : 'not found'); // 'not found'
 }
 
-void test()
+void test();
 ```
 
 ## Proofs
@@ -122,13 +122,13 @@ The verkle package is shipped with both CommonJS and ESM builds.
 If you use an ESM `import` in your code, import as below:
 
 ```ts
-import { createVerkleTree } from '@ethereumjs/verkle'
+import { createVerkleTree } from '@ethereumjs/verkle';
 ```
 
 If you use Node.js-specific `require`, the CJS build will be used:
 
 ```ts
-const { createVerkleTree } = require('@ethereumjs/verkle')
+const { createVerkleTree } = require('@ethereumjs/verkle');
 ```
 
 ## Debugging

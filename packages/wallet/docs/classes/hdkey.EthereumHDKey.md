@@ -29,8 +29,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type    |
+| :------- | :------ |
 | `_hdkey` | `HDKey` |
 
 #### Defined in
@@ -47,8 +47,8 @@ Derive a node based on a child index
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type     |
+| :------ | :------- |
 | `index` | `number` |
 
 #### Returns
@@ -59,7 +59,7 @@ Derive a node based on a child index
 
 [hdkey.ts:57](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/hdkey.ts#L57)
 
-___
+---
 
 ### derivePath
 
@@ -69,8 +69,8 @@ Derives a node based on a path (e.g. m/44'/0'/0/1)
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type     |
+| :----- | :------- |
 | `path` | `string` |
 
 #### Returns
@@ -81,7 +81,7 @@ Derives a node based on a path (e.g. m/44'/0'/0/1)
 
 [hdkey.ts:50](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/hdkey.ts#L50)
 
-___
+---
 
 ### getWallet
 
@@ -97,7 +97,7 @@ Return a `Wallet` instance as seen above
 
 [hdkey.ts:64](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/hdkey.ts#L64)
 
-___
+---
 
 ### privateExtendedKey
 
@@ -113,7 +113,7 @@ Returns a BIP32 extended private key (xprv)
 
 [hdkey.ts:33](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/hdkey.ts#L33)
 
-___
+---
 
 ### publicExtendedKey
 
@@ -129,7 +129,7 @@ Return a BIP32 extended public key (xpub)
 
 [hdkey.ts:43](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/hdkey.ts#L43)
 
-___
+---
 
 ### fromExtendedKey
 
@@ -139,8 +139,8 @@ Create an instance based on a BIP32 extended private or public key.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name        | Type     |
+| :---------- | :------- |
 | `base58Key` | `string` |
 
 #### Returns
@@ -151,7 +151,7 @@ Create an instance based on a BIP32 extended private or public key.
 
 [hdkey.ts:24](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/hdkey.ts#L24)
 
-___
+---
 
 ### fromMasterSeed
 
@@ -161,8 +161,8 @@ Creates an instance based on a seed.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name         | Type         |
+| :----------- | :----------- |
 | `seedBuffer` | `Uint8Array` |
 
 #### Returns
@@ -173,7 +173,7 @@ Creates an instance based on a seed.
 
 [hdkey.ts:10](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/hdkey.ts#L10)
 
-___
+---
 
 ### fromMnemonic
 
@@ -183,9 +183,9 @@ Creates an instance based on BIP39 mnemonic phrases
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `mnemonic` | `string` |
+| Name          | Type     |
+| :------------ | :------- |
+| `mnemonic`    | `string` |
 | `passphrase?` | `string` |
 
 #### Returns

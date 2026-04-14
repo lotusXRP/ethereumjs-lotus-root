@@ -26,11 +26,11 @@
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `sig` | `Uint8Array` |
-| `recId` | `number` |
-| `hash` | `Uint8Array` |
+| Name    | Type         |
+| :------ | :----------- |
+| `sig`   | `Uint8Array` |
+| `recId` | `number`     |
+| `hash`  | `Uint8Array` |
 
 ##### Returns
 
@@ -40,11 +40,11 @@
 
 [types.ts:86](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L86)
 
-___
+---
 
 ### ecdsaSign
 
-• `Optional` **ecdsaSign**: (`msg`: `Uint8Array`, `pk`: `Uint8Array`) => { `recid`: `number` ; `signature`: `Uint8Array`  }
+• `Optional` **ecdsaSign**: (`msg`: `Uint8Array`, `pk`: `Uint8Array`) => { `recid`: `number` ; `signature`: `Uint8Array` }
 
 #### Type declaration
 
@@ -52,25 +52,25 @@ ___
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type         |
+| :---- | :----------- |
 | `msg` | `Uint8Array` |
-| `pk` | `Uint8Array` |
+| `pk`  | `Uint8Array` |
 
 ##### Returns
 
 `Object`
 
-| Name | Type |
-| :------ | :------ |
-| `recid` | `number` |
+| Name        | Type         |
+| :---------- | :----------- |
+| `recid`     | `number`     |
 | `signature` | `Uint8Array` |
 
 #### Defined in
 
 [types.ts:85](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L85)
 
-___
+---
 
 ### ecrecover
 
@@ -82,13 +82,13 @@ ___
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `msgHash` | `Uint8Array` |
-| `v` | `bigint` |
-| `r` | `Uint8Array` |
-| `s` | `Uint8Array` |
-| `chainId?` | `bigint` |
+| Name       | Type         |
+| :--------- | :----------- |
+| `msgHash`  | `Uint8Array` |
+| `v`        | `bigint`     |
+| `r`        | `Uint8Array` |
+| `s`        | `Uint8Array` |
+| `chainId?` | `bigint`     |
 
 ##### Returns
 
@@ -98,7 +98,7 @@ ___
 
 [types.ts:76](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L76)
 
-___
+---
 
 ### ecsign
 
@@ -110,11 +110,11 @@ ___
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `msg` | `Uint8Array` |
-| `pk` | `Uint8Array` |
-| `chainId?` | `bigint` |
+| Name       | Type         |
+| :--------- | :----------- |
+| `msg`      | `Uint8Array` |
+| `pk`       | `Uint8Array` |
+| `chainId?` | `bigint`     |
 
 ##### Returns
 
@@ -124,7 +124,7 @@ ___
 
 [types.ts:84](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L84)
 
-___
+---
 
 ### keccak256
 
@@ -138,8 +138,8 @@ Interface for providing custom cryptographic primitives in place of `ethereum-cr
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type         |
+| :---- | :----------- |
 | `msg` | `Uint8Array` |
 
 ##### Returns
@@ -150,7 +150,7 @@ Interface for providing custom cryptographic primitives in place of `ethereum-cr
 
 [types.ts:75](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L75)
 
-___
+---
 
 ### kzg
 
@@ -160,7 +160,7 @@ ___
 
 [types.ts:87](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L87)
 
-___
+---
 
 ### sha256
 
@@ -172,8 +172,8 @@ ___
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type         |
+| :---- | :----------- |
 | `msg` | `Uint8Array` |
 
 ##### Returns

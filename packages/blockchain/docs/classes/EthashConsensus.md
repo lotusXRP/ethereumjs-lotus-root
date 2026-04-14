@@ -48,7 +48,7 @@ This class encapsulates Ethash-related consensus functionality when used with th
 
 [consensus/ethash.ts:14](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/ethash.ts#L14)
 
-___
+---
 
 ### algorithm
 
@@ -62,7 +62,7 @@ ___
 
 [consensus/ethash.ts:13](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/ethash.ts#L13)
 
-___
+---
 
 ### blockchain
 
@@ -92,7 +92,7 @@ Initialize genesis for consensus mechanism
 
 [consensus/ethash.ts:44](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/ethash.ts#L44)
 
-___
+---
 
 ### newBlock
 
@@ -112,7 +112,7 @@ Update consensus on new block
 
 [consensus/ethash.ts:49](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/ethash.ts#L49)
 
-___
+---
 
 ### setup
 
@@ -122,8 +122,8 @@ Set up consensus mechanism
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name                | Type                                                    |
+| :------------------ | :------------------------------------------------------ |
 | `__namedParameters` | [`ConsensusOptions`](../interfaces/ConsensusOptions.md) |
 
 #### Returns
@@ -138,7 +138,7 @@ Set up consensus mechanism
 
 [consensus/ethash.ts:45](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/ethash.ts#L45)
 
-___
+---
 
 ### validateConsensus
 
@@ -148,8 +148,8 @@ Validate block consensus parameters
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name    | Type    | Description           |
+| :------ | :------ | :-------------------- |
 | `block` | `Block` | block to be validated |
 
 #### Returns
@@ -164,7 +164,7 @@ Validate block consensus parameters
 
 [consensus/ethash.ts:20](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/ethash.ts#L20)
 
-___
+---
 
 ### validateDifficulty
 
@@ -174,8 +174,8 @@ Checks that the block's `difficulty` matches the canonical difficulty of the par
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name     | Type          | Description                   |
+| :------- | :------------ | :---------------------------- |
 | `header` | `BlockHeader` | header of block to be checked |
 
 #### Returns

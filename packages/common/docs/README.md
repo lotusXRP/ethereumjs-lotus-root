@@ -69,7 +69,7 @@
 
 [interfaces.ts:66](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L66)
 
-___
+---
 
 ### AccessListBytes
 
@@ -79,7 +79,7 @@ ___
 
 [interfaces.ts:65](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L65)
 
-___
+---
 
 ### AccessListBytesItem
 
@@ -89,7 +89,7 @@ ___
 
 [interfaces.ts:64](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L64)
 
-___
+---
 
 ### AccessListItem
 
@@ -97,26 +97,26 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `address` | `PrefixedHexString` |
+| Name          | Type                  |
+| :------------ | :-------------------- |
+| `address`     | `PrefixedHexString`   |
 | `storageKeys` | `PrefixedHexString`[] |
 
 #### Defined in
 
 [interfaces.ts:56](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L56)
 
-___
+---
 
 ### AccountFields
 
-Ƭ **AccountFields**: `Partial`<`Pick`<`Account`, ``"nonce"`` \| ``"balance"`` \| ``"storageRoot"`` \| ``"codeHash"``\>\>
+Ƭ **AccountFields**: `Partial`<`Pick`<`Account`, `"nonce"` \| `"balance"` \| `"storageRoot"` \| `"codeHash"`\>\>
 
 #### Defined in
 
 [interfaces.ts:34](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L34)
 
-___
+---
 
 ### CasperConfig
 
@@ -126,7 +126,7 @@ ___
 
 [types.ts:18](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L18)
 
-___
+---
 
 ### CliqueConfig
 
@@ -134,26 +134,26 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `epoch` | `number` |
+| Name     | Type     |
+| :------- | :------- |
+| `epoch`  | `number` |
 | `period` | `number` |
 
 #### Defined in
 
 [types.ts:11](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L11)
 
-___
+---
 
 ### EIPConfig
 
-Ƭ **EIPConfig**: { `minimumHardfork`: [`Hardfork`](enums/Hardfork.md) ; `requiredEIPs`: `number`[]  } & [`EIPOrHFConfig`](README.md#eiporhfconfig)
+Ƭ **EIPConfig**: { `minimumHardfork`: [`Hardfork`](enums/Hardfork.md) ; `requiredEIPs`: `number`[] } & [`EIPOrHFConfig`](README.md#eiporhfconfig)
 
 #### Defined in
 
 [types.ts:188](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L188)
 
-___
+---
 
 ### EIPOrHFConfig
 
@@ -161,22 +161,22 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `comment` | `string` |
-| `gasConfig?` | { `[key: string]`: `ParamDict`;  } |
-| `gasPrices?` | { `[key: string]`: `ParamDict`;  } |
-| `pow?` | { `[key: string]`: `ParamDict`;  } |
-| `sharding?` | { `[key: string]`: `ParamDict`;  } |
-| `status` | `string` |
-| `url` | `string` |
-| `vm?` | { `[key: string]`: `ParamDict`;  } |
+| Name         | Type                              |
+| :----------- | :-------------------------------- |
+| `comment`    | `string`                          |
+| `gasConfig?` | { `[key: string]`: `ParamDict`; } |
+| `gasPrices?` | { `[key: string]`: `ParamDict`; } |
+| `pow?`       | { `[key: string]`: `ParamDict`; } |
+| `sharding?`  | { `[key: string]`: `ParamDict`; } |
+| `status`     | `string`                          |
+| `url`        | `string`                          |
+| `vm?`        | { `[key: string]`: `ParamDict`; } |
 
 #### Defined in
 
 [types.ts:167](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L167)
 
-___
+---
 
 ### EthashConfig
 
@@ -186,17 +186,17 @@ ___
 
 [types.ts:16](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L16)
 
-___
+---
 
 ### HardforkConfig
 
-Ƭ **HardforkConfig**: { `consensus?`: `ConsensusConfig` ; `eips?`: `number`[] ; `name`: `string`  } & [`EIPOrHFConfig`](README.md#eiporhfconfig)
+Ƭ **HardforkConfig**: { `consensus?`: `ConsensusConfig` ; `eips?`: `number`[] ; `name`: `string` } & [`EIPOrHFConfig`](README.md#eiporhfconfig)
 
 #### Defined in
 
 [types.ts:193](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L193)
 
-___
+---
 
 ### HardforksDict
 
@@ -210,7 +210,7 @@ ___
 
 [types.ts:199](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L199)
 
-___
+---
 
 ### Proof
 
@@ -218,21 +218,21 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `accountProof` | `PrefixedHexString`[] |
-| `address` | `PrefixedHexString` |
-| `balance` | `PrefixedHexString` |
-| `codeHash` | `PrefixedHexString` |
-| `nonce` | `PrefixedHexString` |
-| `storageHash` | `PrefixedHexString` |
+| Name           | Type                                       |
+| :------------- | :----------------------------------------- |
+| `accountProof` | `PrefixedHexString`[]                      |
+| `address`      | `PrefixedHexString`                        |
+| `balance`      | `PrefixedHexString`                        |
+| `codeHash`     | `PrefixedHexString`                        |
+| `nonce`        | `PrefixedHexString`                        |
+| `storageHash`  | `PrefixedHexString`                        |
 | `storageProof` | [`StorageProof`](README.md#storageproof)[] |
 
 #### Defined in
 
 [interfaces.ts:42](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L42)
 
-___
+---
 
 ### StorageProof
 
@@ -240,11 +240,11 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `key` | `PrefixedHexString` |
+| Name    | Type                  |
+| :------ | :-------------------- |
+| `key`   | `PrefixedHexString`   |
 | `proof` | `PrefixedHexString`[] |
-| `value` | `PrefixedHexString` |
+| `value` | `PrefixedHexString`   |
 
 #### Defined in
 
@@ -272,11 +272,11 @@ Parses a genesis.json exported from Geth into parameters for Common instance
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `json` | `any` | representing the Geth genesis file |
-| `name?` | `string` | optional chain name |
-| `mergeForkIdPostMerge?` | `boolean` | - |
+| Name                    | Type      | Description                        |
+| :---------------------- | :-------- | :--------------------------------- |
+| `json`                  | `any`     | representing the Geth genesis file |
+| `name?`                 | `string`  | optional chain name                |
+| `mergeForkIdPostMerge?` | `boolean` | -                                  |
 
 #### Returns
 
@@ -284,25 +284,25 @@ Parses a genesis.json exported from Geth into parameters for Common instance
 
 parsed params
 
-| Name | Type |
-| :------ | :------ |
-| `bootstrapNodes` | `never`[] |
-| `chainId` | `number` |
-| `consensus` | { `algorithm`: `string` = 'clique'; `clique`: { `epoch`: `any` ; `period`: `any`  } ; `ethash`: `undefined` = {}; `type`: `string` = 'poa' } \| { `algorithm`: `string` = 'ethash'; `clique`: `undefined` ; `ethash`: {} = {}; `type`: `string` = 'pow' } |
-| `genesis` | { `baseFeePerGas`: `string` ; `coinbase`: `string` ; `difficulty`: `string` ; `excessBlobGas`: `string` ; `extraData`: `string` ; `gasLimit`: `string` ; `mixHash`: `string` ; `nonce`: `string` ; `timestamp`: `string`  } |
-| `genesis.baseFeePerGas` | `string` |
-| `genesis.coinbase` | `string` |
-| `genesis.difficulty` | `string` |
-| `genesis.excessBlobGas` | `string` |
-| `genesis.extraData` | `string` |
-| `genesis.gasLimit` | `string` |
-| `genesis.mixHash` | `string` |
-| `genesis.nonce` | `string` |
-| `genesis.timestamp` | `string` |
-| `hardfork` | `undefined` \| `string` |
-| `hardforks` | `ConfigHardfork`[] |
-| `name` | `string` |
-| `networkId` | `number` |
+| Name                    | Type                                                                                                                                                                                                                                                     |
+| :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bootstrapNodes`        | `never`[]                                                                                                                                                                                                                                                |
+| `chainId`               | `number`                                                                                                                                                                                                                                                 |
+| `consensus`             | { `algorithm`: `string` = 'clique'; `clique`: { `epoch`: `any` ; `period`: `any` } ; `ethash`: `undefined` = {}; `type`: `string` = 'poa' } \| { `algorithm`: `string` = 'ethash'; `clique`: `undefined` ; `ethash`: {} = {}; `type`: `string` = 'pow' } |
+| `genesis`               | { `baseFeePerGas`: `string` ; `coinbase`: `string` ; `difficulty`: `string` ; `excessBlobGas`: `string` ; `extraData`: `string` ; `gasLimit`: `string` ; `mixHash`: `string` ; `nonce`: `string` ; `timestamp`: `string` }                               |
+| `genesis.baseFeePerGas` | `string`                                                                                                                                                                                                                                                 |
+| `genesis.coinbase`      | `string`                                                                                                                                                                                                                                                 |
+| `genesis.difficulty`    | `string`                                                                                                                                                                                                                                                 |
+| `genesis.excessBlobGas` | `string`                                                                                                                                                                                                                                                 |
+| `genesis.extraData`     | `string`                                                                                                                                                                                                                                                 |
+| `genesis.gasLimit`      | `string`                                                                                                                                                                                                                                                 |
+| `genesis.mixHash`       | `string`                                                                                                                                                                                                                                                 |
+| `genesis.nonce`         | `string`                                                                                                                                                                                                                                                 |
+| `genesis.timestamp`     | `string`                                                                                                                                                                                                                                                 |
+| `hardfork`              | `undefined` \| `string`                                                                                                                                                                                                                                  |
+| `hardforks`             | `ConfigHardfork`[]                                                                                                                                                                                                                                       |
+| `name`                  | `string`                                                                                                                                                                                                                                                 |
+| `networkId`             | `number`                                                                                                                                                                                                                                                 |
 
 #### Defined in
 

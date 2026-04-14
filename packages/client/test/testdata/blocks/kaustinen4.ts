@@ -1937,4 +1937,4 @@ export const kaustinen4Data = {
       },
     },
   },
-}
+};

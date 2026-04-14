@@ -1,4 +1,4 @@
-import type { GenesisState } from '@ethereumjs/util'
+import type { GenesisState } from '@ethereumjs/util';
 
 export const sepoliaGenesis: GenesisState = {
   '0xa2A6d93439144FFE4D27c9E088dCD8b783946263': '0xD3C21BCECCEDA1000000',
@@ -16,4 +16,4 @@ export const sepoliaGenesis: GenesisState = {
   '0x10F5d45854e038071485AC9e402308cF80D2d2fE': '0x52B7D2DCC80CD2E4000000',
   '0xd7d76c58b3a519e9fA6Cc4D22dC017259BC49F1E': '0x52B7D2DCC80CD2E4000000',
   '0x799D329e5f583419167cD722962485926E338F4a': '0xDE0B6B3A7640000',
-}
+};

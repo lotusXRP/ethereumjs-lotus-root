@@ -14,27 +14,27 @@
 
 ### ETH
 
-• **ETH** = ``"eth"``
+• **ETH** = `"eth"`
 
 #### Defined in
 
 [packages/devp2p/src/types.ts:131](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L131)
 
-___
+---
 
 ### LES
 
-• **LES** = ``"les"``
+• **LES** = `"les"`
 
 #### Defined in
 
 [packages/devp2p/src/types.ts:132](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L132)
 
-___
+---
 
 ### SNAP
 
-• **SNAP** = ``"snap"``
+• **SNAP** = `"snap"`
 
 #### Defined in
 

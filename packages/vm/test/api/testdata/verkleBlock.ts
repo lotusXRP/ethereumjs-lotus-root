@@ -175,4 +175,4 @@ export const block = {
       blocknumber: '1',
     },
   ],
-}
+};

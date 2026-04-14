@@ -1,8 +1,6 @@
 {
   "language": "en-US",
-  "ignoreRegExpList": [
-    "/0x[0-9A-Fa-f]+/"
-  ],
+  "ignoreRegExpList": ["/0x[0-9A-Fa-f]+/"],
   "words": [
     "binarytree",
     "trienode",

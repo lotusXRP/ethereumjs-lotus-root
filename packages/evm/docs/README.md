@@ -58,13 +58,13 @@ Log that the contract emits.
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `FORMAT` | `number` |
-| `MAGIC` | `number` |
-| `VERSION` | `number` |
+| Name           | Type                                                                                         |
+| :------------- | :------------------------------------------------------------------------------------------- |
+| `FORMAT`       | `number`                                                                                     |
+| `MAGIC`        | `number`                                                                                     |
+| `VERSION`      | `number`                                                                                     |
 | `codeAnalysis` | (`container`: `Uint8Array`) => `undefined` \| { `code`: `number` = 0; `data`: `number` = 0 } |
-| `validOpcodes` | (`code`: `Uint8Array`) => `boolean` |
+| `validOpcodes` | (`code`: `Uint8Array`) => `boolean`                                                          |
 
 #### Defined in
 
@@ -78,9 +78,9 @@ Log that the contract emits.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `common` | `Common` |
+| Name                 | Type                 |
+| :------------------- | :------------------- |
+| `common`             | `Common`             |
 | `customPrecompiles?` | `CustomPrecompile`[] |
 
 #### Returns
@@ -91,7 +91,7 @@ Log that the contract emits.
 
 [precompiles/index.ts:167](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/precompiles/index.ts#L167)
 
-___
+---
 
 ### getOpcodesForHF
 
@@ -101,9 +101,9 @@ Get suitable opcodes for the required hardfork.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `common` | `Common` | {Common} Ethereumjs Common metadata object. |
+| Name             | Type             | Description                                                            |
+| :--------------- | :--------------- | :--------------------------------------------------------------------- |
+| `common`         | `Common`         | {Common} Ethereumjs Common metadata object.                            |
 | `customOpcodes?` | `CustomOpcode`[] | List with custom opcodes (see EVM `customOpcodes` option description). |
 
 #### Returns

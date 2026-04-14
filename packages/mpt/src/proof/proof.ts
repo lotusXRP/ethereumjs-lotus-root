@@ -1,10 +1,10 @@
-import { EthereumJSErrorWithoutCode, bytesToHex, concatBytes, equalsBytes } from '@ethereumjs/util'
+import { EthereumJSErrorWithoutCode, bytesToHex, concatBytes, equalsBytes } from '@ethereumjs/util';
 
-import { createMPTFromProof } from '../constructors.js'
-import { MerklePatriciaTrie } from '../index.js'
+import { createMPTFromProof } from '../constructors.js';
+import { MerklePatriciaTrie } from '../index.js';
 
-import type { MPTOpts, Proof } from '../index.js'
-import type { PutBatch } from '@ethereumjs/util'
+import type { MPTOpts, Proof } from '../index.js';
+import type { PutBatch } from '@ethereumjs/util';
 
 /**
  * An (EIP-1186)[https://eips.ethereum.org/EIPS/eip-1186] proof contains the encoded trie nodes
@@ -22,11 +22,11 @@ export async function verifyMerkleProof(
   opts?: MPTOpts,
 ): Promise<Uint8Array | null> {
   try {
-    const proofTrie = await createMPTFromProof(proof, opts)
-    const value = await proofTrie.get(key, true)
-    return value
+    const proofTrie = await createMPTFromProof(proof, opts);
+    const value = await proofTrie.get(key, true);
+    return value;
   } catch (err: unknown) {
-    throw EthereumJSErrorWithoutCode('Invalid proof provided')
+    throw EthereumJSErrorWithoutCode('Invalid proof provided');
   }
 }
 
@@ -37,13 +37,13 @@ export async function verifyMerkleProof(
  * @param key key to create a proof for
  */
 export async function createMerkleProof(trie: MerklePatriciaTrie, key: Uint8Array): Promise<Proof> {
-  trie['DEBUG'] && trie['debug'](`Creating Proof for Key: ${bytesToHex(key)}`, ['create_proof'])
-  const { stack } = await trie.findPath(trie['appliedKey'](key))
+  trie['DEBUG'] && trie['debug'](`Creating Proof for Key: ${bytesToHex(key)}`, ['create_proof']);
+  const { stack } = await trie.findPath(trie['appliedKey'](key));
   const p = stack.map((stackElem) => {
-    return stackElem.serialize()
-  })
-  trie['DEBUG'] && trie['debug'](`Proof created with (${stack.length}) nodes`, ['create_proof'])
-  return p
+    return stackElem.serialize();
+  });
+  trie['DEBUG'] && trie['debug'](`Proof created with (${stack.length}) nodes`, ['create_proof']);
+  return p;
 }
 
 /**
@@ -60,28 +60,28 @@ export async function updateMPTFromMerkleProof(
   proof: Proof,
   shouldVerifyRoot: boolean = false,
 ) {
-  trie['DEBUG'] && trie['debug'](`Saving (${proof.length}) proof nodes in DB`, ['from_proof'])
+  trie['DEBUG'] && trie['debug'](`Saving (${proof.length}) proof nodes in DB`, ['from_proof']);
   const opStack = proof.map((nodeValue) => {
-    let key = Uint8Array.from(trie['hash'](nodeValue))
-    key = trie['_opts'].keyPrefix ? concatBytes(trie['_opts'].keyPrefix, key) : key
+    let key = Uint8Array.from(trie['hash'](nodeValue));
+    key = trie['_opts'].keyPrefix ? concatBytes(trie['_opts'].keyPrefix, key) : key;
     return {
       type: 'put',
       key,
       value: nodeValue,
-    } as PutBatch
-  })
+    } as PutBatch;
+  });
 
   if (shouldVerifyRoot) {
     if (opStack[0] !== undefined && opStack[0] !== null) {
       if (!equalsBytes(trie.root(), opStack[0].key)) {
-        throw EthereumJSErrorWithoutCode('The provided proof does not have the expected trie root')
+        throw EthereumJSErrorWithoutCode('The provided proof does not have the expected trie root');
       }
     }
   }
 
-  await trie['_db'].batch(opStack)
+  await trie['_db'].batch(opStack);
   if (opStack[0] !== undefined) {
-    return opStack[0].key
+    return opStack[0].key;
   }
 }
 
@@ -108,30 +108,30 @@ export async function verifyMPTWithMerkleProof(
       )}\n|| Proof: (${proof.length}) nodes
   `,
       ['VERIFY_PROOF'],
-    )
+    );
   const proofTrie = new MerklePatriciaTrie({
     root: rootHash,
     useKeyHashingFunction: trie['_opts'].useKeyHashingFunction,
     common: trie['_opts'].common,
-  })
+  });
   try {
-    await updateMPTFromMerkleProof(proofTrie, proof, true)
+    await updateMPTFromMerkleProof(proofTrie, proof, true);
   } catch (e: unknown) {
-    throw EthereumJSErrorWithoutCode('Invalid proof nodes given')
+    throw EthereumJSErrorWithoutCode('Invalid proof nodes given');
   }
   try {
     trie['DEBUG'] &&
       trie['debug'](`Verifying proof by retrieving key: ${bytesToHex(key)} from proof trie`, [
         'VERIFY_PROOF',
-      ])
-    const value = await proofTrie.get(trie['appliedKey'](key), true)
-    trie['DEBUG'] && trie['debug'](`PROOF VERIFIED`, ['VERIFY_PROOF'])
-    return value
+      ]);
+    const value = await proofTrie.get(trie['appliedKey'](key), true);
+    trie['DEBUG'] && trie['debug'](`PROOF VERIFIED`, ['VERIFY_PROOF']);
+    return value;
   } catch (err: unknown) {
     if (err.message === 'Missing node in DB') {
-      throw EthereumJSErrorWithoutCode('Invalid proof provided')
+      throw EthereumJSErrorWithoutCode('Invalid proof provided');
     } else {
-      throw err
+      throw err;
     }
   }
 }

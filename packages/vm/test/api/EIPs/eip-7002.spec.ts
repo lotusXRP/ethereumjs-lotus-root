@@ -1,6 +1,6 @@
-import { createBlock } from '@ethereumjs/block'
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createLegacyTx } from '@ethereumjs/tx'
+import { createBlock } from '@ethereumjs/block';
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createLegacyTx } from '@ethereumjs/tx';
 import {
   Account,
   bigIntToBytes,
@@ -11,19 +11,19 @@ import {
   equalsBytes,
   hexToBytes,
   setLengthLeft,
-} from '@ethereumjs/util'
-import { assert, describe, it } from 'vitest'
+} from '@ethereumjs/util';
+import { assert, describe, it } from 'vitest';
 
-import { CLRequestType } from '../../../../util/src/request.js'
-import { runBlock } from '../../../src/index.js'
-import { setupVM } from '../utils.js'
+import { CLRequestType } from '../../../../util/src/request.js';
+import { runBlock } from '../../../src/index.js';
+import { setupVM } from '../utils.js';
 
-import type { Block } from '@ethereumjs/block'
+import type { Block } from '@ethereumjs/block';
 
-const pkey = hexToBytes(`0x${'20'.repeat(32)}`)
-const addr = createAddressFromPrivateKey(pkey)
+const pkey = hexToBytes(`0x${'20'.repeat(32)}`);
+const addr = createAddressFromPrivateKey(pkey);
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.Cancun, eips: [7685, 7002] })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.Cancun, eips: [7685, 7002] });
 
 // Note: this deployment tx data is the deployment tx in order to setup the EIP-7002 contract
 // It is taken from the EIP
@@ -37,24 +37,24 @@ const deploymentTxData = {
   v: BigInt('0x1b'),
   r: BigInt('0x539'),
   s: BigInt('0x5feeb084551e4e03a3581e269bc2ea2f8d0008'),
-}
+};
 
-const deploymentTx = createLegacyTx(deploymentTxData)
-const sender = deploymentTx.getSenderAddress()
-const upfrontCost = deploymentTx.getUpfrontCost()
-const acc = new Account()
-acc.balance = upfrontCost
+const deploymentTx = createLegacyTx(deploymentTxData);
+const sender = deploymentTx.getSenderAddress();
+const upfrontCost = deploymentTx.getUpfrontCost();
+const acc = new Account();
+acc.balance = upfrontCost;
 
-const validatorPubkey = hexToBytes(`0x${'20'.repeat(48)}`)
-const amount = BigInt(12345678)
-const amountBytes = setLengthLeft(bigIntToBytes(amount), 8)
+const validatorPubkey = hexToBytes(`0x${'20'.repeat(48)}`);
+const amount = BigInt(12345678);
+const amountBytes = setLengthLeft(bigIntToBytes(amount), 8);
 
 function generateTx(nonce: bigint) {
   const addressBytes = setLengthLeft(
     bigIntToBytes(common.param('withdrawalRequestPredeployAddress')),
     20,
-  )
-  const withdrawalsAddress = createAddressFromString(bytesToHex(addressBytes))
+  );
+  const withdrawalsAddress = createAddressFromString(bytesToHex(addressBytes));
 
   return createLegacyTx({
     nonce,
@@ -63,12 +63,12 @@ function generateTx(nonce: bigint) {
     value: BigInt(1),
     to: withdrawalsAddress,
     gasLimit: 200_000,
-  }).sign(pkey)
+  }).sign(pkey);
 }
 
 describe('EIP-7002 tests', () => {
   it('should correctly create requests', async () => {
-    const vm = await setupVM({ common })
+    const vm = await setupVM({ common });
     const block = createBlock(
       {
         header: {
@@ -77,9 +77,9 @@ describe('EIP-7002 tests', () => {
         transactions: [deploymentTx],
       },
       { common },
-    )
-    await vm.stateManager.putAccount(sender, acc)
-    await vm.stateManager.putAccount(addr, acc)
+    );
+    await vm.stateManager.putAccount(sender, acc);
+    await vm.stateManager.putAccount(addr, acc);
 
     // Deploy withdrawals contract
     const results = await runBlock(vm, {
@@ -87,11 +87,11 @@ describe('EIP-7002 tests', () => {
       skipHeaderValidation: true,
       skipBlockValidation: true,
       generate: true,
-    })
+    });
 
-    const root = results.stateRoot
+    const root = results.stateRoot;
 
-    const tx = generateTx(BigInt(0))
+    const tx = generateTx(BigInt(0));
 
     // Call withdrawals contract with a withdrawals request
     const block2 = createBlock(
@@ -103,51 +103,51 @@ describe('EIP-7002 tests', () => {
         transactions: [tx],
       },
       { common },
-    )
+    );
 
-    let generatedBlock: Block
+    let generatedBlock: Block;
     vm.events.on('afterBlock', (e) => {
-      generatedBlock = e.block
-    })
+      generatedBlock = e.block;
+    });
 
     let runBlockResults = await runBlock(vm, {
       block: block2,
       skipHeaderValidation: true,
       skipBlockValidation: true,
       generate: true,
-    })
+    });
 
     // Ensure the request is generated
-    assert.ok(runBlockResults.requests!.length === 1)
+    assert.ok(runBlockResults.requests!.length === 1);
     assert.equal(
       generatedBlock!.transactions.length,
       1,
       'withdrawal transaction should be included',
-    )
+    );
 
-    const withdrawalRequest = runBlockResults.requests![0]
+    const withdrawalRequest = runBlockResults.requests![0];
     assert.equal(
       withdrawalRequest.type,
       CLRequestType.Withdrawal,
       'make sure its withdrawal request',
-    )
+    );
 
     // amount is in le when contract pack it in requests
     const expectedRequestData = concatBytes(
       tx.getSenderAddress().bytes,
       validatorPubkey,
       amountBytes.reverse(),
-    )
+    );
     // Ensure the requests are correct
-    assert.ok(equalsBytes(expectedRequestData, withdrawalRequest.data))
+    assert.ok(equalsBytes(expectedRequestData, withdrawalRequest.data));
 
     // generated block should be valid
-    await runBlock(vm, { block: generatedBlock!, skipHeaderValidation: true, root })
+    await runBlock(vm, { block: generatedBlock!, skipHeaderValidation: true, root });
 
     // Run block with 2 requests
 
-    const tx2 = generateTx(BigInt(1))
-    const tx3 = generateTx(BigInt(2))
+    const tx2 = generateTx(BigInt(1));
+    const tx3 = generateTx(BigInt(2));
 
     const block3 = createBlock(
       {
@@ -158,27 +158,27 @@ describe('EIP-7002 tests', () => {
         transactions: [tx2, tx3],
       },
       { common },
-    )
+    );
 
     runBlockResults = await runBlock(vm, {
       block: block3,
       skipHeaderValidation: true,
       skipBlockValidation: true,
       generate: true,
-    })
+    });
 
     // Note: generatedBlock is now overridden with the new generated block (this is thus block number 3)
     // Ensure there are 2 requests
-    assert.ok(runBlockResults.requests!.length === 1)
+    assert.ok(runBlockResults.requests!.length === 1);
     assert.equal(
       generatedBlock!.transactions.length,
       2,
       'withdrawal transactions should be included',
-    )
-  })
+    );
+  });
 
   it('should throw when contract is not deployed', async () => {
-    const vm = await setupVM({ common })
+    const vm = await setupVM({ common });
     const block = createBlock(
       {
         header: {
@@ -186,16 +186,16 @@ describe('EIP-7002 tests', () => {
         },
       },
       { common },
-    )
+    );
     try {
       await runBlock(vm, {
         block,
         skipHeaderValidation: true,
         skipBlockValidation: true,
         generate: true,
-      })
+      });
     } catch (e: unknown) {
-      assert.ok(e.message.includes('Attempt to accumulate EIP-7002 requests failed'))
+      assert.ok(e.message.includes('Attempt to accumulate EIP-7002 requests failed'));
     }
-  })
-})
+  });
+});

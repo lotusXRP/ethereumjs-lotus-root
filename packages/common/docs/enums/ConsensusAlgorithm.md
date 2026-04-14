@@ -14,27 +14,27 @@
 
 ### Casper
 
-• **Casper** = ``"casper"``
+• **Casper** = `"casper"`
 
 #### Defined in
 
 [enums.ts:85](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/enums.ts#L85)
 
-___
+---
 
 ### Clique
 
-• **Clique** = ``"clique"``
+• **Clique** = `"clique"`
 
 #### Defined in
 
 [enums.ts:84](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/enums.ts#L84)
 
-___
+---
 
 ### Ethash
 
-• **Ethash** = ``"ethash"``
+• **Ethash** = `"ethash"`
 
 #### Defined in
 

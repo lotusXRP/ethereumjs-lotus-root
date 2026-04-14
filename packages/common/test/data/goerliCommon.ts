@@ -1,4 +1,4 @@
-import type { ChainConfig } from '@ethereumjs/common'
+import type { ChainConfig } from '@ethereumjs/common';
 
 export const Goerli: ChainConfig = {
   name: 'goerli',
@@ -159,4 +159,4 @@ export const Goerli: ChainConfig = {
   dnsNetworks: [
     'enrtree://AKA3AM6LPBYEUDMVNU3BSVQJ5AD45Y7YPOHJLEF6W26QOE4VTUDPE@all.goerli.ethdisco.net',
   ],
-}
+};

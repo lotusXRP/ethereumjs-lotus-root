@@ -1,38 +1,38 @@
-import { RLP } from '@ethereumjs/rlp'
-import { EthereumJSErrorWithoutCode, bytesToUtf8, utf8ToBytes } from '@ethereumjs/util'
-import { base32, base64url } from '@scure/base'
-import { keccak256 } from 'ethereum-cryptography/keccak.js'
-import { ecdsaVerify } from 'ethereum-cryptography/secp256k1-compat.js'
-import { sscanf } from 'scanf'
+import { RLP } from '@ethereumjs/rlp';
+import { EthereumJSErrorWithoutCode, bytesToUtf8, utf8ToBytes } from '@ethereumjs/util';
+import { base32, base64url } from '@scure/base';
+import { keccak256 } from 'ethereum-cryptography/keccak.js';
+import { ecdsaVerify } from 'ethereum-cryptography/secp256k1-compat.js';
+import { sscanf } from 'scanf';
 
-import { ipToString } from '../util.js'
+import { ipToString } from '../util.js';
 
-import type { PeerInfo } from '../types.js'
-import type { Common } from '@ethereumjs/common'
+import type { PeerInfo } from '../types.js';
+import type { Common } from '@ethereumjs/common';
 
 type ENRRootValues = {
-  eRoot: string
-  lRoot: string
-  seq: number
-  signature: string
-}
+  eRoot: string;
+  lRoot: string;
+  seq: number;
+  signature: string;
+};
 
 type ENRTreeValues = {
-  publicKey: string
-  domain: string
-}
+  publicKey: string;
+  domain: string;
+};
 
 // Copied over from the multiaddr repo: https://github.com/multiformats/js-multiaddr/blob/main/src/convert.ts
 function bytesToPort(bytes: Uint8Array): number {
-  const view = new DataView(bytes.buffer)
-  return view.getUint16(bytes.byteOffset)
+  const view = new DataView(bytes.buffer);
+  return view.getUint16(bytes.byteOffset);
 }
 
 export class ENR {
-  public static readonly RECORD_PREFIX = 'enr:'
-  public static readonly TREE_PREFIX = 'enrtree:'
-  public static readonly BRANCH_PREFIX = 'enrtree-branch:'
-  public static readonly ROOT_PREFIX = 'enrtree-root:'
+  public static readonly RECORD_PREFIX = 'enr:';
+  public static readonly TREE_PREFIX = 'enrtree:';
+  public static readonly BRANCH_PREFIX = 'enrtree-branch:';
+  public static readonly ROOT_PREFIX = 'enrtree-root:';
 
   /**
    * Converts an Ethereum Name Record (EIP-778) string into a PeerInfo object after validating
@@ -49,25 +49,27 @@ export class ENR {
    */
   static parseAndVerifyRecord(enr: string, common?: Common): PeerInfo {
     if (!enr.startsWith(this.RECORD_PREFIX))
-      throw EthereumJSErrorWithoutCode(`String encoded ENR must start with '${this.RECORD_PREFIX}'`)
+      throw EthereumJSErrorWithoutCode(
+        `String encoded ENR must start with '${this.RECORD_PREFIX}'`,
+      );
 
     // ENRs are RLP encoded and written to DNS TXT entries as base64 url-safe strings respectively
     // RawURLEncoding, which is the unpadded alternate base64 encoding defined in RFC 4648
     // Records need to prepared like the following: replace - wth +, replace _ with / and add padding
-    let enrMod = enr.slice(this.RECORD_PREFIX.length)
-    enr = enrMod.replace('-', '+').replace('_', '/')
+    let enrMod = enr.slice(this.RECORD_PREFIX.length);
+    enr = enrMod.replace('-', '+').replace('_', '/');
     while (enrMod.length % 4 !== 0) {
-      enrMod = enrMod + '='
+      enrMod = enrMod + '=';
     }
-    const base64BytesEnr = base64url.decode(enrMod)
-    const decoded = RLP.decode(base64BytesEnr)
-    const [signature, seq, ...kvs] = decoded
+    const base64BytesEnr = base64url.decode(enrMod);
+    const decoded = RLP.decode(base64BytesEnr);
+    const [signature, seq, ...kvs] = decoded;
 
     // Convert ENR key/value pairs to object
-    const obj: Record<string, Uint8Array> = {}
+    const obj: Record<string, Uint8Array> = {};
 
     for (let i = 0; i < kvs.length; i += 2) {
-      obj[bytesToUtf8(kvs[i] as Uint8Array)] = kvs[i + 1] as Uint8Array
+      obj[bytesToUtf8(kvs[i] as Uint8Array)] = kvs[i + 1] as Uint8Array;
     }
 
     // Validate sig
@@ -75,17 +77,17 @@ export class ENR {
       signature as Uint8Array,
       (common?.customCrypto.keccak256 ?? keccak256)(RLP.encode([seq, ...kvs])),
       obj.secp256k1,
-    )
+    );
 
-    if (!isVerified) throw EthereumJSErrorWithoutCode('Unable to verify ENR signature')
+    if (!isVerified) throw EthereumJSErrorWithoutCode('Unable to verify ENR signature');
 
     const peerInfo: PeerInfo = {
       address: ipToString(obj.ip),
       tcpPort: bytesToPort(obj.tcp),
       udpPort: bytesToPort(obj.udp),
-    }
+    };
 
-    return peerInfo
+    return peerInfo;
   }
 
   /**
@@ -98,7 +100,7 @@ export class ENR {
    */
   static parseAndVerifyRoot(root: string, publicKey: string, common?: Common): string {
     if (!root.startsWith(this.ROOT_PREFIX))
-      throw EthereumJSErrorWithoutCode(`ENR root entry must start with '${this.ROOT_PREFIX}'`)
+      throw EthereumJSErrorWithoutCode(`ENR root entry must start with '${this.ROOT_PREFIX}'`);
 
     const rootValues = sscanf(
       root,
@@ -107,39 +109,39 @@ export class ENR {
       'lRoot',
       'seq',
       'signature',
-    ) as ENRRootValues
+    ) as ENRRootValues;
 
     if (!rootValues.eRoot)
-      throw EthereumJSErrorWithoutCode("Could not parse 'e' value from ENR root entry")
+      throw EthereumJSErrorWithoutCode("Could not parse 'e' value from ENR root entry");
     if (!rootValues.lRoot)
-      throw EthereumJSErrorWithoutCode("Could not parse 'l' value from ENR root entry")
+      throw EthereumJSErrorWithoutCode("Could not parse 'l' value from ENR root entry");
     if (!rootValues.seq)
-      throw EthereumJSErrorWithoutCode("Could not parse 'seq' value from ENR root entry")
+      throw EthereumJSErrorWithoutCode("Could not parse 'seq' value from ENR root entry");
     if (!rootValues.signature)
-      throw EthereumJSErrorWithoutCode("Could not parse 'sig' value from ENR root entry")
+      throw EthereumJSErrorWithoutCode("Could not parse 'sig' value from ENR root entry");
 
-    const decodedPublicKey = [...base32.decode(publicKey + '===').values()]
+    const decodedPublicKey = [...base32.decode(publicKey + '===').values()];
 
     // The signature is a 65-byte secp256k1 over the keccak256 hash
     // of the record content, excluding the `sig=` part, encoded as URL-safe base64 string
     // (Trailing recovery bit must be trimmed to pass `ecdsaVerify` method)
-    const signedComponent = root.split(' sig')[0]
-    const signedComponentBytes = utf8ToBytes(signedComponent)
+    const signedComponent = root.split(' sig')[0];
+    const signedComponentBytes = utf8ToBytes(signedComponent);
     const signatureBytes = Uint8Array.from(
       [...base64url.decode(rootValues.signature + '=').values()].slice(0, 64),
-    )
+    );
 
-    const keyBytes = Uint8Array.from(decodedPublicKey)
+    const keyBytes = Uint8Array.from(decodedPublicKey);
 
     const isVerified = ecdsaVerify(
       signatureBytes,
       (common?.customCrypto.keccak256 ?? keccak256)(signedComponentBytes),
       keyBytes,
-    )
+    );
 
-    if (!isVerified) throw EthereumJSErrorWithoutCode('Unable to verify ENR root signature')
+    if (!isVerified) throw EthereumJSErrorWithoutCode('Unable to verify ENR root signature');
 
-    return rootValues.eRoot
+    return rootValues.eRoot;
   }
 
   /**
@@ -152,21 +154,21 @@ export class ENR {
    */
   static parseTree(tree: string): ENRTreeValues {
     if (!tree.startsWith(this.TREE_PREFIX))
-      throw EthereumJSErrorWithoutCode(`ENR tree entry must start with '${this.TREE_PREFIX}'`)
+      throw EthereumJSErrorWithoutCode(`ENR tree entry must start with '${this.TREE_PREFIX}'`);
 
     const treeValues = sscanf(
       tree,
       `${this.TREE_PREFIX}//%s@%s`,
       'publicKey',
       'domain',
-    ) as ENRTreeValues
+    ) as ENRTreeValues;
 
     if (!treeValues.publicKey)
-      throw EthereumJSErrorWithoutCode('Could not parse public key from ENR tree entry')
+      throw EthereumJSErrorWithoutCode('Could not parse public key from ENR tree entry');
     if (!treeValues.domain)
-      throw EthereumJSErrorWithoutCode('Could not parse domain from ENR tree entry')
+      throw EthereumJSErrorWithoutCode('Could not parse domain from ENR tree entry');
 
-    return treeValues
+    return treeValues;
   }
 
   /**
@@ -177,8 +179,8 @@ export class ENR {
    */
   static parseBranch(branch: string): string[] {
     if (!branch.startsWith(this.BRANCH_PREFIX))
-      throw EthereumJSErrorWithoutCode(`ENR branch entry must start with '${this.BRANCH_PREFIX}'`)
+      throw EthereumJSErrorWithoutCode(`ENR branch entry must start with '${this.BRANCH_PREFIX}'`);
 
-    return branch.split(this.BRANCH_PREFIX)[1].split(',')
+    return branch.split(this.BRANCH_PREFIX)[1].split(',');
   }
 }

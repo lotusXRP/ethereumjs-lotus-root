@@ -6,7 +6,7 @@ Result of runBlock
 
 ## Hierarchy
 
-- `Omit`<[`ApplyBlockResult`](ApplyBlockResult.md), ``"bloom"``\>
+- `Omit`<[`ApplyBlockResult`](ApplyBlockResult.md), `"bloom"`\>
 
   ↳ **`RunBlockResult`**
 
@@ -40,7 +40,7 @@ Omit.gasUsed
 
 [vm/src/types.ts:296](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L296)
 
-___
+---
 
 ### logsBloom
 
@@ -52,7 +52,7 @@ The bloom filter of the LOGs (events) after executing the block
 
 [vm/src/types.ts:326](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L326)
 
-___
+---
 
 ### preimages
 
@@ -68,7 +68,7 @@ Omit.preimages
 
 [vm/src/types.ts:312](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L312)
 
-___
+---
 
 ### receipts
 
@@ -84,7 +84,7 @@ Omit.receipts
 
 [vm/src/types.ts:304](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L304)
 
-___
+---
 
 ### receiptsRoot
 
@@ -100,7 +100,7 @@ Omit.receiptsRoot
 
 [vm/src/types.ts:300](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L300)
 
-___
+---
 
 ### results
 
@@ -116,7 +116,7 @@ Omit.results
 
 [vm/src/types.ts:308](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L308)
 
-___
+---
 
 ### stateRoot
 

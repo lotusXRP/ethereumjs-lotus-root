@@ -163,10 +163,10 @@ Starting with this release there is a new API for walking and iterating a trie b
 The new walk functionality can be used like the following:
 
 ```ts
-import { Trie } from '@ethereumjs/trie'
+import { Trie } from '@ethereumjs/trie';
 
-const trie = await Trie.create()
-const walk = trie.walkTrieIterable(trie.root())
+const trie = await Trie.create();
+const walk = trie.walkTrieIterable(trie.root());
 
 for await (const { node, currentKey } of walk) {
   // ... do something i.e. console.log( { node, currentKey } )
@@ -218,15 +218,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -340,10 +340,10 @@ Updating is a straightforward process:
 
 ```ts
 // Old
-const trie = new SecureTrie()
+const trie = new SecureTrie();
 
 // New
-const trie = new MerklePatriciaTrie({ useKeyHashing: true })
+const trie = new MerklePatriciaTrie({ useKeyHashing: true });
 ```
 
 ### Removed Getter and Setter Functions
@@ -358,24 +358,24 @@ For this reason, a single `root(hash?: Buffer): Buffer` function serves as a rep
 
 ```tsx
 // Old
-const trie = new MerklePatriciaTrie()
-trie.root
+const trie = new MerklePatriciaTrie();
+trie.root;
 
 // New
-const trie = new MerklePatriciaTrie()
-trie.root()
+const trie = new MerklePatriciaTrie();
+trie.root();
 ```
 
 ##### Setter Example
 
 ```tsx
 // Old
-const trie = new MerklePatriciaTrie()
-trie.root = Buffer.alloc(32)
+const trie = new MerklePatriciaTrie();
+trie.root = Buffer.alloc(32);
 
 // New
-const trie = new MerklePatriciaTrie()
-trie.root(Buffer.alloc(32))
+const trie = new MerklePatriciaTrie();
+trie.root(Buffer.alloc(32));
 ```
 
 #### Trie `isCheckpoint` Getter
@@ -384,12 +384,12 @@ The `isCheckpoint` getter function has been removed, see PR [#2218](https://gith
 
 ```tsx
 // Old
-const trie = new MerklePatriciaTrie()
-trie.isCheckpoint
+const trie = new MerklePatriciaTrie();
+trie.isCheckpoint;
 
 // New
-const trie = new MerklePatriciaTrie()
-trie.hasCheckpoints()
+const trie = new MerklePatriciaTrie();
+trie.hasCheckpoints();
 ```
 
 ### Database Abstraction
@@ -434,13 +434,13 @@ The trie library now comes with a new constructor option `useRootPersistence` (n
 To activate root hash persistence you can set the `useRootPersistence` option on instantiation:
 
 ```ts
-import { Trie, LevelDB } from '@ethereumjs/trie'
-import { Level } from 'level'
+import { Trie, LevelDB } from '@ethereumjs/trie';
+import { Level } from 'level';
 
 const trie = new MerklePatriciaTrie({
   db: new LevelDB(new Level('MY_TRIE_DB_LOCATION')),
   useRootPersistence: true,
-})
+});
 ```
 
 ### Other Changes
@@ -536,10 +536,10 @@ The base trie implementation (`Trie`) as well as all subclass implementations (`
 The new `DB` interface can be used like this for LevelDB:
 
 ```ts
-import { Trie, LevelDB } from '@ethereumjs/trie'
-import { Level } from 'level'
+import { Trie, LevelDB } from '@ethereumjs/trie';
+import { Level } from 'level';
 
-const trie = new MerklePatriciaTrie({ db: new LevelDB(new Level('MY_TRIE_DB_LOCATION')) })
+const trie = new MerklePatriciaTrie({ db: new LevelDB(new Level('MY_TRIE_DB_LOCATION')) });
 ```
 
 If no `db` option is provided an in-memory [memory-level](https://github.com/Level/memory-level) data storage will be instantiated and used. (Side note: some internal non-persistent trie operations (e.g. proof trie creation for range proofs) will always use the internal `level` based data storage, so there will be some continued `level` DB usage also when you switch to an alternative data store for permanent trie storage).
@@ -639,14 +639,14 @@ This release introduces a major API upgrade from callbacks to Promises.
 Example using async/await syntax:
 
 ```ts
-import { BaseTrie as Trie } from 'merkle-patricia-tree'
-const trie = new MerklePatriciaTrie()
+import { BaseTrie as Trie } from 'merkle-patricia-tree';
+const trie = new MerklePatriciaTrie();
 async function test() {
-  await trie.put(Buffer.from('test'), Buffer.from('one'))
-  const value = await trie.get(Buffer.from('test'))
-  console.log(value.toString()) // 'one'
+  await trie.put(Buffer.from('test'), Buffer.from('one'));
+  const value = await trie.get(Buffer.from('test'));
+  console.log(value.toString()); // 'one'
 }
-test()
+test();
 ```
 
 ### Breaking Changes

@@ -1,12 +1,12 @@
-import { MerklePatriciaTrie } from '@ethereumjs/mpt'
-import { RLP } from '@ethereumjs/rlp'
+import { MerklePatriciaTrie } from '@ethereumjs/mpt';
+import { RLP } from '@ethereumjs/rlp';
 import {
   type TxOptions,
   createTx,
   createTxFromBlockBodyData,
   createTxFromRLP,
   normalizeTxParams,
-} from '@ethereumjs/tx'
+} from '@ethereumjs/tx';
 import {
   EthereumJSErrorWithoutCode,
   bigIntToHex,
@@ -19,19 +19,19 @@ import {
   hexToBytes,
   intToHex,
   isHexString,
-} from '@ethereumjs/util'
+} from '@ethereumjs/util';
 
-import { generateCliqueBlockExtraData } from '../consensus/clique.js'
-import { genTransactionsTrieRoot, genWithdrawalsTrieRoot } from '../helpers.js'
+import { generateCliqueBlockExtraData } from '../consensus/clique.js';
+import { genTransactionsTrieRoot, genWithdrawalsTrieRoot } from '../helpers.js';
 import {
   Block,
   createBlockHeader,
   createBlockHeaderFromBytesArray,
   createBlockHeaderFromRPC,
   executionPayloadFromBeaconPayload,
-} from '../index.js'
+} from '../index.js';
 
-import type { BeaconPayloadJSON } from '../from-beacon-payload.js'
+import type { BeaconPayloadJSON } from '../from-beacon-payload.js';
 import type {
   BlockBytes,
   BlockData,
@@ -41,9 +41,9 @@ import type {
   HeaderData,
   JSONRPCBlock,
   WithdrawalsBytes,
-} from '../types.js'
-import type { TypedTransaction } from '@ethereumjs/tx'
-import type { EthersProvider, PrefixedHexString, WithdrawalBytes } from '@ethereumjs/util'
+} from '../types.js';
+import type { TypedTransaction } from '@ethereumjs/tx';
+import type { EthersProvider, PrefixedHexString, WithdrawalBytes } from '@ethereumjs/util';
 
 /**
  * Static constructor to create a block from a block data dictionary
@@ -58,45 +58,45 @@ export function createBlock(blockData: BlockData = {}, opts?: BlockOptions) {
     uncleHeaders: uhsData,
     withdrawals: withdrawalsData,
     executionWitness: executionWitnessData,
-  } = blockData
+  } = blockData;
 
-  const header = createBlockHeader(headerData, opts)
+  const header = createBlockHeader(headerData, opts);
 
   // parse transactions
-  const transactions = []
+  const transactions = [];
   for (const txData of txsData ?? []) {
     const tx = createTx(txData, {
       ...opts,
       // Use header common in case of setHardfork being activated
       common: header.common,
-    } as TxOptions)
-    transactions.push(tx)
+    } as TxOptions);
+    transactions.push(tx);
   }
 
   // parse uncle headers
-  const uncleHeaders = []
+  const uncleHeaders = [];
   const uncleOpts: BlockOptions = {
     ...opts,
     // Use header common in case of setHardfork being activated
     common: header.common,
     // Disable this option here (all other options carried over), since this overwrites the provided Difficulty to an incorrect value
     calcDifficultyFromHeader: undefined,
-  }
+  };
   // Uncles are obsolete post-merge, any hardfork by option implies setHardfork
   if (opts?.setHardfork !== undefined) {
-    uncleOpts.setHardfork = true
+    uncleOpts.setHardfork = true;
   }
   for (const uhData of uhsData ?? []) {
-    const uh = createBlockHeader(uhData, uncleOpts)
-    uncleHeaders.push(uh)
+    const uh = createBlockHeader(uhData, uncleOpts);
+    uncleHeaders.push(uh);
   }
 
-  const withdrawals = withdrawalsData?.map(createWithdrawal)
+  const withdrawals = withdrawalsData?.map(createWithdrawal);
   // The witness data is planned to come in rlp serialized bytes so leave this
   // stub till that time
-  const executionWitness = executionWitnessData
+  const executionWitness = executionWitnessData;
 
-  return new Block(header, transactions, uncleHeaders, withdrawals, opts, executionWitness)
+  return new Block(header, transactions, uncleHeaders, withdrawals, opts, executionWitness);
 }
 
 /**
@@ -107,8 +107,8 @@ export function createBlock(blockData: BlockData = {}, opts?: BlockOptions) {
  * @param opts
  */
 export function createEmptyBlock(headerData: HeaderData, opts?: BlockOptions) {
-  const header = createBlockHeader(headerData, opts)
-  return new Block(header)
+  const header = createBlockHeader(headerData, opts);
+  return new Block(header);
 }
 
 /**
@@ -121,23 +121,23 @@ export function createBlockFromBytesArray(values: BlockBytes, opts?: BlockOption
   if (values.length > 5) {
     throw EthereumJSErrorWithoutCode(
       `invalid  More values=${values.length} than expected were received (at most 5)`,
-    )
+    );
   }
 
   // First try to load header so that we can use its common (in case of setHardfork being activated)
   // to correctly make checks on the hardforks
-  const [headerData, txsData, uhsData, ...valuesTail] = values
-  const header = createBlockHeaderFromBytesArray(headerData, opts)
+  const [headerData, txsData, uhsData, ...valuesTail] = values;
+  const header = createBlockHeaderFromBytesArray(headerData, opts);
 
   // conditional assignment of rest of values and splicing them out from the valuesTail
   const withdrawalBytes = header.common.isActivatedEIP(4895)
     ? (valuesTail.splice(0, 1)[0] as WithdrawalsBytes)
-    : undefined
+    : undefined;
   // if witness bytes are not present that we should assume that witness has not been provided
   // in that scenario pass null as undefined is used for default witness assignment
   const executionWitnessBytes = header.common.isActivatedEIP(6800)
     ? (valuesTail.splice(0, 1)[0] as ExecutionWitnessBytes)
-    : null
+    : null;
 
   if (
     header.common.isActivatedEIP(4895) &&
@@ -145,17 +145,17 @@ export function createBlockFromBytesArray(values: BlockBytes, opts?: BlockOption
   ) {
     throw EthereumJSErrorWithoutCode(
       'Invalid serialized block input: EIP-4895 is active, and no withdrawals were provided as array',
-    )
+    );
   }
 
   if (header.common.isActivatedEIP(6800) && executionWitnessBytes === undefined) {
     throw EthereumJSErrorWithoutCode(
       'Invalid serialized block input: EIP-6800 is active, and execution witness is undefined',
-    )
+    );
   }
 
   // parse transactions
-  const transactions = []
+  const transactions = [];
   for (const txData of txsData ?? []) {
     transactions.push(
       createTxFromBlockBodyData(txData, {
@@ -163,24 +163,24 @@ export function createBlockFromBytesArray(values: BlockBytes, opts?: BlockOption
         // Use header common in case of setHardfork being activated
         common: header.common,
       }),
-    )
+    );
   }
 
   // parse uncle headers
-  const uncleHeaders = []
+  const uncleHeaders = [];
   const uncleOpts: BlockOptions = {
     ...opts,
     // Use header common in case of setHardfork being activated
     common: header.common,
     // Disable this option here (all other options carried over), since this overwrites the provided Difficulty to an incorrect value
     calcDifficultyFromHeader: undefined,
-  }
+  };
   // Uncles are obsolete post-merge, any hardfork by option implies setHardfork
   if (opts?.setHardfork !== undefined) {
-    uncleOpts.setHardfork = true
+    uncleOpts.setHardfork = true;
   }
   for (const uncleHeaderData of uhsData ?? []) {
-    uncleHeaders.push(createBlockHeaderFromBytesArray(uncleHeaderData, uncleOpts))
+    uncleHeaders.push(createBlockHeaderFromBytesArray(uncleHeaderData, uncleOpts));
   }
 
   const withdrawals = (withdrawalBytes as WithdrawalBytes[])
@@ -190,24 +190,24 @@ export function createBlockFromBytesArray(values: BlockBytes, opts?: BlockOption
       address,
       amount,
     }))
-    ?.map(createWithdrawal)
+    ?.map(createWithdrawal);
 
   // executionWitness are not part of the EL fetched blocks via eth_ bodies method
   // they are currently only available via the engine api constructed blocks
-  let executionWitness
+  let executionWitness;
   if (header.common.isActivatedEIP(6800)) {
     if (executionWitnessBytes !== undefined) {
-      executionWitness = JSON.parse(bytesToUtf8(RLP.decode(executionWitnessBytes) as Uint8Array))
+      executionWitness = JSON.parse(bytesToUtf8(RLP.decode(executionWitnessBytes) as Uint8Array));
     } else if (opts?.executionWitness !== undefined) {
-      executionWitness = opts.executionWitness
+      executionWitness = opts.executionWitness;
     } else {
       // don't assign default witness if eip 6800 is implemented as it leads to incorrect
       // assumptions while executing the  if not present in input implies its unavailable
-      executionWitness = null
+      executionWitness = null;
     }
   }
 
-  return new Block(header, transactions, uncleHeaders, withdrawals, opts, executionWitness)
+  return new Block(header, transactions, uncleHeaders, withdrawals, opts, executionWitness);
 }
 
 /**
@@ -217,13 +217,13 @@ export function createBlockFromBytesArray(values: BlockBytes, opts?: BlockOption
  * @param opts
  */
 export function createBlockFromRLP(serialized: Uint8Array, opts?: BlockOptions) {
-  const values = RLP.decode(Uint8Array.from(serialized)) as BlockBytes
+  const values = RLP.decode(Uint8Array.from(serialized)) as BlockBytes;
 
   if (!Array.isArray(values)) {
-    throw EthereumJSErrorWithoutCode('Invalid serialized block input. Must be array')
+    throw EthereumJSErrorWithoutCode('Invalid serialized block input. Must be array');
   }
 
-  return createBlockFromBytesArray(values, opts)
+  return createBlockFromBytesArray(values, opts);
 }
 
 /**
@@ -238,22 +238,22 @@ export function createBlockFromRPC(
   uncles: unknown[] = [],
   options?: BlockOptions,
 ) {
-  const header = createBlockHeaderFromRPC(blockParams, options)
+  const header = createBlockHeaderFromRPC(blockParams, options);
 
-  const transactions: readonly TypedTransaction[] = []
-  const opts = { common: header.common }
+  const transactions: readonly TypedTransaction[] = [];
+  const opts = { common: header.common };
   for (const _txParams of blockParams.transactions ?? []) {
-    const txParams = normalizeTxParams(_txParams)
-    const tx = createTx(txParams, opts)
-    transactions.push(tx)
+    const txParams = normalizeTxParams(_txParams);
+    const tx = createTx(txParams, opts);
+    transactions.push(tx);
   }
 
-  const uncleHeaders = uncles.map((uh) => createBlockHeaderFromRPC(uh, options))
+  const uncleHeaders = uncles.map((uh) => createBlockHeaderFromRPC(uh, options));
 
   return createBlock(
     { header, transactions, uncleHeaders, withdrawals: blockParams.withdrawals },
     options,
-  )
+  );
 }
 
 /**
@@ -268,19 +268,19 @@ export const createBlockFromJSONRPCProvider = async (
   blockTag: string | bigint,
   opts: BlockOptions,
 ) => {
-  let blockData
-  const providerUrl = getProvider(provider)
+  let blockData;
+  const providerUrl = getProvider(provider);
 
   if (typeof blockTag === 'string' && blockTag.length === 66) {
     blockData = await fetchFromProvider(providerUrl, {
       method: 'eth_getBlockByHash',
       params: [blockTag, true],
-    })
+    });
   } else if (typeof blockTag === 'bigint') {
     blockData = await fetchFromProvider(providerUrl, {
       method: 'eth_getBlockByNumber',
       params: [bigIntToHex(blockTag), true],
-    })
+    });
   } else if (
     isHexString(blockTag) ||
     blockTag === 'latest' ||
@@ -292,30 +292,30 @@ export const createBlockFromJSONRPCProvider = async (
     blockData = await fetchFromProvider(providerUrl, {
       method: 'eth_getBlockByNumber',
       params: [blockTag, true],
-    })
+    });
   } else {
     throw EthereumJSErrorWithoutCode(
       `expected blockTag to be block hash, bigint, hex prefixed string, or earliest/latest/pending; got ${blockTag}`,
-    )
+    );
   }
 
   if (blockData === null) {
-    throw EthereumJSErrorWithoutCode('No block data returned from provider')
+    throw EthereumJSErrorWithoutCode('No block data returned from provider');
   }
 
-  const uncleHeaders = []
+  const uncleHeaders = [];
   if (blockData.uncles.length > 0) {
     for (let x = 0; x < blockData.uncles.length; x++) {
       const headerData = await fetchFromProvider(providerUrl, {
         method: 'eth_getUncleByBlockHashAndIndex',
         params: [blockData.hash, intToHex(x)],
-      })
-      uncleHeaders.push(headerData)
+      });
+      uncleHeaders.push(headerData);
     }
   }
 
-  return createBlockFromRPC(blockData, uncleHeaders, opts)
-}
+  return createBlockFromRPC(blockData, uncleHeaders, opts);
+};
 
 /**
  *  Method to retrieve a block from an execution payload
@@ -335,29 +335,29 @@ export async function createBlockFromExecutionPayload(
     transactions,
     withdrawals: withdrawalsData,
     executionWitness,
-  } = payload
+  } = payload;
 
-  const txs = []
+  const txs = [];
   for (const [index, serializedTx] of transactions.entries()) {
     try {
       const tx = createTxFromRLP(hexToBytes(serializedTx as PrefixedHexString), {
         common: opts?.common,
-      })
-      txs.push(tx)
+      });
+      txs.push(tx);
     } catch (error) {
-      const validationError = `Invalid tx at index ${index}: ${error}`
-      throw validationError
+      const validationError = `Invalid tx at index ${index}: ${error}`;
+      throw validationError;
     }
   }
 
   const transactionsTrie = await genTransactionsTrieRoot(
     txs,
     new MerklePatriciaTrie({ common: opts?.common }),
-  )
-  const withdrawals = withdrawalsData?.map((wData) => createWithdrawal(wData))
+  );
+  const withdrawals = withdrawalsData?.map((wData) => createWithdrawal(wData));
   const withdrawalsRoot = withdrawals
     ? await genWithdrawalsTrieRoot(withdrawals, new MerklePatriciaTrie({ common: opts?.common }))
-    : undefined
+    : undefined;
 
   const header: HeaderData = {
     ...payload,
@@ -367,25 +367,25 @@ export async function createBlockFromExecutionPayload(
     withdrawalsRoot,
     mixHash,
     coinbase,
-  }
+  };
 
   // we are not setting setHardfork as common is already set to the correct hf
-  const block = createBlock({ header, transactions: txs, withdrawals, executionWitness }, opts)
+  const block = createBlock({ header, transactions: txs, withdrawals, executionWitness }, opts);
   if (
     block.common.isActivatedEIP(6800) &&
     (executionWitness === undefined || executionWitness === null)
   ) {
-    throw Error('Missing executionWitness for EIP-6800 activated executionPayload')
+    throw Error('Missing executionWitness for EIP-6800 activated executionPayload');
   }
   // Verify blockHash matches payload
   if (!equalsBytes(block.hash(), hexToBytes(payload.blockHash as PrefixedHexString))) {
     const validationError = `Invalid blockHash, expected: ${
       payload.blockHash
-    }, received: ${bytesToHex(block.hash())}`
-    throw Error(validationError)
+    }, received: ${bytesToHex(block.hash())}`;
+    throw Error(validationError);
   }
 
-  return block
+  return block;
 }
 
 /**
@@ -398,8 +398,8 @@ export async function createBlockFromBeaconPayloadJSON(
   payload: BeaconPayloadJSON,
   opts?: BlockOptions,
 ): Promise<Block> {
-  const executionPayload = executionPayloadFromBeaconPayload(payload)
-  return createBlockFromExecutionPayload(executionPayload, opts)
+  const executionPayload = executionPayloadFromBeaconPayload(payload);
+  return createBlockFromExecutionPayload(executionPayload, opts);
 }
 
 export function createSealedCliqueBlock(
@@ -410,18 +410,18 @@ export function createSealedCliqueBlock(
   const sealedCliqueBlock = createBlock(blockData, {
     ...opts,
     ...{ freeze: false, skipConsensusFormatValidation: true },
-  })
-  ;(sealedCliqueBlock.header.extraData as unknown) = generateCliqueBlockExtraData(
+  });
+  (sealedCliqueBlock.header.extraData as unknown) = generateCliqueBlockExtraData(
     sealedCliqueBlock.header,
     cliqueSigner,
-  )
+  );
   if (opts?.freeze === true) {
     // We have to freeze here since we can't freeze the block when constructing it since we are overwriting `extraData`
-    Object.freeze(sealedCliqueBlock)
+    Object.freeze(sealedCliqueBlock);
   }
   if (opts?.skipConsensusFormatValidation === false) {
     // We need to validate the consensus format here since we skipped it when constructing the block
-    sealedCliqueBlock.header['_consensusFormatValidation']()
+    sealedCliqueBlock.header['_consensusFormatValidation']();
   }
-  return sealedCliqueBlock
+  return sealedCliqueBlock;
 }

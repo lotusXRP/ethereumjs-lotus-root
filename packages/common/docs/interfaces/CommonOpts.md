@@ -34,7 +34,7 @@ passed in via [customChains](CommonOpts.md#customchains).
 
 [types.ts:124](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L124)
 
-___
+---
 
 ### customChains
 
@@ -46,15 +46,15 @@ custom chains. Custom genesis state should be passed to the Blockchain class if 
 Usage (directly with the respective chain initialization via the [chain](CommonOpts.md#chain) option):
 
 ```javascript
-import myCustomChain1 from '[PATH_TO_MY_CHAINS]/myCustomChain1.json'
-const common = new Common({ chain: 'myCustomChain1', customChains: [ myCustomChain1 ]})
+import myCustomChain1 from '[PATH_TO_MY_CHAINS]/myCustomChain1.json';
+const common = new Common({ chain: 'myCustomChain1', customChains: [myCustomChain1] });
 ```
 
 #### Defined in
 
 [types.ts:136](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L136)
 
-___
+---
 
 ### customCrypto
 
@@ -77,7 +77,7 @@ BaseOpts.customCrypto
 
 [types.ts:112](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L112)
 
-___
+---
 
 ### eips
 
@@ -94,7 +94,7 @@ BaseOpts.eips
 
 [types.ts:101](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L101)
 
-___
+---
 
 ### hardfork
 

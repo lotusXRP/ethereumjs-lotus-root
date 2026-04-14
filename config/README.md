@@ -38,7 +38,7 @@ Add `.eslintrc.js`:
 ```js
 module.exports = {
   extends: '../../config/eslint.js',
-}
+};
 ```
 
 In this file you can add rule adjustments or overrides for the specific package.
@@ -46,7 +46,7 @@ In this file you can add rule adjustments or overrides for the specific package.
 Add `prettier.config.js`:
 
 ```js
-module.exports = require('../../config/prettier.config')
+module.exports = require('../../config/prettier.config');
 ```
 
 Use CLI commands above in your `package.json`:
@@ -140,5 +140,5 @@ Add `typedoc.js` to a package that extends the generic TypeDoc configuration:
 module.exports = {
   extends: '../../config/typedoc.js',
   // Additional directives
-}
+};
 ```

@@ -1,4 +1,4 @@
-import { EthereumJSErrorWithoutCode } from '@ethereumjs/util'
+import { EthereumJSErrorWithoutCode } from '@ethereumjs/util';
 
 export enum EOFError {
   // Stream Reader
@@ -127,135 +127,137 @@ export enum SimpleErrors {
 export function validationErrorMsg(type: EOFError, ...args: unknown) {
   switch (type) {
     case EOFError.OutOfBounds: {
-      return EOFError.OutOfBounds + ` at pos: ${args[0]}: ${args[1]}`
+      return EOFError.OutOfBounds + ` at pos: ${args[0]}: ${args[1]}`;
     }
     case EOFError.VerifyBytes: {
-      return EOFError.VerifyBytes + ` at pos: ${args[0]}: ${args[1]}`
+      return EOFError.VerifyBytes + ` at pos: ${args[0]}: ${args[1]}`;
     }
     case EOFError.VerifyUint: {
-      return EOFError.VerifyUint + `at pos: ${args[0]}: ${args[1]}`
+      return EOFError.VerifyUint + `at pos: ${args[0]}: ${args[1]}`;
     }
     case EOFError.TypeSize: {
-      return EOFError.TypeSize + args[0]
+      return EOFError.TypeSize + args[0];
     }
     case EOFError.InvalidTypeSize: {
-      return EOFError.InvalidTypeSize + args[0]
+      return EOFError.InvalidTypeSize + args[0];
     }
     case EOFError.InvalidCodeSize: {
-      return EOFError.InvalidCodeSize + args[0]
+      return EOFError.InvalidCodeSize + args[0];
     }
     case EOFError.Inputs: {
-      return `${EOFError.Inputs} - typeSection ${args[0]}`
+      return `${EOFError.Inputs} - typeSection ${args[0]}`;
     }
     case EOFError.Outputs: {
-      return `${EOFError.Outputs} - typeSection ${args[0]}`
+      return `${EOFError.Outputs} - typeSection ${args[0]}`;
     }
     case EOFError.Code0Inputs: {
-      return `first code section should have 0 inputs`
+      return `first code section should have 0 inputs`;
     }
     case EOFError.Code0Outputs: {
-      return `first code section should have 0 outputs`
+      return `first code section should have 0 outputs`;
     }
     case EOFError.MaxInputs: {
-      return EOFError.MaxInputs + `${args[1]} - code section ${args[0]}`
+      return EOFError.MaxInputs + `${args[1]} - code section ${args[0]}`;
     }
     case EOFError.MaxOutputs: {
-      return EOFError.MaxOutputs + `${args[1]} - code section ${args[0]}`
+      return EOFError.MaxOutputs + `${args[1]} - code section ${args[0]}`;
     }
     case EOFError.CodeSection: {
-      return `expected code: codeSection ${args[0]}: `
+      return `expected code: codeSection ${args[0]}: `;
     }
     case EOFError.DataSection: {
-      return EOFError.DataSection
+      return EOFError.DataSection;
     }
     case EOFError.MaxStackHeight: {
-      return `${EOFError.MaxStackHeight} - typeSection ${args[0]}: `
+      return `${EOFError.MaxStackHeight} - typeSection ${args[0]}: `;
     }
     case EOFError.MaxStackHeightLimit: {
-      return `${EOFError.MaxStackHeightLimit}, got: ${args[1]} - typeSection ${args[0]}`
+      return `${EOFError.MaxStackHeightLimit}, got: ${args[1]} - typeSection ${args[0]}`;
     }
     case EOFError.DanglingBytes: {
-      return EOFError.DanglingBytes
+      return EOFError.DanglingBytes;
     }
     default: {
-      return type
+      return type;
     }
   }
 }
 export function validationError(type: EOFError, ...args: unknown): never {
   switch (type) {
     case EOFError.OutOfBounds: {
-      const pos = args[0]
+      const pos = args[0];
       if (pos === 0 || pos === 2 || pos === 3 || pos === 6) {
-        throw EthereumJSErrorWithoutCode(args[1])
+        throw EthereumJSErrorWithoutCode(args[1]);
       }
-      throw EthereumJSErrorWithoutCode(EOFError.OutOfBounds + ` `)
+      throw EthereumJSErrorWithoutCode(EOFError.OutOfBounds + ` `);
     }
     case EOFError.VerifyBytes: {
-      const pos = args[0]
+      const pos = args[0];
       if (pos === 0 || pos === 2 || pos === 3 || pos === 6) {
-        throw EthereumJSErrorWithoutCode(args[1])
+        throw EthereumJSErrorWithoutCode(args[1]);
       }
-      throw EthereumJSErrorWithoutCode(EOFError.VerifyBytes + ` at pos: ${args[0]}: ${args[1]}`)
+      throw EthereumJSErrorWithoutCode(EOFError.VerifyBytes + ` at pos: ${args[0]}: ${args[1]}`);
     }
     case EOFError.VerifyUint: {
-      const pos = args[0]
+      const pos = args[0];
       if (pos === 0 || pos === 2 || pos === 3 || pos === 6 || pos === 18) {
-        throw EthereumJSErrorWithoutCode(args[1])
+        throw EthereumJSErrorWithoutCode(args[1]);
       }
-      throw EthereumJSErrorWithoutCode(EOFError.VerifyUint + `at pos: ${args[0]}: ${args[1]}`)
+      throw EthereumJSErrorWithoutCode(EOFError.VerifyUint + `at pos: ${args[0]}: ${args[1]}`);
     }
     case EOFError.TypeSize: {
-      throw EthereumJSErrorWithoutCode(EOFError.TypeSize + args[0])
+      throw EthereumJSErrorWithoutCode(EOFError.TypeSize + args[0]);
     }
     case EOFError.TypeSections: {
       throw EthereumJSErrorWithoutCode(
         `${EOFError.TypeSections} (types ${args[0]} code ${args[1]})`,
-      )
+      );
     }
     case EOFError.InvalidTypeSize: {
-      throw EthereumJSErrorWithoutCode(EOFError.InvalidTypeSize)
+      throw EthereumJSErrorWithoutCode(EOFError.InvalidTypeSize);
     }
     case EOFError.InvalidCodeSize: {
-      throw EthereumJSErrorWithoutCode(EOFError.InvalidCodeSize + args[0])
+      throw EthereumJSErrorWithoutCode(EOFError.InvalidCodeSize + args[0]);
     }
     case EOFError.Inputs: {
-      throw EthereumJSErrorWithoutCode(`${EOFError.Inputs} - typeSection ${args[0]}`)
+      throw EthereumJSErrorWithoutCode(`${EOFError.Inputs} - typeSection ${args[0]}`);
     }
     case EOFError.Outputs: {
-      throw EthereumJSErrorWithoutCode(`${EOFError.Outputs} - typeSection ${args[0]}`)
+      throw EthereumJSErrorWithoutCode(`${EOFError.Outputs} - typeSection ${args[0]}`);
     }
     case EOFError.Code0Inputs: {
-      throw EthereumJSErrorWithoutCode(`first code section should have 0 inputs`)
+      throw EthereumJSErrorWithoutCode(`first code section should have 0 inputs`);
     }
     case EOFError.Code0Outputs: {
-      throw EthereumJSErrorWithoutCode(`first code section should have 0 outputs`)
+      throw EthereumJSErrorWithoutCode(`first code section should have 0 outputs`);
     }
     case EOFError.MaxInputs: {
-      throw EthereumJSErrorWithoutCode(EOFError.MaxInputs + `${args[1]} - code section ${args[0]}`)
+      throw EthereumJSErrorWithoutCode(EOFError.MaxInputs + `${args[1]} - code section ${args[0]}`);
     }
     case EOFError.MaxOutputs: {
-      throw EthereumJSErrorWithoutCode(EOFError.MaxOutputs + `${args[1]} - code section ${args[0]}`)
+      throw EthereumJSErrorWithoutCode(
+        EOFError.MaxOutputs + `${args[1]} - code section ${args[0]}`,
+      );
     }
     case EOFError.CodeSection: {
-      throw EthereumJSErrorWithoutCode(`expected code: codeSection ${args[0]}: `)
+      throw EthereumJSErrorWithoutCode(`expected code: codeSection ${args[0]}: `);
     }
     case EOFError.DataSection: {
-      throw EthereumJSErrorWithoutCode(EOFError.DataSection)
+      throw EthereumJSErrorWithoutCode(EOFError.DataSection);
     }
     case EOFError.MaxStackHeight: {
-      throw EthereumJSErrorWithoutCode(`${EOFError.MaxStackHeight} - typeSection ${args[0]}: `)
+      throw EthereumJSErrorWithoutCode(`${EOFError.MaxStackHeight} - typeSection ${args[0]}: `);
     }
     case EOFError.MaxStackHeightLimit: {
       throw EthereumJSErrorWithoutCode(
         `${EOFError.MaxStackHeightLimit}, got: ${args[1]} - typeSection ${args[0]}`,
-      )
+      );
     }
     case EOFError.DanglingBytes: {
-      throw EthereumJSErrorWithoutCode(EOFError.DanglingBytes)
+      throw EthereumJSErrorWithoutCode(EOFError.DanglingBytes);
     }
     default: {
-      throw EthereumJSErrorWithoutCode(type)
+      throw EthereumJSErrorWithoutCode(type);
     }
   }
 }

@@ -1,57 +1,57 @@
-import { Address } from './address.js'
-import { bigIntToHex, bytesToHex, toBytes } from './bytes.js'
-import { BIGINT_0 } from './constants.js'
-import { TypeOutput, toType } from './types.js'
+import { Address } from './address.js';
+import { bigIntToHex, bytesToHex, toBytes } from './bytes.js';
+import { BIGINT_0 } from './constants.js';
+import { TypeOutput, toType } from './types.js';
 
-import type { AddressLike, BigIntLike, PrefixedHexString } from './types.js'
+import type { AddressLike, BigIntLike, PrefixedHexString } from './types.js';
 
 /**
  * Flexible input data type for EIP-4895 withdrawal data with amount in Gwei to
  * match CL representation and for eventual ssz withdrawalsRoot
  */
 export type WithdrawalData = {
-  index: BigIntLike
-  validatorIndex: BigIntLike
-  address: AddressLike
-  amount: BigIntLike
-}
+  index: BigIntLike;
+  validatorIndex: BigIntLike;
+  address: AddressLike;
+  amount: BigIntLike;
+};
 
 /**
  * JSON RPC interface for EIP-4895 withdrawal data with amount in Gwei to
  * match CL representation and for eventual ssz withdrawalsRoot
  */
 export interface JSONRPCWithdrawal {
-  index: PrefixedHexString // QUANTITY - bigint 8 bytes
-  validatorIndex: PrefixedHexString // QUANTITY - bigint 8 bytes
-  address: PrefixedHexString // DATA, 20 Bytes  address to withdraw to
-  amount: PrefixedHexString // QUANTITY - bigint amount in Gwei 8 bytes
+  index: PrefixedHexString; // QUANTITY - bigint 8 bytes
+  validatorIndex: PrefixedHexString; // QUANTITY - bigint 8 bytes
+  address: PrefixedHexString; // DATA, 20 Bytes  address to withdraw to
+  amount: PrefixedHexString; // QUANTITY - bigint amount in Gwei 8 bytes
 }
 
-export type WithdrawalBytes = [Uint8Array, Uint8Array, Uint8Array, Uint8Array]
+export type WithdrawalBytes = [Uint8Array, Uint8Array, Uint8Array, Uint8Array];
 /**
  * Convert a withdrawal to a byte array
  * @param withdrawal the withdrawal to convert
  * @returns byte array of the withdrawal
  */
 export function withdrawalToBytesArray(withdrawal: Withdrawal | WithdrawalData): WithdrawalBytes {
-  const { index, validatorIndex, address, amount } = withdrawal
+  const { index, validatorIndex, address, amount } = withdrawal;
   const indexBytes =
     toType(index, TypeOutput.BigInt) === BIGINT_0
       ? new Uint8Array()
-      : toType(index, TypeOutput.Uint8Array)
+      : toType(index, TypeOutput.Uint8Array);
   const validatorIndexBytes =
     toType(validatorIndex, TypeOutput.BigInt) === BIGINT_0
       ? new Uint8Array()
-      : toType(validatorIndex, TypeOutput.Uint8Array)
+      : toType(validatorIndex, TypeOutput.Uint8Array);
   const addressBytes =
-    address instanceof Address ? (<Address>address).bytes : toType(address, TypeOutput.Uint8Array)
+    address instanceof Address ? (<Address>address).bytes : toType(address, TypeOutput.Uint8Array);
 
   const amountBytes =
     toType(amount, TypeOutput.BigInt) === BIGINT_0
       ? new Uint8Array()
-      : toType(amount, TypeOutput.Uint8Array)
+      : toType(amount, TypeOutput.Uint8Array);
 
-  return [indexBytes, validatorIndexBytes, addressBytes, amountBytes]
+  return [indexBytes, validatorIndexBytes, addressBytes, amountBytes];
 }
 /**
  * Representation of EIP-4895 withdrawal data
@@ -73,7 +73,7 @@ export class Withdrawal {
   ) {}
 
   raw() {
-    return withdrawalToBytesArray(this)
+    return withdrawalToBytesArray(this);
   }
 
   toValue() {
@@ -82,7 +82,7 @@ export class Withdrawal {
       validatorIndex: this.validatorIndex,
       address: this.address.bytes,
       amount: this.amount,
-    }
+    };
   }
 
   toJSON() {
@@ -91,7 +91,7 @@ export class Withdrawal {
       validatorIndex: bigIntToHex(this.validatorIndex),
       address: bytesToHex(this.address.bytes),
       amount: bigIntToHex(this.amount),
-    }
+    };
   }
 }
 
@@ -107,13 +107,13 @@ export function createWithdrawal(withdrawalData: WithdrawalData) {
     validatorIndex: validatorIndexData,
     address: addressData,
     amount: amountData,
-  } = withdrawalData
-  const index = toType(indexData, TypeOutput.BigInt)
-  const validatorIndex = toType(validatorIndexData, TypeOutput.BigInt)
-  const address = addressData instanceof Address ? addressData : new Address(toBytes(addressData))
-  const amount = toType(amountData, TypeOutput.BigInt)
+  } = withdrawalData;
+  const index = toType(indexData, TypeOutput.BigInt);
+  const validatorIndex = toType(validatorIndexData, TypeOutput.BigInt);
+  const address = addressData instanceof Address ? addressData : new Address(toBytes(addressData));
+  const amount = toType(amountData, TypeOutput.BigInt);
 
-  return new Withdrawal(index, validatorIndex, address, amount)
+  return new Withdrawal(index, validatorIndex, address, amount);
 }
 
 /**
@@ -124,8 +124,8 @@ export function createWithdrawal(withdrawalData: WithdrawalData) {
  */
 export function createWithdrawalFromBytesArray(withdrawalArray: WithdrawalBytes) {
   if (withdrawalArray.length !== 4) {
-    throw Error(`Invalid withdrawalArray length expected=4 actual=${withdrawalArray.length}`)
+    throw Error(`Invalid withdrawalArray length expected=4 actual=${withdrawalArray.length}`);
   }
-  const [index, validatorIndex, address, amount] = withdrawalArray
-  return createWithdrawal({ index, validatorIndex, address, amount })
+  const [index, validatorIndex, address, amount] = withdrawalArray;
+  return createWithdrawal({ index, validatorIndex, address, amount });
 }

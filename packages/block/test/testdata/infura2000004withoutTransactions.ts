@@ -1,4 +1,4 @@
-import type { JSONRPCBlock } from '../../src/index.js'
+import type { JSONRPCBlock } from '../../src/index.js';
 
 export const infura2000004withoutTransactionsData: JSONRPCBlock = {
   difficulty: '0x2d5c0e55ad87',
@@ -27,4 +27,4 @@ export const infura2000004withoutTransactionsData: JSONRPCBlock = {
   ],
   transactionsRoot: '0x681d66117e6161c01614b0c3f85b4433e5efc7672ca3b0e6ba982aee41a31e8d',
   uncles: [],
-}
+};

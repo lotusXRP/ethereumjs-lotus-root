@@ -4,4 +4,4 @@
 
 ## Indexable
 
-▪ [key: `PrefixedHexString`]: `PrefixedHexString` \| ``null``
+▪ [key: `PrefixedHexString`]: `PrefixedHexString` \| `null`

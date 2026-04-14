@@ -21,8 +21,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type                                             |
+| :------ | :----------------------------------------------- |
 | `error` | [`EVMErrorMessage`](../enums/EVMErrorMessage.md) |
 
 #### Defined in
@@ -39,7 +39,7 @@
 
 [exceptions.ts:43](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/exceptions.ts#L43)
 
-___
+---
 
 ### errorType
 

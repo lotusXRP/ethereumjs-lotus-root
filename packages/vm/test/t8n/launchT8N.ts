@@ -1,4 +1,4 @@
-import { getArguments } from './helpers.js'
-import { TransitionTool } from './t8ntool.js'
+import { getArguments } from './helpers.js';
+import { TransitionTool } from './t8ntool.js';
 
-await TransitionTool.run(getArguments())
+await TransitionTool.run(getArguments());

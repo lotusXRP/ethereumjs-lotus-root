@@ -133,4 +133,4 @@ export const testData = {
     enrTreeMalformed:
       'enrtree://AM5FCQLWIZX2QFPNJAP7VUERCCRNGRHWZG3YYHIUV7BVDQ5FDPRT2nodes.example.org',
   },
-}
+};

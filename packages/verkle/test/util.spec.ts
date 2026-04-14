@@ -1,8 +1,8 @@
-import { bytesToHex, hexToBytes } from '@ethereumjs/util'
-import { assert, describe, it } from 'vitest'
+import { bytesToHex, hexToBytes } from '@ethereumjs/util';
+import { assert, describe, it } from 'vitest';
 
-import { createVerkleTree } from '../src/index.js'
-import { dumpLeafValues, dumpNodeHashes } from '../src/util.js'
+import { createVerkleTree } from '../src/index.js';
+import { dumpLeafValues, dumpNodeHashes } from '../src/util.js';
 
 // Values taken from verkle fixtures
 const values = [
@@ -50,41 +50,41 @@ const values = [
     '0xecb505156708480caf702cd85124f67f3ed78ae4bc890a6dcb62574ba9a90c01',
     '0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470',
   ],
-]
+];
 describe('dump leaf values', () => {
   it('should produce a correct state root', async () => {
-    const trie = await createVerkleTree()
+    const trie = await createVerkleTree();
     for (const [key, val] of values) {
-      const treeKey = hexToBytes(key)
-      const value = hexToBytes(val)
-      await trie.put(treeKey.slice(0, 31), [treeKey[31]], [value])
+      const treeKey = hexToBytes(key);
+      const value = hexToBytes(val);
+      await trie.put(treeKey.slice(0, 31), [treeKey[31]], [value]);
     }
     assert.equal(
       bytesToHex(trie.root()),
       '0x3a36cd08db733a2c1ef113142c754bd88bfea541cb56361ed1825d5883378e71',
-    )
-    const entries = await dumpLeafValues(trie, trie.root())
-    assert.deepEqual(entries, values)
-  }, 10000)
-})
+    );
+    const entries = await dumpLeafValues(trie, trie.root());
+    assert.deepEqual(entries, values);
+  }, 10000);
+});
 
 describe('dump node hashes', () => {
   it('should only contain the root node for an empty tree', async () => {
-    const trie = await createVerkleTree()
-    const entries = await dumpNodeHashes(trie, trie.root())
-    assert.deepEqual(entries, [['0x', bytesToHex(trie.root())]])
-  })
+    const trie = await createVerkleTree();
+    const entries = await dumpNodeHashes(trie, trie.root());
+    assert.deepEqual(entries, [['0x', bytesToHex(trie.root())]]);
+  });
   it('should contain the paths and hashes of all nodes in the tree', async () => {
-    const trie = await createVerkleTree()
+    const trie = await createVerkleTree();
     for (const [key, val] of values) {
-      const treeKey = hexToBytes(key)
-      const value = hexToBytes(val)
-      await trie.put(treeKey.slice(0, 31), [treeKey[31]], [value])
+      const treeKey = hexToBytes(key);
+      const value = hexToBytes(val);
+      await trie.put(treeKey.slice(0, 31), [treeKey[31]], [value]);
     }
-    const entries = await dumpNodeHashes(trie, trie.root())
-    assert.equal(entries?.length, 5)
+    const entries = await dumpNodeHashes(trie, trie.root());
+    assert.equal(entries?.length, 5);
     for (const entry of entries!.slice(1)) {
-      assert.equal(entry[0].length, 64)
+      assert.equal(entry[0].length, 64);
     }
-  })
-})
+  });
+});

@@ -62,7 +62,7 @@ On reorgs elements from the array are removed until BLOCK_NUMBER > REORG_BLOCK.
 
 [consensus/clique.ts:110](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L110)
 
-___
+---
 
 ### \_cliqueLatestSignerStates
 
@@ -83,7 +83,7 @@ Always keep at least one item on the stack.
 
 [consensus/clique.ts:85](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L85)
 
-___
+---
 
 ### \_cliqueLatestVotes
 
@@ -106,7 +106,7 @@ On reorgs elements from the array are removed until BLOCK_NUMBER > REORG_BLOCK.
 
 [consensus/clique.ts:101](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L101)
 
-___
+---
 
 ### algorithm
 
@@ -120,7 +120,7 @@ ___
 
 [consensus/clique.ts:63](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L63)
 
-___
+---
 
 ### blockchain
 
@@ -140,8 +140,8 @@ Returns a list with the current block signers
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name       | Type     |
+| :--------- | :------- |
 | `blockNum` | `bigint` |
 
 #### Returns
@@ -152,7 +152,7 @@ Returns a list with the current block signers
 
 [consensus/clique.ts:429](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L429)
 
-___
+---
 
 ### cliqueSignerInTurn
 
@@ -162,10 +162,10 @@ Helper to determine if a signer is in or out of turn for the next block.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `signer` | `Address` | The signer address |
-| `blockNum` | `bigint` | - |
+| Name       | Type      | Description        |
+| :--------- | :-------- | :----------------- |
+| `signer`   | `Address` | The signer address |
+| `blockNum` | `bigint`  | -                  |
 
 #### Returns
 
@@ -175,7 +175,7 @@ Helper to determine if a signer is in or out of turn for the next block.
 
 [consensus/clique.ts:601](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L601)
 
-___
+---
 
 ### genesisInit
 
@@ -185,8 +185,8 @@ Initialize genesis for consensus mechanism
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name           | Type    | Description   |
+| :------------- | :------ | :------------ |
 | `genesisBlock` | `Block` | genesis block |
 
 #### Returns
@@ -201,7 +201,7 @@ Initialize genesis for consensus mechanism
 
 [consensus/clique.ts:130](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L130)
 
-___
+---
 
 ### newBlock
 
@@ -211,9 +211,9 @@ Update consensus on new block
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `block` | `Block` | new block |
+| Name             | Type                         | Description                             |
+| :--------------- | :--------------------------- | :-------------------------------------- |
+| `block`          | `Block`                      | new block                               |
 | `commonAncestor` | `undefined` \| `BlockHeader` | common ancestor block header (optional) |
 
 #### Returns
@@ -228,7 +228,7 @@ Update consensus on new block
 
 [consensus/clique.ts:194](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L194)
 
-___
+---
 
 ### setup
 
@@ -236,9 +236,9 @@ ___
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `param` | [`ConsensusOptions`](../interfaces/ConsensusOptions.md) | dictionary containin a [Blockchain](Blockchain.md) object  Note: this method must be called before consensus checks are used or type errors will occur |
+| Name    | Type                                                    | Description                                                                                                                                           |
+| :------ | :------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `param` | [`ConsensusOptions`](../interfaces/ConsensusOptions.md) | dictionary containin a [Blockchain](Blockchain.md) object Note: this method must be called before consensus checks are used or type errors will occur |
 
 #### Returns
 
@@ -252,7 +252,7 @@ ___
 
 [consensus/clique.ts:122](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L122)
 
-___
+---
 
 ### validateConsensus
 
@@ -262,8 +262,8 @@ Validate block consensus parameters
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name    | Type    | Description           |
+| :------ | :------ | :-------------------- |
 | `block` | `Block` | block to be validated |
 
 #### Returns
@@ -278,7 +278,7 @@ Validate block consensus parameters
 
 [consensus/clique.ts:134](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/clique.ts#L134)
 
-___
+---
 
 ### validateDifficulty
 
@@ -286,8 +286,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type          |
+| :------- | :------------ |
 | `header` | `BlockHeader` |
 
 #### Returns

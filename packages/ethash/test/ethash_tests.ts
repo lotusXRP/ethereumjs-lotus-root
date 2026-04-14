@@ -23,4 +23,4 @@ export const ethashTests = {
     header_hash: '100cbec5e5ef82991290d0d93d758f19082e71f234cf479192a8b94df6da6bfe',
     cache_hash: '35ded12eecf2ce2e8da2e15c06d463aae9b84cb2530a00b932e4bbc484cde353',
   },
-}
+};

@@ -1,7 +1,7 @@
-import { assert, describe, it } from 'vitest'
+import { assert, describe, it } from 'vitest';
 
-import { INVALID_PARAMS } from '../../../src/rpc/error-code.js'
-import { createClient, createManager, getRPCClient, startRPC } from '../helpers.js'
+import { INVALID_PARAMS } from '../../../src/rpc/error-code.js';
+import { createClient, createManager, getRPCClient, startRPC } from '../helpers.js';
 
 function createChain() {
   const block = {
@@ -11,36 +11,36 @@ function createChain() {
       hash: () => new Uint8Array([1]),
       number: BigInt('5'),
     },
-  }
+  };
   return {
     blocks: { latest: block },
     headers: { latest: block.header },
     getBlock: () => block,
     getCanonicalHeadBlock: () => block,
     getCanonicalHeadHeader: () => block.header,
-  }
+  };
 }
 
-const method = 'eth_getUncleCountByBlockNumber'
+const method = 'eth_getUncleCountByBlockNumber';
 
 describe(method, () => {
   it('call with valid arguments', async () => {
-    const mockUncleCount = 3
+    const mockUncleCount = 3;
 
-    const manager = createManager(await createClient({ chain: createChain() }))
-    const rpc = getRPCClient(startRPC(manager.getMethods()))
+    const manager = createManager(await createClient({ chain: createChain() }));
+    const rpc = getRPCClient(startRPC(manager.getMethods()));
 
-    const res = await rpc.request(method, ['0x1'])
-    assert.equal(res.result, mockUncleCount, 'should return the correct number')
-  })
+    const res = await rpc.request(method, ['0x1']);
+    assert.equal(res.result, mockUncleCount, 'should return the correct number');
+  });
 
   it('call with invalid block number', async () => {
-    const manager = createManager(await createClient({ chain: createChain() }))
-    const rpc = getRPCClient(startRPC(manager.getMethods()))
+    const manager = createManager(await createClient({ chain: createChain() }));
+    const rpc = getRPCClient(startRPC(manager.getMethods()));
 
-    const res = await rpc.request(method, ['0x5a'])
+    const res = await rpc.request(method, ['0x5a']);
 
-    assert.equal(res.error.code, INVALID_PARAMS)
-    assert.ok(res.error.message.includes('specified block greater than current height'))
-  })
-})
+    assert.equal(res.error.code, INVALID_PARAMS);
+    assert.ok(res.error.message.includes('specified block greater than current height'));
+  });
+});

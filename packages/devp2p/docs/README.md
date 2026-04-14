@@ -12,7 +12,7 @@
 
 ### Enumerations
 
-- [DISCONNECT\_REASON](enums/DISCONNECT_REASON.md)
+- [DISCONNECT_REASON](enums/DISCONNECT_REASON.md)
 - [ProtocolType](enums/ProtocolType.md)
 
 ### Classes
@@ -50,7 +50,7 @@
 
 ### Variables
 
-- [DEFAULT\_ANNOUNCE\_TYPE](README.md#default_announce_type)
+- [DEFAULT_ANNOUNCE_TYPE](README.md#default_announce_type)
 
 ### Functions
 
@@ -82,15 +82,15 @@
 
 #### Type declaration
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name                | Type     | Description                                                                                                                                 |
+| :------------------ | :------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
 | `dnsServerAddress?` | `string` | ipv4 or ipv6 address of server to pass to native dns.setServers() Sets the IP address of servers to be used when performing DNS resolution. |
 
 #### Defined in
 
 [packages/devp2p/src/types.ts:32](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L32)
 
-___
+---
 
 ### SendMethod
 
@@ -102,9 +102,9 @@ ___
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `code` | `number` |
+| Name   | Type         |
+| :----- | :----------- |
+| `code` | `number`     |
 | `data` | `Uint8Array` |
 
 ##### Returns
@@ -117,9 +117,9 @@ ___
 
 ## Variables
 
-### DEFAULT\_ANNOUNCE\_TYPE
+### DEFAULT_ANNOUNCE_TYPE
 
-• `Const` **DEFAULT\_ANNOUNCE\_TYPE**: ``1``
+• `Const` **DEFAULT_ANNOUNCE_TYPE**: `1`
 
 #### Defined in
 
@@ -133,13 +133,13 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `expected` | `assertInput` |
-| `actual` | `assertInput` |
-| `msg` | `string` |
-| `debug` | `Function` |
-| `messageName?` | `string` |
+| Name           | Type          |
+| :------------- | :------------ |
+| `expected`     | `assertInput` |
+| `actual`       | `assertInput` |
+| `msg`          | `string`      |
+| `debug`        | `Function`    |
+| `messageName?` | `string`      |
 
 #### Returns
 
@@ -149,7 +149,7 @@ ___
 
 [packages/devp2p/src/util.ts:51](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L51)
 
-___
+---
 
 ### createDeferred
 
@@ -158,8 +158,8 @@ ___
 #### Type parameters
 
 | Name |
-| :------ |
-| `T` |
+| :--- |
+| `T`  |
 
 #### Returns
 
@@ -169,7 +169,7 @@ ___
 
 [packages/devp2p/src/util.ts:112](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L112)
 
-___
+---
 
 ### decode
 
@@ -177,25 +177,25 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type         |
+| :------ | :----------- |
 | `bytes` | `Uint8Array` |
 
 #### Returns
 
 `Object`
 
-| Name | Type |
-| :------ | :------ |
-| `data` | `any` |
-| `publicKey` | `Uint8Array` |
-| `typename` | `string` \| `number` |
+| Name        | Type                 |
+| :---------- | :------------------- |
+| `data`      | `any`                |
+| `publicKey` | `Uint8Array`         |
+| `typename`  | `string` \| `number` |
 
 #### Defined in
 
 [packages/devp2p/src/dpt/message.ts:190](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/message.ts#L190)
 
-___
+---
 
 ### devp2pDebug
 
@@ -203,10 +203,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `formatter` | `any` |
-| `...args` | `any`[] |
+| Name        | Type    |
+| :---------- | :------ |
+| `formatter` | `any`   |
+| `...args`   | `any`[] |
 
 #### Returns
 
@@ -216,7 +216,7 @@ ___
 
 node_modules/@types/debug/index.d.ts:51
 
-___
+---
 
 ### encode
 
@@ -225,15 +225,15 @@ ___
 #### Type parameters
 
 | Name |
-| :------ |
-| `T` |
+| :--- |
+| `T`  |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `typename` | `string` |
-| `data` | `T` |
+| Name         | Type         |
+| :----------- | :----------- |
+| `typename`   | `string`     |
+| `data`       | `T`          |
 | `privateKey` | `Uint8Array` |
 
 #### Returns
@@ -244,7 +244,7 @@ ___
 
 [packages/devp2p/src/dpt/message.ts:177](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/message.ts#L177)
 
-___
+---
 
 ### formatLogData
 
@@ -252,9 +252,9 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `data` | `string` |
+| Name      | Type      |
+| :-------- | :-------- |
+| `data`    | `string`  |
 | `verbose` | `boolean` |
 
 #### Returns
@@ -265,7 +265,7 @@ ___
 
 [packages/devp2p/src/util.ts:91](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L91)
 
-___
+---
 
 ### formatLogId
 
@@ -273,9 +273,9 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `id` | `string` |
+| Name      | Type      |
+| :-------- | :-------- |
+| `id`      | `string`  |
 | `verbose` | `boolean` |
 
 #### Returns
@@ -286,7 +286,7 @@ ___
 
 [packages/devp2p/src/util.ts:82](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L82)
 
-___
+---
 
 ### genPrivateKey
 
@@ -300,7 +300,7 @@ ___
 
 [packages/devp2p/src/util.ts:19](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L19)
 
-___
+---
 
 ### id2pk
 
@@ -308,8 +308,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name | Type         |
+| :--- | :----------- |
 | `id` | `Uint8Array` |
 
 #### Returns
@@ -320,7 +320,7 @@ ___
 
 [packages/devp2p/src/util.ts:31](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L31)
 
-___
+---
 
 ### ipToBytes
 
@@ -328,11 +328,11 @@ ___
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `ip` | `string` | `undefined` |
-| `bytes?` | `Uint8Array` | `undefined` |
-| `offset` | `number` | `0` |
+| Name     | Type         | Default value |
+| :------- | :----------- | :------------ |
+| `ip`     | `string`     | `undefined`   |
+| `bytes?` | `Uint8Array` | `undefined`   |
+| `offset` | `number`     | `0`           |
 
 #### Returns
 
@@ -342,21 +342,21 @@ ___
 
 [packages/devp2p/src/util.ts:167](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L167)
 
-___
+---
 
 ### ipToString
 
 ▸ **ipToString**(`bytes`, `offset?`, `length?`): `string`
 
-************************* ***********************************************************
+---
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `bytes` | `Uint8Array` |
-| `offset?` | `number` |
-| `length?` | `number` |
+| Name      | Type         |
+| :-------- | :----------- |
+| `bytes`   | `Uint8Array` |
+| `offset?` | `number`     |
+| `length?` | `number`     |
 
 #### Returns
 
@@ -366,7 +366,7 @@ ___
 
 [packages/devp2p/src/util.ts:131](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L131)
 
-___
+---
 
 ### isV4Format
 
@@ -374,8 +374,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name | Type     |
+| :--- | :------- |
 | `ip` | `string` |
 
 #### Returns
@@ -386,7 +386,7 @@ ___
 
 [packages/devp2p/src/util.ts:159](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L159)
 
-___
+---
 
 ### isV6Format
 
@@ -394,8 +394,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name | Type     |
+| :--- | :------- |
 | `ip` | `string` |
 
 #### Returns
@@ -406,7 +406,7 @@ ___
 
 [packages/devp2p/src/util.ts:163](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L163)
 
-___
+---
 
 ### keccak256
 
@@ -414,8 +414,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name       | Type           |
+| :--------- | :------------- |
 | `...bytes` | `Uint8Array`[] |
 
 #### Returns
@@ -426,7 +426,7 @@ ___
 
 [packages/devp2p/src/util.ts:14](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L14)
 
-___
+---
 
 ### pk2id
 
@@ -434,8 +434,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name | Type         |
+| :--- | :----------- |
 | `pk` | `Uint8Array` |
 
 #### Returns
@@ -446,7 +446,7 @@ ___
 
 [packages/devp2p/src/util.ts:24](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L24)
 
-___
+---
 
 ### toNewUint8Array
 
@@ -454,8 +454,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type         |
+| :---- | :----------- |
 | `buf` | `Uint8Array` |
 
 #### Returns
@@ -466,7 +466,7 @@ ___
 
 [packages/devp2p/src/util.ts:123](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L123)
 
-___
+---
 
 ### unstrictDecode
 
@@ -474,8 +474,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type         |
+| :------ | :----------- |
 | `value` | `Uint8Array` |
 
 #### Returns
@@ -486,7 +486,7 @@ ___
 
 [packages/devp2p/src/util.ts:116](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L116)
 
-___
+---
 
 ### xor
 
@@ -494,10 +494,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `a` | `Uint8Array` |
-| `b` | `any` |
+| Name | Type         |
+| :--- | :----------- |
+| `a`  | `Uint8Array` |
+| `b`  | `any`        |
 
 #### Returns
 
@@ -507,7 +507,7 @@ ___
 
 [packages/devp2p/src/util.ts:42](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/util.ts#L42)
 
-___
+---
 
 ### zfill
 
@@ -515,11 +515,11 @@ ___
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `bytes` | `Uint8Array` | `undefined` |
-| `size` | `number` | `undefined` |
-| `leftpad` | `boolean` | `true` |
+| Name      | Type         | Default value |
+| :-------- | :----------- | :------------ |
+| `bytes`   | `Uint8Array` | `undefined`   |
+| `size`    | `number`     | `undefined`   |
+| `leftpad` | `boolean`    | `true`        |
 
 #### Returns
 

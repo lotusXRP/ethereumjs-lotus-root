@@ -1,4 +1,4 @@
-import type { JSONRPCBlock } from '../../src/index.js'
+import type { JSONRPCBlock } from '../../src/index.js';
 
 export const testdataFromRPCDifficultyAsIntegerData: JSONRPCBlock = {
   difficulty: '82459156443011',
@@ -91,4 +91,4 @@ export const testdataFromRPCDifficultyAsIntegerData: JSONRPCBlock = {
   ],
   transactionsRoot: '0xe307e6d0e13f41ed336e09d71deb59a354eee4121449f0286cfb076e767fd45b',
   uncles: [],
-}
+};

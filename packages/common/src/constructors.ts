@@ -1,6 +1,6 @@
-import { Common, parseGethGenesis } from './index.js'
+import { Common, parseGethGenesis } from './index.js';
 
-import type { BaseOpts, ChainConfig, GethConfigOpts } from './index.js'
+import type { BaseOpts, ChainConfig, GethConfigOpts } from './index.js';
 
 /**
  * Creates a {@link Common} object for a custom chain, based on a standard one.
@@ -29,7 +29,7 @@ export function createCustomCommon(
       ...partialConfig,
     },
     ...opts,
-  })
+  });
 }
 
 /**
@@ -42,16 +42,16 @@ export function createCommonFromGethGenesis(
   genesisJSON: unknown,
   { chain, eips, genesisHash, hardfork, params, customCrypto }: GethConfigOpts,
 ): Common {
-  const genesisParams = parseGethGenesis(genesisJSON, chain)
+  const genesisParams = parseGethGenesis(genesisJSON, chain);
   const common = new Common({
     chain: genesisParams,
     eips,
     params,
     hardfork: hardfork ?? genesisParams.hardfork,
     customCrypto,
-  })
+  });
   if (genesisHash !== undefined) {
-    common.setForkHashes(genesisHash)
+    common.setForkHashes(genesisHash);
   }
-  return common
+  return common;
 }

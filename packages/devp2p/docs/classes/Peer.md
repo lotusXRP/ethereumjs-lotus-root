@@ -53,8 +53,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                                          |
+| :-------- | :-------------------------------------------- |
 | `options` | [`PeerOptions`](../interfaces/PeerOptions.md) |
 
 #### Defined in
@@ -74,7 +74,7 @@ capabilities
 
 [packages/devp2p/src/rlpx/peer.ts:96](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L96)
 
-___
+---
 
 ### clientId
 
@@ -84,7 +84,7 @@ ___
 
 [packages/devp2p/src/rlpx/peer.ts:68](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L68)
 
-___
+---
 
 ### common
 
@@ -94,7 +94,7 @@ ___
 
 [packages/devp2p/src/rlpx/peer.ts:70](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L70)
 
-___
+---
 
 ### events
 
@@ -104,7 +104,7 @@ ___
 
 [packages/devp2p/src/rlpx/peer.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L67)
 
-___
+---
 
 ### id
 
@@ -118,7 +118,7 @@ ___
 
 ### \_addFirstPeerDebugger
 
-▸ **_addFirstPeerDebugger**(): `void`
+▸ **\_addFirstPeerDebugger**(): `void`
 
 Called once from the subprotocol (e.g. `ETH`) on the peer
 where a first successful `STATUS` msg exchange could be achieved.
@@ -133,11 +133,11 @@ Can be used together with the `devp2p:FIRST_PEER` debugger.
 
 [packages/devp2p/src/rlpx/peer.ts:689](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L689)
 
-___
+---
 
 ### \_getProtocol
 
-▸ **_getProtocol**(`code`): `undefined` \| `ProtocolDescriptor`
+▸ **\_getProtocol**(`code`): `undefined` \| `ProtocolDescriptor`
 
 Returns either a protocol object with a `protocol` parameter
 reference to this Peer instance or to a subprotocol instance (e.g. `ETH`)
@@ -145,8 +145,8 @@ reference to this Peer instance or to a subprotocol instance (e.g. `ETH`)
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type     |
+| :----- | :------- |
 | `code` | `number` |
 
 #### Returns
@@ -157,11 +157,11 @@ reference to this Peer instance or to a subprotocol instance (e.g. `ETH`)
 
 [packages/devp2p/src/rlpx/peer.ts:651](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L651)
 
-___
+---
 
 ### \_handleAck
 
-▸ **_handleAck**(): `void`
+▸ **\_handleAck**(): `void`
 
 ACK message received
 
@@ -173,11 +173,11 @@ ACK message received
 
 [packages/devp2p/src/rlpx/peer.ts:328](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L328)
 
-___
+---
 
 ### \_handleAuth
 
-▸ **_handleAuth**(): `void`
+▸ **\_handleAuth**(): `void`
 
 AUTH message received
 
@@ -189,11 +189,11 @@ AUTH message received
 
 [packages/devp2p/src/rlpx/peer.ts:303](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L303)
 
-___
+---
 
 ### \_handleBody
 
-▸ **_handleBody**(): `void`
+▸ **\_handleBody**(): `void`
 
 Handle message body
 
@@ -205,18 +205,18 @@ Handle message body
 
 [packages/devp2p/src/rlpx/peer.ts:516](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L516)
 
-___
+---
 
 ### \_handleDisconnect
 
-▸ **_handleDisconnect**(`payload`): `void`
+▸ **\_handleDisconnect**(`payload`): `void`
 
 DISCONNECT message received
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type  |
+| :-------- | :---- |
 | `payload` | `any` |
 
 #### Returns
@@ -227,11 +227,11 @@ DISCONNECT message received
 
 [packages/devp2p/src/rlpx/peer.ts:440](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L440)
 
-___
+---
 
 ### \_handleHeader
 
-▸ **_handleHeader**(): `void`
+▸ **\_handleHeader**(): `void`
 
 Handle message header
 
@@ -243,18 +243,18 @@ Handle message header
 
 [packages/devp2p/src/rlpx/peer.ts:497](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L497)
 
-___
+---
 
 ### \_handleHello
 
-▸ **_handleHello**(`payload`): `void`
+▸ **\_handleHello**(`payload`): `void`
 
 HELLO message received
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type  |
+| :-------- | :---- |
 | `payload` | `any` |
 
 #### Returns
@@ -265,20 +265,20 @@ HELLO message received
 
 [packages/devp2p/src/rlpx/peer.ts:359](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L359)
 
-___
+---
 
 ### \_handleMessage
 
-▸ **_handleMessage**(`code`, `msg`): `void`
+▸ **\_handleMessage**(`code`, `msg`): `void`
 
 Message handling, called from a SubProtocol context
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `code` | `PREFIXES` |
-| `msg` | `Uint8Array` |
+| Name   | Type         |
+| :----- | :----------- |
+| `code` | `PREFIXES`   |
+| `msg`  | `Uint8Array` |
 
 #### Returns
 
@@ -288,11 +288,11 @@ Message handling, called from a SubProtocol context
 
 [packages/devp2p/src/rlpx/peer.ts:477](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L477)
 
-___
+---
 
 ### \_handlePing
 
-▸ **_handlePing**(): `void`
+▸ **\_handlePing**(): `void`
 
 PING message received
 
@@ -304,11 +304,11 @@ PING message received
 
 [packages/devp2p/src/rlpx/peer.ts:461](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L461)
 
-___
+---
 
 ### \_handlePong
 
-▸ **_handlePong**(): `void`
+▸ **\_handlePong**(): `void`
 
 PONG message received
 
@@ -320,11 +320,11 @@ PONG message received
 
 [packages/devp2p/src/rlpx/peer.ts:468](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L468)
 
-___
+---
 
 ### \_onSocketClose
 
-▸ **_onSocketClose**(): `void`
+▸ **\_onSocketClose**(): `void`
 
 React to socket being closed
 
@@ -336,18 +336,18 @@ React to socket being closed
 
 [packages/devp2p/src/rlpx/peer.ts:638](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L638)
 
-___
+---
 
 ### \_onSocketData
 
-▸ **_onSocketData**(`data`): `void`
+▸ **\_onSocketData**(`data`): `void`
 
 Process socket data
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type         |
+| :----- | :----------- |
 | `data` | `Uint8Array` |
 
 #### Returns
@@ -358,11 +358,11 @@ Process socket data
 
 [packages/devp2p/src/rlpx/peer.ts:608](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L608)
 
-___
+---
 
 ### \_sendAck
 
-▸ **_sendAck**(): `void`
+▸ **\_sendAck**(): `void`
 
 Send ACK message
 
@@ -374,11 +374,11 @@ Send ACK message
 
 [packages/devp2p/src/rlpx/peer.ts:170](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L170)
 
-___
+---
 
 ### \_sendAuth
 
-▸ **_sendAuth**(): `void`
+▸ **\_sendAuth**(): `void`
 
 Send AUTH message
 
@@ -390,18 +390,18 @@ Send AUTH message
 
 [packages/devp2p/src/rlpx/peer.ts:149](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L149)
 
-___
+---
 
 ### \_sendDisconnect
 
-▸ **_sendDisconnect**(`reason`): `void`
+▸ **\_sendDisconnect**(`reason`): `void`
 
 Send DISCONNECT message
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                                                 |
+| :------- | :--------------------------------------------------- |
 | `reason` | [`DISCONNECT_REASON`](../enums/DISCONNECT_REASON.md) |
 
 #### Returns
@@ -412,11 +412,11 @@ Send DISCONNECT message
 
 [packages/devp2p/src/rlpx/peer.ts:253](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L253)
 
-___
+---
 
 ### \_sendHello
 
-▸ **_sendHello**(): `void`
+▸ **\_sendHello**(): `void`
 
 Send HELLO message
 
@@ -428,20 +428,20 @@ Send HELLO message
 
 [packages/devp2p/src/rlpx/peer.ts:217](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L217)
 
-___
+---
 
 ### \_sendMessage
 
-▸ **_sendMessage**(`code`, `data`): `undefined` \| `boolean`
+▸ **\_sendMessage**(`code`, `data`): `undefined` \| `boolean`
 
 Create message HEADER and BODY and send to socket
 Also called from SubProtocol context
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `code` | `number` |
+| Name   | Type         |
+| :----- | :----------- |
+| `code` | `number`     |
 | `data` | `Uint8Array` |
 
 #### Returns
@@ -452,11 +452,11 @@ Also called from SubProtocol context
 
 [packages/devp2p/src/rlpx/peer.ts:197](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L197)
 
-___
+---
 
 ### \_sendPing
 
-▸ **_sendPing**(): `void`
+▸ **\_sendPing**(): `void`
 
 Send PING message
 
@@ -468,11 +468,11 @@ Send PING message
 
 [packages/devp2p/src/rlpx/peer.ts:272](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L272)
 
-___
+---
 
 ### \_sendPong
 
-▸ **_sendPong**(): `void`
+▸ **\_sendPong**(): `void`
 
 Send PONG message
 
@@ -484,7 +484,7 @@ Send PONG message
 
 [packages/devp2p/src/rlpx/peer.ts:290](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L290)
 
-___
+---
 
 ### disconnect
 
@@ -492,8 +492,8 @@ ___
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
+| Name     | Type                                                 | Default value                            |
+| :------- | :--------------------------------------------------- | :--------------------------------------- |
 | `reason` | [`DISCONNECT_REASON`](../enums/DISCONNECT_REASON.md) | `DISCONNECT_REASON.DISCONNECT_REQUESTED` |
 
 #### Returns
@@ -504,7 +504,7 @@ ___
 
 [packages/devp2p/src/rlpx/peer.ts:679](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L679)
 
-___
+---
 
 ### getDisconnectPrefix
 
@@ -512,8 +512,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                                 |
+| :----- | :--------------------------------------------------- |
 | `code` | [`DISCONNECT_REASON`](../enums/DISCONNECT_REASON.md) |
 
 #### Returns
@@ -524,35 +524,35 @@ ___
 
 [packages/devp2p/src/rlpx/peer.ts:675](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L675)
 
-___
+---
 
 ### getHelloMessage
 
-▸ **getHelloMessage**(): ``null`` \| `Hello`
+▸ **getHelloMessage**(): `null` \| `Hello`
 
 #### Returns
 
-``null`` \| `Hello`
+`null` \| `Hello`
 
 #### Defined in
 
 [packages/devp2p/src/rlpx/peer.ts:663](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L663)
 
-___
+---
 
 ### getId
 
-▸ **getId**(): ``null`` \| `Uint8Array`
+▸ **getId**(): `null` \| `Uint8Array`
 
 #### Returns
 
-``null`` \| `Uint8Array`
+`null` \| `Uint8Array`
 
 #### Defined in
 
 [packages/devp2p/src/rlpx/peer.ts:658](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L658)
 
-___
+---
 
 ### getMsgPrefix
 
@@ -560,8 +560,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type       |
+| :----- | :--------- |
 | `code` | `PREFIXES` |
 
 #### Returns
@@ -572,7 +572,7 @@ ___
 
 [packages/devp2p/src/rlpx/peer.ts:671](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/peer.ts#L671)
 
-___
+---
 
 ### getProtocols
 

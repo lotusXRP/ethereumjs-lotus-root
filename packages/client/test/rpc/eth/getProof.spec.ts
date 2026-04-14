@@ -1,17 +1,17 @@
-import { createBlock } from '@ethereumjs/block'
-import { createBlockchain } from '@ethereumjs/blockchain'
-import { Mainnet, createCustomCommon } from '@ethereumjs/common'
-import { createLegacyTx } from '@ethereumjs/tx'
-import { bigIntToHex, createAddressFromString } from '@ethereumjs/util'
-import { runBlock } from '@ethereumjs/vm'
-import { assert, describe, it } from 'vitest'
+import { createBlock } from '@ethereumjs/block';
+import { createBlockchain } from '@ethereumjs/blockchain';
+import { Mainnet, createCustomCommon } from '@ethereumjs/common';
+import { createLegacyTx } from '@ethereumjs/tx';
+import { bigIntToHex, createAddressFromString } from '@ethereumjs/util';
+import { runBlock } from '@ethereumjs/vm';
+import { assert, describe, it } from 'vitest';
 
-import { createClient, createManager, getRPCClient, startRPC } from '../helpers.js'
+import { createClient, createManager, getRPCClient, startRPC } from '../helpers.js';
 
-import type { Block } from '@ethereumjs/block'
-import type { PrefixedHexString } from '@ethereumjs/util'
+import type { Block } from '@ethereumjs/block';
+import type { PrefixedHexString } from '@ethereumjs/util';
 
-const method = 'eth_getProof'
+const method = 'eth_getProof';
 
 const expectedProof = {
   address: '0x9288f8f702cbfb8cc5890819c1c1e2746e684d07',
@@ -33,7 +33,7 @@ const expectedProof = {
       ],
     },
   ],
-}
+};
 
 // Note: this is all added to ensure to run on Istanbul hardfork, and without a mainnet genesis state setup
 // Without this, the test will fail because the store() method uses SHR
@@ -84,9 +84,9 @@ const testnetData = {
     },
   ],
   bootstrapNodes: [],
-}
+};
 
-const common = createCustomCommon({ ...testnetData }, Mainnet)
+const common = createCustomCommon({ ...testnetData }, Mainnet);
 
 describe(method, async () => {
   it('call with valid arguments', async () => {
@@ -94,18 +94,18 @@ describe(method, async () => {
       common,
       validateBlocks: false,
       validateConsensus: false,
-    })
+    });
 
-    const client = await createClient({ blockchain, commonChain: common, includeVM: true })
-    const manager = createManager(client)
-    const rpc = getRPCClient(startRPC(manager.getMethods()))
+    const client = await createClient({ blockchain, commonChain: common, includeVM: true });
+    const manager = createManager(client);
+    const rpc = getRPCClient(startRPC(manager.getMethods()));
 
-    const { execution } = client.service
-    assert.notEqual(execution, undefined, 'should have valid execution')
-    const { vm } = execution
+    const { execution } = client.service;
+    assert.notEqual(execution, undefined, 'should have valid execution');
+    const { vm } = execution;
 
     // genesis address with balance
-    const address = createAddressFromString('0xccfd725760a68823ff1e062f4cc97e1360e8d997')
+    const address = createAddressFromString('0xccfd725760a68823ff1e062f4cc97e1360e8d997');
 
     // contract inspired from https://ethereum.org/en/developers/docs/apis/json-rpc/#eth_getstorageat/
     /*
@@ -122,15 +122,15 @@ describe(method, async () => {
     }
   */
     const data =
-      '0x6080604052348015600f57600080fd5b5060bc8061001e6000396000f3fe6080604052348015600f57600080fd5b506004361060285760003560e01c8063975057e714602d575b600080fd5b60336035565b005b6104d260008190555061162e600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000208190555056fea2646970667358221220b16fe0abdbdcae31fa05c5717ebc442024b20fb637907d1a05547ea2d8ec8e5964736f6c63430007060033'
+      '0x6080604052348015600f57600080fd5b5060bc8061001e6000396000f3fe6080604052348015600f57600080fd5b506004361060285760003560e01c8063975057e714602d575b600080fd5b60336035565b005b6104d260008190555061162e600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000208190555056fea2646970667358221220b16fe0abdbdcae31fa05c5717ebc442024b20fb637907d1a05547ea2d8ec8e5964736f6c63430007060033';
 
     // construct block with tx
-    const gasLimit = 2000000
-    const tx = createLegacyTx({ gasLimit, data }, { common, freeze: false })
+    const gasLimit = 2000000;
+    const tx = createLegacyTx({ gasLimit, data }, { common, freeze: false });
     tx.getSenderAddress = () => {
-      return address
-    }
-    const parent = await blockchain.getCanonicalHeadHeader()
+      return address;
+    };
+    const parent = await blockchain.getCanonicalHeadHeader();
     const block = createBlock(
       {
         header: {
@@ -140,29 +140,29 @@ describe(method, async () => {
         },
       },
       { common, calcDifficultyFromHeader: parent },
-    )
-    block.transactions[0] = tx
+    );
+    block.transactions[0] = tx;
 
     // deploy contract
-    let ranBlock: Block | undefined = undefined
-    vm.events.once('afterBlock', (result: unknown) => (ranBlock = result.block))
-    const result = await runBlock(vm, { block, generate: true, skipBlockValidation: true })
-    const { createdAddress } = result.results[0]
-    await vm.blockchain.putBlock(ranBlock!)
+    let ranBlock: Block | undefined = undefined;
+    vm.events.once('afterBlock', (result: unknown) => (ranBlock = result.block));
+    const result = await runBlock(vm, { block, generate: true, skipBlockValidation: true });
+    const { createdAddress } = result.results[0];
+    await vm.blockchain.putBlock(ranBlock!);
 
     // call store() method
-    const funcHash = '975057e7' // store()
+    const funcHash = '975057e7'; // store()
     const storeTxData = {
       to: createdAddress!.toString(),
       from: address.toString(),
       data: `0x${funcHash}` as PrefixedHexString,
       gasLimit: bigIntToHex(BigInt(530000)),
       nonce: 1,
-    }
-    const storeTx = createLegacyTx(storeTxData, { common, freeze: false })
+    };
+    const storeTx = createLegacyTx(storeTxData, { common, freeze: false });
     storeTx.getSenderAddress = () => {
-      return address
-    }
+      return address;
+    };
     const block2 = createBlock(
       {
         header: {
@@ -172,17 +172,17 @@ describe(method, async () => {
         },
       },
       { common, calcDifficultyFromHeader: block.header },
-    )
-    block2.transactions[0] = storeTx
+    );
+    block2.transactions[0] = storeTx;
 
     // run block
-    let ranBlock2: Block | undefined = undefined
-    vm.events.once('afterBlock', (result: unknown) => (ranBlock2 = result.block))
-    await runBlock(vm, { block: block2, generate: true, skipBlockValidation: true })
-    await vm.blockchain.putBlock(ranBlock2!)
+    let ranBlock2: Block | undefined = undefined;
+    vm.events.once('afterBlock', (result: unknown) => (ranBlock2 = result.block));
+    await runBlock(vm, { block: block2, generate: true, skipBlockValidation: true });
+    await vm.blockchain.putBlock(ranBlock2!);
 
     // verify proof is accurate
-    const res = await rpc.request(method, [createdAddress!.toString(), ['0x0'], 'latest'])
-    assert.deepEqual(res.result, expectedProof, 'should return the correct proof')
-  })
-})
+    const res = await rpc.request(method, [createdAddress!.toString(), ['0x0'], 'latest']);
+    assert.deepEqual(res.result, expectedProof, 'should return the correct proof');
+  });
+});

@@ -1,29 +1,29 @@
-import { Hardfork, createCommonFromGethGenesis } from '@ethereumjs/common'
+import { Hardfork, createCommonFromGethGenesis } from '@ethereumjs/common';
 import {
   Address,
   bytesToHex,
   concatBytes,
   hexToBytes,
   parseGethGenesisState,
-} from '@ethereumjs/util'
-import { assert, describe, it } from 'vitest'
+} from '@ethereumjs/util';
+import { assert, describe, it } from 'vitest';
 
-import { Config } from '../../src/config.js'
-import { getLogger } from '../../src/logging.js'
-import { Event } from '../../src/types.js'
-import { createInlineClient } from '../../src/util/index.js'
-import { parseMultiaddrs } from '../../src/util/parse.js'
+import { Config } from '../../src/config.js';
+import { getLogger } from '../../src/logging.js';
+import { Event } from '../../src/types.js';
+import { createInlineClient } from '../../src/util/index.js';
+import { parseMultiaddrs } from '../../src/util/parse.js';
 
-import type { EthereumClient } from '../../src/index.js'
+import type { EthereumClient } from '../../src/index.js';
 
 async function setupDevnet(prefundAddress: Address) {
-  const addr = prefundAddress.toString().slice(2)
+  const addr = prefundAddress.toString().slice(2);
   const consensusConfig = {
     clique: {
       period: 1,
       epoch: 30000,
     },
-  }
+  };
   const defaultChainData = {
     config: {
       chainId: 123456,
@@ -50,21 +50,21 @@ async function setupDevnet(prefundAddress: Address) {
     gasUsed: '0x0',
     parentHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
     baseFeePerGas: 7,
-  }
-  const extraData = concatBytes(new Uint8Array(32), prefundAddress.toBytes(), new Uint8Array(65))
+  };
+  const extraData = concatBytes(new Uint8Array(32), prefundAddress.toBytes(), new Uint8Array(65));
 
   const chainData = {
     ...defaultChainData,
     extraData: bytesToHex(extraData),
     alloc: { [addr]: { balance: '0x10000000000000000000' } },
-  }
+  };
 
   const common = createCommonFromGethGenesis(chainData, {
     chain: 'devnet',
     hardfork: Hardfork.London,
-  })
-  const customGenesisState = parseGethGenesisState(chainData)
-  return { common, customGenesisState }
+  });
+  const customGenesisState = parseGethGenesisState(chainData);
+  return { common, customGenesisState };
 }
 
 const accounts: [Address, Uint8Array][] = [
@@ -72,10 +72,10 @@ const accounts: [Address, Uint8Array][] = [
     new Address(hexToBytes('0x0b90087d864e82a284dca15923f3776de6bb016f')),
     hexToBytes('0x64bf9cc30328b0e42387b3c82c614e6386259136235e20c1357bd11cdee86993'),
   ],
-]
+];
 
 async function minerSetup(): Promise<EthereumClient[]> {
-  const { common, customGenesisState } = await setupDevnet(accounts[0][0])
+  const { common, customGenesisState } = await setupDevnet(accounts[0][0]);
   const config1 = new Config({
     common,
     accountCache: 10000,
@@ -83,9 +83,9 @@ async function minerSetup(): Promise<EthereumClient[]> {
     mine: true,
     accounts,
     logger: getLogger({ logLevel: 'debug' }),
-  })
+  });
 
-  const miner = await createInlineClient(config1, common, customGenesisState, '', true)
+  const miner = await createInlineClient(config1, common, customGenesisState, '', true);
 
   const config2 = new Config({
     common,
@@ -96,24 +96,24 @@ async function minerSetup(): Promise<EthereumClient[]> {
     logger: getLogger({ logLevel: 'info' }),
     port: 30304,
     mine: false,
-  })
+  });
 
-  const follower = await createInlineClient(config2, common, customGenesisState, '', true)
-  return [miner, follower]
+  const follower = await createInlineClient(config2, common, customGenesisState, '', true);
+  return [miner, follower];
 }
 
 describe('should mine blocks while a peer stays connected to tip of chain', () => {
   it('should work', async () => {
-    const [follower] = await minerSetup()
+    const [follower] = await minerSetup();
 
-    const targetHeight = BigInt(5)
+    const targetHeight = BigInt(5);
     await new Promise((resolve) => {
       follower.config.events.on(Event.SYNC_SYNCHRONIZED, (chainHeight) => {
         if (chainHeight === targetHeight) {
-          assert.equal(follower.chain.blocks.height, targetHeight, 'synced blocks successfully')
-          resolve(undefined)
+          assert.equal(follower.chain.blocks.height, targetHeight, 'synced blocks successfully');
+          resolve(undefined);
         }
-      })
-    })
-  }, 60000)
-})
+      });
+    });
+  }, 60000);
+});

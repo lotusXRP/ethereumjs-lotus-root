@@ -56,4 +56,4 @@ export const eip1404ExamplesData = [
     gas: '32000',
     result: '0xe33c0c7f7df4809055c3eba6c09cfe4baf1bd9e0',
   },
-]
+];

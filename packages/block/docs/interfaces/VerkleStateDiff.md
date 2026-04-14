@@ -19,11 +19,11 @@
 
 [types.ts:87](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L87)
 
-___
+---
 
 ### suffixDiffs
 
-• **suffixDiffs**: { `currentValue`: ``null`` \| `string` ; `newValue`: ``null`` \| `string` ; `suffix`: `string` \| `number`  }[]
+• **suffixDiffs**: { `currentValue`: `null` \| `string` ; `newValue`: `null` \| `string` ; `suffix`: `string` \| `number` }[]
 
 #### Defined in
 

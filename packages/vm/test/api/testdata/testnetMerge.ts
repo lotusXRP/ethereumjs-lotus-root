@@ -1,4 +1,4 @@
-import type { ChainConfig } from '@ethereumjs/common'
+import type { ChainConfig } from '@ethereumjs/common';
 
 export const testnetMergeData: ChainConfig = {
   name: 'testnetMerge',
@@ -79,4 +79,4 @@ export const testnetMergeData: ChainConfig = {
       comment: '',
     },
   ],
-}
+};

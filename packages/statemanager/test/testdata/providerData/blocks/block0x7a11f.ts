@@ -20,4 +20,4 @@ export const block = {
   transactions: [],
   transactionsRoot: '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421',
   uncles: ['0x8b2d2080fa241bfd0a182f2196ee605df68a5b2c9c89df3a070e1e6ea1c6ef62'],
-}
+};

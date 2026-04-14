@@ -26,7 +26,7 @@
 
 [types.ts:163](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L163)
 
-___
+---
 
 ### journal
 
@@ -34,27 +34,27 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `accessList?` | `Map`<`string`, `Set`<`string`\>\> |
-| `preimages?` | `Map`<`string`, `Uint8Array`\> |
-| `addAlwaysWarmAddress` | (`address`: `string`, `addToAccessList?`: `boolean`) => `void` |
-| `addAlwaysWarmSlot` | (`address`: `string`, `slot`: `string`, `addToAccessList?`: `boolean`) => `void` |
-| `checkpoint` | () => `Promise`<`void`\> |
-| `cleanJournal` | () => `void` |
-| `cleanup` | () => `Promise`<`void`\> |
-| `commit` | () => `Promise`<`void`\> |
-| `deleteAccount` | (`address`: `Address`) => `Promise`<`void`\> |
-| `putAccount` | (`address`: `Address`, `account`: `Account`) => `Promise`<`void`\> |
-| `revert` | () => `Promise`<`void`\> |
-| `startReportingAccessList` | () => `void` |
-| `startReportingPreimages?` | () => `void` |
+| Name                       | Type                                                                             |
+| :------------------------- | :------------------------------------------------------------------------------- |
+| `accessList?`              | `Map`<`string`, `Set`<`string`\>\>                                               |
+| `preimages?`               | `Map`<`string`, `Uint8Array`\>                                                   |
+| `addAlwaysWarmAddress`     | (`address`: `string`, `addToAccessList?`: `boolean`) => `void`                   |
+| `addAlwaysWarmSlot`        | (`address`: `string`, `slot`: `string`, `addToAccessList?`: `boolean`) => `void` |
+| `checkpoint`               | () => `Promise`<`void`\>                                                         |
+| `cleanJournal`             | () => `void`                                                                     |
+| `cleanup`                  | () => `Promise`<`void`\>                                                         |
+| `commit`                   | () => `Promise`<`void`\>                                                         |
+| `deleteAccount`            | (`address`: `Address`) => `Promise`<`void`\>                                     |
+| `putAccount`               | (`address`: `Address`, `account`: `Account`) => `Promise`<`void`\>               |
+| `revert`                   | () => `Promise`<`void`\>                                                         |
+| `startReportingAccessList` | () => `void`                                                                     |
+| `startReportingPreimages?` | () => `void`                                                                     |
 
 #### Defined in
 
 [types.ts:144](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L144)
 
-___
+---
 
 ### precompiles
 
@@ -64,7 +64,7 @@ ___
 
 [types.ts:160](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L160)
 
-___
+---
 
 ### stateManager
 
@@ -82,8 +82,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                  |
+| :----- | :------------------------------------ |
 | `opts` | [`EVMRunCallOpts`](EVMRunCallOpts.md) |
 
 #### Returns
@@ -94,7 +94,7 @@ ___
 
 [types.ts:161](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L161)
 
-___
+---
 
 ### runCode
 
@@ -102,8 +102,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                  |
+| :----- | :------------------------------------ |
 | `opts` | [`EVMRunCodeOpts`](EVMRunCodeOpts.md) |
 
 #### Returns

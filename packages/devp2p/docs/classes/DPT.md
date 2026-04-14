@@ -37,10 +37,10 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `privateKey` | `Uint8Array` |
-| `options` | [`DPTOptions`](../interfaces/DPTOptions.md) |
+| Name         | Type                                        |
+| :----------- | :------------------------------------------ |
+| `privateKey` | `Uint8Array`                                |
+| `options`    | [`DPTOptions`](../interfaces/DPTOptions.md) |
 
 #### Defined in
 
@@ -56,7 +56,7 @@
 
 [packages/devp2p/src/dpt/dpt.ts:18](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L18)
 
-___
+---
 
 ### id
 
@@ -70,12 +70,12 @@ ___
 
 ### \_addPeerBatch
 
-▸ **_addPeerBatch**(`peers`): `void`
+▸ **\_addPeerBatch**(`peers`): `void`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type                                      |
+| :------ | :---------------------------------------- |
 | `peers` | [`PeerInfo`](../interfaces/PeerInfo.md)[] |
 
 #### Returns
@@ -86,18 +86,18 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:105](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L105)
 
-___
+---
 
 ### \_onKBucketPing
 
-▸ **_onKBucketPing**(`oldPeers`, `newPeer`): `void`
+▸ **\_onKBucketPing**(`oldPeers`, `newPeer`): `void`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name       | Type                                      |
+| :--------- | :---------------------------------------- |
 | `oldPeers` | [`PeerInfo`](../interfaces/PeerInfo.md)[] |
-| `newPeer` | [`PeerInfo`](../interfaces/PeerInfo.md) |
+| `newPeer`  | [`PeerInfo`](../interfaces/PeerInfo.md)   |
 
 #### Returns
 
@@ -107,7 +107,7 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:84](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L84)
 
-___
+---
 
 ### addPeer
 
@@ -115,8 +115,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type                                    |
+| :---- | :-------------------------------------- |
 | `obj` | [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns
@@ -127,7 +127,7 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:131](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L131)
 
-___
+---
 
 ### banPeer
 
@@ -135,10 +135,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `obj` | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
-| `maxAge?` | `number` |
+| Name      | Type                                                                |
+| :-------- | :------------------------------------------------------------------ |
+| `obj`     | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
+| `maxAge?` | `number`                                                            |
 
 #### Returns
 
@@ -148,7 +148,7 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:167](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L167)
 
-___
+---
 
 ### bind
 
@@ -156,8 +156,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type    |
+| :-------- | :------ |
 | `...args` | `any`[] |
 
 #### Returns
@@ -168,7 +168,7 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:75](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L75)
 
-___
+---
 
 ### bootstrap
 
@@ -176,8 +176,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                    |
+| :----- | :-------------------------------------- |
 | `peer` | [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns
@@ -188,7 +188,7 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:118](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L118)
 
-___
+---
 
 ### destroy
 
@@ -196,8 +196,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type    |
+| :-------- | :------ |
 | `...args` | `any`[] |
 
 #### Returns
@@ -208,7 +208,7 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:79](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L79)
 
-___
+---
 
 ### getClosestPeers
 
@@ -216,8 +216,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name | Type         |
+| :--- | :----------- |
 | `id` | `Uint8Array` |
 
 #### Returns
@@ -228,7 +228,7 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:159](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L159)
 
-___
+---
 
 ### getDnsPeers
 
@@ -242,27 +242,27 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:172](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L172)
 
-___
+---
 
 ### getPeer
 
-▸ **getPeer**(`obj`): ``null`` \| [`PeerInfo`](../interfaces/PeerInfo.md)
+▸ **getPeer**(`obj`): `null` \| [`PeerInfo`](../interfaces/PeerInfo.md)
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type                                                                |
+| :---- | :------------------------------------------------------------------ |
 | `obj` | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns
 
-``null`` \| [`PeerInfo`](../interfaces/PeerInfo.md)
+`null` \| [`PeerInfo`](../interfaces/PeerInfo.md)
 
 #### Defined in
 
 [packages/devp2p/src/dpt/dpt.ts:151](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L151)
 
-___
+---
 
 ### getPeers
 
@@ -276,7 +276,7 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:155](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L155)
 
-___
+---
 
 ### refresh
 
@@ -290,7 +290,7 @@ ___
 
 [packages/devp2p/src/dpt/dpt.ts:176](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/dpt.ts#L176)
 
-___
+---
 
 ### removePeer
 
@@ -298,8 +298,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type                                                                |
+| :---- | :------------------------------------------------------------------ |
 | `obj` | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns

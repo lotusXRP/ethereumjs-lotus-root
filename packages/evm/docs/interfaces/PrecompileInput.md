@@ -22,7 +22,7 @@
 
 [precompiles/types.ts:13](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/precompiles/types.ts#L13)
 
-___
+---
 
 ### \_debug
 
@@ -32,7 +32,7 @@ ___
 
 [precompiles/types.ts:14](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/precompiles/types.ts#L14)
 
-___
+---
 
 ### common
 
@@ -42,7 +42,7 @@ ___
 
 [precompiles/types.ts:12](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/precompiles/types.ts#L12)
 
-___
+---
 
 ### data
 
@@ -52,7 +52,7 @@ ___
 
 [precompiles/types.ts:10](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/precompiles/types.ts#L10)
 
-___
+---
 
 ### gasLimit
 

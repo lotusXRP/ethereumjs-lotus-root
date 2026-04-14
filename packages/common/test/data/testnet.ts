@@ -1,4 +1,4 @@
-import type { ChainConfig } from '../../src/types.js'
+import type { ChainConfig } from '../../src/types.js';
 
 export const testnetData: ChainConfig = {
   name: 'testnet',
@@ -55,4 +55,4 @@ export const testnetData: ChainConfig = {
       comment: '',
     },
   ],
-}
+};

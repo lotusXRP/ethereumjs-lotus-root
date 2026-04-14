@@ -29,7 +29,7 @@
 
 [types.ts:38](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L38)
 
-___
+---
 
 ### chainId
 
@@ -39,7 +39,7 @@ ___
 
 [types.ts:30](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L30)
 
-___
+---
 
 ### comment
 
@@ -49,7 +49,7 @@ ___
 
 [types.ts:33](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L33)
 
-___
+---
 
 ### consensus
 
@@ -59,7 +59,7 @@ ___
 
 [types.ts:40](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L40)
 
-___
+---
 
 ### customHardforks
 
@@ -69,7 +69,7 @@ ___
 
 [types.ts:37](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L37)
 
-___
+---
 
 ### defaultHardfork
 
@@ -79,7 +79,7 @@ ___
 
 [types.ts:32](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L32)
 
-___
+---
 
 ### dnsNetworks
 
@@ -89,7 +89,7 @@ ___
 
 [types.ts:39](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L39)
 
-___
+---
 
 ### genesis
 
@@ -99,7 +99,7 @@ ___
 
 [types.ts:35](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L35)
 
-___
+---
 
 ### hardforks
 
@@ -109,7 +109,7 @@ ___
 
 [types.ts:36](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L36)
 
-___
+---
 
 ### name
 
@@ -119,7 +119,7 @@ ___
 
 [types.ts:29](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L29)
 
-___
+---
 
 ### networkId
 
@@ -129,7 +129,7 @@ ___
 
 [types.ts:31](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L31)
 
-___
+---
 
 ### url
 

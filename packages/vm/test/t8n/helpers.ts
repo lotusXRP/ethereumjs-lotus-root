@@ -1,7 +1,7 @@
-import yargs from 'yargs'
-import { hideBin } from 'yargs/helpers'
+import yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
 
-import type { T8NOptions } from './types.js'
+import type { T8NOptions } from './types.js';
 
 export function getArguments() {
   const argsParsed = yargs(hideBin(process.argv))
@@ -65,27 +65,27 @@ export function getArguments() {
       default: false,
     })
     .strict()
-    .help().argv
+    .help().argv;
 
-  const args = argsParsed as unknown as T8NOptions
+  const args = argsParsed as unknown as T8NOptions;
 
   args.input = {
     alloc: (<any>args)['input.alloc'],
     txs: (<any>args)['input.txs'],
     env: (<any>args)['input.env'],
-  }
+  };
   args.output = {
     basedir: (<any>args)['output.basedir'],
     result: (<any>args)['output.result'],
     alloc: (<any>args)['output.alloc'],
-  }
+  };
   args.state = {
     fork: (<any>args)['state.fork'],
     reward: BigInt((<any>args)['state.reward']),
     chainid: BigInt((<any>args)['state.chainid']),
-  }
+  };
 
-  return args
+  return args;
 }
 
 /**
@@ -112,15 +112,15 @@ export function normalizeNumbers(input: unknown) {
     'parentGasLimit',
     'parentBlobGasUsed',
     'parentExcessBlobGas',
-  ]
+  ];
 
   for (const key of keys) {
-    const value = input[key]
+    const value = input[key];
     if (value !== undefined) {
       if (value.substring(0, 2) !== '0x') {
-        input[key] = BigInt(value)
+        input[key] = BigInt(value);
       }
     }
   }
-  return input
+  return input;
 }

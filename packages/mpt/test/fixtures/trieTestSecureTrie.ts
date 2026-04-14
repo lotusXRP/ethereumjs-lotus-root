@@ -116,4 +116,4 @@ export const trieTestSecureTrieData = {
       root: '0x72adb52e9d9428f808e3e8045be18d3baa77881d0cfab89a17a2bcbacee2f320',
     },
   },
-}
+};

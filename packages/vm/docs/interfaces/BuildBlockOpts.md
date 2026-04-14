@@ -25,7 +25,7 @@ The block and builder options to use.
 
 [vm/src/types.ts:193](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L193)
 
-___
+---
 
 ### headerData
 
@@ -38,7 +38,7 @@ Defaults used for any values not provided.
 
 [vm/src/types.ts:187](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L187)
 
-___
+---
 
 ### parentBlock
 
@@ -50,7 +50,7 @@ The parent block
 
 [vm/src/types.ts:181](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L181)
 
-___
+---
 
 ### withdrawals
 

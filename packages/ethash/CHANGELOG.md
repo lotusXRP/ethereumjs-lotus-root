@@ -73,15 +73,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -197,17 +197,17 @@ Since our [@ethereumjs/common](https://github.com/ethereumjs/ethereumjs-monorepo
 So Common import and usage is changing from:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 to:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 ### Removed Default Imports in this Library
@@ -215,13 +215,13 @@ const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
 The main `Ethash` class import has been updated, so import changes from:
 
 ```ts
-import Ethash from '@ethereumjs/ethash'
+import Ethash from '@ethereumjs/ethash';
 ```
 
 to:
 
 ```ts
-import { Ethash } from '@ethereumjs/ethash'
+import { Ethash } from '@ethereumjs/ethash';
 ```
 
 ## Other Changes
@@ -273,23 +273,23 @@ There is now a new simple CPU miner added to the `Ethash` package which can be u
 See the following example on how to use the new `Miner` class:
 
 ```ts
-import { Block } from '@ethereumjs/block'
-import Ethash from '@ethereumjs/ethash'
-import Common from '@ethereumjs/common'
-import { BN } from 'ethereumjs-util'
-const level = require('level-mem')
+import { Block } from '@ethereumjs/block';
+import Ethash from '@ethereumjs/ethash';
+import Common from '@ethereumjs/common';
+import { BN } from 'ethereumjs-util';
+const level = require('level-mem');
 
-const cacheDB = level()
+const cacheDB = level();
 const block = Block.fromBlockData({
   header: {
     difficulty: new BN(100),
     number: new BN(1),
   },
-})
+});
 
-const e = new Ethash(cacheDB)
-const miner = e.getMiner(block.header)
-const solution = await miner.iterate(-1) // iterate until solution is found
+const e = new Ethash(cacheDB);
+const miner = e.getMiner(block.header);
+const solution = await miner.iterate(-1); // iterate until solution is found
 ```
 
 ### Included Source Files
@@ -318,15 +318,15 @@ Old API:
 
 ```ts
 ethash.verifyPOW(validblock, (result) => {
-  console.log(result)
-})
+  console.log(result);
+});
 ```
 
 New API:
 
 ```ts
-const result = await ethash.verifyPOW(validBlock)
-console.log(result) // => true
+const result = await ethash.verifyPOW(validBlock);
+console.log(result); // => true
 ```
 
 See `Ethash` [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/ethash#usage) for a complete example.
@@ -375,15 +375,15 @@ Old API:
 
 ```ts
 ethash.verifyPOW(validblock, (result) => {
-  console.log(result)
-})
+  console.log(result);
+});
 ```
 
 New API:
 
 ```ts
-const result = await ethash.verifyPOW(validBlock)
-console.log(result) // => true
+const result = await ethash.verifyPOW(validBlock);
+console.log(result); // => true
 ```
 
 See `Ethash` [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/ethash#usage)

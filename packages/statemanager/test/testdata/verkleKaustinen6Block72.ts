@@ -1,8 +1,8 @@
-import type { BlockData } from '@ethereumjs/block'
-import type { PrefixedHexString } from '@ethereumjs/util'
+import type { BlockData } from '@ethereumjs/block';
+import type { PrefixedHexString } from '@ethereumjs/util';
 
 export const verkleKaustinen6Block72Data: Omit<BlockData, 'transactions'> & {
-  transactions: PrefixedHexString[]
+  transactions: PrefixedHexString[];
 } = {
   header: {
     number: '0x48',
@@ -201,4 +201,4 @@ export const verkleKaustinen6Block72Data: Omit<BlockData, 'transactions'> & {
       },
     },
   },
-}
+};

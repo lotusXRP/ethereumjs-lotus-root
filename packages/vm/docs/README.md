@@ -50,15 +50,15 @@
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type      |
+| :-------- | :-------- |
 | `enabled` | `boolean` |
 
 #### Defined in
 
 [vm/src/types.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L67)
 
-___
+---
 
 ### TxReceipt
 
@@ -68,7 +68,7 @@ ___
 
 [vm/src/types.ts:8](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L8)
 
-___
+---
 
 ### VMEvents
 
@@ -76,18 +76,18 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `afterBlock` | (`data`: [`AfterBlockEvent`](interfaces/AfterBlockEvent.md), `resolve?`: (`result?`: `any`) => `void`) => `void` |
-| `afterTx` | (`data`: [`AfterTxEvent`](interfaces/AfterTxEvent.md), `resolve?`: (`result?`: `any`) => `void`) => `void` |
-| `beforeBlock` | (`data`: `Block`, `resolve?`: (`result?`: `any`) => `void`) => `void` |
-| `beforeTx` | (`data`: `TypedTransaction`, `resolve?`: (`result?`: `any`) => `void`) => `void` |
+| Name          | Type                                                                                                             |
+| :------------ | :--------------------------------------------------------------------------------------------------------------- |
+| `afterBlock`  | (`data`: [`AfterBlockEvent`](interfaces/AfterBlockEvent.md), `resolve?`: (`result?`: `any`) => `void`) => `void` |
+| `afterTx`     | (`data`: [`AfterTxEvent`](interfaces/AfterTxEvent.md), `resolve?`: (`result?`: `any`) => `void`) => `void`       |
+| `beforeBlock` | (`data`: `Block`, `resolve?`: (`result?`: `any`) => `void`) => `void`                                            |
+| `beforeTx`    | (`data`: `TypedTransaction`, `resolve?`: (`result?`: `any`) => `void`) => `void`                                 |
 
 #### Defined in
 
 [vm/src/types.ts:72](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L72)
 
-___
+---
 
 ### VMProfilerOpts
 
@@ -95,10 +95,10 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name                | Type      |
+| :------------------ | :-------- |
 | `reportAfterBlock?` | `boolean` |
-| `reportAfterTx?` | `boolean` |
+| `reportAfterTx?`    | `boolean` |
 
 #### Defined in
 
@@ -114,10 +114,10 @@ Returns the encoded tx receipt.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                               |
+| :-------- | :--------------------------------- |
 | `receipt` | [`TxReceipt`](README.md#txreceipt) |
-| `txType` | `TransactionType` |
+| `txType`  | `TransactionType`                  |
 
 #### Returns
 

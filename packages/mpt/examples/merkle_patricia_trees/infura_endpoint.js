@@ -1,1 +1,1 @@
-module.exports = 'YOUR_INFURA_ENDPOINT_HERE'
+module.exports = 'YOUR_INFURA_ENDPOINT_HERE';

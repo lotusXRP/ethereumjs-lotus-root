@@ -1,39 +1,39 @@
-const { spawn } = require('child_process')
-const fs = require('fs')
-const path = require('path')
+const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
 
-const testScript = process.argv.find((arg, i, array) => array[i - 1] === '-t')
-const formatter = process.argv.find((arg, i, array) => array[i - 1] === '-with')
+const testScript = process.argv.find((arg, i, array) => array[i - 1] === '-t');
+const formatter = process.argv.find((arg, i, array) => array[i - 1] === '-with');
 
-runTestsWithFormatter(testScript, formatter)
+runTestsWithFormatter(testScript, formatter);
 
 function runTestsWithFormatter(testScript, formatter) {
   if (!testScript) {
-    console.log('No test script specified!')
-    return
+    console.log('No test script specified!');
+    return;
   }
 
-  const packageJson = fs.readFileSync(path.dirname(__dirname) + '/package.json', 'utf8')
-  const parsedPackageJson = JSON.parse(packageJson)
-  const npmTestScriptNames = Object.keys(parsedPackageJson.scripts)
+  const packageJson = fs.readFileSync(path.dirname(__dirname) + '/package.json', 'utf8');
+  const parsedPackageJson = JSON.parse(packageJson);
+  const npmTestScriptNames = Object.keys(parsedPackageJson.scripts);
 
-  const withFormatter = formatter ? ` | ${formatter}` : ''
+  const withFormatter = formatter ? ` | ${formatter}` : '';
 
   const commandToRun = npmTestScriptNames.find((name) => name === testScript)
     ? `npm run ${testScript}${withFormatter}`
-    : `node ${testScript}${withFormatter}`
+    : `node ${testScript}${withFormatter}`;
 
-  const child = spawn('sh', ['-c', commandToRun])
+  const child = spawn('sh', ['-c', commandToRun]);
 
   child.stdout.on('data', (data) => {
-    process.stdout.write(data)
-  })
+    process.stdout.write(data);
+  });
 
   child.stderr.on('data', (data) => {
-    process.stdout.write(data)
-  })
+    process.stdout.write(data);
+  });
 
   child.on('exit', (data) => {
-    process.stdout.write('Done')
-  })
+    process.stdout.write('Done');
+  });
 }

@@ -1,5 +1,5 @@
-import { EthereumJSErrorWithoutCode } from '@ethereumjs/util'
-import { EventEmitter } from 'eventemitter3'
+import { EthereumJSErrorWithoutCode } from '@ethereumjs/util';
+import { EventEmitter } from 'eventemitter3';
 
 /**
  * Base class for transport specific message sender/receiver. Subclasses should
@@ -10,20 +10,20 @@ import { EventEmitter } from 'eventemitter3'
  * @memberof module:net/protocol
  */
 export class Sender extends EventEmitter {
-  private _status: unknown
+  private _status: unknown;
 
   constructor() {
-    super()
-    this._status = null
+    super();
+    this._status = null;
   }
 
   get status(): unknown {
-    return this._status
+    return this._status;
   }
 
   set status(status: unknown) {
-    this._status = status
-    this.emit('status', status)
+    this._status = status;
+    this.emit('status', status);
   }
 
   /**
@@ -31,7 +31,7 @@ export class Sender extends EventEmitter {
    * @param status
    */
   sendStatus(_status: unknown) {
-    throw EthereumJSErrorWithoutCode('Unimplemented')
+    throw EthereumJSErrorWithoutCode('Unimplemented');
   }
 
   /**
@@ -40,6 +40,6 @@ export class Sender extends EventEmitter {
    * @param rlpEncodedData rlp encoded message payload
    */
   sendMessage(_code: number, _rlpEncodedData: unknown[] | Uint8Array) {
-    throw EthereumJSErrorWithoutCode('Unimplemented')
+    throw EthereumJSErrorWithoutCode('Unimplemented');
   }
 }

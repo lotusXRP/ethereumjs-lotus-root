@@ -35,4 +35,4 @@ export const noExtraDataData = {
   gasUsed: '0x0',
   parentHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
   baseFeePerGas: '0x7',
-}
+};

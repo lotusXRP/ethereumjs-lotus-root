@@ -38,11 +38,11 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `version` | `number` |
-| `peer` | [`Peer`](Peer.md) |
-| `send` | [`SendMethod`](../README.md#sendmethod) |
+| Name      | Type                                    |
+| :-------- | :-------------------------------------- |
+| `version` | `number`                                |
+| `peer`    | [`Peer`](Peer.md)                       |
+| `send`    | [`SendMethod`](../README.md#sendmethod) |
 
 #### Overrides
 
@@ -60,18 +60,18 @@ Protocol.constructor
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`LES`](LES-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
 [packages/devp2p/src/protocol/les.ts:35](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/les.ts#L35)
 
-___
+---
 
 ### les3
 
@@ -79,18 +79,18 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`LES`](LES-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
 [packages/devp2p/src/protocol/les.ts:36](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/les.ts#L36)
 
-___
+---
 
 ### les4
 
@@ -98,12 +98,12 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`LES`](LES-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
@@ -113,12 +113,12 @@ ___
 
 ### \_getStatusString
 
-▸ **_getStatusString**(`status`): `string`
+▸ **\_getStatusString**(`status`): `string`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                                    |
+| :------- | :-------------------------------------- |
 | `status` | [`Status`](../interfaces/LES.Status.md) |
 
 #### Returns
@@ -129,18 +129,18 @@ ___
 
 [packages/devp2p/src/protocol/les.ts:149](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/les.ts#L149)
 
-___
+---
 
 ### \_handleMessage
 
-▸ **_handleMessage**(`code`, `data`): `void`
+▸ **\_handleMessage**(`code`, `data`): `void`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                             |
+| :----- | :----------------------------------------------- |
 | `code` | [`MESSAGE_CODES`](../enums/LES.MESSAGE_CODES.md) |
-| `data` | `Uint8Array` |
+| `data` | `Uint8Array`                                     |
 
 #### Returns
 
@@ -154,11 +154,11 @@ Protocol.\_handleMessage
 
 [packages/devp2p/src/protocol/les.ts:39](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/les.ts#L39)
 
-___
+---
 
 ### \_handleStatus
 
-▸ **_handleStatus**(): `void`
+▸ **\_handleStatus**(): `void`
 
 #### Returns
 
@@ -168,7 +168,7 @@ ___
 
 [packages/devp2p/src/protocol/les.ts:114](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/les.ts#L114)
 
-___
+---
 
 ### getMsgPrefix
 
@@ -176,8 +176,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                                             |
+| :-------- | :----------------------------------------------- |
 | `msgCode` | [`MESSAGE_CODES`](../enums/LES.MESSAGE_CODES.md) |
 
 #### Returns
@@ -188,7 +188,7 @@ ___
 
 [packages/devp2p/src/protocol/les.ts:275](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/les.ts#L275)
 
-___
+---
 
 ### getVersion
 
@@ -202,7 +202,7 @@ ___
 
 [packages/devp2p/src/protocol/les.ts:145](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/les.ts#L145)
 
-___
+---
 
 ### sendMessage
 
@@ -210,10 +210,10 @@ ___
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `code` | [`MESSAGE_CODES`](../enums/LES.MESSAGE_CODES.md) | Message code |
-| `payload` | `Input` | Payload (including reqId, e.g. `[1, [437000, 1, 0, 0]]`) |
+| Name      | Type                                             | Description                                              |
+| :-------- | :----------------------------------------------- | :------------------------------------------------------- |
+| `code`    | [`MESSAGE_CODES`](../enums/LES.MESSAGE_CODES.md) | Message code                                             |
+| `payload` | `Input`                                          | Payload (including reqId, e.g. `[1, [437000, 1, 0, 0]]`) |
 
 #### Returns
 
@@ -223,7 +223,7 @@ ___
 
 [packages/devp2p/src/protocol/les.ts:217](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/les.ts#L217)
 
-___
+---
 
 ### sendStatus
 
@@ -231,8 +231,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                                    |
+| :------- | :-------------------------------------- |
 | `status` | [`Status`](../interfaces/LES.Status.md) |
 
 #### Returns

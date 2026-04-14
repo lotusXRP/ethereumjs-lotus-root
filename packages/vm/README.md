@@ -35,14 +35,14 @@ npm install @ethereumjs/vm
 ```ts
 // ./examples/runTx.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createLegacyTx } from '@ethereumjs/tx'
-import { createZeroAddress } from '@ethereumjs/util'
-import { createVM, runTx } from '@ethereumjs/vm'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createLegacyTx } from '@ethereumjs/tx';
+import { createZeroAddress } from '@ethereumjs/util';
+import { createVM, runTx } from '@ethereumjs/vm';
 
 const main = async () => {
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Shanghai })
-  const vm = await createVM({ common })
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Shanghai });
+  const vm = await createVM({ common });
 
   const tx = createLegacyTx({
     gasLimit: BigInt(21000),
@@ -52,12 +52,12 @@ const main = async () => {
     v: BigInt(37),
     r: BigInt('62886504200765677832366398998081608852310526822767264927793100349258111544447'),
     s: BigInt('21948396863567062449199529794141973192314514851405455194940751428901681436138'),
-  })
-  const res = await runTx(vm, { tx, skipBalance: true })
-  console.log(res.totalGasSpent) // 21000n - gas cost for simple ETH transfer
-}
+  });
+  const res = await runTx(vm, { tx, skipBalance: true });
+  console.log(res.totalGasSpent); // 21000n - gas cost for simple ETH transfer
+};
 
-void main()
+void main();
 ```
 
 Additionally to the `VM.runTx()` method there is an API method `VM.runBlock()` which allows to run the whole block and execute all included transactions along.
@@ -73,23 +73,23 @@ The following non-complete example gives some illustration on how to use the Blo
 ```ts
 // ./examples/buildBlock.ts
 
-import { createBlock } from '@ethereumjs/block'
-import { Common, Mainnet } from '@ethereumjs/common'
-import { createLegacyTx } from '@ethereumjs/tx'
-import { Account, bytesToHex, createAddressFromPrivateKey, hexToBytes } from '@ethereumjs/util'
-import { buildBlock, createVM } from '@ethereumjs/vm'
+import { createBlock } from '@ethereumjs/block';
+import { Common, Mainnet } from '@ethereumjs/common';
+import { createLegacyTx } from '@ethereumjs/tx';
+import { Account, bytesToHex, createAddressFromPrivateKey, hexToBytes } from '@ethereumjs/util';
+import { buildBlock, createVM } from '@ethereumjs/vm';
 
 const main = async () => {
-  const common = new Common({ chain: Mainnet })
-  const vm = await createVM({ common })
+  const common = new Common({ chain: Mainnet });
+  const vm = await createVM({ common });
 
   const parentBlock = createBlock(
     { header: { number: 1n } },
     { skipConsensusFormatValidation: true },
-  )
+  );
   const headerData = {
     number: 2n,
-  }
+  };
   const blockBuilder = await buildBlock(vm, {
     parentBlock, // the parent @ethereumjs/block Block
     headerData, // header values for the new block
@@ -99,22 +99,22 @@ const main = async () => {
       skipConsensusFormatValidation: true,
       putBlockIntoBlockchain: false,
     },
-  })
+  });
 
-  const pk = hexToBytes('0x26f81cbcffd3d23eace0bb4eac5274bb2f576d310ee85318b5428bf9a71fc89a')
-  const address = createAddressFromPrivateKey(pk)
-  const account = new Account(0n, 0xfffffffffn)
-  await vm.stateManager.putAccount(address, account) // create a sending account and give it a big balance
-  const tx = createLegacyTx({ gasLimit: 0xffffff, gasPrice: 75n }).sign(pk)
-  await blockBuilder.addTransaction(tx)
+  const pk = hexToBytes('0x26f81cbcffd3d23eace0bb4eac5274bb2f576d310ee85318b5428bf9a71fc89a');
+  const address = createAddressFromPrivateKey(pk);
+  const account = new Account(0n, 0xfffffffffn);
+  await vm.stateManager.putAccount(address, account); // create a sending account and give it a big balance
+  const tx = createLegacyTx({ gasLimit: 0xffffff, gasPrice: 75n }).sign(pk);
+  await blockBuilder.addTransaction(tx);
 
   // Add more transactions
 
-  const block = await blockBuilder.build()
-  console.log(`Built a block with hash ${bytesToHex(block.hash())}`)
-}
+  const block = await blockBuilder.build();
+  console.log(`Built a block with hash ${bytesToHex(block.hash())}`);
+};
 
-void main()
+void main();
 ```
 
 ### WASM Crypto Support
@@ -149,13 +149,13 @@ With the breaking releases from Summer 2023 we have started to ship our librarie
 If you use an ES6-style `import` in your code files from the ESM build will be used:
 
 ```ts
-import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]'
+import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]';
 ```
 
 If you use Node.js specific `require`, the CJS build will be used:
 
 ```ts
-const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]')
+const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]');
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -181,10 +181,10 @@ Starting with the `VM` v6 version the inner Ethereum Virtual Machine core previo
 It is still possible to access all `EVM` functionality through the `evm` property of the initialized `vm` object, e.g.:
 
 ```ts
-vm.evm.runCode()
+vm.evm.runCode();
 vm.evm.events.on('step', function (data) {
-  console.log(`Opcode: ${data.opcode.name}\tStack: ${data.stack}`)
-})
+  console.log(`Opcode: ${data.opcode.name}\tStack: ${data.stack}`);
+});
 ```
 
 Note that it's now also possible to pass in an own or customized `EVM` instance by using the optional `evm` constructor option.
@@ -212,24 +212,24 @@ The following is a simple example for a block run on `Goerli`:
 ```ts
 // ./examples/runGoerliBlock.ts
 
-import { createBlockFromRPC } from '@ethereumjs/block'
-import { Common, Goerli } from '@ethereumjs/common'
-import { bytesToHex } from '@ethereumjs/util'
+import { createBlockFromRPC } from '@ethereumjs/block';
+import { Common, Goerli } from '@ethereumjs/common';
+import { bytesToHex } from '@ethereumjs/util';
 
-import { createVM, runBlock } from '../src/index.js'
+import { createVM, runBlock } from '../src/index.js';
 
-import goerliBlock2 from './testData/goerliBlock2.json'
+import goerliBlock2 from './testData/goerliBlock2.json';
 
 const main = async () => {
-  const common = new Common({ chain: Goerli, hardfork: 'london' })
-  const vm = await createVM({ common, setHardfork: true })
+  const common = new Common({ chain: Goerli, hardfork: 'london' });
+  const vm = await createVM({ common, setHardfork: true });
 
-  const block = createBlockFromRPC(goerliBlock2, undefined, { common })
-  const result = await runBlock(vm, { block, generate: true, skipHeaderValidation: true }) // we skip header validation since we are running a block without the full Ethereum history available
-  console.log(`The state root for Goerli block 2 is ${bytesToHex(result.stateRoot)}`)
-}
+  const block = createBlockFromRPC(goerliBlock2, undefined, { common });
+  const result = await runBlock(vm, { block, generate: true, skipHeaderValidation: true }); // we skip header validation since we are running a block without the full Ethereum history available
+  console.log(`The state root for Goerli block 2 is ${bytesToHex(result.stateRoot)}`);
+};
 
-void main()
+void main();
 ```
 
 ### Hardfork Support
@@ -264,31 +264,31 @@ For initializing a custom genesis state you can use the `genesisState` construct
 ```ts
 // ./examples/vmWithGenesisState.ts
 
-import { Chain } from '@ethereumjs/common'
-import { getGenesis } from '@ethereumjs/genesis'
-import { createAddressFromString } from '@ethereumjs/util'
-import { createVM } from '@ethereumjs/vm'
+import { Chain } from '@ethereumjs/common';
+import { getGenesis } from '@ethereumjs/genesis';
+import { createAddressFromString } from '@ethereumjs/util';
+import { createVM } from '@ethereumjs/vm';
 
 const main = async () => {
-  const genesisState = getGenesis(Chain.Mainnet)
+  const genesisState = getGenesis(Chain.Mainnet);
 
-  const vm = await createVM()
-  await vm.stateManager.generateCanonicalGenesis!(genesisState)
+  const vm = await createVM();
+  await vm.stateManager.generateCanonicalGenesis!(genesisState);
   const account = await vm.stateManager.getAccount(
     createAddressFromString('0x000d836201318ec6899a67540690382780743280'),
-  )
+  );
 
   if (account === undefined) {
-    throw new Error('Account does not exist: failed to import genesis state')
+    throw new Error('Account does not exist: failed to import genesis state');
   }
 
   console.log(
     `This balance for account 0x000d836201318ec6899a67540690382780743280 in this chain's genesis state is ${Number(
       account?.balance,
     )}`,
-  )
-}
-void main()
+  );
+};
+void main();
 ```
 
 Genesis state can be configured to contain both EOAs as well as (system) contracts with initial storage values set.
@@ -307,15 +307,15 @@ with the respective EIPs, e.g.:
 ```ts
 // ./examples/vmWithEIPs.ts
 
-import { Common, Mainnet } from '@ethereumjs/common'
-import { createVM } from '@ethereumjs/vm'
+import { Common, Mainnet } from '@ethereumjs/common';
+import { createVM } from '@ethereumjs/vm';
 
 const main = async () => {
-  const common = new Common({ chain: Mainnet, eips: [7702] })
-  const vm = await createVM({ common })
-  console.log(`EIP 7702 is active in the VM - ${vm.common.isActivatedEIP(7702)}`)
-}
-void main()
+  const common = new Common({ chain: Mainnet, eips: [7702] });
+  const vm = await createVM({ common });
+  console.log(`EIP 7702 is active in the VM - ${vm.common.isActivatedEIP(7702)}`);
+};
+void main();
 ```
 
 For a list with supported EIPs see the [@ethereumjs/evm](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/evm) documentation.
@@ -351,17 +351,17 @@ To run VM/EVM related EIP-4844 functionality you have to activate the EIP in the
 ```ts
 // ./examples/vmWith4844.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
 
-import { createVM } from '../src/index.js'
+import { createVM } from '../src/index.js';
 
 const main = async () => {
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] })
-  const vm = await createVM({ common })
-  console.log(`4844 is active in the VM - ${vm.common.isActivatedEIP(4844)}`)
-}
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] });
+  const vm = await createVM({ common });
+  console.log(`4844 is active in the VM - ${vm.common.isActivatedEIP(4844)}`);
+};
 
-void main()
+void main();
 ```
 
 EIP-4844 comes with a new opcode `BLOBHASH` and adds a new point evaluation precompile at address `0x14` in the underlying `@ethereumjs/evm` package.
@@ -386,14 +386,14 @@ Note, if subscribing to events with an async listener, specify the second parame
 
 // Setup an event listener on the `afterTx` event
 vm.events.on('afterTx', (event, resolve) => {
-  console.log('asynchronous listener to afterTx', bytesToHex(event.transaction.hash()))
+  console.log('asynchronous listener to afterTx', bytesToHex(event.transaction.hash()));
   // we need to call resolve() to avoid the event listener hanging
-  resolve?.()
-})
+  resolve?.();
+});
 
 vm.events.on('afterTx', (event) => {
-  console.log('synchronous listener to afterTx', bytesToHex(event.transaction.hash()))
-})
+  console.log('synchronous listener to afterTx', bytesToHex(event.transaction.hash()));
+});
 ```
 
 Please note that there are additional EVM-specific events in the [@ethereumjs/evm](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/evm) package.

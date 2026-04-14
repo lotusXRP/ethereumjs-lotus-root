@@ -195,4 +195,4 @@ export const block = {
     'reference-spec': 'https://github.com/ethereum/EIPs/blob/master/EIPS/eip-4762.md',
     'reference-spec-version': '2f8299df31bb8173618901a03a8366a3183479b0',
   },
-}
+};

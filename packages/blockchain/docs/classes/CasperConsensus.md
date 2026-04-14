@@ -70,7 +70,7 @@ Initialize genesis for consensus mechanism
 
 [consensus/casper.ts:17](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/casper.ts#L17)
 
-___
+---
 
 ### newBlock
 
@@ -90,7 +90,7 @@ Update consensus on new block
 
 [consensus/casper.ts:29](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/casper.ts#L29)
 
-___
+---
 
 ### setup
 
@@ -110,7 +110,7 @@ Set up consensus mechanism
 
 [consensus/casper.ts:19](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/casper.ts#L19)
 
-___
+---
 
 ### validateConsensus
 
@@ -130,7 +130,7 @@ Validate block consensus parameters
 
 [consensus/casper.ts:21](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/consensus/casper.ts#L21)
 
-___
+---
 
 ### validateDifficulty
 
@@ -138,8 +138,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type          |
+| :------- | :------------ |
 | `header` | `BlockHeader` |
 
 #### Returns

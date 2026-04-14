@@ -6,7 +6,12 @@
     "../packages/ethereum-tests/**/*.js",
     "package.json"
   ],
-  "exclude": ["../packages/client/devnets", "../packages/client/archive", "**/ethereum-tests/**/*", "package.json"],
+  "exclude": [
+    "../packages/client/devnets",
+    "../packages/client/archive",
+    "**/ethereum-tests/**/*",
+    "package.json"
+  ],
   "compilerOptions": {
     "noEmit": true
   }

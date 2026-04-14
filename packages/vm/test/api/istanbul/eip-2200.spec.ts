@@ -1,9 +1,9 @@
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { Address, hexToBytes, setLengthLeft } from '@ethereumjs/util'
-import { assert, describe, it } from 'vitest'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { Address, hexToBytes, setLengthLeft } from '@ethereumjs/util';
+import { assert, describe, it } from 'vitest';
 
-import { createVM } from '../../../src/index.js'
-import { createAccountWithDefaults } from '../utils.js'
+import { createVM } from '../../../src/index.js';
+import { createAccountWithDefaults } from '../utils.js';
 
 const testCases = [
   {
@@ -40,47 +40,47 @@ const testCases = [
     err: ERROR.OUT_OF_GAS,
   }, // 1 -> 1 (2300 sentry + 2xPUSH)
   { original:BigInt(1), gas: BigInt(2307), code: '6001600055', used: 806, refund: 0 }, // 1 -> 1 (2301 sentry + 2xPUSH)*/
-]
+];
 
 describe('Istanbul: EIP-2200', () => {
   it('net-metering SSTORE', async () => {
-    const caller = new Address(hexToBytes('0x0000000000000000000000000000000000000000'))
-    const addr = new Address(hexToBytes('0x00000000000000000000000000000000000000ff'))
-    const key = setLengthLeft(hexToBytes(`0x${BigInt(0).toString(16)}`), 32)
+    const caller = new Address(hexToBytes('0x0000000000000000000000000000000000000000'));
+    const addr = new Address(hexToBytes('0x00000000000000000000000000000000000000ff'));
+    const key = setLengthLeft(hexToBytes(`0x${BigInt(0).toString(16)}`), 32);
 
     for (const testCase of testCases) {
-      const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul })
-      const vm = await createVM({ common })
+      const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul });
+      const vm = await createVM({ common });
 
-      const account = createAccountWithDefaults(BigInt(0), BigInt(0))
-      await vm.stateManager.putAccount(addr, account)
-      await vm.stateManager.putCode(addr, hexToBytes(`0x${testCase.code}`))
+      const account = createAccountWithDefaults(BigInt(0), BigInt(0));
+      await vm.stateManager.putAccount(addr, account);
+      await vm.stateManager.putCode(addr, hexToBytes(`0x${testCase.code}`));
       if (testCase.original !== BigInt(0)) {
         await vm.stateManager.putStorage(
           addr,
           key,
           hexToBytes(`0x${testCase.original.toString(16)}`),
-        )
+        );
       }
 
       const runCallArgs = {
         caller,
         gasLimit: testCase.gas ?? BigInt(0xffffffffff),
         to: addr,
-      }
+      };
 
       try {
-        const res = await vm.evm.runCall(runCallArgs)
+        const res = await vm.evm.runCall(runCallArgs);
         if (typeof testCase.err !== 'undefined') {
-          assert.equal(res.execResult.exceptionError?.error, testCase.err)
+          assert.equal(res.execResult.exceptionError?.error, testCase.err);
         } else {
-          assert.equal(res.execResult.exceptionError, undefined)
+          assert.equal(res.execResult.exceptionError, undefined);
         }
-        assert.equal(res.execResult.executionGasUsed, BigInt(testCase.used))
-        assert.equal(res.execResult.gasRefund!, BigInt(testCase.refund))
+        assert.equal(res.execResult.executionGasUsed, BigInt(testCase.used));
+        assert.equal(res.execResult.gasRefund!, BigInt(testCase.refund));
       } catch (e: unknown) {
-        assert.fail(e.message)
+        assert.fail(e.message);
       }
     }
-  })
-})
+  });
+});

@@ -1,4 +1,4 @@
-import type { BlockData } from '../../src/index.js'
+import type { BlockData } from '../../src/index.js';
 
 export const blocksMainnetData: readonly BlockData[] = [
   {
@@ -149,4 +149,4 @@ export const blocksMainnetData: readonly BlockData[] = [
     transactions: [],
     uncleHeaders: [],
   },
-]
+];

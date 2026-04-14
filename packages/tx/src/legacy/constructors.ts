@@ -1,10 +1,10 @@
-import { RLP } from '@ethereumjs/rlp'
-import { EthereumJSErrorWithoutCode, validateNoLeadingZeroes } from '@ethereumjs/util'
+import { RLP } from '@ethereumjs/rlp';
+import { EthereumJSErrorWithoutCode, validateNoLeadingZeroes } from '@ethereumjs/util';
 
-import { LegacyTx } from './tx.js'
+import { LegacyTx } from './tx.js';
 
-import type { TxOptions } from '../types.js'
-import type { TxData, TxValuesArray } from './tx.js'
+import type { TxOptions } from '../types.js';
+import type { TxData, TxValuesArray } from './tx.js';
 
 /**
  * Instantiate a transaction from a data dictionary.
@@ -15,7 +15,7 @@ import type { TxData, TxValuesArray } from './tx.js'
  * - All parameters are optional and have some basic default values
  */
 export function createLegacyTx(txData: TxData, opts: TxOptions = {}) {
-  return new LegacyTx(txData, opts)
+  return new LegacyTx(txData, opts);
 }
 
 /**
@@ -29,12 +29,12 @@ export function createLegacyTxFromBytesArray(values: TxValuesArray, opts: TxOpti
   if (values.length !== 6 && values.length !== 9) {
     throw EthereumJSErrorWithoutCode(
       'Invalid transaction. Only expecting 6 values (for unsigned tx) or 9 values (for signed tx).',
-    )
+    );
   }
 
-  const [nonce, gasPrice, gasLimit, to, value, data, v, r, s] = values
+  const [nonce, gasPrice, gasLimit, to, value, data, v, r, s] = values;
 
-  validateNoLeadingZeroes({ nonce, gasPrice, gasLimit, value, v, r, s })
+  validateNoLeadingZeroes({ nonce, gasPrice, gasLimit, value, v, r, s });
 
   return new LegacyTx(
     {
@@ -49,7 +49,7 @@ export function createLegacyTxFromBytesArray(values: TxValuesArray, opts: TxOpti
       s,
     },
     opts,
-  )
+  );
 }
 
 /**
@@ -59,11 +59,11 @@ export function createLegacyTxFromBytesArray(values: TxValuesArray, opts: TxOpti
  * signatureV, signatureR, signatureS])`
  */
 export function createLegacyTxFromRLP(serialized: Uint8Array, opts: TxOptions = {}) {
-  const values = RLP.decode(serialized)
+  const values = RLP.decode(serialized);
 
   if (!Array.isArray(values)) {
-    throw EthereumJSErrorWithoutCode('Invalid serialized tx input. Must be array')
+    throw EthereumJSErrorWithoutCode('Invalid serialized tx input. Must be array');
   }
 
-  return createLegacyTxFromBytesArray(values as TxValuesArray, opts)
+  return createLegacyTxFromBytesArray(values as TxValuesArray, opts);
 }

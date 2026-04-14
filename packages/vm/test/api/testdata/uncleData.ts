@@ -202,4 +202,4 @@ export const uncleData = {
     },
   },
   lastblockhash: '0x7196c8f0a4a138af6aa57ac5ba3702baa9838962c86706e868683fc02543e13c',
-}
+};

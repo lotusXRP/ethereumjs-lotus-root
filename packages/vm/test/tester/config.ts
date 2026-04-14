@@ -1,19 +1,19 @@
-import { Common, Hardfork, Mainnet, createCustomCommon } from '@ethereumjs/common'
-import * as verkle from 'micro-eth-signer/verkle'
-import * as path from 'path'
+import { Common, Hardfork, Mainnet, createCustomCommon } from '@ethereumjs/common';
+import * as verkle from 'micro-eth-signer/verkle';
+import * as path from 'path';
 
-import type { HardforkTransitionConfig } from '@ethereumjs/common'
-import type { KZG } from '@ethereumjs/util'
+import type { HardforkTransitionConfig } from '@ethereumjs/common';
+import type { KZG } from '@ethereumjs/util';
 
 /**
  * Default tests path (git submodule: ethereum-tests)
  */
-export const DEFAULT_TESTS_PATH = path.resolve('../ethereum-tests')
+export const DEFAULT_TESTS_PATH = path.resolve('../ethereum-tests');
 
 /**
  * Default hardfork rules to run tests against
  */
-export const DEFAULT_FORK_CONFIG = 'Paris'
+export const DEFAULT_FORK_CONFIG = 'Paris';
 
 /**
  * Tests which should be fixed
@@ -31,7 +31,7 @@ export const SKIP_BROKEN = [
   // This test is thus not supposed to pass
   // TODO: remove me once this test is removed from the releases
   'filling_unexpectedException',
-]
+];
 
 /**
  * Tests skipped due to system specifics / design considerations
@@ -41,7 +41,7 @@ export const SKIP_PERMANENT = [
   'static_SuicidesMixingCoinbase', // suicides to the coinbase, since we run a blockLevel we create coinbase account.
   'ForkUncle', // Only BlockchainTest, correct behavior unspecified (?)
   'UncleFromSideChain', // Only BlockchainTest, same as ForkUncle, the TD is the same for two different branches so its not clear which one should be the finally chain
-]
+];
 
 /**
  * tests running slow (run from time to time)
@@ -55,7 +55,7 @@ export const SKIP_SLOW = [
   // vmPerformance tests
   'loopMul', // Last check: 2023-08-24, Berlin HF, still very slow (up to minutes per block execution)
   'loopExp', // Last check: 2023-08-24, Berlin HF, somewhat slow (5-10 secs per block execution)
-]
+];
 
 /**
  * Returns an alias for specified hardforks to meet test dependencies requirements/assumptions.
@@ -63,32 +63,32 @@ export const SKIP_SLOW = [
  * @returns {String} Either an alias of the forkConfig param, or the forkConfig param itself
  */
 export function getRequiredForkConfigAlias(forkConfig: string) {
-  const indexOfPlus = forkConfig.indexOf('+')
-  const remainder = indexOfPlus !== -1 ? forkConfig.substring(indexOfPlus) : ''
+  const indexOfPlus = forkConfig.indexOf('+');
+  const remainder = indexOfPlus !== -1 ? forkConfig.substring(indexOfPlus) : '';
   // Chainstart is also called Frontier and is called as such in the tests
   if (String(forkConfig).match(/^chainstart$/i)) {
-    return 'Frontier' + remainder
+    return 'Frontier' + remainder;
   }
   // TangerineWhistle is named EIP150 (attention: misleading name)
   // in the client-independent consensus test suite
   if (String(forkConfig).match(/^tangerineWhistle$/i)) {
-    return 'EIP150' + remainder
+    return 'EIP150' + remainder;
   }
   // SpuriousDragon is named EIP158 (attention: misleading name)
   // in the client-independent consensus test suite
   if (String(forkConfig).match(/^spuriousDragon$/i)) {
-    return 'EIP158' + remainder
+    return 'EIP158' + remainder;
   }
   // Run the Istanbul tests for MuirGlacier since there are no dedicated tests
   if (String(forkConfig).match(/^muirGlacier/i)) {
-    return 'Istanbul' + remainder
+    return 'Istanbul' + remainder;
   }
   // Petersburg is named ConstantinopleFix
   // in the client-independent consensus test suite
   if (String(forkConfig).match(/^petersburg$/i)) {
-    return 'ConstantinopleFix' + remainder
+    return 'ConstantinopleFix' + remainder;
   }
-  return forkConfig
+  return forkConfig;
 }
 
 const normalHardforks = [
@@ -111,7 +111,7 @@ const normalHardforks = [
   'prague',
   'osaka',
   'verkle',
-]
+];
 
 const transitionNetworks = {
   ByzantiumToConstantinopleFixAt5: {
@@ -156,7 +156,7 @@ const transitionNetworks = {
     finalSupportedFork: 'london',
     startFork: 'berlin',
   },
-}
+};
 
 const retestethAlias = {
   Frontier: 'chainstart',
@@ -164,7 +164,7 @@ const retestethAlias = {
   EIP158: 'spuriousDragon',
   ConstantinopleFix: 'petersburg',
   Merge: 'paris',
-}
+};
 
 const testLegacy = {
   chainstart: true,
@@ -186,7 +186,7 @@ const testLegacy = {
   HomesteadToDaoAt5: true,
   HomesteadToEIP150At5: true,
   BerlinToLondonAt5: true,
-}
+};
 
 /**
  * Returns an array of dirs to run tests on
@@ -194,7 +194,7 @@ const testLegacy = {
  * @param testType (BlockchainTests/StateTests)
  */
 export function getTestDirs(network: string, testType: string) {
-  const testDirs = [testType]
+  const testDirs = [testType];
   for (const key in testLegacy) {
     if (
       key.toLowerCase() === network.toLowerCase() &&
@@ -204,12 +204,12 @@ export function getTestDirs(network: string, testType: string) {
       // https://github.com/ethereum/tests/releases/tag/v7.0.0-beta.1
       // Also tests have moved in `LegacyTests/Cancun`:
       // https://github.com/ethereum/tests/releases/tag/v14.0
-      testDirs.push('LegacyTests/Constantinople/' + testType)
-      testDirs.push('LegacyTests/Cancun/' + testType)
-      break
+      testDirs.push('LegacyTests/Constantinople/' + testType);
+      testDirs.push('LegacyTests/Cancun/' + testType);
+      break;
     }
   }
-  return testDirs
+  return testDirs;
 }
 /**
  * Setups the common with networks
@@ -218,21 +218,21 @@ export function getTestDirs(network: string, testType: string) {
  * @returns
  */
 function setupCommonWithNetworks(network: string, ttd?: number, timestamp?: number, kzg?: KZG) {
-  let networkLowercase: string // This only consists of the target hardfork, so without the EIPs
+  let networkLowercase: string; // This only consists of the target hardfork, so without the EIPs
   if (network.includes('+')) {
-    const index = network.indexOf('+')
-    networkLowercase = network.slice(0, index).toLowerCase()
+    const index = network.indexOf('+');
+    networkLowercase = network.slice(0, index).toLowerCase();
   } else {
-    networkLowercase = network.toLowerCase()
+    networkLowercase = network.toLowerCase();
   }
   // normal hard fork, return the common with this hard fork
   // find the right upper/lowercased version
   const hfName = normalHardforks.reduce((previousValue, currentValue) =>
     currentValue.toLowerCase() === networkLowercase ? currentValue : previousValue,
-  )
-  const mainnetCommon = new Common({ chain: Mainnet, hardfork: hfName })
-  const hardforks = mainnetCommon.hardforks()
-  const testHardforks: readonly HardforkTransitionConfig[] = []
+  );
+  const mainnetCommon = new Common({ chain: Mainnet, hardfork: hfName });
+  const hardforks = mainnetCommon.hardforks();
+  const testHardforks: readonly HardforkTransitionConfig[] = [];
   for (const hf of hardforks) {
     // check if we enable this hf
     // disable dao hf by default (if enabled at block 0 forces the first 10 blocks to have dao-hard-fork in extraData of block header)
@@ -243,7 +243,7 @@ function setupCommonWithNetworks(network: string, ttd?: number, timestamp?: numb
         // Current type definition Partial<Chain> in Common is currently not allowing to pass in forkHash
         // forkHash: hf.forkHash,
         block: 0,
-      })
+      });
     } else {
       // disable hardforks newer than the test hardfork (but do add "support" for it, it just never gets activated)
       if (
@@ -253,14 +253,14 @@ function setupCommonWithNetworks(network: string, ttd?: number, timestamp?: numb
         testHardforks.push({
           name: hf.name,
           block: null,
-        })
+        });
       }
       if (timestamp !== undefined && hf.name !== Hardfork.Dao) {
         testHardforks.push({
           name: hf.name,
           block: null,
           timestamp,
-        })
+        });
       }
     }
   }
@@ -271,13 +271,13 @@ function setupCommonWithNetworks(network: string, ttd?: number, timestamp?: numb
     },
     Mainnet,
     { eips: [3607], customCrypto: { kzg } },
-  )
+  );
   // Activate EIPs
-  const eips = network.match(/(?<=\+)(.\d+)/g)
+  const eips = network.match(/(?<=\+)(.\d+)/g);
   if (eips) {
-    common.setEIPs(eips.map((e: string) => parseInt(e)))
+    common.setEIPs(eips.map((e: string) => parseInt(e)));
   }
-  return common
+  return common;
 }
 
 /**
@@ -287,12 +287,12 @@ function setupCommonWithNetworks(network: string, ttd?: number, timestamp?: numb
  * @returns
  */
 function setupCommonForVerkle(network: string, timestamp?: number, kzg?: KZG) {
-  let ttd
+  let ttd;
   // hard fork that verkle tests are filled on
-  const hfName = 'shanghai'
-  const mainnetCommon = new Common({ chain: Mainnet, hardfork: hfName })
-  const hardforks = mainnetCommon.hardforks().slice(0, 17) // skip hardforks after Shanghai
-  const testHardforks: readonly HardforkTransitionConfig[] = []
+  const hfName = 'shanghai';
+  const mainnetCommon = new Common({ chain: Mainnet, hardfork: hfName });
+  const hardforks = mainnetCommon.hardforks().slice(0, 17); // skip hardforks after Shanghai
+  const testHardforks: readonly HardforkTransitionConfig[] = [];
   for (const hf of hardforks) {
     // check if we enable this hf
     // disable dao hf by default (if enabled at block 0 forces the first 10 blocks to have dao-hard-fork in extraData of block header)
@@ -303,7 +303,7 @@ function setupCommonForVerkle(network: string, timestamp?: number, kzg?: KZG) {
         // Current type definition Partial<Chain> in Common is currently not allowing to pass in forkHash
         // forkHash: hf.forkHash,
         block: 0,
-      })
+      });
     } else {
       // disable hardforks newer than the test hardfork (but do add "support" for it, it just never gets activated)
       if (
@@ -313,19 +313,19 @@ function setupCommonForVerkle(network: string, timestamp?: number, kzg?: KZG) {
         testHardforks.push({
           name: hf.name,
           block: null,
-        })
+        });
       }
       if (timestamp !== undefined && hf.name !== Hardfork.Dao) {
         testHardforks.push({
           name: hf.name,
           block: null,
           timestamp,
-        })
+        });
       }
     }
   }
 
-  testHardforks.push({ name: 'verkle', block: 1 })
+  testHardforks.push({ name: 'verkle', block: 1 });
   const common = createCustomCommon(
     {
       hardforks: testHardforks,
@@ -333,14 +333,14 @@ function setupCommonForVerkle(network: string, timestamp?: number, kzg?: KZG) {
     },
     Mainnet,
     { eips: [2935, 3607], customCrypto: { kzg, verkle } },
-  )
+  );
 
   // Activate EIPs
-  const eips = network.match(/(?<=\+)(.\d+)/g)
+  const eips = network.match(/(?<=\+)(.\d+)/g);
   if (eips) {
-    common.setEIPs(eips.map((e: string) => parseInt(e)))
+    common.setEIPs(eips.map((e: string) => parseInt(e)));
   }
-  return common
+  return common;
 }
 
 /**
@@ -354,32 +354,32 @@ function setupCommonForVerkle(network: string, timestamp?: number, kzg?: KZG) {
  */
 export function getCommon(network: string, kzg?: KZG): Common {
   if (retestethAlias[network as keyof typeof retestethAlias] !== undefined) {
-    network = retestethAlias[network as keyof typeof retestethAlias]
+    network = retestethAlias[network as keyof typeof retestethAlias];
   }
-  let networkLowercase = network.toLowerCase()
+  let networkLowercase = network.toLowerCase();
   // Special handler for verkle tests
   if (networkLowercase.includes('verkle')) {
-    return setupCommonForVerkle(network, undefined, kzg)
+    return setupCommonForVerkle(network, undefined, kzg);
   }
   if (network.includes('+')) {
-    const index = network.indexOf('+')
-    networkLowercase = network.slice(0, index).toLowerCase()
+    const index = network.indexOf('+');
+    networkLowercase = network.slice(0, index).toLowerCase();
   }
   if (normalHardforks.map((str) => str.toLowerCase()).includes(networkLowercase)) {
     // Case 1: normal network, such as "London" or "Byzantium" (without any EIPs enabled, and it is not a transition network)
-    return setupCommonWithNetworks(network, undefined, undefined, kzg)
+    return setupCommonWithNetworks(network, undefined, undefined, kzg);
   } else if (networkLowercase.match('tomergeatdiff')) {
     // Case 2: special case of a transition network, this setups the right common with the right Merge properties (TTD)
     // This is a HF -> Merge transition
-    const start = networkLowercase.match('tomergeatdiff')!.index!
-    const end = start + 'tomergeatdiff'.length
-    const startNetwork = network.substring(0, start) // HF before the merge
-    const TTD = Number('0x' + network.substring(end)) // Total difficulty to transition to PoS
-    return setupCommonWithNetworks(startNetwork, TTD, undefined, kzg)
+    const start = networkLowercase.match('tomergeatdiff')!.index!;
+    const end = start + 'tomergeatdiff'.length;
+    const startNetwork = network.substring(0, start); // HF before the merge
+    const TTD = Number('0x' + network.substring(end)); // Total difficulty to transition to PoS
+    return setupCommonWithNetworks(startNetwork, TTD, undefined, kzg);
   } else if (networkLowercase === 'shanghaitocancunattime15k') {
-    return setupCommonWithNetworks('Shanghai', undefined, 15000, kzg)
+    return setupCommonWithNetworks('Shanghai', undefined, 15000, kzg);
   } else if (networkLowercase === 'cancuntopragueattime15k') {
-    return setupCommonWithNetworks('Cancun', undefined, 15000, kzg)
+    return setupCommonWithNetworks('Cancun', undefined, 15000, kzg);
   } else {
     // Case 3: this is not a "default fork" network, but it is a "transition" network. Test the VM if it transitions the right way
     const transitionForks =
@@ -387,33 +387,33 @@ export function getCommon(network: string, kzg?: KZG): Common {
         ? transitionNetworks[network as keyof typeof transitionNetworks]
         : transitionNetworks[
             (network.charAt(0).toUpperCase() + network.slice(1)) as keyof typeof transitionNetworks
-          ]
+          ];
     if (transitionForks === undefined) {
-      throw new Error('network not supported: ' + network)
+      throw new Error('network not supported: ' + network);
     }
     const mainnetCommon = new Common({
       chain: Mainnet,
       hardfork: transitionForks.finalSupportedFork,
-    })
-    const hardforks = mainnetCommon.hardforks()
-    const testHardforks = []
+    });
+    const hardforks = mainnetCommon.hardforks();
+    const testHardforks = [];
     for (const hf of hardforks) {
       if (mainnetCommon.gteHardfork(hf.name)) {
         // this hardfork should be activated at block 0
         const forkBlockNumber = transitionForks[hf.name as keyof typeof transitionForks] as
           | number
           | null
-          | undefined
+          | undefined;
         testHardforks.push({
           name: hf.name,
           block: forkBlockNumber ?? 0, // If hardfork isn't in transitionForks, activate at 0
-        })
+        });
       } else {
         // disable the hardfork
         testHardforks.push({
           name: hf.name,
           block: null,
-        })
+        });
       }
     }
     const common = createCustomCommon(
@@ -426,14 +426,14 @@ export function getCommon(network: string, kzg?: KZG): Common {
         eips: [3607],
         customCrypto: { kzg },
       },
-    )
-    return common
+    );
+    return common;
   }
 }
 
 const expectedTestsFull: {
-  BlockchainTests: Record<string, number | undefined>
-  GeneralStateTests: Record<string, number | undefined>
+  BlockchainTests: Record<string, number | undefined>;
+  GeneralStateTests: Record<string, number | undefined>;
 } = {
   BlockchainTests: {
     Chainstart: 4496,
@@ -482,7 +482,7 @@ const expectedTestsFull: {
     BerlinToLondonAt5: 0,
     Cancun: 19048,
   },
-}
+};
 
 /**
  * Returns the amount of expected tests for a given fork, assuming all tests are ran
@@ -492,11 +492,11 @@ export function getExpectedTests(
   name: 'BlockchainTests' | 'GeneralStateTests',
 ): number | undefined {
   if (expectedTestsFull[name] === undefined) {
-    return
+    return;
   }
   for (const key in expectedTestsFull[name]) {
     if (fork.toLowerCase() === key.toLowerCase()) {
-      return expectedTestsFull[name][key]
+      return expectedTestsFull[name][key];
     }
   }
 }
@@ -508,23 +508,23 @@ export function getExpectedTests(
  * @returns array with test names
  */
 export function getSkipTests(choices: string, defaultChoice: string): string[] {
-  let skipTests: string[] = []
+  let skipTests: string[] = [];
   if (!choices) {
-    choices = defaultChoice
+    choices = defaultChoice;
   }
-  choices = choices.toLowerCase()
+  choices = choices.toLowerCase();
   if (choices !== 'none') {
-    const choicesList = choices.split(',')
-    const all = choicesList.includes('all')
+    const choicesList = choices.split(',');
+    const all = choicesList.includes('all');
     if (all || choicesList.includes('broken')) {
-      skipTests = skipTests.concat(SKIP_BROKEN)
+      skipTests = skipTests.concat(SKIP_BROKEN);
     }
     if (all || choicesList.includes('permanent')) {
-      skipTests = skipTests.concat(SKIP_PERMANENT)
+      skipTests = skipTests.concat(SKIP_PERMANENT);
     }
     if (all || choicesList.includes('slow')) {
-      skipTests = skipTests.concat(SKIP_SLOW)
+      skipTests = skipTests.concat(SKIP_SLOW);
     }
   }
-  return skipTests
+  return skipTests;
 }

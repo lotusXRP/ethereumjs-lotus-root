@@ -1,6 +1,6 @@
-import { Hardfork } from './enums.js'
+import { Hardfork } from './enums.js';
 
-import type { EIPsDict } from './types.js'
+import type { EIPsDict } from './types.js';
 
 export const eipsDict: EIPsDict = {
   /**
@@ -470,4 +470,4 @@ export const eipsDict: EIPsDict = {
     minimumHardfork: Hardfork.Chainstart,
     requiredEIPs: [2935],
   },
-}
+};

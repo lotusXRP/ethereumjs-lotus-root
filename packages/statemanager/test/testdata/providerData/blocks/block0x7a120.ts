@@ -1,4 +1,4 @@
-import type { JSONRPCBlock } from '@ethereumjs/block'
+import type { JSONRPCBlock } from '@ethereumjs/block';
 
 export const block: JSONRPCBlock = {
   difficulty: '0x6dcc051573d',
@@ -22,4 +22,4 @@ export const block: JSONRPCBlock = {
   transactions: [],
   transactionsRoot: '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421',
   uncles: [],
-}
+};

@@ -33,7 +33,7 @@ Result of runBlock
 
 [vm/src/types.ts:331](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L331)
 
-___
+---
 
 ### gasUsed
 
@@ -49,7 +49,7 @@ The gas used after executing the block
 
 [vm/src/types.ts:296](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L296)
 
-___
+---
 
 ### logsBloom
 
@@ -65,7 +65,7 @@ The bloom filter of the LOGs (events) after executing the block
 
 [vm/src/types.ts:326](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L326)
 
-___
+---
 
 ### preimages
 
@@ -81,7 +81,7 @@ Preimages mapping of the touched accounts from the block (see reportPreimages op
 
 [vm/src/types.ts:312](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L312)
 
-___
+---
 
 ### receipts
 
@@ -97,7 +97,7 @@ Receipts generated for transactions in the block
 
 [vm/src/types.ts:304](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L304)
 
-___
+---
 
 ### receiptsRoot
 
@@ -113,7 +113,7 @@ The receipt root after executing the block
 
 [vm/src/types.ts:300](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L300)
 
-___
+---
 
 ### results
 
@@ -129,7 +129,7 @@ Results of executing the transactions in the block
 
 [vm/src/types.ts:308](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L308)
 
-___
+---
 
 ### stateRoot
 

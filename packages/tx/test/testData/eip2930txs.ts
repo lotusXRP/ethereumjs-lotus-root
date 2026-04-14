@@ -47,4 +47,4 @@ export const eip2930TxsData = [
       type: '0x01',
     },
   },
-]
+];

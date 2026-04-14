@@ -1,4 +1,4 @@
-import type { HardforksDict } from './types.js'
+import type { HardforksDict } from './types.js';
 
 export const hardforksDict: HardforksDict = {
   /**
@@ -171,4 +171,4 @@ export const hardforksDict: HardforksDict = {
   verkle: {
     eips: [2935, 4762, 6800],
   },
-}
+};

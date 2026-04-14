@@ -21,8 +21,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                                    |
+| :-------- | :-------------------------------------- |
 | `options` | [`DNSOptions`](../README.md#dnsoptions) |
 
 #### Defined in
@@ -33,15 +33,15 @@
 
 ### \_\_setNativeDNSModuleResolve
 
-▸ **__setNativeDNSModuleResolve**(`mock`): `void`
+▸ **\_\_setNativeDNSModuleResolve**(`mock`): `void`
 
 Only used for testing. A stopgap to enable successful
 TestDouble mocking of the native `dns` module.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name   | Type  | Description   |
+| :----- | :---- | :------------ |
 | `mock` | `any` | TestDouble fn |
 
 #### Returns
@@ -52,7 +52,7 @@ TestDouble mocking of the native `dns` module.
 
 [packages/devp2p/src/dns/dns.ts:208](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dns/dns.ts#L208)
 
-___
+---
 
 ### getPeers
 
@@ -65,9 +65,9 @@ search exceeds `maxQuantity` plus the `errorTolerance` factor.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `maxQuantity` | `number` | max number to get |
+| Name          | Type       | Description                               |
+| :------------ | :--------- | :---------------------------------------- |
+| `maxQuantity` | `number`   | max number to get                         |
 | `dnsNetworks` | `string`[] | enrTree strings (See EIP-1459 for format) |
 
 #### Returns

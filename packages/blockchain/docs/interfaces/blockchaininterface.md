@@ -36,7 +36,7 @@
 
 [types.ts:13](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L13)
 
-___
+---
 
 ### events
 
@@ -59,8 +59,8 @@ deleted and any encountered heads are set to the parent block.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name        | Type         | Description                         |
+| :---------- | :----------- | :---------------------------------- |
 | `blockHash` | `Uint8Array` | The hash of the block to be deleted |
 
 #### Returns
@@ -71,7 +71,7 @@ deleted and any encountered heads are set to the parent block.
 
 [types.ts:27](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L27)
 
-___
+---
 
 ### getBlock
 
@@ -81,8 +81,8 @@ Returns a block by its hash or number.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                                 |
+| :-------- | :----------------------------------- |
 | `blockId` | `number` \| `bigint` \| `Uint8Array` |
 
 #### Returns
@@ -93,7 +93,7 @@ Returns a block by its hash or number.
 
 [types.ts:32](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L32)
 
-___
+---
 
 ### getCanonicalHeadBlock
 
@@ -109,7 +109,7 @@ Returns the latest full block in the canonical chain.
 
 [types.ts:85](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L85)
 
-___
+---
 
 ### getIteratorHead
 
@@ -119,8 +119,8 @@ Returns the specified iterator head.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name    | Type     | Description                                        |
+| :------ | :------- | :------------------------------------------------- |
 | `name?` | `string` | Optional name of the iterator head (default: 'vm') |
 
 #### Returns
@@ -131,7 +131,7 @@ Returns the specified iterator head.
 
 [types.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L67)
 
-___
+---
 
 ### getTotalDifficulty
 
@@ -141,10 +141,10 @@ Gets total difficulty for a block specified by hash and number
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `hash` | `Uint8Array` |
-| `number?` | `bigint` |
+| Name      | Type         |
+| :-------- | :----------- |
+| `hash`    | `Uint8Array` |
+| `number?` | `bigint`     |
 
 #### Returns
 
@@ -154,7 +154,7 @@ Gets total difficulty for a block specified by hash and number
 
 [types.ts:80](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L80)
 
-___
+---
 
 ### iterator
 
@@ -165,12 +165,12 @@ the onBlock function on each block.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `name` | `string` | Name of the state root head |
-| `onBlock` | [`OnBlock`](../README.md#onblock) | Function called on each block with params (block: Block, |
-| `maxBlocks?` | `number` | optional maximum number of blocks to iterate through reorg: boolean) |
-| `releaseLockOnCallback?` | `boolean` | - |
+| Name                     | Type                              | Description                                                          |
+| :----------------------- | :-------------------------------- | :------------------------------------------------------------------- |
+| `name`                   | `string`                          | Name of the state root head                                          |
+| `onBlock`                | [`OnBlock`](../README.md#onblock) | Function called on each block with params (block: Block,             |
+| `maxBlocks?`             | `number`                          | optional maximum number of blocks to iterate through reorg: boolean) |
+| `releaseLockOnCallback?` | `boolean`                         | -                                                                    |
 
 #### Returns
 
@@ -180,7 +180,7 @@ the onBlock function on each block.
 
 [types.ts:43](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L43)
 
-___
+---
 
 ### putBlock
 
@@ -190,8 +190,8 @@ Adds a block to the blockchain.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name    | Type    | Description                              |
+| :------ | :------ | :--------------------------------------- |
 | `block` | `Block` | The block to be added to the blockchain. |
 
 #### Returns
@@ -202,7 +202,7 @@ Adds a block to the blockchain.
 
 [types.ts:19](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L19)
 
-___
+---
 
 ### setIteratorHead
 
@@ -213,10 +213,10 @@ When calling the iterator, the iterator will start running the first child block
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `tag` | `string` | The tag to save the headHash to |
-| `headHash` | `Uint8Array` | The head hash to save |
+| Name       | Type         | Description                     |
+| :--------- | :----------- | :------------------------------ |
+| `tag`      | `string`     | The tag to save the headHash to |
+| `headHash` | `Uint8Array` | The head hash to save           |
 
 #### Returns
 
@@ -226,7 +226,7 @@ When calling the iterator, the iterator will start running the first child block
 
 [types.ts:75](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L75)
 
-___
+---
 
 ### shallowCopy
 
@@ -242,7 +242,7 @@ Returns a shallow copy of the blockchain that may share state with the original
 
 [types.ts:53](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L53)
 
-___
+---
 
 ### validateHeader
 
@@ -252,10 +252,10 @@ Validates a block header, throwing if invalid. It is being validated against the
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `header` | `BlockHeader` | header to be validated |
-| `height?` | `bigint` | If this is an uncle header, this is the height of the block that is including it |
+| Name      | Type          | Description                                                                      |
+| :-------- | :------------ | :------------------------------------------------------------------------------- |
+| `header`  | `BlockHeader` | header to be validated                                                           |
+| `height?` | `bigint`      | If this is an uncle header, this is the height of the block that is including it |
 
 #### Returns
 

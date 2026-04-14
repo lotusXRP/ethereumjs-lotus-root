@@ -1,10 +1,10 @@
 /* eslint-disable no-console */
-import { createCommonFromGethGenesis } from '@ethereumjs/common'
-import { createTx } from '@ethereumjs/tx'
-import { bytesToHex, hexToBytes, privateToAddress } from '@ethereumjs/util'
-import { Client } from 'jayson/promise'
-import { randomBytes } from 'node:crypto'
-import { assert, describe, it } from 'vitest'
+import { createCommonFromGethGenesis } from '@ethereumjs/common';
+import { createTx } from '@ethereumjs/tx';
+import { bytesToHex, hexToBytes, privateToAddress } from '@ethereumjs/util';
+import { Client } from 'jayson/promise';
+import { randomBytes } from 'node:crypto';
+import { assert, describe, it } from 'vitest';
 
 import {
   createBlobTxs,
@@ -15,46 +15,46 @@ import {
   sleep,
   startNetwork,
   waitForELStart,
-} from './simutils.js'
+} from './simutils.js';
 
-import type { PrefixedHexString } from '@ethereumjs/util'
+import type { PrefixedHexString } from '@ethereumjs/util';
 
-const pkey = hexToBytes('0x45a915e4d060149eb4365960e6a7a45f334393093061116b197e3240065ff2d8')
-const sender = bytesToHex(privateToAddress(pkey))
-const client = Client.http({ port: 8545 })
+const pkey = hexToBytes('0x45a915e4d060149eb4365960e6a7a45f334393093061116b197e3240065ff2d8');
+const sender = bytesToHex(privateToAddress(pkey));
+const client = Client.http({ port: 8545 });
 
-const network = '4844-devnet'
-const shardingJSON = require(`./configs/${network}.json`)
-const common = createCommonFromGethGenesis(shardingJSON, { chain: network })
+const network = '4844-devnet';
+const shardingJSON = require(`./configs/${network}.json`);
+const common = createCommonFromGethGenesis(shardingJSON, { chain: network });
 
 export async function runTx(data: PrefixedHexString, to?: PrefixedHexString, value?: bigint) {
-  return runTxHelper({ client, common, sender, pkey }, data, to, value)
+  return runTxHelper({ client, common, sender, pkey }, data, to, value);
 }
 
 describe('sharding/eip4844 hardfork tests', async () => {
   if (process.env.EXTRA_CL_PARAMS === undefined) {
-    process.env.EXTRA_CL_PARAMS = '--params.CAPELLA_FORK_EPOCH 0 --params.DENEB_FORK_EPOCH 0'
+    process.env.EXTRA_CL_PARAMS = '--params.CAPELLA_FORK_EPOCH 0 --params.DENEB_FORK_EPOCH 0';
   }
   const { teardownCallBack, result } = await startNetwork(network, client, {
     filterKeywords,
     filterOutWords,
     externalRun: process.env.EXTERNAL_RUN,
     withPeer: process.env.WITH_PEER,
-  })
+  });
 
   if (result.includes('EthereumJS') === true) {
-    assert.ok(true, 'connected to client')
+    assert.ok(true, 'connected to client');
   } else {
-    assert.fail('connected to wrong client')
+    assert.fail('connected to wrong client');
   }
 
-  console.log(`Waiting for network to start...`)
+  console.log(`Waiting for network to start...`);
   try {
-    await waitForELStart(client)
-    assert.ok(true, 'ethereumjs<>lodestar started successfully')
+    await waitForELStart(client);
+    assert.ok(true, 'ethereumjs<>lodestar started successfully');
   } catch (e) {
-    assert.fail('ethereumjs<>lodestar failed to start')
-    throw e
+    assert.fail('ethereumjs<>lodestar failed to start');
+    throw e;
   }
 
   it('Simple blob tx', async () => {
@@ -65,34 +65,34 @@ describe('sharding/eip4844 hardfork tests', async () => {
       '0x3dA33B9A0894b908DdBb00d96399e506515A1009',
       undefined,
       { common },
-    )
+    );
 
-    const eth2res = await (await fetch('http://127.0.0.1:9596/eth/v1/beacon/headers')).json()
-    const start = parseInt(eth2res.data[0].header.message.slot) - 1
-    let eth2kzgs
+    const eth2res = await (await fetch('http://127.0.0.1:9596/eth/v1/beacon/headers')).json();
+    const start = parseInt(eth2res.data[0].header.message.slot) - 1;
+    let eth2kzgs;
     for (let i = 0; i < 5; i++) {
       const res = await (
         await fetch(`http://127.0.0.1:9596/eth/v2/beacon/blocks/${start + i}`)
-      ).json()
-      let done = false
+      ).json();
+      let done = false;
 
       if (
         res.data.message.body.blob_kzg_commitments !== undefined &&
         res.data.message.body.blob_kzg_commitments.length > 0
       ) {
-        done = true
-        eth2kzgs = res.data.message.body.blob_kzg_commitments
-        break
+        done = true;
+        eth2kzgs = res.data.message.body.blob_kzg_commitments;
+        break;
       }
       while (!done) {
         const current =
           (await (await fetch(`http://127.0.0.1:9596/eth/v1/beacon/headers`)).json()).data[0].header
-            .message.slot - 1
+            .message.slot - 1;
         if (current > start + i) {
-          done = false
-          break
+          done = false;
+          break;
         }
-        await sleep(1000)
+        await sleep(1000);
       }
     }
 
@@ -100,8 +100,8 @@ describe('sharding/eip4844 hardfork tests', async () => {
       eth2kzgs[0],
       txResult.tx.kzgCommitments![0],
       'found expected blob commitments on CL',
-    )
-  }, 60_000)
+    );
+  }, 60_000);
 
   it(
     'blob gas fee market tests',
@@ -121,48 +121,48 @@ describe('sharding/eip4844 hardfork tests', async () => {
           blobSize: 4096,
         },
         { common },
-      )
-      const txHashes = []
+      );
+      const txHashes = [];
       for (const txn of txns) {
-        const res = await client.request('eth_sendRawTransaction', [txn], 2.0)
-        txHashes.push(res.result)
+        const res = await client.request('eth_sendRawTransaction', [txn], 2.0);
+        txHashes.push(res.result);
       }
-      let done = false
-      let txReceipt
+      let done = false;
+      let txReceipt;
       while (!done) {
-        txReceipt = await client.request('eth_getTransactionReceipt', [txHashes[0]], 2.0)
+        txReceipt = await client.request('eth_getTransactionReceipt', [txHashes[0]], 2.0);
         if (txReceipt.result !== null) {
-          done = true
+          done = true;
         }
-        await sleep(2000)
+        await sleep(2000);
       }
       const block1 = await client.request(
         'eth_getBlockByHash',
         [txReceipt.result.blockHash, false],
         2.0,
-      )
+      );
       // next block will have the excessBlobGas
-      done = false
-      let block2
+      done = false;
+      let block2;
       while (!done) {
-        const nextBlockNumber = `0x${(Number(block1.result.number) + 1).toString(16)}`
-        block2 = await client.request('eth_getBlockByNumber', [nextBlockNumber, false], 2.0)
+        const nextBlockNumber = `0x${(Number(block1.result.number) + 1).toString(16)}`;
+        block2 = await client.request('eth_getBlockByNumber', [nextBlockNumber, false], 2.0);
         if (block2.result !== null && block2.result !== undefined) {
-          done = true
+          done = true;
         }
-        await sleep(2000)
+        await sleep(2000);
       }
-      assert.ok(BigInt(block2.result.excessBlobGas) > 0n, 'block1 has excess blob gas > 0')
+      assert.ok(BigInt(block2.result.excessBlobGas) > 0n, 'block1 has excess blob gas > 0');
     },
     10 * 60_000,
-  )
+  );
 
   it('point precompile contract test', async () => {
     const nonce = await client.request(
       'eth_getTransactionCount',
       [sender.toString(), 'latest'],
       2.0,
-    )
+    );
 
     /* Data is contract deployment code for the below contract borrowed from the 4844-interop repo
     //https://github.com/Inphi/eip4844-interop/blob/master/point_evaluation_tx/PointEvaluationTest.sol
@@ -186,25 +186,25 @@ describe('sharding/eip4844 hardfork tests', async () => {
       gasLimit: 0xffffff,
       maxFeePerGas: 0xff,
       maxPriorityFeePerGas: 0xf,
-    }
+    };
 
-    const tx = createTx({ type: 2, ...txData }, { common }).sign(pkey)
+    const tx = createTx({ type: 2, ...txData }, { common }).sign(pkey);
 
     const txResult = await client.request(
       'eth_sendRawTransaction',
       [bytesToHex(tx.serialize())],
       2.0,
-    )
-    let receipt = await client.request('eth_getTransactionReceipt', [txResult.result], 2.0)
+    );
+    let receipt = await client.request('eth_getTransactionReceipt', [txResult.result], 2.0);
     while (receipt.result === null) {
-      receipt = await client.request('eth_getTransactionReceipt', [txResult.result], 2.0)
-      await sleep(1000)
+      receipt = await client.request('eth_getTransactionReceipt', [txResult.result], 2.0);
+      await sleep(1000);
     }
     assert.ok(
       receipt.result.contractAddress !== undefined,
       'successfully deployed contract that calls precompile',
-    )
-  }, 60_000)
+    );
+  }, 60_000);
   /*
   it('multipeer setup', async () => {
     const multiPeer = Client.http({ port: 8947 })
@@ -215,10 +215,10 @@ describe('sharding/eip4844 hardfork tests', async () => {
 
   it('should reset td', async () => {
     try {
-      await teardownCallBack()
-      assert.ok(true, 'network cleaned')
+      await teardownCallBack();
+      assert.ok(true, 'network cleaned');
     } catch (e) {
-      assert.fail('network not cleaned properly')
+      assert.fail('network not cleaned properly');
     }
-  }, 60_000)
-})
+  }, 60_000);
+});

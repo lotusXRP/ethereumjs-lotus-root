@@ -57,4 +57,4 @@ export const trieAnyOrderData = {
       root: '0x285505fcabe84badc8aa310e2aae17eddc7d120aabec8a476902c8184b3a3503',
     },
   },
-}
+};

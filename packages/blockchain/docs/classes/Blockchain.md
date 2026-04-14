@@ -61,7 +61,7 @@ This class stores and interacts with blocks.
 
 [blockchain.ts:110](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L110)
 
-___
+---
 
 ### consensus
 
@@ -75,7 +75,7 @@ ___
 
 [blockchain.ts:82](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L82)
 
-___
+---
 
 ### db
 
@@ -85,7 +85,7 @@ ___
 
 [blockchain.ts:83](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L83)
 
-___
+---
 
 ### dbManager
 
@@ -95,7 +95,7 @@ ___
 
 [blockchain.ts:84](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L84)
 
-___
+---
 
 ### events
 
@@ -135,10 +135,10 @@ The genesis Block for the blockchain.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `number` | `BigIntLike` |
-| `td?` | `BigIntLike` |
+| Name         | Type         |
+| :----------- | :----------- |
+| `number`     | `BigIntLike` |
+| `td?`        | `BigIntLike` |
 | `timestamp?` | `BigIntLike` |
 
 #### Returns
@@ -149,7 +149,7 @@ The genesis Block for the blockchain.
 
 [blockchain.ts:1341](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L1341)
 
-___
+---
 
 ### createGenesisBlock
 
@@ -159,8 +159,8 @@ Creates a genesis Block for the blockchain with params from Common.genesis
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name        | Type         | Description           |
+| :---------- | :----------- | :-------------------- |
 | `stateRoot` | `Uint8Array` | The genesis stateRoot |
 
 #### Returns
@@ -171,7 +171,7 @@ Creates a genesis Block for the blockchain with params from Common.genesis
 
 [blockchain.ts:1413](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L1413)
 
-___
+---
 
 ### delBlock
 
@@ -188,8 +188,8 @@ we can be sure it is correct).
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name        | Type         | Description                         |
+| :---------- | :----------- | :---------------------------------- |
 | `blockHash` | `Uint8Array` | The hash of the block to be deleted |
 
 #### Returns
@@ -204,19 +204,19 @@ we can be sure it is correct).
 
 [blockchain.ts:923](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L923)
 
-___
+---
 
 ### getBlock
 
 ▸ **getBlock**(`blockId`): `Promise`<`Block`\>
 
-Gets a block by its hash or number.  If a number is provided, the returned
+Gets a block by its hash or number. If a number is provided, the returned
 block will be the canonical block at that number in the chain
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name      | Type                                 | Description                                                                                                                                      |
+| :-------- | :----------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `blockId` | `number` \| `bigint` \| `Uint8Array` | The block's hash or number. If a hash is provided, then this will be immediately looked up, otherwise it will wait until we have unlocked the DB |
 
 #### Returns
@@ -231,7 +231,7 @@ block will be the canonical block at that number in the chain
 
 [blockchain.ts:791](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L791)
 
-___
+---
 
 ### getBlocks
 
@@ -242,12 +242,12 @@ Looks up many blocks relative to blockId Note: due to `GetBlockHeaders
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `blockId` | `number` \| `bigint` \| `Uint8Array` | The block's hash or number |
-| `maxBlocks` | `number` | Max number of blocks to return |
-| `skip` | `number` | Number of blocks to skip apart |
-| `reverse` | `boolean` | Fetch blocks in reverse |
+| Name        | Type                                 | Description                    |
+| :---------- | :----------------------------------- | :----------------------------- |
+| `blockId`   | `number` \| `bigint` \| `Uint8Array` | The block's hash or number     |
+| `maxBlocks` | `number`                             | Max number of blocks to return |
+| `skip`      | `number`                             | Number of blocks to skip apart |
+| `reverse`   | `boolean`                            | Fetch blocks in reverse        |
 
 #### Returns
 
@@ -257,7 +257,7 @@ Looks up many blocks relative to blockId Note: due to `GetBlockHeaders
 
 [blockchain.ts:840](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L840)
 
-___
+---
 
 ### getCanonicalHeadBlock
 
@@ -277,7 +277,7 @@ Returns the latest full block in the canonical chain.
 
 [blockchain.ts:386](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L386)
 
-___
+---
 
 ### getCanonicalHeadHeader
 
@@ -293,7 +293,7 @@ Returns the latest header in the canonical chain.
 
 [blockchain.ts:375](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L375)
 
-___
+---
 
 ### getCanonicalHeader
 
@@ -303,8 +303,8 @@ Gets a header by number. Header must be in the canonical chain
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type     |
+| :------- | :------- |
 | `number` | `bigint` |
 
 #### Returns
@@ -315,7 +315,7 @@ Gets a header by number. Header must be in the canonical chain
 
 [blockchain.ts:1382](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L1382)
 
-___
+---
 
 ### getIteratorHead
 
@@ -330,9 +330,9 @@ has not been run. This matches the behavior of [iterator](Blockchain.md#iterator
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `name` | `string` | `'vm'` | Optional name of the iterator head (default: 'vm') |
+| Name   | Type     | Default value | Description                                        |
+| :----- | :------- | :------------ | :------------------------------------------------- |
+| `name` | `string` | `'vm'`        | Optional name of the iterator head (default: 'vm') |
 
 #### Returns
 
@@ -346,7 +346,7 @@ has not been run. This matches the behavior of [iterator](Blockchain.md#iterator
 
 [blockchain.ts:345](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L345)
 
-___
+---
 
 ### getIteratorHeadSafe
 
@@ -356,9 +356,9 @@ This method differs from `getIteratorHead`. If the head is not found, it returns
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `name` | `string` | `'vm'` | Optional name of the iterator head (default: 'vm') |
+| Name   | Type     | Default value | Description                                        |
+| :----- | :------- | :------------ | :------------------------------------------------- |
+| `name` | `string` | `'vm'`        | Optional name of the iterator head (default: 'vm') |
 
 #### Returns
 
@@ -368,7 +368,7 @@ This method differs from `getIteratorHead`. If the head is not found, it returns
 
 [blockchain.ts:356](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L356)
 
-___
+---
 
 ### getParentTD
 
@@ -378,8 +378,8 @@ Gets total difficulty for a header's parent, helpful for determining terminal bl
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name     | Type          | Description                             |
+| :------- | :------------ | :-------------------------------------- |
 | `header` | `BlockHeader` | Block header whose parent td is desired |
 
 #### Returns
@@ -390,7 +390,7 @@ Gets total difficulty for a header's parent, helpful for determining terminal bl
 
 [blockchain.ts:826](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L826)
 
-___
+---
 
 ### getTotalDifficulty
 
@@ -400,10 +400,10 @@ Gets total difficulty for a block specified by hash and number
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `hash` | `Uint8Array` |
-| `number?` | `bigint` |
+| Name      | Type         |
+| :-------- | :----------- |
+| `hash`    | `Uint8Array` |
+| `number?` | `bigint`     |
 
 #### Returns
 
@@ -417,7 +417,7 @@ Gets total difficulty for a block specified by hash and number
 
 [blockchain.ts:812](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L812)
 
-___
+---
 
 ### iterator
 
@@ -429,12 +429,12 @@ head can be retrieved using [getIteratorHead](Blockchain.md#getiteratorhead).
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `name` | `string` | Name of the state root head |
-| `onBlock` | [`OnBlock`](../README.md#onblock) | Function called on each block with params (block, reorg) |
-| `maxBlocks?` | `number` | How many blocks to run. By default, run all unprocessed blocks in the canonical chain. |
-| `releaseLockOnCallback?` | `boolean` | Do not lock the blockchain for running the callback (default: `false`) |
+| Name                     | Type                              | Description                                                                            |
+| :----------------------- | :-------------------------------- | :------------------------------------------------------------------------------------- |
+| `name`                   | `string`                          | Name of the state root head                                                            |
+| `onBlock`                | [`OnBlock`](../README.md#onblock) | Function called on each block with params (block, reorg)                               |
+| `maxBlocks?`             | `number`                          | How many blocks to run. By default, run all unprocessed blocks in the canonical chain. |
+| `releaseLockOnCallback?` | `boolean`                         | Do not lock the blockchain for running the callback (default: `false`)                 |
 
 #### Returns
 
@@ -450,7 +450,7 @@ number of blocks actually iterated
 
 [blockchain.ts:1029](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L1029)
 
-___
+---
 
 ### putBlock
 
@@ -464,8 +464,8 @@ heads/hashes are overwritten.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name    | Type    | Description                             |
+| :------ | :------ | :-------------------------------------- |
 | `block` | `Block` | The block to be added to the blockchain |
 
 #### Returns
@@ -480,7 +480,7 @@ heads/hashes are overwritten.
 
 [blockchain.ts:416](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L416)
 
-___
+---
 
 ### putBlocks
 
@@ -495,8 +495,8 @@ chain is rebuilt and any stale heads/hashes are overwritten.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name     | Type      | Description                              |
+| :------- | :-------- | :--------------------------------------- |
 | `blocks` | `Block`[] | The blocks to be added to the blockchain |
 
 #### Returns
@@ -507,7 +507,7 @@ chain is rebuilt and any stale heads/hashes are overwritten.
 
 [blockchain.ts:402](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L402)
 
-___
+---
 
 ### putHeader
 
@@ -521,8 +521,8 @@ heads/hashes are overwritten.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name     | Type          | Description                              |
+| :------- | :------------ | :--------------------------------------- |
 | `header` | `BlockHeader` | The header to be added to the blockchain |
 
 #### Returns
@@ -533,7 +533,7 @@ heads/hashes are overwritten.
 
 [blockchain.ts:443](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L443)
 
-___
+---
 
 ### putHeaders
 
@@ -548,8 +548,8 @@ chain is rebuilt and any stale heads/hashes are overwritten.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name      | Type    | Description                               |
+| :-------- | :------ | :---------------------------------------- |
 | `headers` | `any`[] | The headers to be added to the blockchain |
 
 #### Returns
@@ -560,7 +560,7 @@ chain is rebuilt and any stale heads/hashes are overwritten.
 
 [blockchain.ts:429](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L429)
 
-___
+---
 
 ### resetCanonicalHead
 
@@ -573,8 +573,8 @@ canonicalHead and cleans up canonical references greater than canonicalHead
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name            | Type     | Description                                  |
+| :-------------- | :------- | :------------------------------------------- |
 | `canonicalHead` | `bigint` | The number to which chain should be reset to |
 
 #### Returns
@@ -585,11 +585,11 @@ canonicalHead and cleans up canonical references greater than canonicalHead
 
 [blockchain.ts:455](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L455)
 
-___
+---
 
 ### safeNumberToHash
 
-▸ **safeNumberToHash**(`number`): `Promise`<``false`` \| `Uint8Array`\>
+▸ **safeNumberToHash**(`number`): `Promise`<`false` \| `Uint8Array`\>
 
 This method either returns a Uint8Array if there exists one in the DB or if it
 does not exist then return false If DB throws
@@ -597,19 +597,19 @@ any other error, this function throws.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type     |
+| :------- | :------- |
 | `number` | `bigint` |
 
 #### Returns
 
-`Promise`<``false`` \| `Uint8Array`\>
+`Promise`<`false` \| `Uint8Array`\>
 
 #### Defined in
 
 [blockchain.ts:1396](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L1396)
 
-___
+---
 
 ### selectNeededHashes
 
@@ -621,8 +621,8 @@ Therefore, the array needs to be ordered upon number.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name     | Type           | Description                                    |
+| :------- | :------------- | :--------------------------------------------- |
 | `hashes` | `Uint8Array`[] | Ordered array of hashes (ordered on `number`). |
 
 #### Returns
@@ -633,7 +633,7 @@ Therefore, the array needs to be ordered upon number.
 
 [blockchain.ts:882](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L882)
 
-___
+---
 
 ### setIteratorHead
 
@@ -644,10 +644,10 @@ When calling the iterator, the iterator will start running the first child block
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `tag` | `string` | The tag to save the headHash to |
-| `headHash` | `Uint8Array` | The head hash to save |
+| Name       | Type         | Description                     |
+| :--------- | :----------- | :------------------------------ |
+| `tag`      | `string`     | The tag to save the headHash to |
+| `headHash` | `Uint8Array` | The head hash to save           |
 
 #### Returns
 
@@ -661,7 +661,7 @@ When calling the iterator, the iterator will start running the first child block
 
 [blockchain.ts:1112](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L1112)
 
-___
+---
 
 ### shallowCopy
 
@@ -689,7 +689,7 @@ the original.
 
 [blockchain.ts:309](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L309)
 
-___
+---
 
 ### validateBlock
 
@@ -700,8 +700,8 @@ whether the block is internally consistent
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name    | Type    | Description           |
+| :------ | :------ | :-------------------- |
 | `block` | `Block` | block to be validated |
 
 #### Returns
@@ -712,7 +712,7 @@ whether the block is internally consistent
 
 [blockchain.ts:694](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L694)
 
-___
+---
 
 ### validateHeader
 
@@ -720,6 +720,7 @@ ___
 
 Validates a block header, throwing if invalid. It is being validated against the reported `parentHash`.
 It verifies the current block against the `parentHash`:
+
 - The `parentHash` is part of the blockchain (it is a valid header)
 - Current block number is parent block number + 1
 - Current block has a strictly higher timestamp
@@ -733,10 +734,10 @@ It verifies the current block against the `parentHash`:
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `header` | `BlockHeader` | header to be validated |
-| `height?` | `bigint` | If this is an uncle header, this is the height of the block that is including it |
+| Name      | Type          | Description                                                                      |
+| :-------- | :------------ | :------------------------------------------------------------------------------- |
+| `header`  | `BlockHeader` | header to be validated                                                           |
+| `height?` | `bigint`      | If this is an uncle header, this is the height of the block that is including it |
 
 #### Returns
 
@@ -750,7 +751,7 @@ It verifies the current block against the `parentHash`:
 
 [blockchain.ts:627](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L627)
 
-___
+---
 
 ### create
 
@@ -761,8 +762,8 @@ encouraged method to use when creating a blockchain object.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name   | Type                                                      | Description                                                                      |
+| :----- | :-------------------------------------------------------- | :------------------------------------------------------------------------------- |
 | `opts` | [`BlockchainOptions`](../interfaces/BlockchainOptions.md) | Constructor options, see [BlockchainOptions](../interfaces/BlockchainOptions.md) |
 
 #### Returns
@@ -773,7 +774,7 @@ encouraged method to use when creating a blockchain object.
 
 [blockchain.ts:129](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/blockchain.ts#L129)
 
-___
+---
 
 ### fromBlocksData
 
@@ -784,10 +785,10 @@ objects must be readable by Block.fromBlockData
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `blocksData` | `BlockData`[] | - |
-| `opts` | [`BlockchainOptions`](../interfaces/BlockchainOptions.md) | Constructor options, see [BlockchainOptions](../interfaces/BlockchainOptions.md) |
+| Name         | Type                                                      | Description                                                                      |
+| :----------- | :-------------------------------------------------------- | :------------------------------------------------------------------------------- |
+| `blocksData` | `BlockData`[]                                             | -                                                                                |
+| `opts`       | [`BlockchainOptions`](../interfaces/BlockchainOptions.md) | Constructor options, see [BlockchainOptions](../interfaces/BlockchainOptions.md) |
 
 #### Returns
 

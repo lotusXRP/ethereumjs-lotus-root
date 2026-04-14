@@ -21,7 +21,7 @@
 
 [packages/devp2p/src/types.ts:14](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L14)
 
-___
+---
 
 ### length
 
@@ -31,7 +31,7 @@ ___
 
 [packages/devp2p/src/types.ts:13](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L13)
 
-___
+---
 
 ### name
 
@@ -41,7 +41,7 @@ ___
 
 [packages/devp2p/src/types.ts:11](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L11)
 
-___
+---
 
 ### version
 

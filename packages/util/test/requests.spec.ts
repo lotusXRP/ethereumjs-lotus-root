@@ -1,9 +1,9 @@
-import { assert, describe, it } from 'vitest'
+import { assert, describe, it } from 'vitest';
 
-import { concatBytes, randomBytes } from '../src/bytes.js'
-import { CLRequestType, createCLRequest } from '../src/request.js'
+import { concatBytes, randomBytes } from '../src/bytes.js';
+import { CLRequestType, createCLRequest } from '../src/request.js';
 
-import type { CLRequest } from '../src/request.js'
+import type { CLRequest } from '../src/request.js';
 
 describe('Requests', () => {
   const testCases: [string, { [key: string]: Uint8Array }, CLRequestType][] = [
@@ -36,7 +36,7 @@ describe('Requests', () => {
       },
       CLRequestType.Consolidation,
     ],
-  ]
+  ];
   for (const [requestName, requestData, requestType] of testCases) {
     it(`${requestName}`, () => {
       // flatten request bytes as per EIP-7685
@@ -44,13 +44,13 @@ describe('Requests', () => {
         Object.values(requestData)
           .map((arr) => Array.from(arr)) // Convert Uint8Arrays to regular arrays
           .reduce((acc, curr) => acc.concat(curr), []), // Concatenate arrays
-      )
+      );
       const requestObject = createCLRequest(
         concatBytes(new Uint8Array([requestType]), depositRequestBytes),
-      ) as CLRequest<CLRequestType>
+      ) as CLRequest<CLRequestType>;
 
-      assert.equal(requestObject.type, requestType)
-      assert.deepEqual(requestObject.data, depositRequestBytes)
-    })
+      assert.equal(requestObject.type, requestType);
+      assert.deepEqual(requestObject.data, depositRequestBytes);
+    });
   }
-})
+});

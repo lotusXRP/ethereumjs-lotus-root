@@ -32,7 +32,7 @@
 
 [packages/devp2p/src/types.ts:174](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L174)
 
-___
+---
 
 ### id
 
@@ -46,11 +46,11 @@ ___
 
 [packages/devp2p/src/types.ts:181](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L181)
 
-___
+---
 
 ### tcpPort
 
-• `Optional` **tcpPort**: ``null`` \| `number`
+• `Optional` **tcpPort**: `null` \| `number`
 
 #### Inherited from
 
@@ -60,11 +60,11 @@ ___
 
 [packages/devp2p/src/types.ts:176](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L176)
 
-___
+---
 
 ### udpPort
 
-• `Optional` **udpPort**: ``null`` \| `number`
+• `Optional` **udpPort**: `null` \| `number`
 
 #### Inherited from
 
@@ -74,7 +74,7 @@ ___
 
 [packages/devp2p/src/types.ts:175](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L175)
 
-___
+---
 
 ### vectorClock
 

@@ -1,5 +1,5 @@
-import { keccak256 } from 'ethereum-cryptography/keccak.js'
-import { secp256k1 } from 'ethereum-cryptography/secp256k1.js'
+import { keccak256 } from 'ethereum-cryptography/keccak.js';
+import { secp256k1 } from 'ethereum-cryptography/secp256k1.js';
 
 import {
   bytesToBigInt,
@@ -9,7 +9,7 @@ import {
   setLengthLeft,
   toBytes,
   utf8ToBytes,
-} from './bytes.js'
+} from './bytes.js';
 import {
   BIGINT_0,
   BIGINT_1,
@@ -17,21 +17,21 @@ import {
   BIGINT_27,
   SECP256K1_ORDER,
   SECP256K1_ORDER_DIV_2,
-} from './constants.js'
-import { EthereumJSErrorWithoutCode } from './errors.js'
-import { assertIsBytes } from './helpers.js'
+} from './constants.js';
+import { EthereumJSErrorWithoutCode } from './errors.js';
+import { assertIsBytes } from './helpers.js';
 
-import type { PrefixedHexString } from './types.js'
+import type { PrefixedHexString } from './types.js';
 
 export interface ECDSASignature {
-  v: bigint
-  r: Uint8Array
-  s: Uint8Array
+  v: bigint;
+  r: Uint8Array;
+  s: Uint8Array;
 }
 
 export interface ECSignOpts {
-  chainId?: bigint
-  extraEntropy?: Uint8Array | boolean
+  chainId?: bigint;
+  extraEntropy?: Uint8Array | boolean;
 }
 
 /**
@@ -54,11 +54,11 @@ export function ecsign(
   privateKey: Uint8Array,
   ecSignOpts: { chainId?: bigint; extraEntropy?: Uint8Array | boolean } = { extraEntropy: true },
 ): ECDSASignature {
-  const { chainId, extraEntropy } = ecSignOpts
-  const sig = secp256k1.sign(msgHash, privateKey, { extraEntropy: extraEntropy ?? true })
-  const buf = sig.toCompactRawBytes()
-  const r = buf.slice(0, 32)
-  const s = buf.slice(32, 64)
+  const { chainId, extraEntropy } = ecSignOpts;
+  const sig = secp256k1.sign(msgHash, privateKey, { extraEntropy: extraEntropy ?? true });
+  const buf = sig.toCompactRawBytes();
+  const r = buf.slice(0, 32);
+  const s = buf.slice(32, 64);
 
   if ([2, 3].includes(sig.recovery)) {
     // From the yellow paper:
@@ -67,28 +67,28 @@ export function ecsign(
        however we declare the upper two possibilities, representing infinite values, invalid. */
     throw EthereumJSErrorWithoutCode(
       `Invalid recovery value: values 2/3 are invalid, received: ${sig.recovery}`,
-    )
+    );
   }
 
   const v =
     chainId === undefined
       ? BigInt(sig.recovery! + 27)
-      : BigInt(sig.recovery! + 35) + BigInt(chainId) * BIGINT_2
+      : BigInt(sig.recovery! + 35) + BigInt(chainId) * BIGINT_2;
 
-  return { r, s, v }
+  return { r, s, v };
 }
 
 export function calculateSigRecovery(v: bigint, chainId?: bigint): bigint {
-  if (v === BIGINT_0 || v === BIGINT_1) return v
+  if (v === BIGINT_0 || v === BIGINT_1) return v;
 
   if (chainId === undefined) {
-    return v - BIGINT_27
+    return v - BIGINT_27;
   }
-  return v - (chainId * BIGINT_2 + BigInt(35))
+  return v - (chainId * BIGINT_2 + BigInt(35));
 }
 
 function isValidSigRecovery(recovery: bigint): boolean {
-  return recovery === BIGINT_0 || recovery === BIGINT_1
+  return recovery === BIGINT_0 || recovery === BIGINT_1;
 }
 
 /**
@@ -103,16 +103,16 @@ export const ecrecover = function (
   s: Uint8Array,
   chainId?: bigint,
 ): Uint8Array {
-  const signature = concatBytes(setLengthLeft(r, 32), setLengthLeft(s, 32))
-  const recovery = calculateSigRecovery(v, chainId)
+  const signature = concatBytes(setLengthLeft(r, 32), setLengthLeft(s, 32));
+  const recovery = calculateSigRecovery(v, chainId);
   if (!isValidSigRecovery(recovery)) {
-    throw EthereumJSErrorWithoutCode('Invalid signature v value')
+    throw EthereumJSErrorWithoutCode('Invalid signature v value');
   }
 
-  const sig = secp256k1.Signature.fromCompact(signature).addRecoveryBit(Number(recovery))
-  const senderPubKey = sig.recoverPublicKey(msgHash)
-  return senderPubKey.toRawBytes(false).slice(1)
-}
+  const sig = secp256k1.Signature.fromCompact(signature).addRecoveryBit(Number(recovery));
+  const senderPubKey = sig.recoverPublicKey(msgHash);
+  return senderPubKey.toRawBytes(false).slice(1);
+};
 
 /**
  * Convert signature parameters into the format of `eth_sign` RPC method.
@@ -125,15 +125,15 @@ export const toRPCSig = function (
   s: Uint8Array,
   chainId?: bigint,
 ): string {
-  const recovery = calculateSigRecovery(v, chainId)
+  const recovery = calculateSigRecovery(v, chainId);
   if (!isValidSigRecovery(recovery)) {
-    throw EthereumJSErrorWithoutCode('Invalid signature v value')
+    throw EthereumJSErrorWithoutCode('Invalid signature v value');
   }
 
   // geth (and the RPC eth_sign method) uses the 65 byte format used by Bitcoin
 
-  return bytesToHex(concatBytes(setLengthLeft(r, 32), setLengthLeft(s, 32), toBytes(v)))
-}
+  return bytesToHex(concatBytes(setLengthLeft(r, 32), setLengthLeft(s, 32), toBytes(v)));
+};
 
 /**
  * Convert signature parameters into the format of Compact Signature Representation (EIP-2098).
@@ -146,18 +146,18 @@ export const toCompactSig = function (
   s: Uint8Array,
   chainId?: bigint,
 ): string {
-  const recovery = calculateSigRecovery(v, chainId)
+  const recovery = calculateSigRecovery(v, chainId);
   if (!isValidSigRecovery(recovery)) {
-    throw EthereumJSErrorWithoutCode('Invalid signature v value')
+    throw EthereumJSErrorWithoutCode('Invalid signature v value');
   }
 
-  const ss = Uint8Array.from([...s])
+  const ss = Uint8Array.from([...s]);
   if ((v > BigInt(28) && v % BIGINT_2 === BIGINT_1) || v === BIGINT_1 || v === BigInt(28)) {
-    ss[0] |= 0x80
+    ss[0] |= 0x80;
   }
 
-  return bytesToHex(concatBytes(setLengthLeft(r, 32), setLengthLeft(ss, 32)))
-}
+  return bytesToHex(concatBytes(setLengthLeft(r, 32), setLengthLeft(ss, 32)));
+};
 
 /**
  * Convert signature format of the `eth_sign` RPC method to signature parameters
@@ -168,36 +168,36 @@ export const toCompactSig = function (
  * it's a signed message (EIP-191 or EIP-712) adding `27` at the end. Remove if needed.
  */
 export const fromRPCSig = function (sig: PrefixedHexString): ECDSASignature {
-  const bytes: Uint8Array = toBytes(sig)
+  const bytes: Uint8Array = toBytes(sig);
 
-  let r: Uint8Array
-  let s: Uint8Array
-  let v: bigint
+  let r: Uint8Array;
+  let s: Uint8Array;
+  let v: bigint;
   if (bytes.length >= 65) {
-    r = bytes.subarray(0, 32)
-    s = bytes.subarray(32, 64)
-    v = bytesToBigInt(bytes.subarray(64))
+    r = bytes.subarray(0, 32);
+    s = bytes.subarray(32, 64);
+    v = bytesToBigInt(bytes.subarray(64));
   } else if (bytes.length === 64) {
     // Compact Signature Representation (https://eips.ethereum.org/EIPS/eip-2098)
-    r = bytes.subarray(0, 32)
-    s = bytes.subarray(32, 64)
-    v = BigInt(bytesToInt(bytes.subarray(32, 33)) >> 7)
-    s[0] &= 0x7f
+    r = bytes.subarray(0, 32);
+    s = bytes.subarray(32, 64);
+    v = BigInt(bytesToInt(bytes.subarray(32, 33)) >> 7);
+    s[0] &= 0x7f;
   } else {
-    throw EthereumJSErrorWithoutCode('Invalid signature length')
+    throw EthereumJSErrorWithoutCode('Invalid signature length');
   }
 
   // support both versions of `eth_sign` responses
   if (v < 27) {
-    v = v + BIGINT_27
+    v = v + BIGINT_27;
   }
 
   return {
     v,
     r,
     s,
-  }
-}
+  };
+};
 
 /**
  * Validate a ECDSA signature.
@@ -212,15 +212,15 @@ export const isValidSignature = function (
   chainId?: bigint,
 ): boolean {
   if (r.length !== 32 || s.length !== 32) {
-    return false
+    return false;
   }
 
   if (!isValidSigRecovery(calculateSigRecovery(v, chainId))) {
-    return false
+    return false;
   }
 
-  const rBigInt = bytesToBigInt(r)
-  const sBigInt = bytesToBigInt(s)
+  const rBigInt = bytesToBigInt(r);
+  const sBigInt = bytesToBigInt(s);
 
   if (
     rBigInt === BIGINT_0 ||
@@ -228,15 +228,15 @@ export const isValidSignature = function (
     sBigInt === BIGINT_0 ||
     sBigInt >= SECP256K1_ORDER
   ) {
-    return false
+    return false;
   }
 
   if (homesteadOrLater && sBigInt >= SECP256K1_ORDER_DIV_2) {
-    return false
+    return false;
   }
 
-  return true
-}
+  return true;
+};
 
 /**
  * Returns the keccak-256 hash of `message`, prefixed with the header used by the `eth_sign` RPC call.
@@ -245,7 +245,7 @@ export const isValidSignature = function (
  * used to produce the signature.
  */
 export const hashPersonalMessage = function (message: Uint8Array): Uint8Array {
-  assertIsBytes(message)
-  const prefix = utf8ToBytes(`\u0019Ethereum Signed Message:\n${message.length}`)
-  return keccak256(concatBytes(prefix, message))
-}
+  assertIsBytes(message);
+  const prefix = utf8ToBytes(`\u0019Ethereum Signed Message:\n${message.length}`);
+  return keccak256(concatBytes(prefix, message));
+};

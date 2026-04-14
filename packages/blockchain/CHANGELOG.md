@@ -25,12 +25,12 @@ There is a new Common API for simplification and better tree shaking, see PR [#3
 
 ```ts
 // old
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 
 // new
-import { Common, Mainnet } from '@ethereumjs/common'
-const common = new Common({ chain: Mainnet })
+import { Common, Mainnet } from '@ethereumjs/common';
+const common = new Common({ chain: Mainnet });
 ```
 
 ### No Consensus Validation by Default
@@ -85,17 +85,17 @@ This WASM KZG library can now be used for KZG initialization (replacing the old 
 Note that `kzg-wasm` needs to be added manually to your own dependencies and the KZG initialization code needs to be adopted like the following (which you will likely want to do in most cases, so if you deal with post Dencun EVM bytecode and/or 4844 blob txs in any way):
 
 ```typescript
-import { loadKZG } from 'kzg-wasm'
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
+import { loadKZG } from 'kzg-wasm';
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
 
-const kzg = await loadKZG()
+const kzg = await loadKZG();
 
 // Instantiate `common`
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg },
-})
+});
 ```
 
 Manual addition is necessary because we did not want to bundle our libraries with WASM code by default, since some projects are then prevented from using our libraries.
@@ -120,17 +120,17 @@ While all EIPs contained in the upcoming Dencun hardfork run pretty much stable 
 Dencun hardfork on the execution side is called [Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md) and can be activated within the EthereumJS libraries (default hardfork still `Shanghai`) with a following `common` instance:
 
 ```typescript
-import * as kzg from 'c-kzg'
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
-import { initKZG } from '@ethereumjs/util'
+import * as kzg from 'c-kzg';
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
+import { initKZG } from '@ethereumjs/util';
 
-initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt')
+initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt');
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg: kzg },
-})
-console.log(common.customCrypto.kzg) // Should print the initialized KZG interface
+});
+console.log(common.customCrypto.kzg); // Should print the initialized KZG interface
 ```
 
 Note that the `kzg` initialization slightly changed from previous experimental releases and a custom KZG instance is now passed to `Common` by using the `customCrypto` parameter, see PR [#3262](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3262).
@@ -218,15 +218,15 @@ The Shanghai hardfork is now the default HF in `@ethereumjs/common` and therefor
 Also the Merge HF has been renamed to Paris (`Hardfork.Paris`) which is the correct HF name on the execution side, see [#2652](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2652). To set the HF to Paris in Common you can do:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris });
 ```
 
 And third on hardforks 🙂: the upcoming Cancun hardfork is now fully supported and all EIPs are included (see PRs [#2659](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2659) and [#2892](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2892)). The Cancun HF can be activated with:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun });
 ```
 
 Note that not all Cancun EIPs are in a `FINAL` EIP state though and particularly `EIP-4844` will likely still receive some changes.
@@ -264,15 +264,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -345,9 +345,9 @@ This release fully supports all EIPs included in the [Shanghai](https://github.c
 You can instantiate a Shanghai-enabled Common instance for your transactions with:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai });
 ```
 
 ### Experimental EIP-4844 Shard Blob Transactions Support
@@ -390,7 +390,7 @@ This release comes with experimental [EIP-4895](https://eips.ethereum.org/EIPS/e
 Withdrawals support can be activated by initializing a respective `Common` object, see [@ethereumjs/block](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/block) library README for an example how to create an Ethereum Block containing withdrawal operations.
 
 ```ts
-import { Common, Chain } from '@ethereumjs/common'
+import { Common, Chain } from '@ethereumjs/common';
 ```
 
 The Blockchain class now fully supports including/adding withdrawal blocks as well as directly start with a genesis block including withdrawal operations.
@@ -412,12 +412,12 @@ For lots of custom chains (for e.g. devnets and testnets), you might come across
 `Common` now has a new constructor `Common.fromGethGenesis()` - see PRs [#2300](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2300) and [#2319](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2319) - which can be used in following manner to instantiate for example a VM run or a tx with a `genesis.json` based Common:
 
 ```ts
-import { Common } from '@ethereumjs/common'
+import { Common } from '@ethereumjs/common';
 // Load geth genesis json file into lets say `genesisJson` and optional `chain` and `genesisHash`
-const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash })
+const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash });
 // If you don't have `genesisHash` while initiating common, you can later configure common (for e.g.
 // calculating it afterwards by using the `@ethereumjs/blockchain` package)
-common.setForkHashes(genesisHash)
+common.setForkHashes(genesisHash);
 ```
 
 ### Other Changes and Fixes
@@ -493,17 +493,17 @@ Since our [@ethereumjs/common](https://github.com/ethereumjs/ethereumjs-monorepo
 So Common import and usage is changing from:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 to:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 ### Removed Default Imports in this Library
@@ -511,13 +511,13 @@ const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
 The main `Blockchain` class import has been updated, so import changes from:
 
 ```ts
-import Blockchain from '@ethereumjs/blockchain'
+import Blockchain from '@ethereumjs/blockchain';
 ```
 
 to:
 
 ```ts
-import { Blockchain } from '@ethereumjs/blockchain'
+import { Blockchain } from '@ethereumjs/blockchain';
 ```
 
 ## Blockchain Consensus Option
@@ -637,11 +637,11 @@ Please note that for backwards-compatibility reasons the associated Common is st
 An ArrowGlacier blockchain object can be instantiated with:
 
 ```ts
-import Blockchain from '@ethereumjs/blockchain'
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Blockchain from '@ethereumjs/blockchain';
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier })
-const blockchain = await Blockchain.create({ common })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier });
+const blockchain = await Blockchain.create({ common });
 ```
 
 ### Other Changes
@@ -692,10 +692,10 @@ This release comes with full functional `london` HF support (all EIPs are finali
 Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `Blockchain` instance with a `london` HF activated:
 
 ```ts
-import Blockchain from '@ethereumjs/blockchain'
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'london' })
-const blockchain = await Blockchain.create({ common })
+import Blockchain from '@ethereumjs/blockchain';
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'london' });
+const blockchain = await Blockchain.create({ common });
 ```
 
 ### Other Changes
@@ -715,10 +715,10 @@ This release comes with full `berlin` HF support by setting the `Block`, `Tx` an
 Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `Blockchain` instance with a `berlin` HF activated:
 
 ```ts
-import Blockchain from '@ethereumjs/blockchain'
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'berlin' })
-const blockchain = await Blockchain.create({ common })
+import Blockchain from '@ethereumjs/blockchain';
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'berlin' });
+const blockchain = await Blockchain.create({ common });
 ```
 
 #### EthereumJS Libraries - Typed Transactions Readiness
@@ -770,15 +770,15 @@ Old API example:
 
 ```ts
 blockchain.getBlock(blockId, (block) => {
-  console.log(block)
-})
+  console.log(block);
+});
 ```
 
 New API example:
 
 ```ts
-const block = await blockchain.getBlock(blockId)
-console.log(block)
+const block = await blockchain.getBlock(blockId);
+console.log(block);
 ```
 
 See `Blockchain` [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/blockchain#example) for a complete example.
@@ -788,9 +788,9 @@ See `Blockchain` [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree
 The library now has an additional safe static constructor `Blockchain.create()` which awaits the init method and throws if the init method throws:
 
 ```ts
-import Blockchain from '@ethereumjs/blockchain'
-const common = new Common({ chain: 'ropsten' })
-const blockchain = await Blockchain.create({ common })
+import Blockchain from '@ethereumjs/blockchain';
+const common = new Common({ chain: 'ropsten' });
+const blockchain = await Blockchain.create({ common });
 ```
 
 This is the new recommended way to instantiate a `Blockchain` object, see PR [#930](https://github.com/ethereumjs/ethereumjs-monorepo/pull/930).
@@ -854,8 +854,8 @@ This release introduces **new breaking changes**, so please carefully read the a
 The library now has an additional safe static constructor `Blockchain.create()` which awaits the init method and throws if the init method throws:
 
 ```ts
-const common = new Common({ chain: 'ropsten' })
-const blockchain = await Blockchain.create({ common })
+const common = new Common({ chain: 'ropsten' });
+const blockchain = await Blockchain.create({ common });
 ```
 
 This is the new recommended way to instantiate a `Blockchain` object, see PR [#930](https://github.com/ethereumjs/ethereumjs-monorepo/pull/930).
@@ -903,15 +903,15 @@ Old API example:
 
 ```ts
 blockchain.getBlock(blockId, (block) => {
-  console.log(block)
-})
+  console.log(block);
+});
 ```
 
 New API example:
 
 ```ts
-const block = await blockchain.getBlock(blockId)
-console.log(block)
+const block = await blockchain.getBlock(blockId);
+console.log(block);
 ```
 
 See `Blockchain` [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/blockchain#example) for a complete example.
@@ -923,9 +923,9 @@ Constructor options for chain setup on all VM monorepo libraries have been simpl
 Example:
 
 ```ts
-import Blockchain from '@ethereumjs/blockchain'
-const common = new Common({ chain: 'ropsten', hardfork: 'byzantium' })
-const blockchain = new Blockchain({ common })
+import Blockchain from '@ethereumjs/blockchain';
+const common = new Common({ chain: 'ropsten', hardfork: 'byzantium' });
+const blockchain = new Blockchain({ common });
 ```
 
 ### Removed deprecated `validate` option
@@ -1009,7 +1009,7 @@ First **TypeScript** based release of the library. `TypeScript` handles `ES6` tr
 end: cleaner) than `babel` so `require` syntax of the library slightly changes to:
 
 ```javascript
-let Blockchain = require('ethereumjs-blockchain').default
+let Blockchain = require('ethereumjs-blockchain').default;
 ```
 
 The library now also comes with a **type declaration file** distributed along

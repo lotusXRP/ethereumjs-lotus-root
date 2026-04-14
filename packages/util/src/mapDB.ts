@@ -1,41 +1,40 @@
-import { bytesToUnprefixedHex } from './bytes.js'
+import { bytesToUnprefixedHex } from './bytes.js';
 
-import type { BatchDBOp, DB, DBObject } from './db.js'
+import type { BatchDBOp, DB, DBObject } from './db.js';
 
 export class MapDB<
   TKey extends Uint8Array | string | number,
   TValue extends Uint8Array | string | DBObject,
-> implements DB<TKey, TValue>
-{
-  _database: Map<TKey, TValue>
+> implements DB<TKey, TValue> {
+  _database: Map<TKey, TValue>;
 
   constructor(database?: Map<TKey, TValue>) {
-    this._database = database ?? new Map<TKey, TValue>()
+    this._database = database ?? new Map<TKey, TValue>();
   }
 
   async get(key: TKey): Promise<TValue | undefined> {
-    const dbKey = key instanceof Uint8Array ? bytesToUnprefixedHex(key) : key.toString()
-    return this._database.get(dbKey as TKey)
+    const dbKey = key instanceof Uint8Array ? bytesToUnprefixedHex(key) : key.toString();
+    return this._database.get(dbKey as TKey);
   }
 
   async put(key: TKey, val: TValue): Promise<void> {
-    const dbKey = key instanceof Uint8Array ? bytesToUnprefixedHex(key) : key.toString()
-    this._database.set(dbKey as TKey, val)
+    const dbKey = key instanceof Uint8Array ? bytesToUnprefixedHex(key) : key.toString();
+    this._database.set(dbKey as TKey, val);
   }
 
   async del(key: TKey): Promise<void> {
-    const dbKey = key instanceof Uint8Array ? bytesToUnprefixedHex(key) : key.toString()
-    this._database.delete(dbKey as TKey)
+    const dbKey = key instanceof Uint8Array ? bytesToUnprefixedHex(key) : key.toString();
+    this._database.delete(dbKey as TKey);
   }
 
   async batch(opStack: BatchDBOp<TKey, TValue>[]): Promise<void> {
     for (const op of opStack) {
       if (op.type === 'del') {
-        await this.del(op.key)
+        await this.del(op.key);
       }
 
       if (op.type === 'put') {
-        await this.put(op.key, op.value)
+        await this.put(op.key, op.value);
       }
     }
   }
@@ -46,10 +45,10 @@ export class MapDB<
    * @returns DB
    */
   shallowCopy(): DB<TKey, TValue> {
-    return new MapDB<TKey, TValue>(this._database)
+    return new MapDB<TKey, TValue>(this._database);
   }
 
   open() {
-    return Promise.resolve()
+    return Promise.resolve();
   }
 }

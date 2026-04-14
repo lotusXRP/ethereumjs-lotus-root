@@ -3,8 +3,8 @@ import {
   createBlock,
   genTransactionsTrieRoot,
   genWithdrawalsTrieRoot,
-} from '@ethereumjs/block'
-import { createTxFromRLP } from '@ethereumjs/tx'
+} from '@ethereumjs/block';
+import { createTxFromRLP } from '@ethereumjs/tx';
 import {
   bytesToHex,
   createWithdrawal,
@@ -13,25 +13,25 @@ import {
   intToBytes,
   intToHex,
   setLengthRight,
-} from '@ethereumjs/util'
-import { keccak256 } from 'ethereum-cryptography/keccak.js'
-import * as td from 'testdouble'
-import { assert, describe, it } from 'vitest'
+} from '@ethereumjs/util';
+import { keccak256 } from 'ethereum-cryptography/keccak.js';
+import * as td from 'testdouble';
+import { assert, describe, it } from 'vitest';
 
-import { blockToExecutionPayload } from '../../../src/rpc/modules/index.js'
-import { kaustinen2Data } from '../../testdata/blocks/kaustinen2.js'
-import { kaustinen2Data as kaustinen2GethGenesisData } from '../../testdata/geth-genesis/kaustinen2.js'
-import { getRPCClient, setupChain } from '../helpers.js'
+import { blockToExecutionPayload } from '../../../src/rpc/modules/index.js';
+import { kaustinen2Data } from '../../testdata/blocks/kaustinen2.js';
+import { kaustinen2Data as kaustinen2GethGenesisData } from '../../testdata/geth-genesis/kaustinen2.js';
+import { getRPCClient, setupChain } from '../helpers.js';
 
-import type { Common } from '@ethereumjs/common'
-import type { PrefixedHexString } from '@ethereumjs/util'
-import type { HttpClient } from 'jayson/promise'
+import type { Common } from '@ethereumjs/common';
+import type { PrefixedHexString } from '@ethereumjs/util';
+import type { HttpClient } from 'jayson/promise';
 
-const genesisStateRoot = '0x78026f1e4f2ff57c340634f844f47cb241beef4c965be86a483c855793e4b07d'
-const genesisBlockHash = '0x76a519ccb8a2b12d733ad7d88e2d5f4a11d6dc6ca320edccd3b8a3e9081ca1b3'
+const genesisStateRoot = '0x78026f1e4f2ff57c340634f844f47cb241beef4c965be86a483c855793e4b07d';
+const genesisBlockHash = '0x76a519ccb8a2b12d733ad7d88e2d5f4a11d6dc6ca320edccd3b8a3e9081ca1b3';
 
-const originalValidate = (BlockHeader as unknown).prototype._consensusFormatValidation
-BlockHeader.prototype['_consensusFormatValidation'] = () => {} //stub
+const originalValidate = (BlockHeader as unknown).prototype._consensusFormatValidation;
+BlockHeader.prototype['_consensusFormatValidation'] = () => {}; //stub
 
 async function genBlockWithdrawals(blockNumber: number) {
   // if block 1, bundle 0 withdrawals
@@ -39,7 +39,7 @@ async function genBlockWithdrawals(blockNumber: number) {
     blockNumber === 1
       ? []
       : Array.from({ length: 8 }, (_v, i) => {
-          const withdrawalIndex = blockNumber * 16 + i
+          const withdrawalIndex = blockNumber * 16 + i;
 
           // just return a withdrawal based on withdrawalIndex
           return {
@@ -47,44 +47,44 @@ async function genBlockWithdrawals(blockNumber: number) {
             validatorIndex: intToHex(withdrawalIndex),
             address: bytesToHex(setLengthRight(intToBytes(withdrawalIndex), 20)),
             amount: intToHex(withdrawalIndex),
-          }
-        })
+          };
+        });
   const withdrawalsRoot = bytesToHex(
     await genWithdrawalsTrieRoot(withdrawals.map(createWithdrawal)),
-  )
+  );
 
-  return { withdrawals, withdrawalsRoot }
+  return { withdrawals, withdrawalsRoot };
 }
 
 async function runBlock(
   { common, rpc }: { common: Common; rpc: HttpClient },
   runData: {
-    parentHash: PrefixedHexString
-    transactions: PrefixedHexString[]
-    blockNumber: PrefixedHexString
-    stateRoot: PrefixedHexString
-    receiptTrie: PrefixedHexString
-    gasUsed: PrefixedHexString
-    coinbase: PrefixedHexString
+    parentHash: PrefixedHexString;
+    transactions: PrefixedHexString[];
+    blockNumber: PrefixedHexString;
+    stateRoot: PrefixedHexString;
+    receiptTrie: PrefixedHexString;
+    gasUsed: PrefixedHexString;
+    coinbase: PrefixedHexString;
   },
 ) {
   const { transactions, parentHash, blockNumber, stateRoot, receiptTrie, gasUsed, coinbase } =
-    runData
-  const txs = []
+    runData;
+  const txs = [];
   for (const [index, serializedTx] of transactions.entries()) {
     try {
       const tx = createTxFromRLP(hexToBytes(serializedTx), {
         common,
-      })
-      txs.push(tx)
+      });
+      txs.push(tx);
     } catch (error) {
-      const validationError = `Invalid tx at index ${index}: ${error}`
-      throw validationError
+      const validationError = `Invalid tx at index ${index}: ${error}`;
+      throw validationError;
     }
   }
-  const transactionsTrie = bytesToHex(await genTransactionsTrieRoot(txs))
+  const transactionsTrie = bytesToHex(await genTransactionsTrieRoot(txs));
 
-  const { withdrawals, withdrawalsRoot } = await genBlockWithdrawals(Number(blockNumber))
+  const { withdrawals, withdrawalsRoot } = await genBlockWithdrawals(Number(blockNumber));
 
   const headerData = {
     parentHash,
@@ -95,13 +95,13 @@ async function runBlock(
     receiptTrie,
     gasUsed,
     coinbase,
-  }
-  const blockData = { header: headerData, transactions: txs, withdrawals }
-  const executeBlock = createBlock(blockData, { common })
-  const executePayload = blockToExecutionPayload(executeBlock, BigInt(0)).executionPayload
-  const res = await rpc.request('engine_newPayloadV2', [executePayload])
-  assert.equal(res.result.status, 'VALID', 'valid status should be received')
-  return executePayload
+  };
+  const blockData = { header: headerData, transactions: txs, withdrawals };
+  const executeBlock = createBlock(blockData, { common });
+  const executePayload = blockToExecutionPayload(executeBlock, BigInt(0)).executionPayload;
+  const res = await rpc.request('engine_newPayloadV2', [executePayload]);
+  assert.equal(res.result.status, 'VALID', 'valid status should be received');
+  return executePayload;
 }
 
 describe(`valid verkle network setup`, async () => {
@@ -109,7 +109,7 @@ describe(`valid verkle network setup`, async () => {
   const unschedulePragueJSON = {
     ...kaustinen2GethGenesisData,
     config: { ...kaustinen2GethGenesisData.config, osakaTime: undefined },
-  }
+  };
   const { server, chain, common, execution } = await setupChain(
     unschedulePragueJSON,
     'post-merge',
@@ -117,17 +117,17 @@ describe(`valid verkle network setup`, async () => {
       engine: true,
       savePreimages: true,
     },
-  )
-  ;(chain.blockchain as unknown).validateHeader = () => {}
+  );
+  (chain.blockchain as unknown).validateHeader = () => {};
 
-  const rpc = getRPCClient(server)
+  const rpc = getRPCClient(server);
   it('genesis should be correctly setup', async () => {
-    const res = await rpc.request('eth_getBlockByNumber', ['0x0', false])
+    const res = await rpc.request('eth_getBlockByNumber', ['0x0', false]);
 
-    const block0 = res.result
-    assert.equal(block0.hash, genesisBlockHash)
-    assert.equal(block0.stateRoot, genesisStateRoot)
-  })
+    const block0 = res.result;
+    assert.equal(block0.hash, genesisBlockHash);
+    assert.equal(block0.stateRoot, genesisStateRoot);
+  });
 
   // build some testcases uses some transactions from kaustinen2 which have
   // normal txs, contract fail, contract success tx, although kaustinen2
@@ -241,32 +241,32 @@ describe(`valid verkle network setup`, async () => {
         '0xad692144cd452a8a85bf683b2a80bb22aab2f9ed',
       ],
     },
-  ] as const
+  ] as const;
 
-  let parentHash: PrefixedHexString = genesisBlockHash
+  let parentHash: PrefixedHexString = genesisBlockHash;
   for (const testCase of testCases) {
-    const { name, blockData, preimages } = testCase
+    const { name, blockData, preimages } = testCase;
     it(`run ${name}`, async () => {
-      const { blockHash } = await runBlock({ common, rpc }, { ...blockData, parentHash })
+      const { blockHash } = await runBlock({ common, rpc }, { ...blockData, parentHash });
       // check the preimages are in  the preimage manager
       for (const preimage of preimages) {
-        const preimageBytes = hexToBytes(preimage)
+        const preimageBytes = hexToBytes(preimage);
         const savedPreimage = await execution.preimagesManager!.getPreimage(
           keccak256(preimageBytes),
-        )
-        assert.isNotNull(savedPreimage, `Missing preimage for ${preimage}`)
+        );
+        assert.isNotNull(savedPreimage, `Missing preimage for ${preimage}`);
         assert.ok(
           savedPreimage !== null && equalsBytes(savedPreimage, preimageBytes),
           `Incorrect preimage for ${preimage}`,
-        )
+        );
       }
-      parentHash = blockHash
-    })
+      parentHash = blockHash;
+    });
   }
 
   it(`reset TD`, () => {
-    server.close()
-    BlockHeader.prototype['_consensusFormatValidation'] = originalValidate
-    td.reset()
-  })
-})
+    server.close();
+    BlockHeader.prototype['_consensusFormatValidation'] = originalValidate;
+    td.reset();
+  });
+});

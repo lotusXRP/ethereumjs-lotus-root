@@ -14,7 +14,7 @@ export interface CacheOpts {
    * should be smaller than the cache size, otherwise the cache will "forget" the
    * old modifications resulting in an incomplete set of trie-flushed accounts.
    */
-  size: number
+  size: number;
   /**
    * Cache type to use.
    *
@@ -26,11 +26,11 @@ export interface CacheOpts {
    * LRU: LRU cache with pre-allocation of memory and a fixed size.
    * Use for larger and more persistent caches.
    */
-  type: CacheType
+  type: CacheType;
 }
 
 export interface CachesStateManagerOpts {
-  account?: Partial<CacheOpts>
-  code?: Partial<CacheOpts>
-  storage?: Partial<CacheOpts>
+  account?: Partial<CacheOpts>;
+  code?: Partial<CacheOpts>;
+  storage?: Partial<CacheOpts>;
 }

@@ -1,36 +1,36 @@
-import { AbiCoder, Interface } from 'ethers' // cspell:disable-line
+import { AbiCoder, Interface } from 'ethers'; // cspell:disable-line
 
-import type { LegacyTxData } from '@ethereumjs/tx'
+import type { LegacyTxData } from '@ethereumjs/tx';
 
 export const encodeFunction = (
   method: string,
   params?: {
-    types: unknown[]
-    values: unknown[]
+    types: unknown[];
+    values: unknown[];
   },
 ): string => {
-  const parameters = params?.types ?? []
-  const methodWithParameters = `function ${method}(${parameters.join(',')})`
-  const signatureHash = new Interface([methodWithParameters]).getFunction(method)?.selector
-  const encodedArgs = new AbiCoder().encode(parameters, params?.values ?? [])
+  const parameters = params?.types ?? [];
+  const methodWithParameters = `function ${method}(${parameters.join(',')})`;
+  const signatureHash = new Interface([methodWithParameters]).getFunction(method)?.selector;
+  const encodedArgs = new AbiCoder().encode(parameters, params?.values ?? []);
 
-  return signatureHash + encodedArgs.slice(2)
-}
+  return signatureHash + encodedArgs.slice(2);
+};
 
 export const encodeDeployment = (
   bytecode: string,
   params?: {
-    types: unknown[]
-    values: unknown[]
+    types: unknown[];
+    values: unknown[];
   },
 ) => {
-  const deploymentData = '0x' + bytecode
+  const deploymentData = '0x' + bytecode;
   if (params) {
-    const argumentsEncoded = new AbiCoder().encode(params.types, params.values)
-    return deploymentData + argumentsEncoded.slice(2)
+    const argumentsEncoded = new AbiCoder().encode(params.types, params.values);
+    return deploymentData + argumentsEncoded.slice(2);
   }
-  return deploymentData
-}
+  return deploymentData;
+};
 
 export const buildTransaction = (data: Partial<LegacyTxData>): LegacyTxData => {
   const defaultData: Partial<LegacyTxData> = {
@@ -39,10 +39,10 @@ export const buildTransaction = (data: Partial<LegacyTxData>): LegacyTxData => {
     gasPrice: 1,
     value: 0,
     data: '0x',
-  }
+  };
 
   return {
     ...defaultData,
     ...data,
-  }
-}
+  };
+};

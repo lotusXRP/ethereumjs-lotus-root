@@ -46,15 +46,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -128,13 +128,13 @@ Now every import is a named import and we think the long term benefits will very
 The main `RLP` class import has been updated, so import changes from:
 
 ```ts
-import RLP from '@ethereumjs/rlp'
+import RLP from '@ethereumjs/rlp';
 ```
 
 to:
 
 ```ts
-import { RLP } from '@ethereumjs/rlp'
+import { RLP } from '@ethereumjs/rlp';
 ```
 
 ## Other Changes
@@ -194,8 +194,8 @@ A new default export `RLP` now contains `encode` and `decode`.
 You can now import and use RLP like this:
 
 ```javascript
-import RLP from '@ethereumjs/rlp'
-RLP.encode(1)
+import RLP from '@ethereumjs/rlp';
+RLP.encode(1);
 ```
 
 ### Uint8Array
@@ -208,17 +208,17 @@ Example:
 
 ```ts
 // Old, rlp v2
-import * as rlp from '@ethereumjs/rlp'
-const bufArr = [Buffer.from('123', 'hex'), Buffer.from('456', 'hex')]
-const encoded = rlp.encode(bufArr)
-const decoded = rlp.decode(encoded)
+import * as rlp from '@ethereumjs/rlp';
+const bufArr = [Buffer.from('123', 'hex'), Buffer.from('456', 'hex')];
+const encoded = rlp.encode(bufArr);
+const decoded = rlp.decode(encoded);
 
 // New, rlp v3
-import RLP from '@ethereumjs/rlp'
-const encoded: Uint8Array = RLP.encode(bufArrToArr(bufArr))
-const encodedAsBuffer = Buffer.from(encoded)
-const decoded: Uint8Array[] = RLP.decode(encoded)
-const decodedAsBuffers = arrToBufArr(decoded)
+import RLP from '@ethereumjs/rlp';
+const encoded: Uint8Array = RLP.encode(bufArrToArr(bufArr));
+const encodedAsBuffer = Buffer.from(encoded);
+const decoded: Uint8Array[] = RLP.decode(encoded);
+const decodedAsBuffers = arrToBufArr(decoded);
 ```
 
 ### Invalid RLPs

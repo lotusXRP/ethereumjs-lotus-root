@@ -43,7 +43,7 @@ BlockOptions.calcDifficultyFromHeader
 
 block/dist/cjs/types.d.ts:41
 
-___
+---
 
 ### cliqueSigner
 
@@ -60,7 +60,7 @@ BlockOptions.cliqueSigner
 
 block/dist/cjs/types.d.ts:58
 
-___
+---
 
 ### common
 
@@ -84,7 +84,7 @@ BlockOptions.common
 
 block/dist/cjs/types.d.ts:22
 
-___
+---
 
 ### freeze
 
@@ -108,7 +108,7 @@ BlockOptions.freeze
 
 block/dist/cjs/types.d.ts:53
 
-___
+---
 
 ### putBlockIntoBlockchain
 
@@ -126,7 +126,7 @@ Default: true
 
 [vm/src/types.ts:171](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L171)
 
-___
+---
 
 ### setHardfork
 
@@ -148,7 +148,7 @@ BlockOptions.setHardfork
 
 block/dist/cjs/types.d.ts:32
 
-___
+---
 
 ### skipConsensusFormatValidation
 

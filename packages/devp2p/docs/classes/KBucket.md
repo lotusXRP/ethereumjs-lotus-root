@@ -29,8 +29,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type         |
+| :------------ | :----------- |
 | `localNodeId` | `Uint8Array` |
 
 #### Defined in
@@ -55,8 +55,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                    |
+| :----- | :-------------------------------------- |
 | `peer` | [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns
@@ -67,7 +67,7 @@
 
 [packages/devp2p/src/dpt/kbucket.ts:53](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/kbucket.ts#L53)
 
-___
+---
 
 ### closest
 
@@ -75,8 +75,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name | Type         |
+| :--- | :----------- |
 | `id` | `Uint8Array` |
 
 #### Returns
@@ -87,27 +87,27 @@ ___
 
 [packages/devp2p/src/dpt/kbucket.ts:71](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/kbucket.ts#L71)
 
-___
+---
 
 ### get
 
-▸ **get**(`obj`): ``null`` \| [`PeerInfo`](../interfaces/PeerInfo.md)
+▸ **get**(`obj`): `null` \| [`PeerInfo`](../interfaces/PeerInfo.md)
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type                                                                |
+| :---- | :------------------------------------------------------------------ |
 | `obj` | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns
 
-``null`` \| [`PeerInfo`](../interfaces/PeerInfo.md)
+`null` \| [`PeerInfo`](../interfaces/PeerInfo.md)
 
 #### Defined in
 
 [packages/devp2p/src/dpt/kbucket.ts:58](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/kbucket.ts#L58)
 
-___
+---
 
 ### getAll
 
@@ -121,7 +121,7 @@ ___
 
 [packages/devp2p/src/dpt/kbucket.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/kbucket.ts#L67)
 
-___
+---
 
 ### remove
 
@@ -129,8 +129,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type                                                                |
+| :---- | :------------------------------------------------------------------ |
 | `obj` | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns
@@ -141,7 +141,7 @@ ___
 
 [packages/devp2p/src/dpt/kbucket.ts:75](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/kbucket.ts#L75)
 
-___
+---
 
 ### getKeys
 
@@ -149,8 +149,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type                                                                |
+| :---- | :------------------------------------------------------------------ |
 | `obj` | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns

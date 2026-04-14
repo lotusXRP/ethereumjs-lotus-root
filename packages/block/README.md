@@ -40,19 +40,19 @@ Instantiation Example:
 ```ts
 // ./examples/simple.ts
 
-import { createBlockHeader } from '@ethereumjs/block'
-import { bytesToHex } from '@ethereumjs/util'
+import { createBlockHeader } from '@ethereumjs/block';
+import { bytesToHex } from '@ethereumjs/util';
 
-import type { HeaderData } from '@ethereumjs/block'
+import type { HeaderData } from '@ethereumjs/block';
 
 const headerData: HeaderData = {
   number: 15,
   parentHash: '0x6bfee7294bf44572b7266358e627f3c35105e1c3851f3de09e6d646f955725a7',
   gasLimit: 8000000,
   timestamp: 1562422144,
-}
-const header = createBlockHeader(headerData)
-console.log(`Created block header with hash=${bytesToHex(header.hash())}`)
+};
+const header = createBlockHeader(headerData);
+console.log(`Created block header with hash=${bytesToHex(header.hash())}`);
 ```
 
 Properties of a `Block` or `BlockHeader` object are frozen with `Object.freeze()` which gives you enhanced security and consistency properties when working with the instantiated object. This behavior can be modified using the `freeze` option in the constructor if needed.
@@ -63,9 +63,9 @@ API Usage Example:
 // ./examples/1559.ts#L46-L50
 
 try {
-  await blockWithMatchingBaseFee.validateData()
+  await blockWithMatchingBaseFee.validateData();
 } catch (err) {
-  console.log(err) // block validation fails
+  console.log(err); // block validation fails
 }
 ```
 
@@ -80,10 +80,10 @@ This library supports the creation of [EIP-1559](https://eips.ethereum.org/EIPS/
 ```ts
 // ./examples/1559.ts
 
-import { createBlock } from '@ethereumjs/block'
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createTx } from '@ethereumjs/tx'
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
+import { createBlock } from '@ethereumjs/block';
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createTx } from '@ethereumjs/tx';
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.London });
 
 const block = createBlock(
   {
@@ -94,11 +94,11 @@ const block = createBlock(
     },
   },
   { common },
-)
+);
 
 // Base fee will increase for next block since the
 // gas used is greater than half the gas limit
-console.log(Number(block.header.calcNextBaseFee())) // 11
+console.log(Number(block.header.calcNextBaseFee())); // 11
 
 // So for creating a block with a matching base fee in a certain
 // chain context you can do:
@@ -111,24 +111,24 @@ const blockWithMatchingBaseFee = createBlock(
     },
   },
   { common },
-)
+);
 
-console.log(Number(blockWithMatchingBaseFee.header.baseFeePerGas)) // 11
+console.log(Number(blockWithMatchingBaseFee.header.baseFeePerGas)); // 11
 
 // successful validation does not throw error
-await blockWithMatchingBaseFee.validateData()
+await blockWithMatchingBaseFee.validateData();
 
 // failed validation throws error
 const tx = createTx(
   { type: 2, maxFeePerGas: BigInt(20) },
   { common: new Common({ chain: Mainnet, hardfork: Hardfork.London }) },
-)
-blockWithMatchingBaseFee.transactions.push(tx)
-console.log(blockWithMatchingBaseFee.getTransactionsValidationErrors()) // invalid transaction added to block
+);
+blockWithMatchingBaseFee.transactions.push(tx);
+console.log(blockWithMatchingBaseFee.getTransactionsValidationErrors()); // invalid transaction added to block
 try {
-  await blockWithMatchingBaseFee.validateData()
+  await blockWithMatchingBaseFee.validateData();
 } catch (err) {
-  console.log(err) // block validation fails
+  console.log(err); // block validation fails
 }
 ```
 
@@ -141,20 +141,20 @@ Starting with the `v4.1.0` release there is support for [EIP-4895](https://eips.
 ```ts
 // ./examples/withdrawals.ts
 
-import { createBlock } from '@ethereumjs/block'
-import { Common, Mainnet } from '@ethereumjs/common'
-import { Address, hexToBytes } from '@ethereumjs/util'
+import { createBlock } from '@ethereumjs/block';
+import { Common, Mainnet } from '@ethereumjs/common';
+import { Address, hexToBytes } from '@ethereumjs/util';
 
-import type { WithdrawalData } from '@ethereumjs/util'
+import type { WithdrawalData } from '@ethereumjs/util';
 
-const common = new Common({ chain: Mainnet })
+const common = new Common({ chain: Mainnet });
 
 const withdrawal = <WithdrawalData>{
   index: BigInt(0),
   validatorIndex: BigInt(0),
   address: new Address(hexToBytes(`0x${'20'.repeat(20)}`)),
   amount: BigInt(1000),
-}
+};
 
 const block = createBlock(
   {
@@ -168,9 +168,9 @@ const block = createBlock(
   {
     common,
   },
-)
+);
 
-console.log(`Block with ${block.withdrawals!.length} withdrawal(s) created`)
+console.log(`Block with ${block.withdrawals!.length} withdrawal(s) created`);
 ```
 
 Validation of the withdrawals trie can be manually triggered with the newly introduced async `Block.withdrawalsTrieIsValid()` method.
@@ -186,16 +186,16 @@ To create blocks which include blob transactions you have to active EIP-4844 in 
 ```ts
 // ./examples/4844.ts
 
-import { createBlock } from '@ethereumjs/block'
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createBlob4844Tx } from '@ethereumjs/tx'
-import { createAddressFromPrivateKey } from '@ethereumjs/util'
-import { trustedSetup } from '@paulmillr/trusted-setups/fast.js'
-import { randomBytes } from 'crypto'
-import { KZG as microEthKZG } from 'micro-eth-signer/kzg'
+import { createBlock } from '@ethereumjs/block';
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createBlob4844Tx } from '@ethereumjs/tx';
+import { createAddressFromPrivateKey } from '@ethereumjs/util';
+import { trustedSetup } from '@paulmillr/trusted-setups/fast.js';
+import { randomBytes } from 'crypto';
+import { KZG as microEthKZG } from 'micro-eth-signer/kzg';
 
 const main = async () => {
-  const kzg = new microEthKZG(trustedSetup)
+  const kzg = new microEthKZG(trustedSetup);
 
   const common = new Common({
     chain: Mainnet,
@@ -203,11 +203,11 @@ const main = async () => {
     customCrypto: {
       kzg,
     },
-  })
+  });
   const blobTx = createBlob4844Tx(
     { blobsData: ['myFirstBlob'], to: createAddressFromPrivateKey(randomBytes(32)) },
     { common },
-  )
+  );
 
   const block = createBlock(
     {
@@ -220,16 +220,16 @@ const main = async () => {
       common,
       skipConsensusFormatValidation: true,
     },
-  )
+  );
 
   console.log(
     `4844 block header with excessBlobGas=${block.header.excessBlobGas} created and ${
       block.transactions.filter((tx) => tx.type === 3).length
     } blob transactions`,
-  )
-}
+  );
+};
 
-void main()
+void main();
 ```
 
 **Note:** Working with blob transactions needs a manual KZG library installation and global initialization, see [KZG Setup](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/tx/README.md#kzg-setup) for instructions.
@@ -245,22 +245,22 @@ Starting with v5.3.0 this library supports requests to the consensus layer which
 ```ts
 // ./examples/6110Requests.ts
 
-import { createBlock, genRequestsRoot } from '@ethereumjs/block'
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
+import { createBlock, genRequestsRoot } from '@ethereumjs/block';
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
 import {
   type CLRequest,
   CLRequestType,
   bytesToHex,
   createCLRequest,
   randomBytes,
-} from '@ethereumjs/util'
-import { sha256 } from 'ethereum-cryptography/sha256.js'
+} from '@ethereumjs/util';
+import { sha256 } from 'ethereum-cryptography/sha256.js';
 
 const main = async () => {
   const common = new Common({
     chain: Mainnet,
     hardfork: Hardfork.Prague,
-  })
+  });
 
   const depositRequestData = {
     pubkey: randomBytes(48),
@@ -268,29 +268,31 @@ const main = async () => {
     amount: randomBytes(8),
     signature: randomBytes(96),
     index: randomBytes(8),
-  }
+  };
   // flatten request bytes as per EIP-7685
   const depositRequestBytes = new Uint8Array(
     Object.values(depositRequestData)
       .map((arr) => Array.from(arr)) // Convert Uint8Arrays to regular arrays
       .reduce((acc, curr) => acc.concat(curr), []), // Concatenate arrays
-  )
+  );
   const request = createCLRequest(
     new Uint8Array([CLRequestType.Deposit, ...depositRequestBytes]),
-  ) as CLRequest<CLRequestType.Deposit>
-  const requests = [request]
-  const requestsRoot = genRequestsRoot(requests, sha256)
+  ) as CLRequest<CLRequestType.Deposit>;
+  const requests = [request];
+  const requestsRoot = genRequestsRoot(requests, sha256);
 
   const block = createBlock(
     {
       header: { requestsHash: requestsRoot },
     },
     { common },
-  )
-  console.log(`Instantiated block ${block}, requestsHash=${bytesToHex(block.header.requestsHash!)}`)
-}
+  );
+  console.log(
+    `Instantiated block ${block}, requestsHash=${bytesToHex(block.header.requestsHash!)}`,
+  );
+};
 
-void main()
+void main();
 ```
 
 Have a look at the EIP for some guidance on how to use and fill in the various deposit request parameters.
@@ -302,31 +304,31 @@ Have a look at the EIP for some guidance on how to use and fill in the various d
 ```ts
 // ./examples/7002Requests.ts
 
-import { createBlock, genRequestsRoot } from '@ethereumjs/block'
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
+import { createBlock, genRequestsRoot } from '@ethereumjs/block';
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
 import {
   type CLRequest,
   type CLRequestType,
   bytesToBigInt,
   createWithdrawalRequest,
   randomBytes,
-} from '@ethereumjs/util'
-import { sha256 } from 'ethereum-cryptography/keccak.js'
+} from '@ethereumjs/util';
+import { sha256 } from 'ethereum-cryptography/keccak.js';
 
 const main = async () => {
   const common = new Common({
     chain: Mainnet,
     hardfork: Hardfork.Prague,
-  })
+  });
 
   const withdrawalRequestData = {
     sourceAddress: randomBytes(20),
     validatorPubkey: randomBytes(48),
     amount: bytesToBigInt(randomBytes(8)),
-  }
-  const request = createWithdrawalRequest(withdrawalRequestData) as CLRequest<CLRequestType>
-  const requests = [request]
-  const requestsRoot = genRequestsRoot(requests, sha256)
+  };
+  const request = createWithdrawalRequest(withdrawalRequestData) as CLRequest<CLRequestType>;
+  const requests = [request];
+  const requestsRoot = genRequestsRoot(requests, sha256);
 
   const block = createBlock(
     {
@@ -334,15 +336,15 @@ const main = async () => {
       header: { requestsRoot },
     },
     { common },
-  )
+  );
   console.log(
     `Instantiated block with ${
       block.requests?.length
     } withdrawal request, requestTrieValid=${await block.requestsTrieIsValid()}`,
-  )
-}
+  );
+};
 
-void main()
+void main();
 ```
 
 Have a look at the EIP for some guidance on how to use and fill in the various withdrawal request parameters.
@@ -354,30 +356,30 @@ Have a look at the EIP for some guidance on how to use and fill in the various w
 ```ts
 // ./examples/7251Requests.ts
 
-import { createBlock, genRequestsRoot } from '@ethereumjs/block'
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
+import { createBlock, genRequestsRoot } from '@ethereumjs/block';
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
 import {
   type CLRequest,
   type CLRequestType,
   createConsolidationRequest,
   randomBytes,
-} from '@ethereumjs/util'
-import { sha256 } from 'ethereum-cryptography/keccak.js'
+} from '@ethereumjs/util';
+import { sha256 } from 'ethereum-cryptography/keccak.js';
 
 const main = async () => {
   const common = new Common({
     chain: Mainnet,
     hardfork: Hardfork.Prague,
-  })
+  });
 
   const consolidationRequestData = {
     sourceAddress: randomBytes(20),
     sourcePubkey: randomBytes(48),
     targetPubkey: randomBytes(48),
-  }
-  const request = createConsolidationRequest(consolidationRequestData) as CLRequest<CLRequestType>
-  const requests = [request]
-  const requestsRoot = genRequestsRoot(requests, sha256)
+  };
+  const request = createConsolidationRequest(consolidationRequestData) as CLRequest<CLRequestType>;
+  const requests = [request];
+  const requestsRoot = genRequestsRoot(requests, sha256);
 
   const block = createBlock(
     {
@@ -385,15 +387,15 @@ const main = async () => {
       header: { requestsRoot },
     },
     { common },
-  )
+  );
   console.log(
     `Instantiated block with ${
       block.requests?.length
     } consolidation request, requestTrieValid=${await block.requestsTrieIsValid()}`,
-  )
-}
+  );
+};
 
-void main()
+void main();
 ```
 
 Have a look at the EIP for some guidance on how to use and fill in the various deposit request parameters.
@@ -413,16 +415,16 @@ An Ethash/PoW block can be instantiated as follows:
 ```ts
 // ./examples/pow.ts
 
-import { createBlock } from '@ethereumjs/block'
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
+import { createBlock } from '@ethereumjs/block';
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.Chainstart })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.Chainstart });
 
-console.log(common.consensusType()) // 'pow'
-console.log(common.consensusAlgorithm()) // 'ethash'
+console.log(common.consensusType()); // 'pow'
+console.log(common.consensusAlgorithm()); // 'ethash'
 
-createBlock({}, { common })
-console.log(`Old Proof-of-Work block created`)
+createBlock({}, { common });
+console.log(`Old Proof-of-Work block created`);
 ```
 
 To calculate the difficulty when creating the block pass in the block option `calcDifficultyFromHeader` with the preceding (parent) `BlockHeader`.
@@ -434,23 +436,23 @@ A clique block can be instantiated as follows:
 ```ts
 // ./examples/clique.ts
 
-import { createBlock } from '@ethereumjs/block'
-import { Common, Goerli, Hardfork } from '@ethereumjs/common'
+import { createBlock } from '@ethereumjs/block';
+import { Common, Goerli, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Goerli, hardfork: Hardfork.Chainstart })
+const common = new Common({ chain: Goerli, hardfork: Hardfork.Chainstart });
 
-console.log(common.consensusType()) // 'poa'
-console.log(common.consensusAlgorithm()) // 'clique'
+console.log(common.consensusType()); // 'poa'
+console.log(common.consensusAlgorithm()); // 'clique'
 
-createBlock({ header: { extraData: new Uint8Array(97) } }, { common })
-console.log(`Old Clique Proof-of-Authority block created`)
+createBlock({ header: { extraData: new Uint8Array(97) } }, { common });
+console.log(`Old Clique Proof-of-Authority block created`);
 ```
 
 For sealing a block on instantiation you can use the `cliqueSigner` constructor option:
 
 ```ts
-const cliqueSigner = Buffer.from('PRIVATE_KEY_HEX_STRING', 'hex')
-const block = createSealedCliqueBlock(blockData, cliqueSigner)
+const cliqueSigner = Buffer.from('PRIVATE_KEY_HEX_STRING', 'hex');
+const block = createSealedCliqueBlock(blockData, cliqueSigner);
 ```
 
 Additionally there are the following utility methods for Clique/PoA related functionality in the `BlockHeader` class:
@@ -474,19 +476,19 @@ You can instantiate a Merge/PoS block like this:
 ```ts
 // ./examples/pos.ts
 
-import { createBlock } from '@ethereumjs/block'
-import { Common, Mainnet } from '@ethereumjs/common'
+import { createBlock } from '@ethereumjs/block';
+import { Common, Mainnet } from '@ethereumjs/common';
 
-const common = new Common({ chain: Mainnet })
+const common = new Common({ chain: Mainnet });
 
 const block = createBlock(
   {
     // Provide your block data here or use default values
   },
   { common },
-)
+);
 
-console.log(`Proof-of-Stake (default) block created with hardfork=${block.common.hardfork()}`)
+console.log(`Proof-of-Stake (default) block created with hardfork=${block.common.hardfork()}`);
 ```
 
 ## Browser
@@ -508,13 +510,13 @@ With the breaking releases from Summer 2023 we have started to ship our librarie
 If you use an ES6-style `import` in your code files from the ESM build will be used:
 
 ```ts
-import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]'
+import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]';
 ```
 
 If you use Node.js specific `require`, the CJS build will be used:
 
 ```ts
-const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]')
+const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]');
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.

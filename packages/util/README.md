@@ -24,7 +24,7 @@ This package contains the following modules providing respective helper methods,
 All helpers are re-exported from the root level and deep imports are not necessary. So an import can be done like this:
 
 ```ts
-import { hexToBytes, isValidChecksumAddress } from '@ethereumjs/util'
+import { hexToBytes, isValidChecksumAddress } from '@ethereumjs/util';
 ```
 
 ### Module: [account](src/account.ts)
@@ -34,15 +34,15 @@ Class representing an `Account` and providing private/public key and address-rel
 ```ts
 // ./examples/account.ts
 
-import { createAccount } from '@ethereumjs/util'
+import { createAccount } from '@ethereumjs/util';
 
 const account = createAccount({
   nonce: '0x02',
   balance: '0x0384',
   storageRoot: '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421',
   codeHash: '0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470',
-})
-console.log(`Account with nonce=${account.nonce} and balance=${account.balance} created`)
+});
+console.log(`Account with nonce=${account.nonce} and balance=${account.balance} created`);
 ```
 
 For Verkle or other contexts it can be useful to create partial accounts not containing all the account parameters. This is supported starting with v9.1.0:
@@ -50,13 +50,13 @@ For Verkle or other contexts it can be useful to create partial accounts not con
 ```ts
 // ./examples/accountPartial.ts
 
-import { createPartialAccount } from '@ethereumjs/util'
+import { createPartialAccount } from '@ethereumjs/util';
 
 const account = createPartialAccount({
   nonce: '0x02',
   balance: '0x0384',
-})
-console.log(`Partial account with nonce=${account.nonce} and balance=${account.balance} created`)
+});
+console.log(`Partial account with nonce=${account.nonce} and balance=${account.balance} created`);
 ```
 
 ### Module: [address](src/address.ts)
@@ -66,10 +66,10 @@ Class representing an Ethereum `Address` with instantiation helpers and validati
 ```ts
 // ./examples/address.ts
 
-import { createAddressFromString } from '@ethereumjs/util'
+import { createAddressFromString } from '@ethereumjs/util';
 
-const address = createAddressFromString('0x2f015c60e0be116b1f0cd534704db9c92118fb6a')
-console.log(`Ethereum address ${address.toString()} created`)
+const address = createAddressFromString('0x2f015c60e0be116b1f0cd534704db9c92118fb6a');
+console.log(`Ethereum address ${address.toString()} created`);
 ```
 
 ### Module: [blobs](src/blobs.ts)
@@ -79,18 +79,18 @@ Module providing helpers for 4844 blobs and versioned hashes.
 ```ts
 // ./examples/blobs.ts
 
-import { bytesToHex, computeVersionedHash, getBlobs } from '@ethereumjs/util'
+import { bytesToHex, computeVersionedHash, getBlobs } from '@ethereumjs/util';
 
-const blobs = getBlobs('test input')
+const blobs = getBlobs('test input');
 
-console.log('Created the following blobs:')
-console.log(blobs)
+console.log('Created the following blobs:');
+console.log(blobs);
 
-const commitment = bytesToHex(new Uint8Array([1, 2, 3]))
-const blobCommitmentVersion = 0x01
-const versionedHash = computeVersionedHash(commitment, blobCommitmentVersion)
+const commitment = bytesToHex(new Uint8Array([1, 2, 3]));
+const blobCommitmentVersion = 0x01;
+const versionedHash = computeVersionedHash(commitment, blobCommitmentVersion);
 
-console.log(`Versioned hash ${versionedHash} computed`)
+console.log(`Versioned hash ${versionedHash} computed`);
 ```
 
 ### Module: [bytes](src/bytes.ts)
@@ -100,12 +100,12 @@ Byte-related helper and conversion functions.
 ```ts
 // ./examples/bytes.ts
 
-import { bytesToBigInt } from '@ethereumjs/util'
+import { bytesToBigInt } from '@ethereumjs/util';
 
-const bytesValue = new Uint8Array([97])
-const bigIntValue = bytesToBigInt(bytesValue)
+const bytesValue = new Uint8Array([97]);
+const bigIntValue = bytesToBigInt(bytesValue);
 
-console.log(`Converted value: ${bigIntValue}`)
+console.log(`Converted value: ${bigIntValue}`);
 ```
 
 ### Module: [constants](src/constants.ts)
@@ -115,10 +115,10 @@ Exposed constants (e.g. `KECCAK256_NULL_S` for string representation of Keccak-2
 ```ts
 // ./examples/constants.ts
 
-import { BIGINT_2EXP96, KECCAK256_NULL_S } from '@ethereumjs/util'
+import { BIGINT_2EXP96, KECCAK256_NULL_S } from '@ethereumjs/util';
 
-console.log(`The keccak-256 hash of null: ${KECCAK256_NULL_S}`)
-console.log(`BigInt constants (performance), e.g. BIGINT_2EXP96: ${BIGINT_2EXP96}`)
+console.log(`The keccak-256 hash of null: ${KECCAK256_NULL_S}`);
+console.log(`BigInt constants (performance), e.g. BIGINT_2EXP96: ${BIGINT_2EXP96}`);
 ```
 
 ### Module: [db](src/db.ts)
@@ -158,18 +158,18 @@ Functionality for signing, signature validation, conversion, recovery.
 ```ts
 // ./examples/signature.ts
 
-import { bytesToHex, ecrecover, hexToBytes } from '@ethereumjs/util'
+import { bytesToHex, ecrecover, hexToBytes } from '@ethereumjs/util';
 
-const chainId = BigInt(3) // Ropsten
+const chainId = BigInt(3); // Ropsten
 
-const ecHash = hexToBytes('0x82ff40c0a986c6a5cfad4ddf4c3aa6996f1a7837f9c398e17e5de5cbd5a12b28')
-const r = hexToBytes('0x99e71a99cb2270b8cac5254f9e99b6210c6c10224a1579cf389ef88b20a1abe9')
-const s = hexToBytes('0x129ff05af364204442bdb53ab6f18a99ab48acc9326fa689f228040429e3ca66')
-const v = BigInt(41)
+const ecHash = hexToBytes('0x82ff40c0a986c6a5cfad4ddf4c3aa6996f1a7837f9c398e17e5de5cbd5a12b28');
+const r = hexToBytes('0x99e71a99cb2270b8cac5254f9e99b6210c6c10224a1579cf389ef88b20a1abe9');
+const s = hexToBytes('0x129ff05af364204442bdb53ab6f18a99ab48acc9326fa689f228040429e3ca66');
+const v = BigInt(41);
 
-const pubkey = ecrecover(ecHash, v, r, s, chainId)
+const pubkey = ecrecover(ecHash, v, r, s, chainId);
 
-console.log(`Recovered public key ${bytesToHex(pubkey)} from valid signature values`)
+console.log(`Recovered public key ${bytesToHex(pubkey)} from valid signature values`);
 ```
 
 ### Module: [types](src/types.ts)
@@ -189,7 +189,7 @@ import {
   decodeVerkleLeafBasicData,
   getVerkleKey,
   hexToBytes,
-} from '@ethereumjs/util'
+} from '@ethereumjs/util';
 
 const state = {
   '0xdf67dea9181141d6255ac05c7ada5a590fb30a375023f16c31223f067319e300':
@@ -201,15 +201,15 @@ const state = {
   '0xdf67dea9181141d6255ac05c7ada5a590fb30a375023f16c31223f067319e303':
     '0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470',
   '0xdf67dea9181141d6255ac05c7ada5a590fb30a375023f16c31223f067319e304': null,
-}
+};
 
-const stem = hexToBytes('0xdf67dea9181141d6255ac05c7ada5a590fb30a375023f16c31223f067319e3')
+const stem = hexToBytes('0xdf67dea9181141d6255ac05c7ada5a590fb30a375023f16c31223f067319e3');
 
-const basicDataKey = getVerkleKey(stem, VerkleLeafType.BasicData)
-const basicDataRaw = state[bytesToHex(basicDataKey)]
-const basicData = decodeVerkleLeafBasicData(hexToBytes(basicDataRaw!))
+const basicDataKey = getVerkleKey(stem, VerkleLeafType.BasicData);
+const basicDataRaw = state[bytesToHex(basicDataKey)];
+const basicData = decodeVerkleLeafBasicData(hexToBytes(basicDataRaw!));
 
-console.log(basicData) // { version: 1, nonce: 1n, codeSize: 0, balance: 1n }
+console.log(basicData); // { version: 1, nonce: 1n, codeSize: 0, balance: 1n }
 ```
 
 ### Module: [withdrawal](src/withdrawal.ts)
@@ -219,17 +219,17 @@ Class representing an `EIP-4895` `Withdrawal` with different constructors as wel
 ```ts
 // ./examples/withdrawal.ts
 
-import { createWithdrawal } from '@ethereumjs/util'
+import { createWithdrawal } from '@ethereumjs/util';
 
 const withdrawal = createWithdrawal({
   index: 0n,
   validatorIndex: 65535n,
   address: '0x0000000000000000000000000000000000000000',
   amount: 0n,
-})
+});
 
-console.log('Withdrawal object created:')
-console.log(withdrawal.toJSON())
+console.log('Withdrawal object created:');
+console.log(withdrawal.toJSON());
 ```
 
 ## Browser
@@ -277,7 +277,7 @@ toBytes(v: ToBytesInputTypes) // Converts various byte compatible types to Uint8
 Helper methods can be imported like this:
 
 ```ts
-import { hexToBytes } from '@ethereumjs/util'
+import { hexToBytes } from '@ethereumjs/util';
 ```
 
 ### Hybrid CJS/ESM Builds
@@ -287,13 +287,13 @@ With the breaking releases from Summer 2023 we have started to ship our librarie
 If you use an ES6-style `import` in your code files from the ESM build will be used:
 
 ```ts
-import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]'
+import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]';
 ```
 
 If you use Node.js specific `require`, the CJS build will be used:
 
 ```ts
-const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]')
+const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]');
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -329,7 +329,7 @@ The following methods are available by an internalized version of the [ethjs-uti
 They can be imported by name:
 
 ```ts
-import { stripHexPrefix } from '@ethereumjs/util'
+import { stripHexPrefix } from '@ethereumjs/util';
 ```
 
 ## EthereumJS

@@ -1,26 +1,26 @@
-import { EthereumJSErrorWithoutCode } from '@ethereumjs/util'
+import { EthereumJSErrorWithoutCode } from '@ethereumjs/util';
 
-import type { Config } from '../../config.js'
-import type { Sender } from './sender.js'
+import type { Config } from '../../config.js';
+import type { Sender } from './sender.js';
 
 export interface ProtocolOptions {
-  config: Config
+  config: Config;
 
   /* Handshake timeout in ms (default: 8000) */
-  timeout?: number
+  timeout?: number;
 }
 
 export type Message = {
-  name: string
-  code: number
-  payload?: unknown
+  name: string;
+  code: number;
+  payload?: unknown;
   // TODO: check semantics of this field
-  response?: number
+  response?: number;
   // TODO: check if this should be optional
-  encode?: Function
+  encode?: Function;
   // TODO: check if this should be optional
-  decode?: Function
-}
+  decode?: Function;
+};
 
 /**
  * Protocol message
@@ -38,78 +38,78 @@ export type Message = {
  * @memberof module:net/protocol
  */
 export class Protocol {
-  public config: Config
-  public timeout: number
-  public opened: boolean
+  public config: Config;
+  public timeout: number;
+  public opened: boolean;
 
   /**
    * Create new protocol
    */
   constructor(options: ProtocolOptions) {
-    this.config = options.config
-    this.timeout = options.timeout ?? 8000
+    this.config = options.config;
+    this.timeout = options.timeout ?? 8000;
 
-    this.opened = false
+    this.opened = false;
   }
 
   /**
    * Opens protocol and any associated dependencies
    */
   async open(): Promise<boolean | void> {
-    this.opened = true
+    this.opened = true;
   }
 
   /**
    * Perform handshake given a sender from subclass.
    */
   async handshake(sender: Sender) {
-    const status = this.encodeStatus()
-    sender.sendStatus(status)
+    const status = this.encodeStatus();
+    sender.sendStatus(status);
     return new Promise((resolve, reject) => {
       let timeout: unknown = setTimeout(() => {
-        timeout = null
-        reject(EthereumJSErrorWithoutCode(`Handshake timed out after ${this.timeout}ms`))
-      }, this.timeout)
+        timeout = null;
+        reject(EthereumJSErrorWithoutCode(`Handshake timed out after ${this.timeout}ms`));
+      }, this.timeout);
       const handleStatus = (status: unknown) => {
         if (timeout !== null && timeout !== 0) {
-          clearTimeout(timeout)
-          resolve(this.decodeStatus(status))
+          clearTimeout(timeout);
+          resolve(this.decodeStatus(status));
         }
-      }
+      };
       if (sender.status !== undefined && sender.status !== null && sender.status !== 0) {
-        handleStatus(sender.status)
+        handleStatus(sender.status);
       } else {
-        sender.once('status', handleStatus)
+        sender.once('status', handleStatus);
       }
-    })
+    });
   }
 
   /**
    * Abstract getter for name of protocol
    */
   get name() {
-    return 'protocol'
+    return 'protocol';
   }
 
   /**
    * Protocol versions supported
    */
   get versions(): number[] {
-    throw EthereumJSErrorWithoutCode('Unimplemented')
+    throw EthereumJSErrorWithoutCode('Unimplemented');
   }
 
   /**
    * Messages defined by this protocol
    */
   get messages(): Message[] {
-    throw EthereumJSErrorWithoutCode('Unimplemented')
+    throw EthereumJSErrorWithoutCode('Unimplemented');
   }
 
   /**
    * Encodes status into status message payload. Must be implemented by subclass.
    */
   encodeStatus(): unknown {
-    throw EthereumJSErrorWithoutCode('Unimplemented')
+    throw EthereumJSErrorWithoutCode('Unimplemented');
   }
 
   /**
@@ -118,7 +118,7 @@ export class Protocol {
    * @param _status status message payload
    */
   decodeStatus(_status: unknown): Object {
-    throw EthereumJSErrorWithoutCode('Unimplemented')
+    throw EthereumJSErrorWithoutCode('Unimplemented');
   }
 
   /**
@@ -128,9 +128,9 @@ export class Protocol {
    */
   encode(message: Message, args: unknown): unknown {
     if (message.encode) {
-      return message.encode(args)
+      return message.encode(args);
     }
-    return args
+    return args;
   }
 
   /**
@@ -140,8 +140,8 @@ export class Protocol {
    */
   decode(message: Message, payload: unknown): unknown {
     if (message.decode) {
-      return message.decode(payload)
+      return message.decode(payload);
     }
-    return payload
+    return payload;
   }
 }

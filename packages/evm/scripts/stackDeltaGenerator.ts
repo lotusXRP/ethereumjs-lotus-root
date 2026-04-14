@@ -1,4 +1,4 @@
-const stackDelta: unknown = {}
+const stackDelta: unknown = {};
 
 class OpcodeInfo {
   static terminalOpcode(
@@ -8,7 +8,7 @@ class OpcodeInfo {
     outputs: number,
     opSize: number,
   ) {
-    return this.parse(instr, opcode, inputs, outputs, opSize)
+    return this.parse(instr, opcode, inputs, outputs, opSize);
   }
 
   static validOpcode(
@@ -18,24 +18,24 @@ class OpcodeInfo {
     outputs: number,
     opSize: number,
   ) {
-    return this.parse(instr, opcode, inputs, outputs, opSize)
+    return this.parse(instr, opcode, inputs, outputs, opSize);
   }
   static unallocatedOpcode(opcode: number) {
-    return undefined
+    return undefined;
   }
 
   static invalidOpcode(instr: string, opcode: number) {
-    return undefined
+    return undefined;
   }
 
   static parse(instr: string, opcode: number, inputs: number, outputs: number, opSize: number) {
-    const hexStr = '0x' + opcode.toString(16).padStart(2, '0')
+    const hexStr = '0x' + opcode.toString(16).padStart(2, '0');
     stackDelta[hexStr] = {
       inputs,
       outputs,
       name: instr,
       intermediates: opSize - 1,
-    }
+    };
   }
 }
 
@@ -297,6 +297,6 @@ const tbl = [
   OpcodeInfo.terminalOpcode('REVERT', 0xfd, 2, 0, 1),
   OpcodeInfo.terminalOpcode('INVALID', 0xfe, 0, 0, 1),
   OpcodeInfo.invalidOpcode('SELFDESTRUCT', 0xff),
-]
+];
 
-console.log(JSON.stringify(stackDelta))
+console.log(JSON.stringify(stackDelta));

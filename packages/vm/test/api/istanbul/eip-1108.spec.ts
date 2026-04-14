@@ -1,49 +1,49 @@
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { getActivePrecompiles } from '@ethereumjs/evm'
-import { hexToBytes } from '@ethereumjs/util'
-import { assert, beforeAll, describe, it } from 'vitest'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { getActivePrecompiles } from '@ethereumjs/evm';
+import { hexToBytes } from '@ethereumjs/util';
+import { assert, beforeAll, describe, it } from 'vitest';
 
-import { createVM } from '../../../src/index.js'
+import { createVM } from '../../../src/index.js';
 
-import type { VM } from '../../../src/index.js'
+import type { VM } from '../../../src/index.js';
 
 describe('Istanbul: EIP-1108 tests', () => {
-  let vm: VM
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul })
+  let vm: VM;
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul });
   beforeAll(async () => {
-    vm = await createVM({ common })
-  })
+    vm = await createVM({ common });
+  });
   it('BN254ADD', async () => {
-    const address = '0000000000000000000000000000000000000006'
-    const BN254ADD = getActivePrecompiles(common).get(address)!
+    const address = '0000000000000000000000000000000000000006';
+    const BN254ADD = getActivePrecompiles(common).get(address)!;
 
     const result = await BN254ADD({
       data: new Uint8Array(0),
       gasLimit: BigInt(0xffff),
       common,
       _EVM: vm.evm,
-    })
+    });
 
-    assert.deepEqual(result.executionGasUsed, BigInt(150), 'should use istanbul gas costs')
-  })
+    assert.deepEqual(result.executionGasUsed, BigInt(150), 'should use istanbul gas costs');
+  });
 
   it('BN254MUL', async () => {
-    const address = '0000000000000000000000000000000000000007'
-    const BN254MUL = getActivePrecompiles(common).get(address)!
+    const address = '0000000000000000000000000000000000000007';
+    const BN254MUL = getActivePrecompiles(common).get(address)!;
 
     const result = await BN254MUL({
       data: new Uint8Array(0),
       gasLimit: BigInt(0xffff),
       common,
       _EVM: vm.evm,
-    })
+    });
 
-    assert.deepEqual(result.executionGasUsed, BigInt(6000), 'should use istanbul gas costs')
-  })
+    assert.deepEqual(result.executionGasUsed, BigInt(6000), 'should use istanbul gas costs');
+  });
 
   it('BN254PAIRING', async () => {
-    const address = '0000000000000000000000000000000000000008'
-    const BN254PAIRING = getActivePrecompiles(common).get(address)!
+    const address = '0000000000000000000000000000000000000008';
+    const BN254PAIRING = getActivePrecompiles(common).get(address)!;
 
     const result = await BN254PAIRING({
       data: hexToBytes(
@@ -52,12 +52,12 @@ describe('Istanbul: EIP-1108 tests', () => {
       gasLimit: BigInt(0xffffff),
       common,
       _EVM: vm.evm,
-    })
+    });
 
     assert.deepEqual(
       result.executionGasUsed,
       BigInt(113000),
       'should use petersburg gas costs (k ^= 2 pairings)',
-    )
-  })
-})
+    );
+  });
+});

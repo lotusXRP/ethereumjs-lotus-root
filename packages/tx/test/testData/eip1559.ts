@@ -1,10 +1,10 @@
-import type { FeeMarketEIP1559TxData } from '../../src/index.js'
-import type { PrefixedHexString } from '@ethereumjs/util'
+import type { FeeMarketEIP1559TxData } from '../../src/index.js';
+import type { PrefixedHexString } from '@ethereumjs/util';
 
 export const eip1559Data: Array<
   FeeMarketEIP1559TxData & {
-    privateKey: PrefixedHexString
-    signedTransactionRLP: PrefixedHexString
+    privateKey: PrefixedHexString;
+    signedTransactionRLP: PrefixedHexString;
   }
 > = [
   {
@@ -117,4 +117,4 @@ export const eip1559Data: Array<
     signedTransactionRLP:
       '0xb86e02f86b04778260918301a4d182f38594000000000000000000000000000000000000aaaa8403e6c7f380c001a05e40977f4064a2bc08785e422ed8a47b56aa219abe93251d2b3b4d0cf937b8c0a071e600cd15589c3607bd9627314b99e9b5976bd427b774aa685bd0d036b1771e',
   },
-]
+];

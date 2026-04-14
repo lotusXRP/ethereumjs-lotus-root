@@ -6,7 +6,7 @@
 
 ### Enumerations
 
-- [MESSAGE\_CODES](../enums/LES.MESSAGE_CODES.md)
+- [MESSAGE_CODES](../enums/LES.MESSAGE_CODES.md)
 
 ### Interfaces
 

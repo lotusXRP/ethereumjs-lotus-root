@@ -6,7 +6,7 @@ import {
   createCommonFromGethGenesis,
   createCustomCommon,
   getPresetChainConfig,
-} from '@ethereumjs/common'
+} from '@ethereumjs/common';
 import {
   BIGINT_2,
   EthereumJSErrorWithoutCode,
@@ -21,8 +21,8 @@ import {
   parseGethGenesisState,
   randomBytes,
   setLengthLeft,
-} from '@ethereumjs/util'
-import { trustedSetup } from '@paulmillr/trusted-setups/fast.js'
+} from '@ethereumjs/util';
+import { trustedSetup } from '@paulmillr/trusted-setups/fast.js';
 import {
   keccak256 as keccak256WASM,
   secp256k1Expand,
@@ -30,36 +30,36 @@ import {
   secp256k1Sign,
   waitReady as waitReadyPolkadotSha256,
   sha256 as wasmSha256,
-} from '@polkadot/wasm-crypto'
-import { keccak256 } from 'ethereum-cryptography/keccak'
-import { ecdsaRecover, ecdsaSign } from 'ethereum-cryptography/secp256k1-compat'
-import { sha256 } from 'ethereum-cryptography/sha256.js'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs'
-import * as http from 'http'
-import { KZG as microEthKZG } from 'micro-eth-signer/kzg'
-import * as verkle from 'micro-eth-signer/verkle'
-import { homedir } from 'os'
-import * as path from 'path'
-import * as promClient from 'prom-client'
-import * as readline from 'readline'
-import * as url from 'url'
-import * as yargs from 'yargs'
-import { hideBin } from 'yargs/helpers'
+} from '@polkadot/wasm-crypto';
+import { keccak256 } from 'ethereum-cryptography/keccak';
+import { ecdsaRecover, ecdsaSign } from 'ethereum-cryptography/secp256k1-compat';
+import { sha256 } from 'ethereum-cryptography/sha256.js';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import * as http from 'http';
+import { KZG as microEthKZG } from 'micro-eth-signer/kzg';
+import * as verkle from 'micro-eth-signer/verkle';
+import { homedir } from 'os';
+import * as path from 'path';
+import * as promClient from 'prom-client';
+import * as readline from 'readline';
+import * as url from 'url';
+import * as yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
 
-import { Config, SyncMode } from '../src/config.js'
-import { getLogger } from '../src/logging.js'
-import { Event } from '../src/types.js'
-import { parseMultiaddrs } from '../src/util/index.js'
-import { setupMetrics } from '../src/util/metrics.js'
+import { Config, SyncMode } from '../src/config.js';
+import { getLogger } from '../src/logging.js';
+import { Event } from '../src/types.js';
+import { parseMultiaddrs } from '../src/util/index.js';
+import { setupMetrics } from '../src/util/metrics.js';
 
-import type { Logger } from '../src/logging.js'
-import type { ClientOpts } from '../src/types.js'
-import type { CustomCrypto } from '@ethereumjs/common'
-import type { Address, GenesisState, PrefixedHexString } from '@ethereumjs/util'
+import type { Logger } from '../src/logging.js';
+import type { ClientOpts } from '../src/types.js';
+import type { CustomCrypto } from '@ethereumjs/common';
+import type { Address, GenesisState, PrefixedHexString } from '@ethereumjs/util';
 
-export type Account = [address: Address, privateKey: Uint8Array]
+export type Account = [address: Address, privateKey: Uint8Array];
 
-const networks = Object.keys(Chain).map((network) => network.toLowerCase())
+const networks = Object.keys(Chain).map((network) => network.toLowerCase());
 
 export function getArgs(): ClientOpts {
   return (
@@ -128,7 +128,8 @@ export function getArgs(): ClientOpts {
         describe:
           'Comma-separated list of network bootnodes (format: "enode://<id>@<host:port>,enode://..." ("[?discport=<port>]" not supported) or path to a bootnode.txt file',
         array: true,
-        coerce: (arr) => arr.filter((el: unknown) => el !== undefined).map((el: unknown) => el.toString()),
+        coerce: (arr) =>
+          arr.filter((el: unknown) => el !== undefined).map((el: unknown) => el.toString()),
       })
       .option('port', {
         describe: 'RLPx listening port',
@@ -141,7 +142,8 @@ export function getArgs(): ClientOpts {
       .option('multiaddrs', {
         describe: 'Network multiaddrs',
         array: true,
-        coerce: (arr) => arr.filter((el: unknown) => el !== undefined).map((el: unknown) => el.toString()),
+        coerce: (arr) =>
+          arr.filter((el: unknown) => el !== undefined).map((el: unknown) => el.toString()),
       })
       .option('rpc', {
         describe: 'Enable the JSON-RPC server with HTTP endpoint',
@@ -284,7 +286,8 @@ export function getArgs(): ClientOpts {
       .option('dnsNetworks', {
         describe: 'EIP-1459 ENR tree urls to query for peer discovery targets',
         array: true,
-        coerce: (arr) => arr.filter((el: unknown) => el !== undefined).map((el: unknown) => el.toString()),
+        coerce: (arr) =>
+          arr.filter((el: unknown) => el !== undefined).map((el: unknown) => el.toString()),
       })
       .option('execution', {
         describe: 'Start continuous VM execution (pre-Merge setting)',
@@ -463,29 +466,29 @@ export function getArgs(): ClientOpts {
       // strict() ensures that yargs throws when an invalid arg is provided
       .strict()
       .check((argv, _options) => {
-        const usedPorts = new Set()
-        let collision = false
+        const usedPorts = new Set();
+        let collision = false;
         if (argv.ws === true) {
-          usedPorts.add(argv.wsPort)
+          usedPorts.add(argv.wsPort);
           if (!usedPorts.has(argv.wsEnginePort)) {
-            usedPorts.add(argv.wsEnginePort)
+            usedPorts.add(argv.wsEnginePort);
           }
         }
-        if (argv.rpc === true && usedPorts.has(argv.rpcPort)) collision = true
-        if (argv.rpcEngine === true && usedPorts.has(argv.rpcEnginePort)) collision = true
+        if (argv.rpc === true && usedPorts.has(argv.rpcPort)) collision = true;
+        if (argv.rpcEngine === true && usedPorts.has(argv.rpcEnginePort)) collision = true;
 
-        if (collision) throw EthereumJSErrorWithoutCode('cannot reuse ports between RPC instances')
-        return true
+        if (collision) throw EthereumJSErrorWithoutCode('cannot reuse ports between RPC instances');
+        return true;
       })
       .parseSync()
-  )
+  );
 }
 
 /**
  * Returns a configured blockchain and common for devnet with a prefunded address
  */
 async function setupDevnet(prefundAddress: Address, args: ClientOpts) {
-  const addr = prefundAddress.toString().slice(2)
+  const addr = prefundAddress.toString().slice(2);
   const consensusConfig =
     args.dev === 'pow'
       ? { ethash: true }
@@ -494,7 +497,7 @@ async function setupDevnet(prefundAddress: Address, args: ClientOpts) {
             period: 10,
             epoch: 30000,
           },
-        }
+        };
   const defaultChainData = {
     config: {
       chainId: 123456,
@@ -521,27 +524,27 @@ async function setupDevnet(prefundAddress: Address, args: ClientOpts) {
     gasUsed: '0x0',
     parentHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
     baseFeePerGas: 7,
-  }
+  };
   const extraData =
-    args.dev === 'pow' ? '0x' + '0'.repeat(32) : '0x' + '0'.repeat(64) + addr + '0'.repeat(130)
+    args.dev === 'pow' ? '0x' + '0'.repeat(32) : '0x' + '0'.repeat(64) + addr + '0'.repeat(130);
   const chainData = {
     ...defaultChainData,
     extraData,
     alloc: { [addr]: { balance: '0x10000000000000000000' } },
-  }
+  };
   const common = createCommonFromGethGenesis(chainData, {
     chain: 'devnet',
     hardfork: Hardfork.London,
-  })
-  const customGenesisState = parseGethGenesisState(chainData)
-  return { common, customGenesisState }
+  });
+  const customGenesisState = parseGethGenesisState(chainData);
+  return { common, customGenesisState };
 }
 
 /**
  * Accept account input from command line
  */
 async function inputAccounts(args: ClientOpts) {
-  const accounts: readonly Account[] = []
+  const accounts: readonly Account[] = [];
 
   const rl = readline.createInterface({
     // @ts-ignore Looks like there is a type incompatibility in NodeJS ReadStream vs what this package expects
@@ -549,90 +552,90 @@ async function inputAccounts(args: ClientOpts) {
     input: process.stdin,
     // @ts-ignore
     output: process.stdout,
-  })
+  });
 
   // Hide key input
-  ;(rl as unknown).input.on('keypress', function () {
+  (rl as unknown).input.on('keypress', function () {
     // get the number of characters entered so far:
-    const len = (rl as unknown).line.length
+    const len = (rl as unknown).line.length;
     // move cursor back to the beginning of the input:
-    readline.moveCursor((rl as unknown).output, -len, 0)
+    readline.moveCursor((rl as unknown).output, -len, 0);
     // clear everything to the right of the cursor:
-    readline.clearLine((rl as unknown).output, 1)
+    readline.clearLine((rl as unknown).output, 1);
     // replace the original input with asterisks:
     for (let i = 0; i < len; i++) {
-      ;(rl as unknown).output.write('*')
+      (rl as unknown).output.write('*');
     }
-  })
+  });
 
   const question = (text: string) => {
     return new Promise<string>((resolve) => {
-      rl.question(text, resolve)
-    })
-  }
+      rl.question(text, resolve);
+    });
+  };
 
   try {
-    const addresses = args.unlock!.split(',')
-    const isFile = existsSync(path.resolve(addresses[0]))
+    const addresses = args.unlock!.split(',');
+    const isFile = existsSync(path.resolve(addresses[0]));
     if (!isFile) {
       for (const addressString of addresses) {
-        const address = createAddressFromString(addressString)
+        const address = createAddressFromString(addressString);
         const inputKey = (await question(
           `Please enter the 0x-prefixed private key to unlock ${address}:\n`,
-        )) as PrefixedHexString
-        ;(rl as unknown).history = (rl as unknown).history.slice(1)
-        const privKey = hexToBytes(inputKey)
-        const derivedAddress = createAddressFromPrivateKey(privKey)
+        )) as PrefixedHexString;
+        (rl as unknown).history = (rl as unknown).history.slice(1);
+        const privKey = hexToBytes(inputKey);
+        const derivedAddress = createAddressFromPrivateKey(privKey);
         if (address.equals(derivedAddress) === true) {
-          accounts.push([address, privKey])
+          accounts.push([address, privKey]);
         } else {
           throw EthereumJSErrorWithoutCode(
             `Private key does not match for ${address} (address derived: ${derivedAddress})`,
-          )
+          );
         }
       }
     } else {
-      const acc = readFileSync(path.resolve(args.unlock!), 'utf-8').replace(/(\r\n|\n|\r)/gm, '')
-      const privKey = hexToBytes(`0x${acc}`) // See docs: acc has to be non-zero prefixed in the file
-      const derivedAddress = createAddressFromPrivateKey(privKey)
-      accounts.push([derivedAddress, privKey])
+      const acc = readFileSync(path.resolve(args.unlock!), 'utf-8').replace(/(\r\n|\n|\r)/gm, '');
+      const privKey = hexToBytes(`0x${acc}`); // See docs: acc has to be non-zero prefixed in the file
+      const derivedAddress = createAddressFromPrivateKey(privKey);
+      accounts.push([derivedAddress, privKey]);
     }
   } catch (e: unknown) {
-    throw EthereumJSErrorWithoutCode(`Encountered error unlocking account:\n${e.message}`)
+    throw EthereumJSErrorWithoutCode(`Encountered error unlocking account:\n${e.message}`);
   }
-  rl.close()
-  return accounts
+  rl.close();
+  return accounts;
 }
 
 /**
  * Returns a randomly generated account
  */
 function generateAccount(): Account {
-  const privKey = randomBytes(32)
-  const address = createAddressFromPrivateKey(privKey)
+  const privKey = randomBytes(32);
+  const address = createAddressFromPrivateKey(privKey);
   /* eslint-disable no-console */
-  console.log('='.repeat(50))
-  console.log('Account generated for mining blocks:')
-  console.log(`Address: ${address}`)
-  console.log(`Private key: ${bytesToHex(privKey)}`)
-  console.log('WARNING: Do not use this account for mainnet funds')
-  console.log('='.repeat(50))
+  console.log('='.repeat(50));
+  console.log('Account generated for mining blocks:');
+  console.log(`Address: ${address}`);
+  console.log(`Private key: ${bytesToHex(privKey)}`);
+  console.log('WARNING: Do not use this account for mainnet funds');
+  console.log('='.repeat(50));
   /* eslint-enable no-console */
-  return [address, privKey]
+  return [address, privKey];
 }
 
 export async function generateClientConfig(args: ClientOpts) {
   // Give chainId priority over networkId
   // Give networkId precedence over network name
-  const chainName = args.chainId ?? args.networkId ?? args.network ?? Chain.Mainnet
-  const chain = getPresetChainConfig(chainName)
-  const cryptoFunctions: CustomCrypto = {}
+  const chainName = args.chainId ?? args.networkId ?? args.network ?? Chain.Mainnet;
+  const chain = getPresetChainConfig(chainName);
+  const cryptoFunctions: CustomCrypto = {};
 
-  const kzg = new microEthKZG(trustedSetup)
+  const kzg = new microEthKZG(trustedSetup);
   // Initialize WASM crypto if JS crypto is not specified
   if (args.useJsCrypto === false) {
-    await waitReadyPolkadotSha256()
-    cryptoFunctions.keccak256 = keccak256WASM
+    await waitReadyPolkadotSha256();
+    cryptoFunctions.keccak256 = keccak256WASM;
     cryptoFunctions.ecrecover = (
       msgHash: Uint8Array,
       v: bigint,
@@ -646,8 +649,8 @@ export async function generateClientConfig(args: ClientOpts) {
           concatBytes(setLengthLeft(r, 32), setLengthLeft(s, 32)),
           Number(calculateSigRecovery(v, chainID)),
         ),
-      ).slice(1)
-    cryptoFunctions.sha256 = wasmSha256
+      ).slice(1);
+    cryptoFunctions.sha256 = wasmSha256;
     cryptoFunctions.ecsign = (
       msg: Uint8Array,
       pk: Uint8Array,
@@ -655,58 +658,58 @@ export async function generateClientConfig(args: ClientOpts) {
     ) => {
       if (msg.length < 32) {
         // WASM errors with `unreachable` if we try to pass in less than 32 bytes in the message
-        throw EthereumJSErrorWithoutCode('message length must be 32 bytes or greater')
+        throw EthereumJSErrorWithoutCode('message length must be 32 bytes or greater');
       }
-      const { chainId } = ecSignOpts
-      const buf = secp256k1Sign(msg, pk)
-      const r = buf.slice(0, 32)
-      const s = buf.slice(32, 64)
+      const { chainId } = ecSignOpts;
+      const buf = secp256k1Sign(msg, pk);
+      const r = buf.slice(0, 32);
+      const s = buf.slice(32, 64);
       const v =
         chainId === undefined
           ? BigInt(buf[64] + 27)
-          : BigInt(buf[64] + 35) + BigInt(chainId) * BIGINT_2
+          : BigInt(buf[64] + 35) + BigInt(chainId) * BIGINT_2;
 
-      return { r, s, v }
-    }
+      return { r, s, v };
+    };
     cryptoFunctions.ecdsaSign = (hash: Uint8Array, pk: Uint8Array) => {
-      const sig = secp256k1Sign(hash, pk)
+      const sig = secp256k1Sign(hash, pk);
       return {
         signature: sig.slice(0, 64),
         recid: sig[64],
-      }
-    }
+      };
+    };
     cryptoFunctions.ecdsaRecover = (sig: Uint8Array, recId: number, hash: Uint8Array) => {
-      return secp256k1Recover(hash, sig, recId)
-    }
+      return secp256k1Recover(hash, sig, recId);
+    };
   } else {
-    cryptoFunctions.keccak256 = keccak256
-    cryptoFunctions.ecrecover = ecrecover
-    cryptoFunctions.sha256 = sha256
-    cryptoFunctions.ecsign = ecsign
-    cryptoFunctions.ecdsaSign = ecdsaSign
-    cryptoFunctions.ecdsaRecover = ecdsaRecover
+    cryptoFunctions.keccak256 = keccak256;
+    cryptoFunctions.ecrecover = ecrecover;
+    cryptoFunctions.sha256 = sha256;
+    cryptoFunctions.ecsign = ecsign;
+    cryptoFunctions.ecdsaSign = ecdsaSign;
+    cryptoFunctions.ecdsaRecover = ecdsaRecover;
   }
-  cryptoFunctions.kzg = kzg
-  cryptoFunctions.verkle = verkle
+  cryptoFunctions.kzg = kzg;
+  cryptoFunctions.verkle = verkle;
   // Configure accounts for mining and prefunding in a local devnet
-  const accounts: readonly Account[] = []
+  const accounts: readonly Account[] = [];
   if (typeof args.unlock === 'string') {
-    accounts.push(...(await inputAccounts(args)))
+    accounts.push(...(await inputAccounts(args)));
   }
 
-  let customGenesisState: GenesisState | undefined
-  let common = new Common({ chain, hardfork: Hardfork.Chainstart, customCrypto: cryptoFunctions })
+  let customGenesisState: GenesisState | undefined;
+  let common = new Common({ chain, hardfork: Hardfork.Chainstart, customCrypto: cryptoFunctions });
 
   if (args.dev === true || typeof args.dev === 'string') {
-    args.discDns = false
+    args.discDns = false;
     if (accounts.length === 0) {
       // If generating new keys delete old chain data to prevent genesis block mismatch
-      rmSync(`${args.dataDir}/devnet`, { recursive: true, force: true })
+      rmSync(`${args.dataDir}/devnet`, { recursive: true, force: true });
       // Create new account
-      accounts.push(generateAccount())
+      accounts.push(generateAccount());
     }
-    const prefundAddress = accounts[0][0]
-    ;({ common, customGenesisState } = await setupDevnet(prefundAddress, args))
+    const prefundAddress = accounts[0][0];
+    ({ common, customGenesisState } = await setupDevnet(prefundAddress, args));
   }
 
   // Configure common based on args given
@@ -714,51 +717,51 @@ export async function generateClientConfig(args: ClientOpts) {
   // Use custom chain parameters file if specified
   if (typeof args.customChain === 'string') {
     try {
-      const customChainParams = JSON.parse(readFileSync(args.customChain, 'utf-8'))
-      customGenesisState = JSON.parse(readFileSync(args.customGenesisState!, 'utf-8'))
+      const customChainParams = JSON.parse(readFileSync(args.customChain, 'utf-8'));
+      customGenesisState = JSON.parse(readFileSync(args.customGenesisState!, 'utf-8'));
       common = createCustomCommon(customChainParams, Mainnet, {
         customCrypto: cryptoFunctions,
-      })
+      });
     } catch (err: unknown) {
-      throw EthereumJSErrorWithoutCode(`invalid chain parameters: ${err.message}`)
+      throw EthereumJSErrorWithoutCode(`invalid chain parameters: ${err.message}`);
     }
   } else if (typeof args.gethGenesis === 'string') {
     // Use geth genesis parameters file if specified
-    const genesisFile = JSON.parse(readFileSync(args.gethGenesis, 'utf-8'))
-    const chainName = path.parse(args.gethGenesis).base.split('.')[0]
+    const genesisFile = JSON.parse(readFileSync(args.gethGenesis, 'utf-8'));
+    const chainName = path.parse(args.gethGenesis).base.split('.')[0];
     common = createCommonFromGethGenesis(genesisFile, {
       chain: chainName,
-    })
-    ;(common.customCrypto as unknown) = cryptoFunctions
-    customGenesisState = parseGethGenesisState(genesisFile)
+    });
+    (common.customCrypto as unknown) = cryptoFunctions;
+    customGenesisState = parseGethGenesisState(genesisFile);
   }
 
   if (args.mine === true && accounts.length === 0) {
     throw EthereumJSErrorWithoutCode(
       'Please provide an account to mine blocks with `--unlock [address]` or use `--dev` to generate',
-    )
+    );
   }
 
-  const datadir = args.dataDir ?? Config.DATADIR_DEFAULT
-  const networkDir = `${datadir}/${common.chainName()}`
-  const configDirectory = `${networkDir}/config`
+  const datadir = args.dataDir ?? Config.DATADIR_DEFAULT;
+  const networkDir = `${datadir}/${common.chainName()}`;
+  const configDirectory = `${networkDir}/config`;
   mkdirSync(configDirectory, {
     recursive: true,
-  })
-  const invalidPayloadsDir = `${networkDir}/invalidPayloads`
+  });
+  const invalidPayloadsDir = `${networkDir}/invalidPayloads`;
   mkdirSync(invalidPayloadsDir, {
     recursive: true,
-  })
+  });
 
-  const key = await Config.getClientKey(datadir, common)
+  const key = await Config.getClientKey(datadir, common);
 
   // logFile is either filename or boolean true or false to enable (with default) or disable
   if (typeof args.logFile === 'boolean') {
-    args.logFile = args.logFile ? `${networkDir}/ethereumjs.log` : undefined
+    args.logFile = args.logFile ? `${networkDir}/ethereumjs.log` : undefined;
   }
 
-  const logger: Logger = getLogger(args)
-  let bootnodes
+  const logger: Logger = getLogger(args);
+  let bootnodes;
   if (args.bootnodes !== undefined) {
     // File path passed, read bootnodes from disk
     if (
@@ -766,66 +769,66 @@ export async function generateClientConfig(args: ClientOpts) {
       args.bootnodes.length === 1 &&
       args.bootnodes[0].includes('.txt')
     ) {
-      const file = readFileSync(args.bootnodes[0], 'utf-8')
-      let nodeURLs = file.split(/\r?\n/).filter((url) => (url !== '' ? true : false))
+      const file = readFileSync(args.bootnodes[0], 'utf-8');
+      let nodeURLs = file.split(/\r?\n/).filter((url) => (url !== '' ? true : false));
       nodeURLs = nodeURLs.map((url) => {
-        const discportIndex = url.indexOf('?discport')
+        const discportIndex = url.indexOf('?discport');
         if (discportIndex > 0) {
-          return url.substring(0, discportIndex)
+          return url.substring(0, discportIndex);
         } else {
-          return url
+          return url;
         }
-      })
-      bootnodes = parseMultiaddrs(nodeURLs)
-      logger.info(`Reading bootnodes file=${args.bootnodes[0]} num=${nodeURLs.length}`)
+      });
+      bootnodes = parseMultiaddrs(nodeURLs);
+      logger.info(`Reading bootnodes file=${args.bootnodes[0]} num=${nodeURLs.length}`);
     } else {
-      bootnodes = parseMultiaddrs(args.bootnodes)
+      bootnodes = parseMultiaddrs(args.bootnodes);
     }
   }
 
-  const multiaddrs = args.multiaddrs !== undefined ? parseMultiaddrs(args.multiaddrs) : undefined
-  const mine = args.mine !== undefined ? args.mine : args.dev !== undefined
-  const isSingleNode = args.isSingleNode !== undefined ? args.isSingleNode : args.dev !== undefined
+  const multiaddrs = args.multiaddrs !== undefined ? parseMultiaddrs(args.multiaddrs) : undefined;
+  const mine = args.mine !== undefined ? args.mine : args.dev !== undefined;
+  const isSingleNode = args.isSingleNode !== undefined ? args.isSingleNode : args.dev !== undefined;
 
-  let prometheusMetrics = undefined
-  let metricsServer: http.Server | undefined
+  let prometheusMetrics = undefined;
+  let metricsServer: http.Server | undefined;
   if (args.prometheus === true) {
     // Create custom metrics
-    prometheusMetrics = setupMetrics()
+    prometheusMetrics = setupMetrics();
 
-    const register = new promClient.Registry()
+    const register = new promClient.Registry();
     register.setDefaultLabels({
       app: 'ethereumjs-client',
-    })
-    promClient.collectDefaultMetrics({ register })
+    });
+    promClient.collectDefaultMetrics({ register });
     for (const [_, metric] of Object.entries(prometheusMetrics)) {
-      register.registerMetric(metric)
+      register.registerMetric(metric);
     }
 
     metricsServer = http.createServer(async (req, res) => {
       if (req.url === undefined) {
-        res.statusCode = 400
-        res.end('Bad Request: URL is missing')
-        return
+        res.statusCode = 400;
+        res.end('Bad Request: URL is missing');
+        return;
       }
-      const reqUrl = new url.URL(req.url, `http://${req.headers.host}`)
-      const route = reqUrl.pathname
+      const reqUrl = new url.URL(req.url, `http://${req.headers.host}`);
+      const route = reqUrl.pathname;
 
       switch (route) {
         case '/metrics':
           // Return all metrics in the Prometheus exposition format
-          res.setHeader('Content-Type', register.contentType)
-          res.end(await register.metrics())
-          break
+          res.setHeader('Content-Type', register.contentType);
+          res.end(await register.metrics());
+          break;
         default:
-          res.statusCode = 404
-          res.end('Not found')
-          return
+          res.statusCode = 404;
+          res.end('Not found');
+          return;
       }
-    })
+    });
     // Start the HTTP server which exposes the metrics on http://localhost:${args.prometheusPort}/metrics
-    logger.info(`Starting Metrics Server on port ${args.prometheusPort}`)
-    metricsServer.listen(args.prometheusPort)
+    logger.info(`Starting Metrics Server on port ${args.prometheusPort}`);
+    metricsServer.listen(args.prometheusPort);
   }
 
   const config = new Config({
@@ -875,23 +878,23 @@ export async function generateClientConfig(args: ClientOpts) {
         : args.engineNewpayloadMaxExecute,
     ignoreStatelessInvalidExecs: args.ignoreStatelessInvalidExecs,
     prometheusMetrics,
-  })
+  });
 
   config.events.on(Event.SERVER_LISTENING, (details) => {
-    const networkDir = config.getNetworkDirectory()
+    const networkDir = config.getNetworkDirectory();
     // Write the transport into a file
     try {
-      writeFileSync(`${networkDir}/${details.transport}`, details.url)
+      writeFileSync(`${networkDir}/${details.transport}`, details.url);
     } catch (e) {
       // In case dir is not really setup, mostly to take care of mockserver in test
-      config.logger.error(`Error writing listener details to disk: ${(e as Error).message}`)
+      config.logger.error(`Error writing listener details to disk: ${(e as Error).message}`);
     }
-  })
+  });
   if (customGenesisState !== undefined) {
-    const numAccounts = Object.keys(customGenesisState).length
-    config.logger.info(`Reading custom genesis state accounts=${numAccounts}`)
+    const numAccounts = Object.keys(customGenesisState).length;
+    config.logger.info(`Reading custom genesis state accounts=${numAccounts}`);
   }
-  const customGenesisStateRoot = args.verkleGenesisStateRoot
+  const customGenesisStateRoot = args.verkleGenesisStateRoot;
 
-  return { config, customGenesisState, customGenesisStateRoot, metricsServer, common }
+  return { config, customGenesisState, customGenesisStateRoot, metricsServer, common };
 }

@@ -25,7 +25,7 @@
 
 [thirdparty.ts:105](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L105)
 
-___
+---
 
 ### encrypted
 
@@ -35,7 +35,7 @@ ___
 
 [thirdparty.ts:106](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L106)
 
-___
+---
 
 ### hash
 
@@ -45,7 +45,7 @@ ___
 
 [thirdparty.ts:108](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L108)
 
-___
+---
 
 ### locked
 
@@ -55,7 +55,7 @@ ___
 
 [thirdparty.ts:107](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L107)
 
-___
+---
 
 ### private
 
@@ -65,7 +65,7 @@ ___
 
 [thirdparty.ts:109](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L109)
 
-___
+---
 
 ### public
 

@@ -47,4 +47,4 @@ export const hexEncodedSecureTrieTestData = {
       hexEncoded: true,
     },
   },
-}
+};

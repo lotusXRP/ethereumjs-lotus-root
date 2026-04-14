@@ -20,7 +20,7 @@
 
 [types.ts:157](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L157)
 
-___
+---
 
 ### td
 
@@ -30,7 +30,7 @@ ___
 
 [types.ts:159](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L159)
 
-___
+---
 
 ### timestamp
 

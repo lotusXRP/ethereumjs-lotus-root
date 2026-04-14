@@ -1,4 +1,4 @@
-import type { ParamsDict } from '@ethereumjs/common'
+import type { ParamsDict } from '@ethereumjs/common';
 
 export const paramsTest: ParamsDict = {
   /**
@@ -47,4 +47,4 @@ export const paramsTest: ParamsDict = {
     // gasPrices
     bls12381G1AddGas: 500, // Gas cost of a single BLS12-381 G1 addition precompile-call
   },
-}
+};

@@ -37,10 +37,10 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `privateKey` | `Uint8Array` |
-| `options` | [`RLPxOptions`](../interfaces/RLPxOptions.md) |
+| Name         | Type                                          |
+| :----------- | :-------------------------------------------- |
+| `privateKey` | `Uint8Array`                                  |
+| `options`    | [`RLPxOptions`](../interfaces/RLPxOptions.md) |
 
 #### Defined in
 
@@ -56,7 +56,7 @@
 
 [packages/devp2p/src/rlpx/rlpx.ts:40](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L40)
 
-___
+---
 
 ### events
 
@@ -66,7 +66,7 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:34](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L34)
 
-___
+---
 
 ### id
 
@@ -80,12 +80,12 @@ ___
 
 ### \_connectToPeer
 
-▸ **_connectToPeer**(`peer`): `void`
+▸ **\_connectToPeer**(`peer`): `void`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                    |
+| :----- | :-------------------------------------- |
 | `peer` | [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns
@@ -96,11 +96,11 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:192](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L192)
 
-___
+---
 
 ### \_getOpenQueueSlots
 
-▸ **_getOpenQueueSlots**(): `number`
+▸ **\_getOpenQueueSlots**(): `number`
 
 #### Returns
 
@@ -110,11 +110,11 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:188](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L188)
 
-___
+---
 
 ### \_getOpenSlots
 
-▸ **_getOpenSlots**(): `number`
+▸ **\_getOpenSlots**(): `number`
 
 #### Returns
 
@@ -124,11 +124,11 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:184](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L184)
 
-___
+---
 
 ### \_isAlive
 
-▸ **_isAlive**(): `boolean`
+▸ **\_isAlive**(): `boolean`
 
 #### Returns
 
@@ -138,11 +138,11 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:176](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L176)
 
-___
+---
 
 ### \_isAliveCheck
 
-▸ **_isAliveCheck**(): `void`
+▸ **\_isAliveCheck**(): `void`
 
 #### Returns
 
@@ -152,18 +152,18 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:180](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L180)
 
-___
+---
 
 ### \_onConnect
 
-▸ **_onConnect**(`socket`, `peerId`): `void`
+▸ **\_onConnect**(`socket`, `peerId`): `void`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `socket` | `Socket` |
-| `peerId` | ``null`` \| `Uint8Array` |
+| Name     | Type                   |
+| :------- | :--------------------- |
+| `socket` | `Socket`               |
+| `peerId` | `null` \| `Uint8Array` |
 
 #### Returns
 
@@ -173,11 +173,11 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:201](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L201)
 
-___
+---
 
 ### \_refillConnections
 
-▸ **_refillConnections**(): `void`
+▸ **\_refillConnections**(): `void`
 
 #### Returns
 
@@ -187,7 +187,7 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:286](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L286)
 
-___
+---
 
 ### connect
 
@@ -195,8 +195,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                    |
+| :----- | :-------------------------------------- |
 | `peer` | [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns
@@ -207,7 +207,7 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:137](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L137)
 
-___
+---
 
 ### destroy
 
@@ -215,8 +215,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type    |
+| :-------- | :------ |
 | `...args` | `any`[] |
 
 #### Returns
@@ -227,7 +227,7 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:125](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L125)
 
-___
+---
 
 ### disconnect
 
@@ -235,8 +235,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name | Type         |
+| :--- | :----------- |
 | `id` | `Uint8Array` |
 
 #### Returns
@@ -247,7 +247,7 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:169](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L169)
 
-___
+---
 
 ### getPeers
 
@@ -261,7 +261,7 @@ ___
 
 [packages/devp2p/src/rlpx/rlpx.ts:165](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/rlpx.ts#L165)
 
-___
+---
 
 ### listen
 
@@ -269,8 +269,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type    |
+| :-------- | :------ |
 | `...args` | `any`[] |
 
 #### Returns

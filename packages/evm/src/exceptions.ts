@@ -39,11 +39,11 @@ export enum ERROR {
 }
 
 export class EvmError {
-  error: ERROR
-  errorType: string
+  error: ERROR;
+  errorType: string;
 
   constructor(error: ERROR) {
-    this.error = error
-    this.errorType = 'EvmError'
+    this.error = error;
+    this.errorType = 'EvmError';
   }
 }

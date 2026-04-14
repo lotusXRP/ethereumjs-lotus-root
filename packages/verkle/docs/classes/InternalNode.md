@@ -44,8 +44,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                        |
+| :-------- | :-------------------------- |
 | `options` | `VerkleInternalNodeOptions` |
 
 #### Overrides
@@ -60,13 +60,13 @@
 
 ### children
 
-• **children**: (``null`` \| [`VerkleNode`](../README.md#verklenode))[]
+• **children**: (`null` \| [`VerkleNode`](../README.md#verklenode))[]
 
 #### Defined in
 
 [node/internalNode.ts:14](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L14)
 
-___
+---
 
 ### commitment
 
@@ -80,7 +80,7 @@ ___
 
 [node/baseVerkleNode.ts:8](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L8)
 
-___
+---
 
 ### copyOnWrite
 
@@ -90,7 +90,7 @@ ___
 
 [node/internalNode.ts:15](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L15)
 
-___
+---
 
 ### depth
 
@@ -104,7 +104,7 @@ ___
 
 [node/baseVerkleNode.ts:9](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L9)
 
-___
+---
 
 ### type
 
@@ -132,7 +132,7 @@ ___
 
 [node/internalNode.ts:25](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L25)
 
-___
+---
 
 ### cowChild
 
@@ -140,9 +140,9 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `_` | `number` |
+| Name | Type     |
+| :--- | :------- |
+| `_`  | `number` |
 
 #### Returns
 
@@ -152,27 +152,27 @@ ___
 
 [node/internalNode.ts:29](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L29)
 
-___
+---
 
 ### getChildren
 
-▸ **getChildren**(`index`): ``null`` \| [`VerkleNode`](../README.md#verklenode)
+▸ **getChildren**(`index`): `null` \| [`VerkleNode`](../README.md#verklenode)
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type     |
+| :------ | :------- |
 | `index` | `number` |
 
 #### Returns
 
-``null`` \| [`VerkleNode`](../README.md#verklenode)
+`null` \| [`VerkleNode`](../README.md#verklenode)
 
 #### Defined in
 
 [node/internalNode.ts:63](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L63)
 
-___
+---
 
 ### hash
 
@@ -190,7 +190,7 @@ ___
 
 [node/baseVerkleNode.ts:19](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L19)
 
-___
+---
 
 ### insert
 
@@ -198,10 +198,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `key` | `Uint8Array` |
-| `value` | `Uint8Array` |
+| Name       | Type         |
+| :--------- | :----------- |
+| `key`      | `Uint8Array` |
+| `value`    | `Uint8Array` |
 | `resolver` | () => `void` |
 
 #### Returns
@@ -216,7 +216,7 @@ ___
 
 [node/internalNode.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L67)
 
-___
+---
 
 ### insertStem
 
@@ -224,11 +224,11 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `stem` | `Uint8Array` |
-| `values` | `Uint8Array`[] |
-| `resolver` | () => `void` |
+| Name       | Type           |
+| :--------- | :------------- |
+| `stem`     | `Uint8Array`   |
+| `values`   | `Uint8Array`[] |
+| `resolver` | () => `void`   |
 
 #### Returns
 
@@ -238,7 +238,7 @@ ___
 
 [node/internalNode.ts:73](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L73)
 
-___
+---
 
 ### raw
 
@@ -256,7 +256,7 @@ ___
 
 [node/internalNode.ts:116](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L116)
 
-___
+---
 
 ### serialize
 
@@ -276,7 +276,7 @@ the RLP serialized node
 
 [node/baseVerkleNode.ts:30](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L30)
 
-___
+---
 
 ### setChild
 
@@ -284,9 +284,9 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `index` | `number` |
+| Name    | Type                                    |
+| :------ | :-------------------------------------- |
+| `index` | `number`                                |
 | `child` | [`VerkleNode`](../README.md#verklenode) |
 
 #### Returns
@@ -297,7 +297,7 @@ ___
 
 [node/internalNode.ts:33](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L33)
 
-___
+---
 
 ### create
 
@@ -305,8 +305,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type     |
+| :------ | :------- |
 | `depth` | `number` |
 
 #### Returns
@@ -317,7 +317,7 @@ ___
 
 [node/internalNode.ts:54](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/internalNode.ts#L54)
 
-___
+---
 
 ### fromRawNode
 
@@ -325,10 +325,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type           |
+| :-------- | :------------- |
 | `rawNode` | `Uint8Array`[] |
-| `depth` | `number` |
+| `depth`   | `number`       |
 
 #### Returns
 

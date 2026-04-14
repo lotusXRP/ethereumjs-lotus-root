@@ -24,7 +24,7 @@ You can react on events from the network like this:
 ```ts
 // ./examples/peer-communication.ts#L65-L65
 
-dpt.events.on('error', (err) => console.error(chalk.red(`DPT error: ${err}`)))
+dpt.events.on('error', (err) => console.error(chalk.red(`DPT error: ${err}`)));
 ```
 
 ## Examples
@@ -62,10 +62,12 @@ Create your peer table:
 ```ts
 // examples/dpt.ts
 
-import { DPT } from '@ethereumjs/devp2p'
-import { bytesToHex, hexToBytes } from '@ethereumjs/util'
+import { DPT } from '@ethereumjs/devp2p';
+import { bytesToHex, hexToBytes } from '@ethereumjs/util';
 
-const PRIVATE_KEY = hexToBytes('0xed6df2d4b7e82d105538e4a1279925a16a84e772243e80a561e1b201f2e78220')
+const PRIVATE_KEY = hexToBytes(
+  '0xed6df2d4b7e82d105538e4a1279925a16a84e772243e80a561e1b201f2e78220',
+);
 const main = async () => {
   const dpt = new DPT(PRIVATE_KEY, {
     endpoint: {
@@ -73,13 +75,13 @@ const main = async () => {
       udpPort: null,
       tcpPort: null,
     },
-  })
-  console.log(`DPT is active and has id - ${bytesToHex(dpt.id!)}`)
+  });
+  console.log(`DPT is active and has id - ${bytesToHex(dpt.id!)}`);
   // Should log the DPT's hex ID - 0xcd80bb7a768432302d267729c15da61d172373ea036...
-  dpt.destroy()
-}
+  dpt.destroy();
+};
 
-void main()
+void main();
 ```
 
 Add some bootstrap nodes (or some custom nodes with `dpt.addPeer()`):
@@ -164,25 +166,25 @@ instance with the network you want to connect to and then create an `RLPx` objec
 ```ts
 // ./examples/rlpx.ts
 
-import { Common, Mainnet } from '@ethereumjs/common'
-import { ETH, RLPx } from '@ethereumjs/devp2p'
-import { hexToBytes } from '@ethereumjs/util'
+import { Common, Mainnet } from '@ethereumjs/common';
+import { ETH, RLPx } from '@ethereumjs/devp2p';
+import { hexToBytes } from '@ethereumjs/util';
 
 const main = async () => {
-  const common = new Common({ chain: Mainnet })
+  const common = new Common({ chain: Mainnet });
   const PRIVATE_KEY = hexToBytes(
     '0xed6df2d4b7e82d105538e4a1279925a16a84e772243e80a561e1b201f2e78220',
-  )
+  );
   const rlpx = new RLPx(PRIVATE_KEY, {
     maxPeers: 25,
     capabilities: [ETH.eth65, ETH.eth64],
     common,
-  })
-  console.log(`RLPx is active - ${rlpx._isAlive()}`)
-  rlpx.destroy()
-}
+  });
+  console.log(`RLPx is active - ${rlpx._isAlive()}`);
+  rlpx.destroy();
+};
 
-void main()
+void main();
 ```
 
 ### API
@@ -317,13 +319,13 @@ With the breaking releases from Summer 2023 we have started to ship our librarie
 If you use an ES6-style `import` in your code files from the ESM build will be used:
 
 ```ts
-import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]'
+import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]';
 ```
 
 If you use Node.js specific `require`, the CJS build will be used:
 
 ```ts
-const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]')
+const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]');
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.

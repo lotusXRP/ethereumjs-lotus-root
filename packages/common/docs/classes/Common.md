@@ -17,7 +17,7 @@ can be created via the main constructor and the [customChains](../interfaces/Com
 
 ### Properties
 
-- [DEFAULT\_HARDFORK](Common.md#default_hardfork)
+- [DEFAULT_HARDFORK](Common.md#default_hardfork)
 - [customCrypto](Common.md#customcrypto)
 - [events](Common.md#events)
 
@@ -72,8 +72,8 @@ can be created via the main constructor and the [customChains](../interfaces/Com
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                        |
+| :----- | :------------------------------------------ |
 | `opts` | [`CommonOpts`](../interfaces/CommonOpts.md) |
 
 #### Defined in
@@ -82,15 +82,15 @@ can be created via the main constructor and the [customChains](../interfaces/Com
 
 ## Properties
 
-### DEFAULT\_HARDFORK
+### DEFAULT_HARDFORK
 
-• `Readonly` **DEFAULT\_HARDFORK**: `string`
+• `Readonly` **DEFAULT_HARDFORK**: `string`
 
 #### Defined in
 
 [common.ts:55](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L55)
 
-___
+---
 
 ### customCrypto
 
@@ -100,7 +100,7 @@ ___
 
 [common.ts:62](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L62)
 
-___
+---
 
 ### events
 
@@ -120,8 +120,8 @@ Alias to hardforkIsActiveOnBlock when hardfork is set
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type         |
+| :------------ | :----------- |
 | `blockNumber` | `BigIntLike` |
 
 #### Returns
@@ -134,7 +134,7 @@ True if HF is active on block number
 
 [common.ts:703](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L703)
 
-___
+---
 
 ### bootstrapNodes
 
@@ -152,7 +152,7 @@ Dict with bootstrap nodes
 
 [common.ts:975](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L975)
 
-___
+---
 
 ### chainId
 
@@ -170,7 +170,7 @@ chain Id
 
 [common.ts:999](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L999)
 
-___
+---
 
 ### chainName
 
@@ -188,7 +188,7 @@ chain name (lower case)
 
 [common.ts:1007](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L1007)
 
-___
+---
 
 ### consensusAlgorithm
 
@@ -210,7 +210,7 @@ Note: This value can update along a Hardfork.
 
 [common.ts:1056](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L1056)
 
-___
+---
 
 ### consensusConfig
 
@@ -236,7 +236,7 @@ Note: This value can update along a Hardfork.
 
 [common.ts:1082](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L1082)
 
-___
+---
 
 ### consensusType
 
@@ -255,7 +255,7 @@ Note: This value can update along a Hardfork.
 
 [common.ts:1034](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L1034)
 
-___
+---
 
 ### copy
 
@@ -271,7 +271,7 @@ Returns a deep copy of this [Common](Common.md) instance.
 
 [common.ts:1103](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L1103)
 
-___
+---
 
 ### dnsNetworks
 
@@ -289,23 +289,23 @@ Array of DNS ENR urls
 
 [common.ts:983](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L983)
 
-___
+---
 
 ### eipBlock
 
-▸ **eipBlock**(`eip`): ``null`` \| `bigint`
+▸ **eipBlock**(`eip`): `null` \| `bigint`
 
 Returns the hardfork change block for eip
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `eip` | `number` | EIP number |
+| Name  | Type     | Description |
+| :---- | :------- | :---------- |
+| `eip` | `number` | EIP number  |
 
 #### Returns
 
-``null`` \| `bigint`
+`null` \| `bigint`
 
 Block number or null if unscheduled
 
@@ -313,23 +313,23 @@ Block number or null if unscheduled
 
 [common.ts:766](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L766)
 
-___
+---
 
 ### eipTimestamp
 
-▸ **eipTimestamp**(`eip`): ``null`` \| `bigint`
+▸ **eipTimestamp**(`eip`): `null` \| `bigint`
 
 Returns the scheduled timestamp of the EIP (if scheduled and scheduled by timestamp)
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `eip` | `number` | EIP number |
+| Name  | Type     | Description |
+| :---- | :------- | :---------- |
+| `eip` | `number` | EIP number  |
 
 #### Returns
 
-``null`` \| `bigint`
+`null` \| `bigint`
 
 Scheduled timestamp. If this EIP is unscheduled, or the EIP is scheduled by block number or ttd, then it returns `null`.
 
@@ -337,7 +337,7 @@ Scheduled timestamp. If this EIP is unscheduled, or the EIP is scheduled by bloc
 
 [common.ts:784](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L784)
 
-___
+---
 
 ### eips
 
@@ -356,7 +356,7 @@ List of EIPs
 
 [common.ts:1024](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L1024)
 
-___
+---
 
 ### forkHash
 
@@ -366,9 +366,9 @@ Returns an eth/64 compliant fork hash (EIP-2124)
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `hardfork?` | `string` | Hardfork name, optional if HF set |
+| Name           | Type         | Description                                                                                  |
+| :------------- | :----------- | :------------------------------------------------------------------------------------------- |
+| `hardfork?`    | `string`     | Hardfork name, optional if HF set                                                            |
 | `genesisHash?` | `Uint8Array` | Genesis block hash of the chain, optional if already defined and not needed to be calculated |
 
 #### Returns
@@ -379,7 +379,7 @@ Returns an eth/64 compliant fork hash (EIP-2124)
 
 [common.ts:905](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L905)
 
-___
+---
 
 ### genesis
 
@@ -397,7 +397,7 @@ Genesis dictionary
 
 [common.ts:955](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L955)
 
-___
+---
 
 ### getHardforkBy
 
@@ -412,8 +412,8 @@ will be thrown).
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                                |
+| :----- | :-------------------------------------------------- |
 | `opts` | [`HardforkByOpts`](../interfaces/HardforkByOpts.md) |
 
 #### Returns
@@ -426,7 +426,7 @@ The name of the HF
 
 [common.ts:330](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L330)
 
-___
+---
 
 ### gteHardfork
 
@@ -436,8 +436,8 @@ Alias to hardforkGteHardfork when hardfork is set
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name       | Type     | Description   |
+| :--------- | :------- | :------------ |
 | `hardfork` | `string` | Hardfork name |
 
 #### Returns
@@ -450,7 +450,7 @@ True if hardfork set is greater than hardfork provided
 
 [common.ts:734](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L734)
 
-___
+---
 
 ### hardfork
 
@@ -468,23 +468,23 @@ Hardfork name
 
 [common.ts:991](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L991)
 
-___
+---
 
 ### hardforkBlock
 
-▸ **hardforkBlock**(`hardfork?`): ``null`` \| `bigint`
+▸ **hardforkBlock**(`hardfork?`): `null` \| `bigint`
 
 Returns the hardfork change block for hardfork provided or set
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name        | Type     | Description                       |
+| :---------- | :------- | :-------------------------------- |
 | `hardfork?` | `string` | Hardfork name, optional if HF set |
 
 #### Returns
 
-``null`` \| `bigint`
+`null` \| `bigint`
 
 Block number or null if unscheduled
 
@@ -492,21 +492,21 @@ Block number or null if unscheduled
 
 [common.ts:743](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L743)
 
-___
+---
 
 ### hardforkForForkHash
 
-▸ **hardforkForForkHash**(`forkHash`): ``null`` \| [`HardforkTransitionConfig`](../interfaces/HardforkTransitionConfig.md)
+▸ **hardforkForForkHash**(`forkHash`): `null` \| [`HardforkTransitionConfig`](../interfaces/HardforkTransitionConfig.md)
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name       | Type     | Description               |
+| :--------- | :------- | :------------------------ |
 | `forkHash` | `string` | Fork hash as a hex string |
 
 #### Returns
 
-``null`` \| [`HardforkTransitionConfig`](../interfaces/HardforkTransitionConfig.md)
+`null` \| [`HardforkTransitionConfig`](../interfaces/HardforkTransitionConfig.md)
 
 Array with hardfork data (name, block, forkHash)
 
@@ -514,7 +514,7 @@ Array with hardfork data (name, block, forkHash)
 
 [common.ts:927](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L927)
 
-___
+---
 
 ### hardforkGteHardfork
 
@@ -524,10 +524,10 @@ Sequence based check if given or set HF1 is greater than or equal HF2
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `hardfork1` | ``null`` \| `string` | Hardfork name or null (if set) |
-| `hardfork2` | `string` | Hardfork name |
+| Name        | Type               | Description                    |
+| :---------- | :----------------- | :----------------------------- |
+| `hardfork1` | `null` \| `string` | Hardfork name or null (if set) |
+| `hardfork2` | `string`           | Hardfork name                  |
 
 #### Returns
 
@@ -539,7 +539,7 @@ True if HF1 gte HF2
 
 [common.ts:714](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L714)
 
-___
+---
 
 ### hardforkIsActiveOnBlock
 
@@ -549,10 +549,10 @@ Checks if set or provided hardfork is active on block number
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `hardfork` | ``null`` \| `string` | Hardfork name or null (for HF set) |
-| `blockNumber` | `BigIntLike` |  |
+| Name          | Type               | Description                        |
+| :------------ | :----------------- | :--------------------------------- |
+| `hardfork`    | `null` \| `string` | Hardfork name or null (for HF set) |
+| `blockNumber` | `BigIntLike`       |                                    |
 
 #### Returns
 
@@ -564,23 +564,23 @@ True if HF is active on block number
 
 [common.ts:688](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L688)
 
-___
+---
 
 ### hardforkTTD
 
-▸ **hardforkTTD**(`hardfork?`): ``null`` \| `bigint`
+▸ **hardforkTTD**(`hardfork?`): `null` \| `bigint`
 
 Returns the hardfork change total difficulty (Merge HF) for hardfork provided or set
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name        | Type     | Description                       |
+| :---------- | :------- | :-------------------------------- |
 | `hardfork?` | `string` | Hardfork name, optional if HF set |
 
 #### Returns
 
-``null`` \| `bigint`
+`null` \| `bigint`
 
 Total difficulty or null if no set
 
@@ -588,27 +588,27 @@ Total difficulty or null if no set
 
 [common.ts:802](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L802)
 
-___
+---
 
 ### hardforkTimestamp
 
-▸ **hardforkTimestamp**(`hardfork?`): ``null`` \| `bigint`
+▸ **hardforkTimestamp**(`hardfork?`): `null` \| `bigint`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name        | Type     |
+| :---------- | :------- |
 | `hardfork?` | `string` |
 
 #### Returns
 
-``null`` \| `bigint`
+`null` \| `bigint`
 
 #### Defined in
 
 [common.ts:752](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L752)
 
-___
+---
 
 ### hardforks
 
@@ -626,7 +626,7 @@ Array with arrays of hardforks
 
 [common.ts:963](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L963)
 
-___
+---
 
 ### isActivatedEIP
 
@@ -641,8 +641,8 @@ by the [eips](../interfaces/CommonOpts.md#eips) constructor option
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type     |
+| :---- | :------- |
 | `eip` | `number` |
 
 #### Returns
@@ -653,7 +653,7 @@ by the [eips](../interfaces/CommonOpts.md#eips) constructor option
 
 [common.ts:675](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L675)
 
-___
+---
 
 ### networkId
 
@@ -671,23 +671,23 @@ network Id
 
 [common.ts:1015](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L1015)
 
-___
+---
 
 ### nextHardforkBlockOrTimestamp
 
-▸ **nextHardforkBlockOrTimestamp**(`hardfork?`): ``null`` \| `bigint`
+▸ **nextHardforkBlockOrTimestamp**(`hardfork?`): `null` \| `bigint`
 
 Returns the change block for the next hardfork after the hardfork provided or set
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name        | Type     | Description                       |
+| :---------- | :------- | :-------------------------------- |
 | `hardfork?` | `string` | Hardfork name, optional if HF set |
 
 #### Returns
 
-``null`` \| `bigint`
+`null` \| `bigint`
 
 Block timestamp, number or null if not available
 
@@ -695,7 +695,7 @@ Block timestamp, number or null if not available
 
 [common.ts:816](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L816)
 
-___
+---
 
 ### param
 
@@ -709,10 +709,10 @@ a change on the respective parameter.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `topic` | `string` | Parameter topic ('gasConfig', 'gasPrices', 'vm', 'pow') |
-| `name` | `string` | Parameter name (e.g. 'minGasLimit' for 'gasConfig' topic) |
+| Name    | Type     | Description                                               |
+| :------ | :------- | :-------------------------------------------------------- |
+| `topic` | `string` | Parameter topic ('gasConfig', 'gasPrices', 'vm', 'pow')   |
+| `name`  | `string` | Parameter name (e.g. 'minGasLimit' for 'gasConfig' topic) |
 
 #### Returns
 
@@ -724,7 +724,7 @@ The value requested or `BigInt(0)` if not found
 
 [common.ts:579](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L579)
 
-___
+---
 
 ### paramByBlock
 
@@ -735,13 +735,13 @@ optional provided total difficulty (Merge HF)
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `topic` | `string` | Parameter topic |
-| `name` | `string` | Parameter name |
-| `blockNumber` | `BigIntLike` | Block number |
-| `td?` | `BigIntLike` | Total difficulty    * |
-| `timestamp?` | `BigIntLike` | - |
+| Name          | Type         | Description         |
+| :------------ | :----------- | :------------------ |
+| `topic`       | `string`     | Parameter topic     |
+| `name`        | `string`     | Parameter name      |
+| `blockNumber` | `BigIntLike` | Block number        |
+| `td?`         | `BigIntLike` | Total difficulty \* |
+| `timestamp?`  | `BigIntLike` | -                   |
 
 #### Returns
 
@@ -753,7 +753,7 @@ The value requested or `BigInt(0)` if not found
 
 [common.ts:655](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L655)
 
-___
+---
 
 ### paramByEIP
 
@@ -763,11 +763,11 @@ Returns a parameter corresponding to an EIP
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `topic` | `string` | Parameter topic ('gasConfig', 'gasPrices', 'vm', 'pow') |
-| `name` | `string` | Parameter name (e.g. 'minGasLimit' for 'gasConfig' topic) |
-| `eip` | `number` | Number of the EIP |
+| Name    | Type     | Description                                               |
+| :------ | :------- | :-------------------------------------------------------- |
+| `topic` | `string` | Parameter topic ('gasConfig', 'gasPrices', 'vm', 'pow')   |
+| `name`  | `string` | Parameter name (e.g. 'minGasLimit' for 'gasConfig' topic) |
+| `eip`   | `number` | Number of the EIP                                         |
 
 #### Returns
 
@@ -779,7 +779,7 @@ The value requested or `undefined` if not found
 
 [common.ts:630](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L630)
 
-___
+---
 
 ### paramByHardfork
 
@@ -789,11 +789,11 @@ Returns the parameter corresponding to a hardfork
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `topic` | `string` | Parameter topic ('gasConfig', 'gasPrices', 'vm', 'pow') |
-| `name` | `string` | Parameter name (e.g. 'minGasLimit' for 'gasConfig' topic) |
-| `hardfork` | `string` | Hardfork name |
+| Name       | Type     | Description                                               |
+| :--------- | :------- | :-------------------------------------------------------- |
+| `topic`    | `string` | Parameter topic ('gasConfig', 'gasPrices', 'vm', 'pow')   |
+| `name`     | `string` | Parameter name (e.g. 'minGasLimit' for 'gasConfig' topic) |
+| `hardfork` | `string` | Hardfork name                                             |
 
 #### Returns
 
@@ -805,7 +805,7 @@ The value requested or `BigInt(0)` if not found
 
 [common.ts:599](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L599)
 
-___
+---
 
 ### setChain
 
@@ -815,9 +815,9 @@ Sets the chain
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `chain` | `string` \| `number` \| `bigint` \| `object` | String ('mainnet') or Number (1) chain representation.              Or, a Dictionary of chain parameters for a private network. |
+| Name    | Type                                         | Description                                                                                                        |
+| :------ | :------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| `chain` | `string` \| `number` \| `bigint` \| `object` | String ('mainnet') or Number (1) chain representation. Or, a Dictionary of chain parameters for a private network. |
 
 #### Returns
 
@@ -829,7 +829,7 @@ The dictionary with parameters set as chain
 
 [common.ts:270](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L270)
 
-___
+---
 
 ### setEIPs
 
@@ -839,9 +839,9 @@ Sets the active EIPs
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `eips` | `number`[] | `[]` |
+| Name   | Type       | Default value |
+| :----- | :--------- | :------------ |
+| `eips` | `number`[] | `[]`          |
 
 #### Returns
 
@@ -851,7 +851,7 @@ Sets the active EIPs
 
 [common.ts:469](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L469)
 
-___
+---
 
 ### setForkHashes
 
@@ -861,8 +861,8 @@ Sets any missing forkHashes on the passed-in [Common](Common.md) instance
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name          | Type         | Description            |
+| :------------ | :----------- | :--------------------- |
 | `genesisHash` | `Uint8Array` | The genesis block hash |
 
 #### Returns
@@ -873,7 +873,7 @@ Sets any missing forkHashes on the passed-in [Common](Common.md) instance
 
 [common.ts:939](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L939)
 
-___
+---
 
 ### setHardfork
 
@@ -883,8 +883,8 @@ Sets the hardfork to get params for
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name       | Type     | Description                                                                   |
+| :--------- | :------- | :---------------------------------------------------------------------------- |
 | `hardfork` | `string` | String identifier (e.g. 'byzantium') or [Hardfork](../enums/Hardfork.md) enum |
 
 #### Returns
@@ -895,7 +895,7 @@ Sets the hardfork to get params for
 
 [common.ts:301](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L301)
 
-___
+---
 
 ### setHardforkBy
 
@@ -910,8 +910,8 @@ will be thrown).
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                                |
+| :----- | :-------------------------------------------------- |
 | `opts` | [`HardforkByOpts`](../interfaces/HardforkByOpts.md) |
 
 #### Returns
@@ -924,7 +924,7 @@ The name of the HF set
 
 [common.ts:446](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L446)
 
-___
+---
 
 ### custom
 
@@ -936,14 +936,14 @@ It uses all the [Chain](../enums/Chain.md) parameters from the baseChain option 
 in a provided chainParamsOrName dictionary. Some usage example:
 
 ```javascript
-Common.custom({chainId: 123})
+Common.custom({ chainId: 123 });
 ```
 
 There are also selected supported custom chains which can be initialized by using one of the
 CustomChains for chainParamsOrName, e.g.:
 
 ```javascript
-Common.custom(CustomChains.MaticMumbai)
+Common.custom(CustomChains.MaticMumbai);
 ```
 
 Note that these supported custom chains only provide some base parameters (usually the chain and
@@ -952,10 +952,10 @@ the `@ethereumjs/tx` library to a Layer-2 chain).
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `chainParamsOrName` | `Partial`<[`ChainConfig`](../interfaces/ChainConfig.md)\> \| [`CustomChain`](../enums/CustomChain.md) | Custom parameter dict (`name` will default to `custom-chain`) or string with name of a supported custom chain |
-| `opts` | [`CustomCommonOpts`](../interfaces/CustomCommonOpts.md) | Custom chain options to set the [baseChain](../interfaces/CustomCommonOpts.md#basechain), selected [hardfork](../interfaces/CustomCommonOpts.md#hardfork) and others |
+| Name                | Type                                                                                                  | Description                                                                                                                                                          |
+| :------------------ | :---------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chainParamsOrName` | `Partial`<[`ChainConfig`](../interfaces/ChainConfig.md)\> \| [`CustomChain`](../enums/CustomChain.md) | Custom parameter dict (`name` will default to `custom-chain`) or string with name of a supported custom chain                                                        |
+| `opts`              | [`CustomCommonOpts`](../interfaces/CustomCommonOpts.md)                                               | Custom chain options to set the [baseChain](../interfaces/CustomCommonOpts.md#basechain), selected [hardfork](../interfaces/CustomCommonOpts.md#hardfork) and others |
 
 #### Returns
 
@@ -965,7 +965,7 @@ the `@ethereumjs/tx` library to a Layer-2 chain).
 
 [common.ts:95](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L95)
 
-___
+---
 
 ### fromGethGenesis
 
@@ -975,10 +975,10 @@ Static method to load and set common from a geth genesis json
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `genesisJson` | `any` | json of geth configuration |
-| `to` | [`GethConfigOpts`](../interfaces/GethConfigOpts.md) | further configure the common instance |
+| Name          | Type                                                | Description                           |
+| :------------ | :-------------------------------------------------- | :------------------------------------ |
+| `genesisJson` | `any`                                               | json of geth configuration            |
+| `to`          | [`GethConfigOpts`](../interfaces/GethConfigOpts.md) | further configure the common instance |
 
 #### Returns
 
@@ -990,7 +990,7 @@ Common
 
 [common.ts:186](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L186)
 
-___
+---
 
 ### getInitializedChains
 
@@ -998,8 +998,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name            | Type                                            |
+| :-------------- | :---------------------------------------------- |
 | `customChains?` | [`ChainConfig`](../interfaces/ChainConfig.md)[] |
 
 #### Returns
@@ -1010,7 +1010,7 @@ ___
 
 [common.ts:1109](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/common.ts#L1109)
 
-___
+---
 
 ### isSupportedChainId
 
@@ -1020,8 +1020,8 @@ Static method to determine if a [chainId](Common.md#chainid) is supported as a s
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name      | Type     | Description                         |
+| :-------- | :------- | :---------------------------------- |
 | `chainId` | `bigint` | bigint id (`1`) of a standard chain |
 
 #### Returns

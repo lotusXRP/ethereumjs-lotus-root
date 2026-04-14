@@ -1,28 +1,28 @@
-import { createBlockFromExecutionPayload } from '@ethereumjs/block'
-import { createBlockchain, createBlockchainFromBlocksData } from '@ethereumjs/blockchain'
+import { createBlockFromExecutionPayload } from '@ethereumjs/block';
+import { createBlockchain, createBlockchainFromBlocksData } from '@ethereumjs/blockchain';
 import {
   Common,
   Hardfork,
   Mainnet,
   createCommonFromGethGenesis,
   createCustomCommon,
-} from '@ethereumjs/common'
-import { bytesToHex, parseGethGenesisState } from '@ethereumjs/util'
-import { createVM } from '@ethereumjs/vm'
-import { assert, describe, it } from 'vitest'
+} from '@ethereumjs/common';
+import { bytesToHex, parseGethGenesisState } from '@ethereumjs/util';
+import { createVM } from '@ethereumjs/vm';
+import { assert, describe, it } from 'vitest';
 
-import { Chain } from '../../src/blockchain/index.js'
-import { Config } from '../../src/config.js'
-import { VMExecution } from '../../src/execution/index.js'
-import { closeRPC, setupChain, testSetup } from '../rpc/helpers.js'
-import { goerliData } from '../testdata/blocks/goerli.js'
-import { mainnetData } from '../testdata/blocks/mainnet.js'
-import { testnetData } from '../testdata/common/testnet.js'
-import { goerliGenesis } from '../testdata/geth-genesis/goerliGenesis.js'
-import { withdrawalsData } from '../testdata/geth-genesis/withdrawals.js'
+import { Chain } from '../../src/blockchain/index.js';
+import { Config } from '../../src/config.js';
+import { VMExecution } from '../../src/execution/index.js';
+import { closeRPC, setupChain, testSetup } from '../rpc/helpers.js';
+import { goerliData } from '../testdata/blocks/goerli.js';
+import { mainnetData } from '../testdata/blocks/mainnet.js';
+import { testnetData } from '../testdata/common/testnet.js';
+import { goerliGenesis } from '../testdata/geth-genesis/goerliGenesis.js';
+import { withdrawalsData } from '../testdata/geth-genesis/withdrawals.js';
 
-import type { ExecutionPayload } from '@ethereumjs/block'
-import type { Blockchain } from '@ethereumjs/blockchain'
+import type { ExecutionPayload } from '@ethereumjs/block';
+import type { Blockchain } from '@ethereumjs/blockchain';
 
 const shanghaiPayload: ExecutionPayload = {
   blockNumber: '0x1',
@@ -90,165 +90,165 @@ const shanghaiPayload: ExecutionPayload = {
       amount: '0x700000000000000000000000000000000000000000000000000000000000000',
     },
   ],
-}
+};
 
 describe('[VMExecution]', () => {
   it('Initialization', async () => {
-    const vm = await createVM()
-    const config = new Config({ vm, accountCache: 10000, storageCache: 1000 })
-    const chain = await Chain.create({ config })
-    const exec = new VMExecution({ config, chain })
-    assert.equal(exec.vm, vm, 'should use vm provided')
-  })
+    const vm = await createVM();
+    const config = new Config({ vm, accountCache: 10000, storageCache: 1000 });
+    const chain = await Chain.create({ config });
+    const exec = new VMExecution({ config, chain });
+    assert.equal(exec.vm, vm, 'should use vm provided');
+  });
 
   it('Block execution / Hardforks PoW (mainnet)', async () => {
     let blockchain = await createBlockchain({
       validateBlocks: true,
       validateConsensus: false,
-    })
-    let exec = await testSetup(blockchain)
-    const oldHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!()
-    await exec.run()
-    let newHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!()
-    assert.deepEqual(newHead.hash(), oldHead.hash(), 'should not modify blockchain on empty run')
+    });
+    let exec = await testSetup(blockchain);
+    const oldHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!();
+    await exec.run();
+    let newHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!();
+    assert.deepEqual(newHead.hash(), oldHead.hash(), 'should not modify blockchain on empty run');
 
     blockchain = await createBlockchainFromBlocksData(mainnetData, {
       validateBlocks: true,
       validateConsensus: false,
-    })
-    exec = await testSetup(blockchain)
-    await exec.run()
-    newHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!()
-    assert.equal(newHead.header.number, BigInt(5), 'should run all blocks')
+    });
+    exec = await testSetup(blockchain);
+    await exec.run();
+    newHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!();
+    assert.equal(newHead.header.number, BigInt(5), 'should run all blocks');
 
-    const common = createCustomCommon(testnetData, Mainnet)
-    exec = await testSetup(blockchain, common)
-    await exec.run()
-    assert.equal(exec.hardfork, 'byzantium', 'should update HF on block run')
-  })
+    const common = createCustomCommon(testnetData, Mainnet);
+    exec = await testSetup(blockchain, common);
+    await exec.run();
+    assert.equal(exec.hardfork, 'byzantium', 'should update HF on block run');
+  });
 
   it('Test block execution using executeBlocks function', async () => {
     let blockchain = await createBlockchain({
       validateBlocks: true,
       validateConsensus: false,
-    })
-    let exec = await testSetup(blockchain)
+    });
+    let exec = await testSetup(blockchain);
 
     blockchain = await createBlockchainFromBlocksData(mainnetData, {
       validateBlocks: true,
       validateConsensus: false,
-    })
+    });
 
-    exec = await testSetup(blockchain)
-    await exec.run()
-    await exec.executeBlocks(1, 5, [])
-  })
+    exec = await testSetup(blockchain);
+    await exec.run();
+    await exec.executeBlocks(1, 5, []);
+  });
 
   it('Should fail opening if vmPromise already assigned', async () => {
     const blockchain = await createBlockchain({
       validateBlocks: true,
       validateConsensus: false,
-    })
-    const exec = await testSetup(blockchain)
-    assert.equal(exec.started, true, 'execution should be opened')
-    await exec.stop()
-    assert.equal(exec.started, false, 'execution should be stopped')
-    exec['vmPromise'] = (async () => 0)()
-    await exec.open()
-    assert.equal(exec.started, false, 'execution should be stopped')
-    exec['vmPromise'] = undefined
-    await exec.open()
-    assert.equal(exec.started, true, 'execution should be restarted')
-    exec['vmPromise'] = (async () => 0)()
-    await exec.stop()
-    assert.equal(exec.started, false, 'execution should be restopped')
-    assert.equal(exec['vmPromise'], undefined, 'vmPromise should be reset')
-  })
+    });
+    const exec = await testSetup(blockchain);
+    assert.equal(exec.started, true, 'execution should be opened');
+    await exec.stop();
+    assert.equal(exec.started, false, 'execution should be stopped');
+    exec['vmPromise'] = (async () => 0)();
+    await exec.open();
+    assert.equal(exec.started, false, 'execution should be stopped');
+    exec['vmPromise'] = undefined;
+    await exec.open();
+    assert.equal(exec.started, true, 'execution should be restarted');
+    exec['vmPromise'] = (async () => 0)();
+    await exec.stop();
+    assert.equal(exec.started, false, 'execution should be restopped');
+    assert.equal(exec['vmPromise'], undefined, 'vmPromise should be reset');
+  });
 
   it('Block execution / Hardforks PoA (goerli)', async () => {
-    const goerliState = parseGethGenesisState(goerliGenesis)
-    const common = createCommonFromGethGenesis(goerliGenesis, {})
+    const goerliState = parseGethGenesisState(goerliGenesis);
+    const common = createCommonFromGethGenesis(goerliGenesis, {});
     let blockchain = await createBlockchain({
       validateBlocks: true,
       validateConsensus: false,
       common,
       genesisState: goerliState,
-    })
+    });
 
-    let config = new Config({ common, accountCache: 10000, storageCache: 1000 })
+    let config = new Config({ common, accountCache: 10000, storageCache: 1000 });
     let chain = await Chain.create({
       config,
       blockchain,
       genesisState: goerliState,
-    })
-    let exec = new VMExecution({ config, chain })
-    await chain.open()
-    await exec.open()
-    const oldHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!()
-    await exec.run()
-    let newHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!()
-    assert.deepEqual(newHead.hash(), oldHead.hash(), 'should not modify blockchain on empty run')
+    });
+    let exec = new VMExecution({ config, chain });
+    await chain.open();
+    await exec.open();
+    const oldHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!();
+    await exec.run();
+    let newHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!();
+    assert.deepEqual(newHead.hash(), oldHead.hash(), 'should not modify blockchain on empty run');
 
     blockchain = await createBlockchainFromBlocksData(goerliData, {
       validateBlocks: true,
       validateConsensus: false,
       common,
       genesisState: goerliState,
-    })
-    config = new Config({ common, accountCache: 10000, storageCache: 1000 })
+    });
+    config = new Config({ common, accountCache: 10000, storageCache: 1000 });
     chain = await Chain.create({
       config,
       blockchain,
       genesisState: goerliState,
-    })
-    exec = new VMExecution({ config, chain })
-    await chain.open()
-    await exec.open()
-    await exec.run()
-    newHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!()
-    assert.equal(newHead.header.number, BigInt(7), 'should run all blocks')
-  })
+    });
+    exec = new VMExecution({ config, chain });
+    await chain.open();
+    await exec.open();
+    await exec.run();
+    newHead = await (exec.vm.blockchain as Blockchain).getIteratorHead!();
+    assert.equal(newHead.header.number, BigInt(7), 'should run all blocks');
+  });
 
   it('Block execution / Hardforks PoA (goerli)', async () => {
     const { server, execution, blockchain } = await setupChain(withdrawalsData, 'post-merge', {
       engine: true,
-    })
+    });
 
     const block = await createBlockFromExecutionPayload(shanghaiPayload, {
       common: new Common({ chain: Mainnet, hardfork: Hardfork.Shanghai }),
-    })
-    const oldHead = await blockchain.getIteratorHead()
+    });
+    const oldHead = await blockchain.getIteratorHead();
 
-    const parentStateRoot = oldHead.header.stateRoot
-    await execution.runWithoutSetHead({ block, root: parentStateRoot })
+    const parentStateRoot = oldHead.header.stateRoot;
+    await execution.runWithoutSetHead({ block, root: parentStateRoot });
 
-    await blockchain.putBlock(block)
-    await execution.run()
+    await blockchain.putBlock(block);
+    await execution.run();
 
-    let newHead = await blockchain.getIteratorHead()
+    let newHead = await blockchain.getIteratorHead();
     assert.equal(
       bytesToHex(block.hash()),
       bytesToHex(newHead.hash()),
       'vmHead should be on the latest block',
-    )
+    );
 
     // reset head and run again
-    await blockchain.setIteratorHead('vm', oldHead.hash())
-    newHead = await blockchain.getIteratorHead()
+    await blockchain.setIteratorHead('vm', oldHead.hash());
+    newHead = await blockchain.getIteratorHead();
     assert.equal(
       bytesToHex(oldHead.hash()),
       bytesToHex(newHead.hash()),
       'vmHead should be on the latest block',
-    )
-    await execution.run()
+    );
+    await execution.run();
 
-    newHead = await blockchain.getIteratorHead()
+    newHead = await blockchain.getIteratorHead();
     assert.equal(
       bytesToHex(block.hash()),
       bytesToHex(newHead.hash()),
       'vmHead should be on the latest block',
-    )
+    );
 
-    closeRPC(server)
-  })
-})
+    closeRPC(server);
+  });
+});

@@ -29,7 +29,7 @@ WalkController is an interface to control how the tree is being traversed.
 
 [util/walkController.ts:13](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/walkController.ts#L13)
 
-___
+---
 
 ### taskExecutor
 
@@ -39,7 +39,7 @@ ___
 
 [util/walkController.ts:14](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/walkController.ts#L14)
 
-___
+---
 
 ### tree
 
@@ -59,10 +59,10 @@ Run all children of a node. Priority of these nodes are the key length of the ch
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `node` | [`VerkleNode`](../README.md#verklenode) | Node to retrieve all children from of and call onNode on. |
-| `key` | `Uint8Array` | The current `key` which would yield the `node` when trying to get this node with a `get` operation. |
+| Name   | Type                                    | Description                                                                                         |
+| :----- | :-------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| `node` | [`VerkleNode`](../README.md#verklenode) | Node to retrieve all children from of and call onNode on.                                           |
+| `key`  | `Uint8Array`                            | The current `key` which would yield the `node` when trying to get this node with a `get` operation. |
 
 #### Returns
 
@@ -72,7 +72,7 @@ Run all children of a node. Priority of these nodes are the key length of the ch
 
 [util/walkController.ts:70](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/walkController.ts#L70)
 
-___
+---
 
 ### pushChildrenAtIndex
 
@@ -82,12 +82,12 @@ Push the child of an internal node to the event queue.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `node` | [`InternalNode`](InternalNode.md) | The node to select a children from. Should be an InternalNode. |
-| `key` | `Uint8Array` | The current key which leads to the corresponding node. |
-| `childIndex` | `number` | The child index to add to the event queue. |
-| `priority?` | `number` | Optional priority of the event, defaults to the total key length. |
+| Name         | Type                              | Description                                                       |
+| :----------- | :-------------------------------- | :---------------------------------------------------------------- |
+| `node`       | [`InternalNode`](InternalNode.md) | The node to select a children from. Should be an InternalNode.    |
+| `key`        | `Uint8Array`                      | The current key which leads to the corresponding node.            |
+| `childIndex` | `number`                          | The child index to add to the event queue.                        |
+| `priority?`  | `number`                          | Optional priority of the event, defaults to the total key length. |
 
 #### Returns
 
@@ -97,7 +97,7 @@ Push the child of an internal node to the event queue.
 
 [util/walkController.ts:117](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/walkController.ts#L117)
 
-___
+---
 
 ### pushNodeToQueue
 
@@ -107,11 +107,11 @@ Push a node to the queue. If the queue has places left for tasks, the node is ex
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `nodeRef` | `Uint8Array` | Push a node reference to the event queue. This reference is a 32-byte keccak hash of the value corresponding to the `key`. |
-| `key` | `Uint8Array` | The current key. |
-| `priority?` | `number` | Optional priority, defaults to key length |
+| Name        | Type         | Description                                                                                                                |
+| :---------- | :----------- | :------------------------------------------------------------------------------------------------------------------------- |
+| `nodeRef`   | `Uint8Array` | Push a node reference to the event queue. This reference is a 32-byte keccak hash of the value corresponding to the `key`. |
+| `key`       | `Uint8Array` | The current key.                                                                                                           |
+| `priority?` | `number`     | Optional priority, defaults to key length                                                                                  |
 
 #### Returns
 
@@ -121,7 +121,7 @@ Push a node to the queue. If the queue has places left for tasks, the node is ex
 
 [util/walkController.ts:94](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/walkController.ts#L94)
 
-___
+---
 
 ### newWalk
 
@@ -131,12 +131,12 @@ Async function to create and start a new walk over a tree.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `onNode` | [`FoundNodeFunction`](../README.md#foundnodefunction) | The `FoundNodeFunction to call if a node is found. |
-| `tree` | [`VerkleTree`](VerkleTree.md) | The tree to walk on. |
-| `root` | `Uint8Array` | The root key to walk on. |
-| `poolSize?` | `number` | Task execution pool size to prevent OOM errors. Defaults to 500. |
+| Name        | Type                                                  | Description                                                      |
+| :---------- | :---------------------------------------------------- | :--------------------------------------------------------------- |
+| `onNode`    | [`FoundNodeFunction`](../README.md#foundnodefunction) | The `FoundNodeFunction to call if a node is found.               |
+| `tree`      | [`VerkleTree`](VerkleTree.md)                         | The tree to walk on.                                             |
+| `root`      | `Uint8Array`                                          | The root key to walk on.                                         |
+| `poolSize?` | `number`                                              | Task execution pool size to prevent OOM errors. Defaults to 500. |
 
 #### Returns
 

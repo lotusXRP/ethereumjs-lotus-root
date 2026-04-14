@@ -24,7 +24,7 @@
 
 [types.ts:49](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L49)
 
-___
+---
 
 ### difficulty
 
@@ -34,7 +34,7 @@ ___
 
 [types.ts:46](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L46)
 
-___
+---
 
 ### excessBlobGas
 
@@ -44,7 +44,7 @@ ___
 
 [types.ts:50](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L50)
 
-___
+---
 
 ### extraData
 
@@ -54,7 +54,7 @@ ___
 
 [types.ts:48](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L48)
 
-___
+---
 
 ### gasLimit
 
@@ -64,7 +64,7 @@ ___
 
 [types.ts:45](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L45)
 
-___
+---
 
 ### nonce
 
@@ -74,7 +74,7 @@ ___
 
 [types.ts:47](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L47)
 
-___
+---
 
 ### timestamp
 

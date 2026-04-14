@@ -1,2 +1,2 @@
-export * from './constructors.js'
-export { LegacyTx } from './tx.js'
+export * from './constructors.js';
+export { LegacyTx } from './tx.js';

@@ -1,4 +1,4 @@
-import type { Block } from '../index.js'
+import type { Block } from '../index.js';
 
 /**
  * Returns the canonical difficulty for this block.
@@ -6,5 +6,5 @@ import type { Block } from '../index.js'
  * @param parentBlock - the parent of this `Block`
  */
 export function ethashCanonicalDifficulty(block: Block, parentBlock: Block): bigint {
-  return block.header.ethashCanonicalDifficulty(parentBlock.header)
+  return block.header.ethashCanonicalDifficulty(parentBlock.header);
 }

@@ -19,8 +19,8 @@ Utility to get the genesisState of a well known network
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type     |
+| :-------- | :------- |
 | `chainId` | `number` |
 
 #### Returns

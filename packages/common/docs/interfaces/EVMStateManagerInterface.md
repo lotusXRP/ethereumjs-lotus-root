@@ -46,10 +46,10 @@
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `clear` | () => `void` |
-| `get` | (`address`: `Address`, `key`: `Uint8Array`) => `Promise`<`Uint8Array`\> |
+| Name    | Type                                                                    |
+| :------ | :---------------------------------------------------------------------- |
+| `clear` | () => `void`                                                            |
+| `get`   | (`address`: `Address`, `key`: `Uint8Array`) => `Promise`<`Uint8Array`\> |
 
 #### Defined in
 
@@ -73,7 +73,7 @@
 
 [interfaces.ts:78](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L78)
 
-___
+---
 
 ### clearContractStorage
 
@@ -81,8 +81,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type      |
+| :-------- | :-------- |
 | `address` | `Address` |
 
 #### Returns
@@ -97,7 +97,7 @@ ___
 
 [interfaces.ts:77](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L77)
 
-___
+---
 
 ### commit
 
@@ -115,7 +115,7 @@ ___
 
 [interfaces.ts:79](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L79)
 
-___
+---
 
 ### deleteAccount
 
@@ -123,8 +123,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type      |
+| :-------- | :-------- |
 | `address` | `Address` |
 
 #### Returns
@@ -139,7 +139,7 @@ ___
 
 [interfaces.ts:71](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L71)
 
-___
+---
 
 ### dumpStorage
 
@@ -147,8 +147,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type      |
+| :-------- | :-------- |
 | `address` | `Address` |
 
 #### Returns
@@ -159,7 +159,7 @@ ___
 
 [interfaces.ts:95](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L95)
 
-___
+---
 
 ### dumpStorageRange
 
@@ -167,11 +167,11 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `address` | `Address` |
-| `startKey` | `bigint` |
-| `limit` | `number` |
+| Name       | Type      |
+| :--------- | :-------- |
+| `address`  | `Address` |
+| `startKey` | `bigint`  |
+| `limit`    | `number`  |
 
 #### Returns
 
@@ -181,7 +181,7 @@ ___
 
 [interfaces.ts:96](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L96)
 
-___
+---
 
 ### generateCanonicalGenesis
 
@@ -189,8 +189,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name        | Type  |
+| :---------- | :---- |
 | `initState` | `any` |
 
 #### Returns
@@ -201,7 +201,7 @@ ___
 
 [interfaces.ts:97](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L97)
 
-___
+---
 
 ### getAccount
 
@@ -209,8 +209,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type      |
+| :-------- | :-------- |
 | `address` | `Address` |
 
 #### Returns
@@ -225,7 +225,7 @@ ___
 
 [interfaces.ts:69](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L69)
 
-___
+---
 
 ### getAppliedKey
 
@@ -233,8 +233,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type         |
+| :-------- | :----------- |
 | `address` | `Uint8Array` |
 
 #### Returns
@@ -249,7 +249,7 @@ ___
 
 [interfaces.ts:86](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L86)
 
-___
+---
 
 ### getContractCode
 
@@ -257,8 +257,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type      |
+| :-------- | :-------- |
 | `address` | `Address` |
 
 #### Returns
@@ -273,7 +273,7 @@ ___
 
 [interfaces.ts:74](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L74)
 
-___
+---
 
 ### getContractStorage
 
@@ -281,10 +281,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `address` | `Address` |
-| `key` | `Uint8Array` |
+| Name      | Type         |
+| :-------- | :----------- |
+| `address` | `Address`    |
+| `key`     | `Uint8Array` |
 
 #### Returns
 
@@ -298,7 +298,7 @@ ___
 
 [interfaces.ts:75](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L75)
 
-___
+---
 
 ### getProof
 
@@ -306,9 +306,9 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `address` | `Address` |
+| Name            | Type           |
+| :-------------- | :------------- |
+| `address`       | `Address`      |
 | `storageSlots?` | `Uint8Array`[] |
 
 #### Returns
@@ -323,7 +323,7 @@ ___
 
 [interfaces.ts:98](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L98)
 
-___
+---
 
 ### getStateRoot
 
@@ -341,7 +341,7 @@ ___
 
 [interfaces.ts:81](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L81)
 
-___
+---
 
 ### hasStateRoot
 
@@ -349,8 +349,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type         |
+| :----- | :----------- |
 | `root` | `Uint8Array` |
 
 #### Returns
@@ -365,7 +365,7 @@ ___
 
 [interfaces.ts:84](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L84)
 
-___
+---
 
 ### modifyAccountFields
 
@@ -373,10 +373,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `address` | `Address` |
-| `accountFields` | `Partial`<`Pick`<`Account`, ``"nonce"`` \| ``"balance"`` \| ``"storageRoot"`` \| ``"codeHash"``\>\> |
+| Name            | Type                                                                                        |
+| :-------------- | :------------------------------------------------------------------------------------------ |
+| `address`       | `Address`                                                                                   |
+| `accountFields` | `Partial`<`Pick`<`Account`, `"nonce"` \| `"balance"` \| `"storageRoot"` \| `"codeHash"`\>\> |
 
 #### Returns
 
@@ -390,7 +390,7 @@ ___
 
 [interfaces.ts:72](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L72)
 
-___
+---
 
 ### putAccount
 
@@ -398,9 +398,9 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `address` | `Address` |
+| Name       | Type      |
+| :--------- | :-------- |
+| `address`  | `Address` |
 | `account?` | `Account` |
 
 #### Returns
@@ -415,7 +415,7 @@ ___
 
 [interfaces.ts:70](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L70)
 
-___
+---
 
 ### putContractCode
 
@@ -423,10 +423,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `address` | `Address` |
-| `value` | `Uint8Array` |
+| Name      | Type         |
+| :-------- | :----------- |
+| `address` | `Address`    |
+| `value`   | `Uint8Array` |
 
 #### Returns
 
@@ -440,7 +440,7 @@ ___
 
 [interfaces.ts:73](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L73)
 
-___
+---
 
 ### putContractStorage
 
@@ -448,11 +448,11 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `address` | `Address` |
-| `key` | `Uint8Array` |
-| `value` | `Uint8Array` |
+| Name      | Type         |
+| :-------- | :----------- |
+| `address` | `Address`    |
+| `key`     | `Uint8Array` |
+| `value`   | `Uint8Array` |
 
 #### Returns
 
@@ -466,7 +466,7 @@ ___
 
 [interfaces.ts:76](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L76)
 
-___
+---
 
 ### revert
 
@@ -484,7 +484,7 @@ ___
 
 [interfaces.ts:80](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L80)
 
-___
+---
 
 ### setStateRoot
 
@@ -492,10 +492,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `stateRoot` | `Uint8Array` |
-| `clearCache?` | `boolean` |
+| Name          | Type         |
+| :------------ | :----------- |
+| `stateRoot`   | `Uint8Array` |
+| `clearCache?` | `boolean`    |
 
 #### Returns
 
@@ -509,7 +509,7 @@ ___
 
 [interfaces.ts:82](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/interfaces.ts#L82)
 
-___
+---
 
 ### shallowCopy
 
@@ -517,8 +517,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name               | Type      |
+| :----------------- | :-------- |
 | `downlevelCaches?` | `boolean` |
 
 #### Returns

@@ -1,47 +1,47 @@
-import { RLP } from '@ethereumjs/rlp'
-import { EthereumJSErrorWithoutCode, setLengthRight } from '@ethereumjs/util'
+import { RLP } from '@ethereumjs/rlp';
+import { EthereumJSErrorWithoutCode, setLengthRight } from '@ethereumjs/util';
 
-import { InternalVerkleNode } from './internalNode.js'
-import { LeafVerkleNode } from './leafNode.js'
-import { LeafVerkleNodeValue, type VerkleNode, VerkleNodeType } from './types.js'
+import { InternalVerkleNode } from './internalNode.js';
+import { LeafVerkleNode } from './leafNode.js';
+import { LeafVerkleNodeValue, type VerkleNode, VerkleNodeType } from './types.js';
 
-import type { VerkleCrypto } from '@ethereumjs/util'
+import type { VerkleCrypto } from '@ethereumjs/util';
 
 export function decodeRawVerkleNode(raw: Uint8Array[], verkleCrypto: VerkleCrypto): VerkleNode {
-  const nodeType = raw[0][0]
+  const nodeType = raw[0][0];
   switch (nodeType) {
     case VerkleNodeType.Internal:
-      return InternalVerkleNode.fromRawNode(raw, verkleCrypto)
+      return InternalVerkleNode.fromRawNode(raw, verkleCrypto);
     case VerkleNodeType.Leaf:
-      return LeafVerkleNode.fromRawNode(raw, verkleCrypto)
+      return LeafVerkleNode.fromRawNode(raw, verkleCrypto);
     default:
-      throw EthereumJSErrorWithoutCode('Invalid node type')
+      throw EthereumJSErrorWithoutCode('Invalid node type');
   }
 }
 
 export function decodeVerkleNode(raw: Uint8Array, verkleCrypto: VerkleCrypto) {
-  const decoded = RLP.decode(Uint8Array.from(raw)) as Uint8Array[]
+  const decoded = RLP.decode(Uint8Array.from(raw)) as Uint8Array[];
   if (!Array.isArray(decoded)) {
-    throw EthereumJSErrorWithoutCode('Invalid node')
+    throw EthereumJSErrorWithoutCode('Invalid node');
   }
-  return decodeRawVerkleNode(decoded, verkleCrypto)
+  return decodeRawVerkleNode(decoded, verkleCrypto);
 }
 
 export function isRawVerkleNode(node: Uint8Array | Uint8Array[]): node is Uint8Array[] {
-  return Array.isArray(node) && !(node instanceof Uint8Array)
+  return Array.isArray(node) && !(node instanceof Uint8Array);
 }
 
 export function isLeafVerkleNode(node: VerkleNode): node is LeafVerkleNode {
-  return node.type === VerkleNodeType.Leaf
+  return node.type === VerkleNodeType.Leaf;
 }
 
 export function isInternalVerkleNode(node: VerkleNode): node is InternalVerkleNode {
-  return node.type === VerkleNodeType.Internal
+  return node.type === VerkleNodeType.Internal;
 }
 
-export const createZeroesLeafValue = () => new Uint8Array(32)
+export const createZeroesLeafValue = () => new Uint8Array(32);
 
-export const createDefaultLeafVerkleValues: () => number[] = () => new Array(256).fill(0)
+export const createDefaultLeafVerkleValues: () => number[] = () => new Array(256).fill(0);
 
 /***
  * Converts 128 32byte values of a leaf node into an array of 256 32 byte values representing
@@ -56,22 +56,22 @@ export const createCValues = (values: (Uint8Array | LeafVerkleNodeValue)[]) => {
   if (values.length !== 128)
     throw EthereumJSErrorWithoutCode(
       `got wrong number of values, expected 128, got ${values.length}`,
-    )
-  const expandedValues: readonly Uint8Array[] = new Array(256)
+    );
+  const expandedValues: readonly Uint8Array[] = new Array(256);
   for (let x = 0; x < 128; x++) {
-    const retrievedValue = values[x]
-    let val: Uint8Array
+    const retrievedValue = values[x];
+    let val: Uint8Array;
     switch (retrievedValue) {
       case LeafVerkleNodeValue.Untouched: // Leaf value that has never been written before
       case LeafVerkleNodeValue.Deleted: // Leaf value that has been written with zeros (either zeroes or a deleted value)
-        val = createZeroesLeafValue()
-        break
+        val = createZeroesLeafValue();
+        break;
       default:
-        val = retrievedValue
-        break
+        val = retrievedValue;
+        break;
     }
     // We add 16 trailing zeros to each value since all commitments are little endian and padded to 32 bytes
-    expandedValues[x * 2] = setLengthRight(val.slice(0, 16), 32)
+    expandedValues[x * 2] = setLengthRight(val.slice(0, 16), 32);
     // Apply leaf marker to all touched values (i.e. flip 129th bit) of the lower value (the 16 lower bytes
     // of the original 32 byte value array)
     // This is counterintuitive since the 129th bit is little endian byte encoding so 10000000 in bits but
@@ -79,8 +79,8 @@ export const createCValues = (values: (Uint8Array | LeafVerkleNodeValue)[]) => {
     // should be 1 and not 256.  In other words, the little endian value 10000000 is represented as an integer 1 in the byte
     // at index 16 of the Uint8Array since each byte is big endian at the system level so we have to invert that
     // value to get the correct representation
-    if (retrievedValue !== LeafVerkleNodeValue.Untouched) expandedValues[x * 2][16] = 1
-    expandedValues[x * 2 + 1] = setLengthRight(val.slice(16), 32)
+    if (retrievedValue !== LeafVerkleNodeValue.Untouched) expandedValues[x * 2][16] = 1;
+    expandedValues[x * 2 + 1] = setLengthRight(val.slice(16), 32);
   }
-  return expandedValues
-}
+  return expandedValues;
+};

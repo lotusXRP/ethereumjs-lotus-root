@@ -1,4 +1,4 @@
-import type { JSONRPCBlock } from '../../src/index.js'
+import type { JSONRPCBlock } from '../../src/index.js';
 
 export const infuraGoerliBlock10536893Data: JSONRPCBlock = {
   baseFeePerGas: '0x8',
@@ -1710,4 +1710,4 @@ export const infuraGoerliBlock10536893Data: JSONRPCBlock = {
     },
   ],
   withdrawalsRoot: '0x2f9055a4df1e0445fcf125ba1efe4b83c7e770451e75fc576e8ab677f5397fd8',
-}
+};

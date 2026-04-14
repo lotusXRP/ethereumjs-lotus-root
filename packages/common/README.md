@@ -26,13 +26,13 @@ npm install @ethereumjs/common
 import (ESM, TypeScript):
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
 ```
 
 require (CommonJS, Node.js):
 
 ```ts
-const { Common, Chain, Hardfork } = require('@ethereumjs/common')
+const { Common, Chain, Hardfork } = require('@ethereumjs/common');
 ```
 
 ### Parameters
@@ -42,13 +42,13 @@ All parameters can be accessed through the `Common` class, instantiated with an 
 ```ts
 // ./examples/common.ts#L1-L7
 
-import { Common, Hardfork, Mainnet, createCustomCommon } from '@ethereumjs/common'
+import { Common, Hardfork, Mainnet, createCustomCommon } from '@ethereumjs/common';
 
 // With enums:
-const commonWithEnums = new Common({ chain: Mainnet, hardfork: Hardfork.London })
+const commonWithEnums = new Common({ chain: Mainnet, hardfork: Hardfork.London });
 
 // Instantiate with the chain (and the default hardfork)
-let c = new Common({ chain: Mainnet })
+let c = new Common({ chain: Mainnet });
 ```
 
 If no hardfork is provided, the common is initialized with the default hardfork.
@@ -61,16 +61,16 @@ Here are some simple usage examples:
 // ./examples/common.ts#L9-L23
 
 // Get bootstrap nodes for chain/network
-console.log('Below are the known bootstrap nodes')
-console.log(c.bootstrapNodes()) // Array with current nodes
+console.log('Below are the known bootstrap nodes');
+console.log(c.bootstrapNodes()); // Array with current nodes
 
 // Instantiate with an EIP activated
-c = new Common({ chain: Mainnet, eips: [4844] })
-console.log(`EIP 4844 is active -- ${c.isActivatedEIP(4844)}`)
+c = new Common({ chain: Mainnet, eips: [4844] });
+console.log(`EIP 4844 is active -- ${c.isActivatedEIP(4844)}`);
 
 // Instantiate common with custom chainID
-const commonWithCustomChainId = createCustomCommon({ chainId: 1234 }, Mainnet)
-console.log(`The current chain ID is ${commonWithCustomChainId.chainId}`)
+const commonWithCustomChainId = createCustomCommon({ chainId: 1234 }, Mainnet);
+console.log(`The current chain ID is ${commonWithCustomChainId.chainId}`);
 ```
 
 ### Custom Cryptography Primitives (WASM)
@@ -94,23 +94,23 @@ The following is an example using the [@polkadot/wasm-crypto](https://github.com
 ```ts
 // ./examples/customCrypto.ts
 
-import { createBlock } from '@ethereumjs/block'
-import { Common, Mainnet } from '@ethereumjs/common'
-import { keccak256, waitReady } from '@polkadot/wasm-crypto'
+import { createBlock } from '@ethereumjs/block';
+import { Common, Mainnet } from '@ethereumjs/common';
+import { keccak256, waitReady } from '@polkadot/wasm-crypto';
 
 const main = async () => {
   // @polkadot/wasm-crypto specific initialization
-  await waitReady()
+  await waitReady();
 
-  const common = new Common({ chain: Mainnet, customCrypto: { keccak256 } })
-  const block = createBlock({}, { common })
+  const common = new Common({ chain: Mainnet, customCrypto: { keccak256 } });
+  const block = createBlock({}, { common });
 
   // Method invocations within EthereumJS library instantiations where the common
   // instance above is passed will now use the custom keccak256 implementation
-  console.log(block.hash())
-}
+  console.log(block.hash());
+};
 
-void main()
+void main();
 ```
 
 ### Example 2: KZG
@@ -122,21 +122,21 @@ to initialize (assuming you are using the `c-kzg` package as your KZG cryptograp
 ```ts
 // ./examples/initKzg.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { trustedSetup } from '@paulmillr/trusted-setups/fast.js'
-import { KZG as microEthKZG } from 'micro-eth-signer/kzg'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { trustedSetup } from '@paulmillr/trusted-setups/fast.js';
+import { KZG as microEthKZG } from 'micro-eth-signer/kzg';
 
 const main = async () => {
-  const kzg = new microEthKZG(trustedSetup)
+  const kzg = new microEthKZG(trustedSetup);
   const common = new Common({
     chain: Mainnet,
     hardfork: Hardfork.Cancun,
     customCrypto: { kzg },
-  })
-  console.log(common.customCrypto.kzg) // Should print the initialized KZG interface
-}
+  });
+  console.log(common.customCrypto.kzg); // Should print the initialized KZG interface
+};
 
-void main()
+void main();
 ```
 
 ## Browser
@@ -163,13 +163,13 @@ With the breaking releases from Summer 2023 we have started to ship our librarie
 If you use an ES6-style `import` in your code files from the ESM build will be used:
 
 ```ts
-import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]'
+import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]';
 ```
 
 If you use Node.js specific `require`, the CJS build will be used:
 
 ```ts
-const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]')
+const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]');
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -201,7 +201,7 @@ The `Common` class has a public property `events` which contains an `EventEmitte
 The `chain` can be set in the constructor like this:
 
 ```ts
-const c = new Common({ chain: Chain.Mainnet })
+const c = new Common({ chain: Chain.Mainnet });
 ```
 
 Supported chains:
@@ -243,7 +243,7 @@ There is a dedicated `Common.custom()` static constructor which allows for an ea
 The `custom()` method also takes a string as a first input (instead of a dictionary). This can be used in combination with the `CustomChain` enum dict which allows for the selection of predefined supported custom chains for an easier `Common` setup of these supported chains:
 
 ```ts
-const common = Common.custom(CustomChain.ArbitrumRinkebyTestnet)
+const common = Common.custom(CustomChain.ArbitrumRinkebyTestnet);
 ```
 
 The following custom chains are currently supported:
@@ -266,13 +266,13 @@ values to the constructor using the `chain` parameter or the `setChain()` method
 ```ts
 // ./examples/customChain.ts
 
-import { Common, Mainnet, createCustomCommon } from '@ethereumjs/common'
+import { Common, Mainnet, createCustomCommon } from '@ethereumjs/common';
 
-import myCustomChain1 from './genesisData/testnet.json'
+import myCustomChain1 from './genesisData/testnet.json';
 
 // Add custom chain config
-const common1 = createCustomCommon(myCustomChain1, Mainnet)
-console.log(`Common is instantiated with custom chain parameters - ${common1.chainName()}`)
+const common1 = createCustomCommon(myCustomChain1, Mainnet);
+console.log(`Common is instantiated with custom chain parameters - ${common1.chainName()}`);
 ```
 
 #### Initialize using customChains Array
@@ -287,13 +287,13 @@ use the `chain` option to activate one of the custom chains passed or activate a
 ```ts
 // ./examples/customChain.ts
 
-import { Common, Mainnet, createCustomCommon } from '@ethereumjs/common'
+import { Common, Mainnet, createCustomCommon } from '@ethereumjs/common';
 
-import myCustomChain1 from './genesisData/testnet.json'
+import myCustomChain1 from './genesisData/testnet.json';
 
 // Add custom chain config
-const common1 = createCustomCommon(myCustomChain1, Mainnet)
-console.log(`Common is instantiated with custom chain parameters - ${common1.chainName()}`)
+const common1 = createCustomCommon(myCustomChain1, Mainnet);
+console.log(`Common is instantiated with custom chain parameters - ${common1.chainName()}`);
 ```
 
 Starting with v3 custom genesis states should be passed to the [Blockchain](../blockchain/) library directly.
@@ -307,19 +307,21 @@ common from such configuration in the following manner:
 ```ts
 // ./examples/fromGeth.ts
 
-import { createCommonFromGethGenesis } from '@ethereumjs/common'
-import { hexToBytes } from '@ethereumjs/util'
+import { createCommonFromGethGenesis } from '@ethereumjs/common';
+import { hexToBytes } from '@ethereumjs/util';
 
-import genesisJSON from './genesisData/post-merge.json'
+import genesisJSON from './genesisData/post-merge.json';
 
-const genesisHash = hexToBytes('0x3b8fb240d288781d4aac94d3fd16809ee413bc99294a085798a589dae51ddd4a')
+const genesisHash = hexToBytes(
+  '0x3b8fb240d288781d4aac94d3fd16809ee413bc99294a085798a589dae51ddd4a',
+);
 // Load geth genesis JSON file into lets say `genesisJSON` and optional `chain` and `genesisHash`
-const common = createCommonFromGethGenesis(genesisJSON, { chain: 'customChain', genesisHash })
+const common = createCommonFromGethGenesis(genesisJSON, { chain: 'customChain', genesisHash });
 // If you don't have `genesisHash` while initiating common, you can later configure common (for e.g.
 // after calculating it via `blockchain`)
-common.setForkHashes(genesisHash)
+common.setForkHashes(genesisHash);
 
-console.log(`The London forkhash for this custom chain is ${common.forkHash('london')}`)
+console.log(`The London forkhash for this custom chain is ${common.forkHash('london')}`);
 ```
 
 ### Hardforks
@@ -329,10 +331,10 @@ The `hardfork` can be set in constructor like this:
 ```ts
 // ./examples/common.ts#L1-L4
 
-import { Common, Hardfork, Mainnet, createCustomCommon } from '@ethereumjs/common'
+import { Common, Hardfork, Mainnet, createCustomCommon } from '@ethereumjs/common';
 
 // With enums:
-const commonWithEnums = new Common({ chain: Mainnet, hardfork: Hardfork.London })
+const commonWithEnums = new Common({ chain: Mainnet, hardfork: Hardfork.London });
 ```
 
 ### Active Hardforks
@@ -384,7 +386,7 @@ Starting with the `v2.0.0` release of the library, EIPs are now native citizens 
 and can be activated like this:
 
 ```ts
-const c = new Common({ chain: Chain.Mainnet, eips: [4844] })
+const c = new Common({ chain: Chain.Mainnet, eips: [4844] });
 ```
 
 The following EIPs are currently supported:

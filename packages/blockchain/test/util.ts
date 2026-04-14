@@ -1,6 +1,6 @@
-import { Block, createBlock, createBlockHeader } from '@ethereumjs/block'
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { RLP } from '@ethereumjs/rlp'
+import { Block, createBlock, createBlockHeader } from '@ethereumjs/block';
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { RLP } from '@ethereumjs/rlp';
 import {
   MapDB,
   bytesToUnprefixedHex,
@@ -8,28 +8,28 @@ import {
   hexToBytes,
   toBytes,
   utf8ToBytes,
-} from '@ethereumjs/util'
-import { keccak256 } from 'ethereum-cryptography/keccak.js'
+} from '@ethereumjs/util';
+import { keccak256 } from 'ethereum-cryptography/keccak.js';
 
-import { createBlockchain } from '../src/index.js'
+import { createBlockchain } from '../src/index.js';
 
-import type { BlockHeader } from '@ethereumjs/block'
-import type { DB } from '@ethereumjs/util'
+import type { BlockHeader } from '@ethereumjs/block';
+import type { DB } from '@ethereumjs/util';
 
 export const generateBlocks = (numberOfBlocks: number, existingBlocks?: Block[]): Block[] => {
-  const blocks = existingBlocks ? existingBlocks : []
+  const blocks = existingBlocks ? existingBlocks : [];
 
-  const gasLimit = 8000000
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Chainstart })
-  const opts = { common }
+  const gasLimit = 8000000;
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Chainstart });
+  const opts = { common };
 
   if (blocks.length === 0) {
-    const genesis = createBlock({ header: { gasLimit } }, opts)
-    blocks.push(genesis)
+    const genesis = createBlock({ header: { gasLimit } }, opts);
+    blocks.push(genesis);
   }
 
   for (let i = blocks.length; i < numberOfBlocks; i++) {
-    const lastBlock = blocks[i - 1]
+    const lastBlock = blocks[i - 1];
     const blockData = {
       header: {
         number: i,
@@ -37,37 +37,37 @@ export const generateBlocks = (numberOfBlocks: number, existingBlocks?: Block[])
         gasLimit,
         timestamp: lastBlock.header.timestamp + BigInt(1),
       },
-    }
+    };
     const block = createBlock(blockData, {
       common,
       calcDifficultyFromHeader: lastBlock.header,
-    })
-    blocks.push(block)
+    });
+    blocks.push(block);
   }
 
-  return blocks
-}
+  return blocks;
+};
 
 export const generateBlockchain = async (numberOfBlocks: number, genesis?: Block): Promise<any> => {
-  const existingBlocks: readonly Block[] = genesis ? [genesis] : []
-  const blocks = generateBlocks(numberOfBlocks, existingBlocks)
+  const existingBlocks: readonly Block[] = genesis ? [genesis] : [];
+  const blocks = generateBlocks(numberOfBlocks, existingBlocks);
 
   const blockchain = await createBlockchain({
     validateBlocks: true,
     genesisBlock: genesis ?? blocks[0],
-  })
+  });
   try {
-    await blockchain.putBlocks(blocks.slice(1))
+    await blockchain.putBlocks(blocks.slice(1));
   } catch (error: unknown) {
-    return { error }
+    return { error };
   }
 
   return {
     blockchain,
     blocks,
     error: null,
-  }
-}
+  };
+};
 /**
  *
  * @param parentBlock parent block to generate the consecutive block on top of
@@ -80,16 +80,16 @@ export const generateConsecutiveBlock = (
   gasLimit: bigint = BigInt(8000000),
 ): Block => {
   if (difficultyChangeFactor > 1) {
-    difficultyChangeFactor = 1
+    difficultyChangeFactor = 1;
   }
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.MuirGlacier })
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.MuirGlacier });
   const tmpHeader = createBlockHeader(
     {
       number: parentBlock.header.number + BigInt(1),
       timestamp: parentBlock.header.timestamp + BigInt(10 + -difficultyChangeFactor * 9),
     },
     { common },
-  )
+  );
   const header = createBlockHeader(
     {
       number: parentBlock.header.number + BigInt(1),
@@ -102,30 +102,30 @@ export const generateConsecutiveBlock = (
       common,
       calcDifficultyFromHeader: parentBlock.header,
     },
-  )
+  );
 
-  const block = new Block(header, undefined, undefined, undefined, { common }, undefined)
+  const block = new Block(header, undefined, undefined, undefined, { common }, undefined);
 
-  return block
-}
+  return block;
+};
 
 export const isConsecutive = (blocks: Block[]) => {
   return !blocks.some((block: Block, index: number) => {
     if (index === 0) {
-      return false
+      return false;
     }
-    const { parentHash } = block.header
-    const lastBlockHash = blocks[index - 1].hash()
-    return !equalsBytes(parentHash, lastBlockHash)
-  })
-}
+    const { parentHash } = block.header;
+    const lastBlockHash = blocks[index - 1].hash();
+    return !equalsBytes(parentHash, lastBlockHash);
+  });
+};
 
 export const createTestDB = async (): Promise<
   [DB<string | Uint8Array, string | Uint8Array>, Block]
 > => {
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Chainstart })
-  const genesis = createBlock({ header: { number: 0 } }, { common })
-  const db = new MapDB<any, any>()
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Chainstart });
+  const genesis = createBlock({ header: { number: 0 } }, { common });
+  const db = new MapDB<any, any>();
 
   await db.batch([
     {
@@ -174,9 +174,9 @@ export const createTestDB = async (): Promise<
       key: 'heads',
       value: { head0: bytesToUnprefixedHex(Uint8Array.from([171, 205])) },
     },
-  ])
-  return [db, genesis]
-}
+  ]);
+  return [db, genesis];
+};
 
 /**
  * This helper function creates a valid block (except the PoW) with the ability to add uncles. Returns a Block.
@@ -190,23 +190,23 @@ function generateBlock(
   uncles?: BlockHeader[],
   common?: Common,
 ): Block {
-  uncles = uncles ?? []
-  common = common ?? new Common({ chain: Mainnet })
+  uncles = uncles ?? [];
+  common = common ?? new Common({ chain: Mainnet });
 
   if (extraData.length > 32) {
-    throw new Error('extra data graffiti must be 32 bytes or less')
+    throw new Error('extra data graffiti must be 32 bytes or less');
   }
 
-  const number = parentBlock.header.number + BigInt(1)
-  const timestamp = parentBlock.header.timestamp + BigInt(1)
+  const number = parentBlock.header.number + BigInt(1);
+  const timestamp = parentBlock.header.timestamp + BigInt(1);
 
-  const uncleHash = keccak256(RLP.encode(uncles.map((uh) => uh.raw())))
+  const uncleHash = keccak256(RLP.encode(uncles.map((uh) => uh.raw())));
 
-  const londonHfBlock = common.hardforkBlock(Hardfork.London)
+  const londonHfBlock = common.hardforkBlock(Hardfork.London);
   const baseFeePerGas =
     typeof londonHfBlock === 'bigint' && number > londonHfBlock
       ? parentBlock.header.calcNextBaseFee()
-      : undefined
+      : undefined;
 
   return createBlock(
     {
@@ -225,7 +225,7 @@ function generateBlock(
       common,
       calcDifficultyFromHeader: parentBlock.header,
     },
-  )
+  );
 }
 
-export { generateBlock }
+export { generateBlock };

@@ -1,15 +1,15 @@
 interface Task {
-  priority: number
-  fn: Function
+  priority: number;
+  fn: Function;
 }
 
 export class PrioritizedTaskExecutor {
   /** The maximum size of the pool */
-  private maxPoolSize: number
+  private maxPoolSize: number;
   /** The current size of the pool */
-  private currentPoolSize: number
+  private currentPoolSize: number;
   /** The task queue */
-  private queue: Task[]
+  private queue: Task[];
 
   /**
    * Executes tasks up to maxPoolSize at a time, other items are put in a priority queue.
@@ -18,9 +18,9 @@ export class PrioritizedTaskExecutor {
    * @param maxPoolSize The maximum size of the pool
    */
   constructor(maxPoolSize: number) {
-    this.maxPoolSize = maxPoolSize
-    this.currentPoolSize = 0
-    this.queue = []
+    this.maxPoolSize = maxPoolSize;
+    this.currentPoolSize = 0;
+    this.queue = [];
   }
 
   /**
@@ -34,17 +34,17 @@ export class PrioritizedTaskExecutor {
    */
   executeOrQueue(priority: number, fn: Function) {
     if (this.currentPoolSize < this.maxPoolSize) {
-      this.currentPoolSize++
+      this.currentPoolSize++;
       fn(() => {
-        this.currentPoolSize--
+        this.currentPoolSize--;
         if (this.queue.length > 0) {
-          this.queue.sort((a, b) => b.priority - a.priority)
-          const item = this.queue.shift()
-          this.executeOrQueue(item!.priority, item!.fn)
+          this.queue.sort((a, b) => b.priority - a.priority);
+          const item = this.queue.shift();
+          this.executeOrQueue(item!.priority, item!.fn);
         }
-      })
+      });
     } else {
-      this.queue.push({ priority, fn })
+      this.queue.push({ priority, fn });
     }
   }
 
@@ -54,6 +54,6 @@ export class PrioritizedTaskExecutor {
    * @returns Returns `true` if the taskExecutor is finished, otherwise returns `false`.
    */
   finished(): boolean {
-    return this.currentPoolSize === 0
+    return this.currentPoolSize === 0;
   }
 }

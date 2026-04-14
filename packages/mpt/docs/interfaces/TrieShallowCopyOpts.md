@@ -19,7 +19,7 @@
 
 [packages/trie/src/types.ts:115](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/trie/src/types.ts#L115)
 
-___
+---
 
 ### keyPrefix
 

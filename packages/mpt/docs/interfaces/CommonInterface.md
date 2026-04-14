@@ -16,8 +16,8 @@
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name         | Type                                  |
+| :----------- | :------------------------------------ |
 | `keccak256?` | (`msg`: `Uint8Array`) => `Uint8Array` |
 
 #### Defined in

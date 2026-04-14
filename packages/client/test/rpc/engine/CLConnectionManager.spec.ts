@@ -1,13 +1,13 @@
-import { createBlock } from '@ethereumjs/block'
-import { createCommonFromGethGenesis, parseGethGenesis } from '@ethereumjs/common'
-import { assert, describe, expect, it, vi } from 'vitest'
+import { createBlock } from '@ethereumjs/block';
+import { createCommonFromGethGenesis, parseGethGenesis } from '@ethereumjs/common';
+import { assert, describe, expect, it, vi } from 'vitest';
 
-import { Config } from '../../../src/index.js'
-import { CLConnectionManager, ConnectionStatus } from '../../../src/rpc/modules/engine/index.js'
-import { Event } from '../../../src/types.js'
-import { postMergeData } from '../../testdata/geth-genesis/post-merge.js'
+import { Config } from '../../../src/index.js';
+import { CLConnectionManager, ConnectionStatus } from '../../../src/rpc/modules/engine/index.js';
+import { Event } from '../../../src/types.js';
+import { postMergeData } from '../../testdata/geth-genesis/post-merge.js';
 
-import type { ForkchoiceUpdate, NewPayload } from '../../../src/rpc/modules/engine/index.js'
+import type { ForkchoiceUpdate, NewPayload } from '../../../src/rpc/modules/engine/index.js';
 
 const payload: NewPayload = {
   payload: {
@@ -27,152 +27,152 @@ const payload: NewPayload = {
     blockHash: '0x67b92008edff169c08bc186918a843f7363a747b50ed24d59fbfdee2ffd15882',
     transactions: [],
   },
-}
+};
 const update: ForkchoiceUpdate = {
   state: {
     headBlockHash: '0x67b92008edff169c08bc186918a843f7363a747b50ed24d59fbfdee2ffd15882',
     safeBlockHash: '0x67b92008edff169c08bc186918a843f7363a747b50ed24d59fbfdee2ffd15882',
     finalizedBlockHash: '0x90ce8a06162cf161cc7323aa30f1de70b30542cd5da65e521884f517a4548017',
   },
-}
+};
 describe('starts and stops connection manager', () => {
-  const config = new Config()
-  const manager = new CLConnectionManager({ config })
+  const config = new Config();
+  const manager = new CLConnectionManager({ config });
   it('should start', () => {
-    manager.start()
-    assert.ok(manager.running, 'should start')
-  })
+    manager.start();
+    assert.ok(manager.running, 'should start');
+  });
   it('should stop', () => {
-    manager.stop()
-    assert.notOk(manager.running, 'should stop')
-  })
-})
+    manager.stop();
+    assert.notOk(manager.running, 'should stop');
+  });
+});
 
 describe('hardfork MergeForkBlock', () => {
-  postMergeData.config.mergeForkBlock = 0
-  const params = parseGethGenesis(postMergeData, 'post-merge')
-  const common = createCommonFromGethGenesis(postMergeData, { chain: params.name })
-  common.setHardforkBy({ blockNumber: 0 })
-  const config = new Config({ common })
+  postMergeData.config.mergeForkBlock = 0;
+  const params = parseGethGenesis(postMergeData, 'post-merge');
+  const common = createCommonFromGethGenesis(postMergeData, { chain: params.name });
+  common.setHardforkBy({ blockNumber: 0 });
+  const config = new Config({ common });
   it('instantiates with config', () => {
-    const manager = new CLConnectionManager({ config })
-    assert.ok(manager.running, 'starts on instantiation if hardfork is MergeForkBlock')
-    manager.stop()
-  })
-})
+    const manager = new CLConnectionManager({ config });
+    assert.ok(manager.running, 'starts on instantiation if hardfork is MergeForkBlock');
+    manager.stop();
+  });
+});
 describe('postmerge hardfork', () => {
   it('starts on mergeBlock', async () => {
-    postMergeData.config.mergeForkBlock = 10
-    const params = parseGethGenesis(postMergeData, 'post-merge')
+    postMergeData.config.mergeForkBlock = 10;
+    const params = parseGethGenesis(postMergeData, 'post-merge');
 
     const common = createCommonFromGethGenesis(postMergeData, {
       chain: params.name,
-    })
-    common.setHardforkBy({ blockNumber: 11 })
-    const config = new Config({ common })
-    const manager = new CLConnectionManager({ config })
+    });
+    common.setHardforkBy({ blockNumber: 11 });
+    const config = new Config({ common });
+    const manager = new CLConnectionManager({ config });
 
     config.events.on(Event.CHAIN_UPDATED, () => {
-      assert.ok(manager.running, 'connection manager started on chain update on mergeBlock')
-      config.events.emit(Event.CLIENT_SHUTDOWN)
-    })
+      assert.ok(manager.running, 'connection manager started on chain update on mergeBlock');
+      config.events.emit(Event.CLIENT_SHUTDOWN);
+    });
 
-    config.events.emit(Event.CHAIN_UPDATED)
+    config.events.emit(Event.CHAIN_UPDATED);
     config.events.on(Event.CLIENT_SHUTDOWN, () => {
       it('stops on client shutdown', () => {
-        assert.notOk(manager.running, 'connection manager stopped on client shutdown')
-      })
-    })
-  })
-})
+        assert.notOk(manager.running, 'connection manager stopped on client shutdown');
+      });
+    });
+  });
+});
 
 describe('Status updates', async () => {
-  const config = new Config()
-  const manager = new CLConnectionManager({ config })
+  const config = new Config();
+  const manager = new CLConnectionManager({ config });
   config.logger.on('data', (chunk) => {
     it('received status message', () => {
       if ((chunk.message as string).includes('consensus forkchoice update head=0x67b9')) {
-        assert.ok(true, 'received last fork choice message')
+        assert.ok(true, 'received last fork choice message');
       }
       if ((chunk.message as string).includes('consensus payload received number=55504')) {
-        assert.ok(true, 'received last payload message')
-        manager.stop()
-        config.logger.removeAllListeners()
+        assert.ok(true, 'received last payload message');
+        manager.stop();
+        config.logger.removeAllListeners();
       }
-    })
-  })
-  manager.lastForkchoiceUpdate(update)
-  manager.lastNewPayload(payload)
-})
+    });
+  });
+  manager.lastForkchoiceUpdate(update);
+  manager.lastNewPayload(payload);
+});
 describe('updates stats when a new block is processed', () => {
   it('received message', async () => {
-    const config = new Config()
-    const manager = new CLConnectionManager({ config })
-    manager.lastForkchoiceUpdate(update)
-    manager.lastNewPayload(payload)
+    const config = new Config();
+    const manager = new CLConnectionManager({ config });
+    manager.lastForkchoiceUpdate(update);
+    manager.lastNewPayload(payload);
     const block = createBlock({
       header: {
         parentHash: payload.payload.blockHash,
         number: payload.payload.blockNumber,
       },
-    })
+    });
     config.logger.on('data', (chunk) => {
       if ((chunk.message as string).includes('Payload stats blocks count=1')) {
-        assert.ok(true, 'received last payload stats message')
-        manager.stop()
-        config.logger.removeAllListeners()
+        assert.ok(true, 'received last payload stats message');
+        manager.stop();
+        config.logger.removeAllListeners();
       }
-    })
+    });
 
-    manager.updatePayloadStats(block)
-    manager['lastPayloadLog']()
-  })
-})
+    manager.updatePayloadStats(block);
+    manager['lastPayloadLog']();
+  });
+});
 describe('updates status correctly', async () => {
-  const config = new Config()
-  const manager = new CLConnectionManager({ config })
-  manager['updateStatus']()
+  const config = new Config();
+  const manager = new CLConnectionManager({ config });
+  manager['updateStatus']();
   it('updates status correctly', () => {
-    assert.ok(manager.running, 'connection manager started when updateStatus called')
+    assert.ok(manager.running, 'connection manager started when updateStatus called');
     assert.equal(
       manager['connectionStatus'],
       ConnectionStatus.Connected,
       'connection status updated correctly',
-    )
-  })
-})
+    );
+  });
+});
 describe('updates connection status correctly', async () => {
-  vi.useFakeTimers()
-  vi.setSystemTime(1696528979492)
-  const config = new Config()
-  const manager = new CLConnectionManager({ config })
+  vi.useFakeTimers();
+  vi.setSystemTime(1696528979492);
+  const config = new Config();
+  const manager = new CLConnectionManager({ config });
   it('should disconnect from CL', () => {
-    manager['connectionStatus'] = ConnectionStatus.Connected
-    manager['lastRequestTimestamp'] = Date.now() - manager['DISCONNECTED_THRESHOLD'] - 1
-    manager['connectionCheck']()
+    manager['connectionStatus'] = ConnectionStatus.Connected;
+    manager['lastRequestTimestamp'] = Date.now() - manager['DISCONNECTED_THRESHOLD'] - 1;
+    manager['connectionCheck']();
     assert.equal(
       manager['connectionStatus'],
       ConnectionStatus.Disconnected,
       'should disconnect from CL',
-    )
-  })
+    );
+  });
   it('should change status to uncertain', () => {
-    manager['connectionStatus'] = ConnectionStatus.Connected
-    manager['lastRequestTimestamp'] = Date.now() - manager['UNCERTAIN_THRESHOLD'] - 1
-    manager['connectionCheck']()
+    manager['connectionStatus'] = ConnectionStatus.Connected;
+    manager['lastRequestTimestamp'] = Date.now() - manager['UNCERTAIN_THRESHOLD'] - 1;
+    manager['connectionCheck']();
     assert.equal(
       manager['connectionStatus'],
       ConnectionStatus.Uncertain,
       'should update status to uncertain',
-    )
-  })
+    );
+  });
 
   it('incremented disconnection check', () => {
-    manager['config'].chainCommon.setHardfork('paris')
-    ;(manager as unknown)._inActivityCb = () => vi.fn()
-    const callbackSpy = vi.spyOn(manager as unknown, '_inActivityCb')
-    manager['connectionCheck']()
-    expect(callbackSpy).toHaveBeenCalledTimes(1)
-    assert.equal(manager['disconnectedCheckIndex'], 1, 'disconnection check incremented correctly')
-  })
-})
+    manager['config'].chainCommon.setHardfork('paris');
+    (manager as unknown)._inActivityCb = () => vi.fn();
+    const callbackSpy = vi.spyOn(manager as unknown, '_inActivityCb');
+    manager['connectionCheck']();
+    expect(callbackSpy).toHaveBeenCalledTimes(1);
+    assert.equal(manager['disconnectedCheckIndex'], 1, 'disconnection check incremented correctly');
+  });
+});

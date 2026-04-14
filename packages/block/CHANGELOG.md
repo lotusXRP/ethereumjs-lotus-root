@@ -49,12 +49,12 @@ There is a new Common API for simplification and better tree shaking, see PR [#3
 
 ```ts
 // old
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 
 // new
-import { Common, Mainnet } from '@ethereumjs/common'
-const common = new Common({ chain: Mainnet })
+import { Common, Mainnet } from '@ethereumjs/common';
+const common = new Common({ chain: Mainnet });
 ```
 
 ### Clique/Ethash Logic Extraction
@@ -66,14 +66,14 @@ Both clique and ethash blocks can still be created though and used within the wi
 ```ts
 let block = createSealedCliqueBlock({
   /* ... */
-})
+});
 ```
 
 Most clique methods are now invoked in a standalone-way, e.g.:
 
 ```ts
-header.cliqueEpochTransitionSigners(), // old
-  cliqueEpochTransitionSigners(header) // new
+(header.cliqueEpochTransitionSigners(), // old
+  cliqueEpochTransitionSigners(header)); // new
 ```
 
 ### JavaScript KZG Support (no more WASM)
@@ -83,17 +83,17 @@ The WASM based KZG integration for 4844 support has been replaced with a pure JS
 KZG is one-time initialized by providing to `Common`, in the updated version now like this:
 
 ```ts
-import { trustedSetup } from '@paulmillr/trusted-setups/fast.js'
-import { KZG as microEthKZG } from 'micro-eth-signer/kzg'
+import { trustedSetup } from '@paulmillr/trusted-setups/fast.js';
+import { KZG as microEthKZG } from 'micro-eth-signer/kzg';
 
-const kzg = new microEthKZG(trustedSetup)
+const kzg = new microEthKZG(trustedSetup);
 // Pass the following Common to the EthereumJS library
 const common = new Common({
   chain: Mainnet,
   customCrypto: {
     kzg,
   },
-})
+});
 ```
 
 ### Removal of TTD Logic (live-Merge Transition Support)
@@ -129,22 +129,22 @@ Starting with this release this library supports requests to the consensus layer
 [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) introduces deposit requests allowing beacon chain deposits being triggered from the execution layer, see PRs [#3390](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3390) and [#3397](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3397). Starting with this release this library supports deposit requests and a containing block can be instantiated as follows:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-import { Block } from '@ethereumjs/block'
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+import { Block } from '@ethereumjs/block';
 import {
   bytesToBigInt,
   DepositRequest,
   randomBytes,
   type CLRequest,
   type CLRequestType,
-} from '@ethereumjs/util'
-import { keccak256 } from 'ethereum-cryptography/keccak.js'
+} from '@ethereumjs/util';
+import { keccak256 } from 'ethereum-cryptography/keccak.js';
 
 const main = async () => {
   const common = new Common({
     chain: Chain.Mainnet,
     hardfork: Hardfork.Prague,
-  })
+  });
 
   const depositRequestData = {
     pubkey: randomBytes(48),
@@ -152,10 +152,10 @@ const main = async () => {
     amount: bytesToBigInt(randomBytes(8)),
     signature: randomBytes(96),
     index: bytesToBigInt(randomBytes(8)),
-  }
-  const request = DepositRequest.fromRequestData(depositRequestData) as CLRequest<CLRequestType>
-  const requests = [request]
-  const requestsRoot = await Block.genRequestsRoot(requests, keccak256)
+  };
+  const request = DepositRequest.fromRequestData(depositRequestData) as CLRequest<CLRequestType>;
+  const requests = [request];
+  const requestsRoot = await Block.genRequestsRoot(requests, keccak256);
 
   const block = Block.fromBlockData(
     {
@@ -163,15 +163,15 @@ const main = async () => {
       header: { requestsRoot },
     },
     { common },
-  )
+  );
   console.log(
     `Instantiated block with ${
       block.requests?.length
     } request, requestTrieValid=${await block.requestsTrieIsValid()}`,
-  )
-}
+  );
+};
 
-main()
+main();
 ```
 
 Have a look at the EIP for some guidance on how to use and fill in the various deposit request parameters.
@@ -181,33 +181,33 @@ Have a look at the EIP for some guidance on how to use and fill in the various d
 [EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) introduces the possibility for validators to trigger exits and partial withdrawals via the execution layer, see PR [#3385](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3385). Starting with this release this library supports withdrawal requests and a containing block can be instantiated as follows:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-import { Block } from '@ethereumjs/block'
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+import { Block } from '@ethereumjs/block';
 import {
   bytesToBigInt,
   randomBytes,
   WithdrawalRequest,
   type CLRequest,
   type CLRequestType,
-} from '@ethereumjs/util'
-import { keccak256 } from 'ethereum-cryptography/keccak.js'
+} from '@ethereumjs/util';
+import { keccak256 } from 'ethereum-cryptography/keccak.js';
 
 const main = async () => {
   const common = new Common({
     chain: Chain.Mainnet,
     hardfork: Hardfork.Prague,
-  })
+  });
 
   const withdrawalRequestData = {
     sourceAddress: randomBytes(20),
     validatorPubkey: randomBytes(48),
     amount: bytesToBigInt(randomBytes(8)),
-  }
+  };
   const request = WithdrawalRequest.fromRequestData(
     withdrawalRequestData,
-  ) as CLRequest<CLRequestType>
-  const requests = [request]
-  const requestsRoot = await Block.genRequestsRoot(requests, keccak256)
+  ) as CLRequest<CLRequestType>;
+  const requests = [request];
+  const requestsRoot = await Block.genRequestsRoot(requests, keccak256);
 
   const block = Block.fromBlockData(
     {
@@ -215,15 +215,15 @@ const main = async () => {
       header: { requestsRoot },
     },
     { common },
-  )
+  );
   console.log(
     `Instantiated block with ${
       block.requests?.length
     } withdrawal request, requestTrieValid=${await block.requestsTrieIsValid()}`,
-  )
-}
+  );
+};
 
-main()
+main();
 ```
 
 Have a look at the EIP for some guidance on how to use and fill in the various withdrawal request parameters.
@@ -235,33 +235,33 @@ Have a look at the EIP for some guidance on how to use and fill in the various w
 ```ts
 // ./examples/7251Requests.ts
 
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-import { Block } from '@ethereumjs/block'
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+import { Block } from '@ethereumjs/block';
 import {
   bytesToBigInt,
   ConsolidationRequest,
   randomBytes,
   type CLRequest,
   type CLRequestType,
-} from '@ethereumjs/util'
-import { keccak256 } from 'ethereum-cryptography/keccak.js'
+} from '@ethereumjs/util';
+import { keccak256 } from 'ethereum-cryptography/keccak.js';
 
 const main = async () => {
   const common = new Common({
     chain: Chain.Mainnet,
     hardfork: Hardfork.Prague,
-  })
+  });
 
   const consolidationRequestData = {
     sourceAddress: randomBytes(20),
     sourcePubkey: randomBytes(48),
     targetPubkey: randomBytes(48),
-  }
+  };
   const request = ConsolidationRequest.fromRequestData(
     consolidationRequestData,
-  ) as CLRequest<CLRequestType>
-  const requests = [request]
-  const requestsRoot = await Block.genRequestsRoot(requests, keccak256)
+  ) as CLRequest<CLRequestType>;
+  const requests = [request];
+  const requestsRoot = await Block.genRequestsRoot(requests, keccak256);
 
   const block = Block.fromBlockData(
     {
@@ -269,15 +269,15 @@ const main = async () => {
       header: { requestsRoot },
     },
     { common },
-  )
+  );
   console.log(
     `Instantiated block with ${
       block.requests?.length
     } consolidation request, requestTrieValid=${await block.requestsTrieIsValid()}`,
-  )
-}
+  );
+};
 
-main()
+main();
 ```
 
 Have a look at the EIP for some guidance on how to use and fill in the various deposit request parameters.
@@ -317,17 +317,17 @@ This WASM KZG library can now be used for KZG initialization (replacing the old 
 Note that `kzg-wasm` needs to be added manually to your own dependencies and the KZG initialization code needs to be adopted like the following (which you will likely want to do in most cases, so if you deal with post Dencun EVM bytecode and/or 4844 blob txs in any way):
 
 ```typescript
-import { loadKZG } from 'kzg-wasm'
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
+import { loadKZG } from 'kzg-wasm';
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
 
-const kzg = await loadKZG()
+const kzg = await loadKZG();
 
 // Instantiate `common`
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg },
-})
+});
 ```
 
 Manual addition is necessary because we did not want to bundle our libraries with WASM code by default, since some projects are then prevented from using our libraries.
@@ -355,17 +355,17 @@ While all EIPs contained in the upcoming Dencun hardfork run pretty much stable 
 Dencun hardfork on the execution side is called [Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md) and can be activated within the EthereumJS libraries (default hardfork still `Shanghai`) with a following `common` instance:
 
 ```typescript
-import * as kzg from 'c-kzg'
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
-import { initKZG } from '@ethereumjs/util'
+import * as kzg from 'c-kzg';
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
+import { initKZG } from '@ethereumjs/util';
 
-initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt')
+initKZG(kzg, __dirname + '/../../client/src/trustedSetups/official.txt');
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg: kzg },
-})
-console.log(common.customCrypto.kzg) // Should print the initialized KZG interface
+});
+console.log(common.customCrypto.kzg); // Should print the initialized KZG interface
 ```
 
 Note that the `kzg` initialization slightly changed from previous experimental releases and a custom KZG instance is now passed to `Common` by using the `customCrypto` parameter, see PR [#3262](https://github.com/ethereumjs/ethereumjs-monorepo/pull/3262).
@@ -448,15 +448,15 @@ The Shanghai hardfork is now the default HF in `@ethereumjs/common` and therefor
 Also the Merge HF has been renamed to Paris (`Hardfork.Paris`) which is the correct HF name on the execution side, see [#2652](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2652). To set the HF to Paris in Common you can do:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris });
 ```
 
 And third on hardforks 🙂: the upcoming Cancun hardfork is now fully supported and all EIPs are included (see PRs [#2659](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2659) and [#2892](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2892)). The Cancun HF can be activated with:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun });
 ```
 
 Note that not all Cancun EIPs are in a `FINAL` EIP state though and particularly `EIP-4844` will likely still receive some changes.
@@ -468,9 +468,9 @@ Our APIs to (re-)set a a hardfork within a library had grown old over all change
 We therefore removed the outdated `getHardforkByBlockNumber()` and `setHardforkByBlockNumber()` methods in `@ethereumjs/common` (artificially expanded with the option to also pass a `TD` or `timestamp`) with a more adequate `hardforkBy()` method flexibly taking in the adequate value type for a HF change, see PR [#2798](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2798):
 
 ```ts
-common.setHardforkBy({ blockNumber: 5000000n }) // Setting a mainnet common to a Block from `Byzantium` (and so: to `Byzantium` HF)
-common.setHardforkBy({ timestamp: 1681340000n }) // Setting a mainnet common to a post-Shanghai timestamp
-common.setHardforkBy({ blockNumber, timestamp }) // Setting a common with to a not pre-known HF using both block number and timestamp
+common.setHardforkBy({ blockNumber: 5000000n }); // Setting a mainnet common to a Block from `Byzantium` (and so: to `Byzantium` HF)
+common.setHardforkBy({ timestamp: 1681340000n }); // Setting a mainnet common to a post-Shanghai timestamp
+common.setHardforkBy({ blockNumber, timestamp }); // Setting a common with to a not pre-known HF using both block number and timestamp
 ```
 
 There is a third option `td` which is Merge specific and should normally not be used except for a very rare set of dynamic Merge-HF scenarios.
@@ -515,11 +515,11 @@ The `initKZG()` method can be used as follows:
 
 ```ts
 // Make the kzg library available globally
-import * as kzg from 'c-kzg'
-import { initKZG } from '@ethereumjs/util'
+import * as kzg from 'c-kzg';
+import { initKZG } from '@ethereumjs/util';
 
 // Initialize the trusted setup
-initKZG(kzg, 'path/to/my/trusted_setup.txt')
+initKZG(kzg, 'path/to/my/trusted_setup.txt');
 ```
 
 For further information on this see the respective section in `@ethereumjs-util` [README](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/util).
@@ -547,7 +547,7 @@ Two new handy constructors have been added to the `Block` class to bring the con
 `Block.fromBeaconPayloadJson()` allows to initialize an Ethereum execution layer (EL) block with a payload received from the beacon chain (consensus layer (CL)) via an RPC call. 🤩 The new constructor can be used as follows:
 
 ```ts
-const block = await Block.fromBeaconPayloadJson(payload, { common })
+const block = await Block.fromBeaconPayloadJson(payload, { common });
 ```
 
 If you already have the execution payload embedded within a beacon block you can alternatively directly use the `Block.fromExecutionPayload()` constructor.
@@ -563,15 +563,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -657,9 +657,9 @@ This release fully supports all EIPs included in the [Shanghai](https://github.c
 You can instantiate a Shanghai-enabled Common instance for your transactions with:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai });
 ```
 
 ### EIP-4844 Shard Blob Transactions Support (experimental)
@@ -671,9 +671,9 @@ This release supports an experimental version of the blob transaction type intro
 To create blocks which include blob transactions you have to active EIP-4844 in the associated `@ethereumjs/common` library:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Shanghai, eips: [4844] });
 ```
 
 **Note:** Working with blob transactions needs a manual KZG library installation and global initialization, see [KZG Setup](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/tx/README.md#kzg-setup) for instructions.
@@ -694,19 +694,19 @@ This release comes with experimental [EIP-4895](https://eips.ethereum.org/EIPS/e
 Withdrawals support can be activated by initializing a respective `Common` object, here is an example for a `Block` object initialization:
 
 ```ts
-import { Block } from '@ethereumjs/block'
-import { Common, Chain } from '@ethereumjs/common'
-import { Address } from '@ethereumjs/util'
-import type { WithdrawalData } from '@ethereumjs/util'
+import { Block } from '@ethereumjs/block';
+import { Common, Chain } from '@ethereumjs/common';
+import { Address } from '@ethereumjs/util';
+import type { WithdrawalData } from '@ethereumjs/util';
 
-const common = new Common({ chain: Chain.Mainnet, eips: [4895] })
+const common = new Common({ chain: Chain.Mainnet, eips: [4895] });
 
 const withdrawal = <WithdrawalData>{
   index: BigInt(0),
   validatorIndex: BigInt(0),
   address: new Address(Buffer.from('20'.repeat(20), 'hex')),
   amount: BigInt(1000),
-}
+};
 
 const block = Block.fromBlockData(
   {
@@ -721,7 +721,7 @@ const block = Block.fromBlockData(
   {
     common,
   },
-)
+);
 ```
 
 There is a new data option `withdrawals` to pass in system-level withdrawal operations, the block header also needs to contain a matching `withdrawalsRoot`, which is mandatory to be passed in when `EIP-4895` is activated.
@@ -741,12 +741,12 @@ For lots of custom chains (for e.g. devnets and testnets), you might come across
 `Common` now has a new constructor `Common.fromGethGenesis()` - see PRs [#2300](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2300) and [#2319](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2319) - which can be used in following manner to instantiate for example a VM run or a tx with a `genesis.json` based Common:
 
 ```ts
-import { Common } from '@ethereumjs/common'
+import { Common } from '@ethereumjs/common';
 // Load geth genesis json file into lets say `genesisJson` and optional `chain` and `genesisHash`
-const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash })
+const common = Common.fromGethGenesis(genesisJson, { chain: 'customChain', genesisHash });
 // If you don't have `genesisHash` while initiating common, you can later configure common (for e.g.
 // calculating it afterwards by using the `@ethereumjs/blockchain` package)
-common.setForkHashes(genesisHash)
+common.setForkHashes(genesisHash);
 ```
 
 ### New RPC and Ethers Static Constructors
@@ -800,15 +800,15 @@ This means that if this library is instantiated without providing an explicit `C
 If you want to prevent these kind of implicit HF switches in the future it is likely a good practice to just always do your upper-level library instantiations with a `Common` instance setting an explicit HF, e.g.:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.London });
 const block = Block.fromBlockData(
   {
     // Provide your block data here or use default values
   },
   { common },
-)
+);
 ```
 
 ## Other Changes
@@ -835,17 +835,17 @@ Since our [@ethereumjs/common](https://github.com/ethereumjs/ethereumjs-monorepo
 So Common import and usage is changing from:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 to:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 ### Removed Default Imports in this Library
@@ -879,15 +879,15 @@ This means that a Block object instantiated without providing an explicit `Commo
 If you want to prevent these kind of implicit HF switches in the future it is likely a good practice to just always do your upper-level library instantiations with a `Common` instance setting an explicit HF, e.g.:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 const block = Block.fromBlockData(
   {
     // Provide your block data here or use default values
   },
   { common },
-)
+);
 ```
 
 ### BigInt Introduction / ES2020 Build Target
@@ -1008,16 +1008,16 @@ Please note that for backwards-compatibility reasons the associated Common is st
 An ArrowGlacier block can be instantiated with:
 
 ```ts
-import { Block } from '@ethereumjs/block'
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import { Block } from '@ethereumjs/block';
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.ArrowGlacier });
 const block = Block.fromBlockData(
   {
     // Provide your block data here or use default values
   },
   { common },
-)
+);
 ```
 
 ### Additional Error Context for Error Messages
@@ -1064,15 +1064,15 @@ Proof-of-Stake compatible execution blocks come with its own set of header field
 You can instantiate a Merge/PoS block like this:
 
 ```ts
-import { Block } from '@ethereumjs/block'
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+import { Block } from '@ethereumjs/block';
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 const block = Block.fromBlockData(
   {
     // Provide your block data here or use default values
   },
   { common },
-)
+);
 ```
 
 See: PR [#1393](https://github.com/ethereumjs/ethereumjs-monorepo/pull/1393) and PR [#1408](https://github.com/ethereumjs/ethereumjs-monorepo/pull/1393)
@@ -1109,10 +1109,10 @@ Source files from the `src` folder are now included in the distribution build, s
 This `Block` release comes with full functional support for the `london` hardfork (all EIPs are finalized and integrated and `london` HF can be activated, there are no final block numbers for the HF integrated though yet). Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `Common` instance with a `london` HF activated:
 
 ```ts
-import { BN } from 'ethereumjs-util'
-import { Block } from '@ethereumjs/block'
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'london' })
+import { BN } from 'ethereumjs-util';
+import { Block } from '@ethereumjs/block';
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'london' });
 
 const block = Block.fromBlockData(
   {
@@ -1123,11 +1123,11 @@ const block = Block.fromBlockData(
     },
   },
   { common },
-)
+);
 
 // Base fee will increase for next block since the
 // gas used is greater than half the gas limit
-block.header.calcNextBaseFee().toNumber() // 11
+block.header.calcNextBaseFee().toNumber(); // 11
 ```
 
 #### EIP-1559: Fee market change for ETH 1.0 chain
@@ -1157,10 +1157,10 @@ This release gets the `Block` library ready for the `berlin` HF by adding suppor
 Please note that the default HF is still set to `istanbul`. You therefore need to explicitly set the `hardfork` parameter for instantiating a `Block` instance with a `berlin` HF activated:
 
 ```ts
-import { Block } from 'ethereumjs-block'
-import Common from '@ethereumjs/common'
-const common = new Common({ chain: 'mainnet', hardfork: 'berlin' })
-const block = Block.fromBlockData({}, { common })
+import { Block } from 'ethereumjs-block';
+import Common from '@ethereumjs/common';
+const common = new Common({ chain: 'mainnet', hardfork: 'berlin' });
+const block = Block.fromBlockData({}, { common });
 ```
 
 #### EthereumJS Libraries - Typed Transactions Readiness
@@ -1187,8 +1187,8 @@ This release introduces Clique/PoA support for the `Block` library, see the main
 For sealing a block on instantiation there is a new `cliqueSigner` constructor option:
 
 ```ts
-const cliqueSigner = Buffer.from('PRIVATE_KEY_HEX_STRING', 'hex')
-const block = Block.fromHeaderData(headerData, { cliqueSigner })
+const cliqueSigner = Buffer.from('PRIVATE_KEY_HEX_STRING', 'hex');
+const block = Block.fromHeaderData(headerData, { cliqueSigner });
 ```
 
 Additionally there are the following new utility methods for Clique/PoA related functionality in the `BlockHeader` class:
@@ -1232,15 +1232,15 @@ The import structure has slightly changed along:
 **TypeScript**
 
 ```ts
-import { BlockHeader } from 'ethereumjs-block'
-import { Block } from 'ethereumjs-block'
+import { BlockHeader } from 'ethereumjs-block';
+import { Block } from 'ethereumjs-block';
 ```
 
 **JavaScript/Node.js**
 
 ```javascript
-const BlockHeader = require('ethereumjs-block').BlockHeader
-const Block = require('ethereumjs-block').Block
+const BlockHeader = require('ethereumjs-block').BlockHeader;
+const Block = require('ethereumjs-block').Block;
 ```
 
 The library now also comes with a **type declaration file** distributed along with the package published.
@@ -1270,8 +1270,8 @@ const headerData = {
   difficulty: 131072,
   gasLimit: 8000000,
   timestamp: 1562422144,
-}
-const header = BlockHeader.fromHeaderData(headerData)
+};
+const header = BlockHeader.fromHeaderData(headerData);
 ```
 
 2. Create a `BlockHeader` from an RLP-serialized header `Buffer` with `BlockHeader.fromRLPSerializedHeader(serialized: Buffer, opts: BlockOptions)`.
@@ -1280,15 +1280,15 @@ const header = BlockHeader.fromHeaderData(headerData)
 const serialized = Buffer.from(
   'f901f7a06bfee7294bf44572b7266358e627f3c35105e1c3851f3de09e6d646f955725a7a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347940000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421b9010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000830200000f837a120080845d20ab8080a00000000000000000000000000000000000000000000000000000000000000000880000000000000000',
   'hex',
-)
-const header = BlockHeader.fromRLPSerializedHeader(serialized)
+);
+const header = BlockHeader.fromRLPSerializedHeader(serialized);
 ```
 
 3. Create a `BlockHeader` from an array of `Buffer` values, you can do a first short roundtrip test with:
 
 ```ts
-const valuesArray = header.raw()
-BlockHeader.fromValuesArray(valuesArray)
+const valuesArray = header.raw();
+BlockHeader.fromValuesArray(valuesArray);
 ```
 
 Generally internal types representing block header values are now closer to their domain representation (number, difficulty, gasLimit) instead of having everything represented as a `Buffer`.
@@ -1329,7 +1329,7 @@ Usage example:
 
 ```javascript
 try {
-  await block.validate(blockchain)
+  await block.validate(blockchain);
   // Block validation has passed
 } catch (err) {
   // handle errors appropriately
@@ -1432,15 +1432,15 @@ The import structure has slightly changed along:
 **TypeScript**
 
 ```ts
-import { BlockHeader } from 'ethereumjs-block'
-import { Block } from 'ethereumjs-block'
+import { BlockHeader } from 'ethereumjs-block';
+import { Block } from 'ethereumjs-block';
 ```
 
 **JavaScript/Node.js**
 
 ```javascript
-const BlockHeader = require('ethereumjs-block').BlockHeader
-const Block = require('ethereumjs-block').Block
+const BlockHeader = require('ethereumjs-block').BlockHeader;
+const Block = require('ethereumjs-block').Block;
 ```
 
 The library now also comes with a **type declaration file** distributed
@@ -1478,8 +1478,8 @@ const headerData = {
   difficulty: 131072,
   gasLimit: 8000000,
   timestamp: 1562422144,
-}
-const header = BlockHeader.fromHeaderData(headerData)
+};
+const header = BlockHeader.fromHeaderData(headerData);
 ```
 
 2. Create a `BlockHeader` from an RLP-serialized header `Buffer` with `BlockHeader.fromRLPSerializedHeader(serialized: Buffer, opts: BlockOptions)`.
@@ -1488,15 +1488,15 @@ const header = BlockHeader.fromHeaderData(headerData)
 const serialized = Buffer.from(
   'f901f7a06bfee7294bf44572b7266358e627f3c35105e1c3851f3de09e6d646f955725a7a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347940000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421b9010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000830200000f837a120080845d20ab8080a00000000000000000000000000000000000000000000000000000000000000000880000000000000000',
   'hex',
-)
-const header = BlockHeader.fromRLPSerializedHeader(serialized)
+);
+const header = BlockHeader.fromRLPSerializedHeader(serialized);
 ```
 
 3. Create a `BlockHeader` from an array of `Buffer` values, you can do a first short roundtrip test with:
 
 ```ts
-const valuesArray = header.raw()
-BlockHeader.fromValuesArray(valuesArray)
+const valuesArray = header.raw();
+BlockHeader.fromValuesArray(valuesArray);
 ```
 
 Generally internal types representing block header values are now closer to their domain representation
@@ -1538,7 +1538,7 @@ Usage example:
 
 ```javascript
 try {
-  await block.validate(blockchain)
+  await block.validate(blockchain);
   // Block validation has passed
 } catch (err) {
   // handle errors appropriately

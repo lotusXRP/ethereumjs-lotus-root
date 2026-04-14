@@ -32,15 +32,15 @@
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name                     | Type                                                                    |
+| :----------------------- | :---------------------------------------------------------------------- |
 | `deletedCanonicalBlocks` | (`data`: `Block`[], `resolve?`: (`result?`: `any`) => `void`) => `void` |
 
 #### Defined in
 
 [types.ts:8](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L8)
 
-___
+---
 
 ### OnBlock
 
@@ -52,9 +52,9 @@ ___
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `block` | `Block` |
+| Name    | Type      |
+| :------ | :-------- |
+| `block` | `Block`   |
 | `reorg` | `boolean` |
 
 ##### Returns

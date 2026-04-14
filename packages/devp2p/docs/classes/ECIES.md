@@ -34,11 +34,11 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name         | Type         |
+| :----------- | :----------- |
 | `privateKey` | `Uint8Array` |
-| `id` | `Uint8Array` |
-| `remoteId` | `Uint8Array` |
+| `id`         | `Uint8Array` |
+| `remoteId`   | `Uint8Array` |
 
 #### Defined in
 
@@ -48,14 +48,14 @@
 
 ### \_decryptMessage
 
-▸ **_decryptMessage**(`data`, `sharedMacData?`): `Uint8Array`
+▸ **\_decryptMessage**(`data`, `sharedMacData?`): `Uint8Array`
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `data` | `Uint8Array` | `undefined` |
-| `sharedMacData` | ``null`` \| `Uint8Array` | `null` |
+| Name            | Type                   | Default value |
+| :-------------- | :--------------------- | :------------ |
+| `data`          | `Uint8Array`           | `undefined`   |
+| `sharedMacData` | `null` \| `Uint8Array` | `null`        |
 
 #### Returns
 
@@ -65,18 +65,18 @@
 
 [packages/devp2p/src/rlpx/ecies.ts:119](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L119)
 
-___
+---
 
 ### \_encryptMessage
 
-▸ **_encryptMessage**(`data`, `sharedMacData?`): `undefined` \| `Uint8Array`
+▸ **\_encryptMessage**(`data`, `sharedMacData?`): `undefined` \| `Uint8Array`
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `data` | `Uint8Array` | `undefined` |
-| `sharedMacData` | ``null`` \| `Uint8Array` | `null` |
+| Name            | Type                   | Default value |
+| :-------------- | :--------------------- | :------------ |
+| `data`          | `Uint8Array`           | `undefined`   |
+| `sharedMacData` | `null` \| `Uint8Array` | `null`        |
 
 #### Returns
 
@@ -86,18 +86,18 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:90](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L90)
 
-___
+---
 
 ### \_setupFrame
 
-▸ **_setupFrame**(`remoteData`, `incoming`): `void`
+▸ **\_setupFrame**(`remoteData`, `incoming`): `void`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name         | Type         |
+| :----------- | :----------- |
 | `remoteData` | `Uint8Array` |
-| `incoming` | `boolean` |
+| `incoming`   | `boolean`    |
 
 #### Returns
 
@@ -107,7 +107,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:154](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L154)
 
-___
+---
 
 ### createAckEIP8
 
@@ -121,7 +121,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:284](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L284)
 
-___
+---
 
 ### createAckOld
 
@@ -135,7 +135,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:301](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L301)
 
-___
+---
 
 ### createAuthEIP8
 
@@ -149,7 +149,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:178](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L178)
 
-___
+---
 
 ### createAuthNonEIP8
 
@@ -163,7 +163,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:201](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L201)
 
-___
+---
 
 ### createBody
 
@@ -171,8 +171,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type         |
+| :----- | :----------- |
 | `data` | `Uint8Array` |
 
 #### Returns
@@ -183,7 +183,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:378](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L378)
 
-___
+---
 
 ### createHeader
 
@@ -191,8 +191,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type     |
+| :----- | :------- |
 | `size` | `number` |
 
 #### Returns
@@ -203,7 +203,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:347](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L347)
 
-___
+---
 
 ### parseAckEIP8
 
@@ -211,8 +211,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type         |
+| :----- | :----------- |
 | `data` | `Uint8Array` |
 
 #### Returns
@@ -223,7 +223,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:341](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L341)
 
-___
+---
 
 ### parseAckPlain
 
@@ -231,10 +231,10 @@ ___
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `data` | `Uint8Array` | `undefined` |
-| `sharedMacData` | ``null`` \| `Uint8Array` | `null` |
+| Name            | Type                   | Default value |
+| :-------------- | :--------------------- | :------------ |
+| `data`          | `Uint8Array`           | `undefined`   |
+| `sharedMacData` | `null` \| `Uint8Array` | `null`        |
 
 #### Returns
 
@@ -244,7 +244,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:311](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L311)
 
-___
+---
 
 ### parseAuthEIP8
 
@@ -252,8 +252,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type         |
+| :----- | :----------- |
 | `data` | `Uint8Array` |
 
 #### Returns
@@ -264,7 +264,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:278](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L278)
 
-___
+---
 
 ### parseAuthPlain
 
@@ -272,10 +272,10 @@ ___
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `data` | `Uint8Array` | `undefined` |
-| `sharedMacData` | ``null`` \| `Uint8Array` | `null` |
+| Name            | Type                   | Default value |
+| :-------------- | :--------------------- | :------------ |
+| `data`          | `Uint8Array`           | `undefined`   |
+| `sharedMacData` | `null` \| `Uint8Array` | `null`        |
 
 #### Returns
 
@@ -285,7 +285,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:218](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L218)
 
-___
+---
 
 ### parseBody
 
@@ -293,8 +293,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type         |
+| :----- | :----------- |
 | `data` | `Uint8Array` |
 
 #### Returns
@@ -305,7 +305,7 @@ ___
 
 [packages/devp2p/src/rlpx/ecies.ts:389](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/ecies.ts#L389)
 
-___
+---
 
 ### parseHeader
 
@@ -313,8 +313,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type         |
+| :----- | :----------- |
 | `data` | `Uint8Array` |
 
 #### Returns

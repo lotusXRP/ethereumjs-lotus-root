@@ -1,10 +1,10 @@
-import { createBlock, genRequestsRoot } from '@ethereumjs/block'
-import { ConsensusType, Hardfork } from '@ethereumjs/common'
-import { type EVM, type EVMInterface, VerkleAccessWitness } from '@ethereumjs/evm'
-import { MerklePatriciaTrie } from '@ethereumjs/mpt'
-import { RLP } from '@ethereumjs/rlp'
-import { StatelessVerkleStateManager, verifyVerkleStateProof } from '@ethereumjs/statemanager'
-import { TransactionType } from '@ethereumjs/tx'
+import { createBlock, genRequestsRoot } from '@ethereumjs/block';
+import { ConsensusType, Hardfork } from '@ethereumjs/common';
+import { type EVM, type EVMInterface, VerkleAccessWitness } from '@ethereumjs/evm';
+import { MerklePatriciaTrie } from '@ethereumjs/mpt';
+import { RLP } from '@ethereumjs/rlp';
+import { StatelessVerkleStateManager, verifyVerkleStateProof } from '@ethereumjs/statemanager';
+import { TransactionType } from '@ethereumjs/tx';
 import {
   Account,
   Address,
@@ -25,15 +25,15 @@ import {
   setLengthLeft,
   short,
   unprefixedHexToBytes,
-} from '@ethereumjs/util'
-import debugDefault from 'debug'
-import { sha256 } from 'ethereum-cryptography/sha256'
+} from '@ethereumjs/util';
+import debugDefault from 'debug';
+import { sha256 } from 'ethereum-cryptography/sha256';
 
-import { Bloom } from './bloom/index.js'
-import { emitEVMProfile } from './emitEVMProfile.js'
-import { accumulateRequests } from './requests.js'
+import { Bloom } from './bloom/index.js';
+import { emitEVMProfile } from './emitEVMProfile.js';
+import { accumulateRequests } from './requests.js';
 
-import { runTx } from './index.js'
+import { runTx } from './index.js';
 
 import type {
   AfterBlockEvent,
@@ -44,23 +44,23 @@ import type {
   RunBlockResult,
   RunTxResult,
   TxReceipt,
-} from './types.js'
-import type { VM } from './vm.js'
-import type { Block } from '@ethereumjs/block'
-import type { Common } from '@ethereumjs/common'
-import type { CLRequest, CLRequestType, PrefixedHexString } from '@ethereumjs/util'
+} from './types.js';
+import type { VM } from './vm.js';
+import type { Block } from '@ethereumjs/block';
+import type { Common } from '@ethereumjs/common';
+import type { CLRequest, CLRequestType, PrefixedHexString } from '@ethereumjs/util';
 
-const debug = debugDefault('vm:block')
+const debug = debugDefault('vm:block');
 
 const parentBeaconBlockRootAddress = createAddressFromString(
   '0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02',
-)
+);
 
-let enableProfiler = false
-const stateRootCPLabel = 'New state root, DAO HF, checkpoints, block validation'
-const processTxsLabel = 'Tx processing [ use per-tx profiler for more details ]'
-const withdrawalsRewardsCommitLabel = 'Withdrawals, Rewards, EVM journal commit'
-const entireBlockLabel = 'Entire block'
+let enableProfiler = false;
+const stateRootCPLabel = 'New state root, DAO HF, checkpoints, block validation';
+const processTxsLabel = 'Tx processing [ use per-tx profiler for more details ]';
+const withdrawalsRewardsCommitLabel = 'Withdrawals, Rewards, EVM journal commit';
+const entireBlockLabel = 'Entire block';
 
 /**
  * Processes the `block` running all of the transactions it contains and updating the miner's account
@@ -75,27 +75,27 @@ const entireBlockLabel = 'Entire block'
  */
 export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResult> {
   if (vm['_opts'].profilerOpts?.reportAfterBlock === true) {
-    enableProfiler = true
+    enableProfiler = true;
     // eslint-disable-next-line no-console
-    console.time(entireBlockLabel)
+    console.time(entireBlockLabel);
   }
 
-  const stateManager = vm.stateManager
+  const stateManager = vm.stateManager;
 
-  const { root } = opts
-  const clearCache = opts.clearCache ?? true
-  const setHardfork = opts.setHardfork ?? false
-  let { block } = opts
-  const generateFields = opts.generate === true
+  const { root } = opts;
+  const clearCache = opts.clearCache ?? true;
+  const setHardfork = opts.setHardfork ?? false;
+  let { block } = opts;
+  const generateFields = opts.generate === true;
 
   if (enableProfiler) {
     const title = `Profiler run - Block ${block.header.number} (${bytesToHex(block.hash())} with ${
       block.transactions.length
-    } txs`
+    } txs`;
     // eslint-disable-next-line no-console
-    console.log(title)
+    console.log(title);
     // eslint-disable-next-line no-console
-    console.time(stateRootCPLabel)
+    console.time(stateRootCPLabel);
   }
 
   /**
@@ -105,76 +105,76 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
    * @type {Object}
    * @property {Block} block emits the block that is about to be processed
    */
-  await vm._emit('beforeBlock', block)
+  await vm._emit('beforeBlock', block);
 
   if (setHardfork !== false || vm['_setHardfork'] !== false) {
-    const setHardforkUsed = setHardfork ?? vm['_setHardfork']
+    const setHardforkUsed = setHardfork ?? vm['_setHardfork'];
     if (setHardforkUsed === true) {
       vm.common.setHardforkBy({
         blockNumber: block.header.number,
         timestamp: block.header.timestamp,
-      })
+      });
     }
   }
 
   if (vm.DEBUG) {
-    debug('-'.repeat(100))
+    debug('-'.repeat(100));
     debug(
       `Running block hash=${bytesToHex(block.hash())} number=${
         block.header.number
       } hardfork=${vm.common.hardfork()}`,
-    )
+    );
   }
 
   // Set state root if provided
   if (root) {
     if (vm.DEBUG) {
-      debug(`Set provided state root ${bytesToHex(root)} clearCache=${clearCache}`)
+      debug(`Set provided state root ${bytesToHex(root)} clearCache=${clearCache}`);
     }
-    await stateManager.setStateRoot(root, clearCache)
+    await stateManager.setStateRoot(root, clearCache);
   }
 
   if (vm.common.isActivatedEIP(6800)) {
     // Initialize the access witness
 
     if (vm.common.customCrypto.verkle === undefined) {
-      throw Error('verkleCrypto required when EIP-6800 is active')
+      throw Error('verkleCrypto required when EIP-6800 is active');
     }
     vm.evm.verkleAccessWitness = new VerkleAccessWitness({
       verkleCrypto: vm.common.customCrypto.verkle,
-    })
+    });
     vm.evm.systemVerkleAccessWitness = new VerkleAccessWitness({
       verkleCrypto: vm.common.customCrypto.verkle,
-    })
+    });
 
     if (typeof stateManager.initVerkleExecutionWitness !== 'function') {
-      throw Error(`VerkleStateManager needed for execution of verkle blocks`)
+      throw Error(`VerkleStateManager needed for execution of verkle blocks`);
     }
 
     if (vm.DEBUG) {
-      debug(`Initializing executionWitness`)
+      debug(`Initializing executionWitness`);
     }
     if (clearCache) {
-      stateManager.clearCaches()
+      stateManager.clearCaches();
     }
 
     // Populate the execution witness
-    stateManager.initVerkleExecutionWitness!(block.header.number, block.executionWitness)
+    stateManager.initVerkleExecutionWitness!(block.header.number, block.executionWitness);
 
     if (stateManager instanceof StatelessVerkleStateManager) {
       // Update the stateRoot cache
-      await stateManager.setStateRoot(block.header.stateRoot)
+      await stateManager.setStateRoot(block.header.stateRoot);
       if (verifyVerkleStateProof(stateManager) === true) {
         if (vm.DEBUG) {
-          debug(`Verkle proof verification succeeded`)
+          debug(`Verkle proof verification succeeded`);
         }
       } else {
-        throw Error(`Verkle proof verification failed`)
+        throw Error(`Verkle proof verification failed`);
       }
     }
   } else {
     if (typeof stateManager.initVerkleExecutionWitness === 'function') {
-      throw Error(`StatelessVerkleStateManager can't execute merkle blocks`)
+      throw Error(`StatelessVerkleStateManager can't execute merkle blocks`);
     }
   }
 
@@ -184,24 +184,24 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
     block.header.number === vm.common.hardforkBlock(Hardfork.Dao)!
   ) {
     if (vm.DEBUG) {
-      debug(`Apply DAO hardfork`)
+      debug(`Apply DAO hardfork`);
     }
 
-    await vm.evm.journal.checkpoint()
-    await _applyDAOHardfork(vm.evm)
-    await vm.evm.journal.commit()
+    await vm.evm.journal.checkpoint();
+    await _applyDAOHardfork(vm.evm);
+    await vm.evm.journal.commit();
   }
 
   // Checkpoint state
-  await vm.evm.journal.checkpoint()
+  await vm.evm.journal.checkpoint();
   if (vm.DEBUG) {
-    debug(`block checkpoint`)
+    debug(`block checkpoint`);
   }
 
-  let result: ApplyBlockResult
+  let result: ApplyBlockResult;
 
   try {
-    result = await applyBlock(vm, block, opts)
+    result = await applyBlock(vm, block, opts);
     if (vm.DEBUG) {
       debug(
         `Received block results gasUsed=${result.gasUsed} bloom=${short(result.bloom.bitvector)} (${
@@ -209,44 +209,44 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
         } bytes) receiptsRoot=${bytesToHex(result.receiptsRoot)} receipts=${
           result.receipts.length
         } txResults=${result.results.length}`,
-      )
+      );
     }
   } catch (err: unknown) {
-    await vm.evm.journal.revert()
+    await vm.evm.journal.revert();
     if (vm.DEBUG) {
-      debug(`block checkpoint reverted`)
+      debug(`block checkpoint reverted`);
     }
     if (enableProfiler) {
       // eslint-disable-next-line no-console
-      console.timeEnd(withdrawalsRewardsCommitLabel)
+      console.timeEnd(withdrawalsRewardsCommitLabel);
     }
-    throw err
+    throw err;
   }
 
-  let requestsHash: Uint8Array | undefined
-  let requests: CLRequest<CLRequestType>[] | undefined
+  let requestsHash: Uint8Array | undefined;
+  let requests: CLRequest<CLRequestType>[] | undefined;
   if (block.common.isActivatedEIP(7685)) {
-    const sha256Function = vm.common.customCrypto.sha256 ?? sha256
-    requests = await accumulateRequests(vm, result.results)
-    requestsHash = genRequestsRoot(requests, sha256Function)
+    const sha256Function = vm.common.customCrypto.sha256 ?? sha256;
+    requests = await accumulateRequests(vm, result.results);
+    requestsHash = genRequestsRoot(requests, sha256Function);
   }
 
   // Persist state
-  await vm.evm.journal.commit()
+  await vm.evm.journal.commit();
   if (vm.DEBUG) {
-    debug(`block checkpoint committed`)
+    debug(`block checkpoint committed`);
   }
 
-  const stateRoot = await stateManager.getStateRoot()
+  const stateRoot = await stateManager.getStateRoot();
 
   // Given the generate option, either set resulting header
   // values to the current block, or validate the resulting
   // header values against the current block.
   if (generateFields) {
-    const logsBloom = result.bloom.bitvector
-    const gasUsed = result.gasUsed
-    const receiptTrie = result.receiptsRoot
-    const transactionsTrie = await _genTxTrie(block)
+    const logsBloom = result.bloom.bitvector;
+    const gasUsed = result.gasUsed;
+    const receiptTrie = result.receiptsRoot;
+    const transactionsTrie = await _genTxTrie(block);
     const generatedFields = {
       stateRoot,
       logsBloom,
@@ -254,12 +254,12 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
       receiptTrie,
       transactionsTrie,
       requestsHash,
-    }
+    };
     const blockData = {
       ...block,
       header: { ...block.header, ...generatedFields },
-    }
-    block = createBlock(blockData, { common: vm.common })
+    };
+    block = createBlock(blockData, { common: vm.common });
   } else {
     if (vm.common.isActivatedEIP(7685)) {
       if (!equalsBytes(block.header.requestsHash!, requestsHash!)) {
@@ -268,9 +268,9 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
             `Invalid requestsHash received=${bytesToHex(
               block.header.requestsHash!,
             )} expected=${bytesToHex(requestsHash!)}`,
-          )
-        const msg = _errorMsg('invalid requestsHash', vm, block)
-        throw EthereumJSErrorWithoutCode(msg)
+          );
+        const msg = _errorMsg('invalid requestsHash', vm, block);
+        throw EthereumJSErrorWithoutCode(msg);
       }
     }
 
@@ -282,10 +282,10 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
             `Invalid receiptTrie received=${bytesToHex(result.receiptsRoot)} expected=${bytesToHex(
               block.header.receiptTrie,
             )}`,
-          )
+          );
         }
-        const msg = _errorMsg('invalid receiptTrie', vm, block)
-        throw EthereumJSErrorWithoutCode(msg)
+        const msg = _errorMsg('invalid receiptTrie', vm, block);
+        throw EthereumJSErrorWithoutCode(msg);
       }
       if (!(equalsBytes(result.bloom.bitvector, block.header.logsBloom) === true)) {
         if (vm.DEBUG) {
@@ -293,17 +293,17 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
             `Invalid bloom received=${bytesToHex(result.bloom.bitvector)} expected=${bytesToHex(
               block.header.logsBloom,
             )}`,
-          )
+          );
         }
-        const msg = _errorMsg('invalid bloom', vm, block)
-        throw EthereumJSErrorWithoutCode(msg)
+        const msg = _errorMsg('invalid bloom', vm, block);
+        throw EthereumJSErrorWithoutCode(msg);
       }
       if (result.gasUsed !== block.header.gasUsed) {
         if (vm.DEBUG) {
-          debug(`Invalid gasUsed received=${result.gasUsed} expected=${block.header.gasUsed}`)
+          debug(`Invalid gasUsed received=${result.gasUsed} expected=${block.header.gasUsed}`);
         }
-        const msg = _errorMsg('invalid gasUsed', vm, block)
-        throw EthereumJSErrorWithoutCode(msg)
+        const msg = _errorMsg('invalid gasUsed', vm, block);
+        throw EthereumJSErrorWithoutCode(msg);
       }
       if (!(equalsBytes(stateRoot, block.header.stateRoot) === true)) {
         if (vm.DEBUG) {
@@ -311,7 +311,7 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
             `Invalid stateRoot received=${bytesToHex(stateRoot)} expected=${bytesToHex(
               block.header.stateRoot,
             )}`,
-          )
+          );
         }
         const msg = _errorMsg(
           `invalid block stateRoot, got: ${bytesToHex(stateRoot)}, want: ${bytesToHex(
@@ -319,14 +319,14 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
           )}`,
           vm,
           block,
-        )
-        throw EthereumJSErrorWithoutCode(msg)
+        );
+        throw EthereumJSErrorWithoutCode(msg);
       }
     }
 
     if (vm.common.isActivatedEIP(6800)) {
       if (vm.evm.verkleAccessWitness === undefined) {
-        throw Error(`verkleAccessWitness required if verkle (EIP-6800) is activated`)
+        throw Error(`verkleAccessWitness required if verkle (EIP-6800) is activated`);
       }
       // If verkle is activated and executing statelessly, only validate the post-state
       if (
@@ -334,15 +334,15 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
       ) {
         throw EthereumJSErrorWithoutCode(
           `Verkle post state verification failed on block ${block.header.number}`,
-        )
+        );
       }
-      debug(`Verkle post state verification succeeded`)
+      debug(`Verkle post state verification succeeded`);
     }
   }
 
   if (enableProfiler) {
     // eslint-disable-next-line no-console
-    console.timeEnd(withdrawalsRewardsCommitLabel)
+    console.timeEnd(withdrawalsRewardsCommitLabel);
   }
 
   const results: RunBlockResult = {
@@ -355,9 +355,9 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
     preimages: result.preimages,
     requestsHash,
     requests,
-  }
+  };
 
-  const afterBlockEvent: AfterBlockEvent = { ...results, block }
+  const afterBlockEvent: AfterBlockEvent = { ...results, block };
 
   /**
    * The `afterBlock` event
@@ -366,30 +366,30 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
    * @type {AfterBlockEvent}
    * @property {AfterBlockEvent} result emits the results of processing a block
    */
-  await vm._emit('afterBlock', afterBlockEvent)
+  await vm._emit('afterBlock', afterBlockEvent);
   if (vm.DEBUG) {
     debug(
       `Running block finished hash=${bytesToHex(block.hash())} number=${
         block.header.number
       } hardfork=${vm.common.hardfork()}`,
-    )
+    );
   }
 
   if (enableProfiler) {
     // eslint-disable-next-line no-console
-    console.timeEnd(entireBlockLabel)
-    const logs = (<EVM>vm.evm).getPerformanceLogs()
+    console.timeEnd(entireBlockLabel);
+    const logs = (<EVM>vm.evm).getPerformanceLogs();
     if (logs.precompiles.length === 0 && logs.opcodes.length === 0) {
       // eslint-disable-next-line no-console
-      console.log('No block txs with precompile or opcode execution.')
+      console.log('No block txs with precompile or opcode execution.');
     }
 
-    emitEVMProfile(logs.precompiles, 'Precompile performance')
-    emitEVMProfile(logs.opcodes, 'Opcodes performance')
-    ;(<EVM>vm.evm).clearPerformanceLogs()
+    emitEVMProfile(logs.precompiles, 'Precompile performance');
+    emitEVMProfile(logs.opcodes, 'Opcodes performance');
+    (<EVM>vm.evm).clearPerformanceLogs();
   }
 
-  return results
+  return results;
 }
 
 /**
@@ -404,58 +404,58 @@ async function applyBlock(vm: VM, block: Block, opts: RunBlockOpts): Promise<App
   // Validate block
   if (opts.skipBlockValidation !== true) {
     if (block.header.gasLimit >= BigInt('0x8000000000000000')) {
-      const msg = _errorMsg('Invalid block with gas limit greater than (2^63 - 1)', vm, block)
-      throw EthereumJSErrorWithoutCode(msg)
+      const msg = _errorMsg('Invalid block with gas limit greater than (2^63 - 1)', vm, block);
+      throw EthereumJSErrorWithoutCode(msg);
     } else {
       if (vm.DEBUG) {
-        debug(`Validate block`)
+        debug(`Validate block`);
       }
       // TODO: decide what block validation method is appropriate here
       if (opts.skipHeaderValidation !== true) {
         if (typeof (<any>vm.blockchain).validateHeader === 'function') {
-          await (<any>vm.blockchain).validateHeader(block.header)
+          await (<any>vm.blockchain).validateHeader(block.header);
         } else {
           throw EthereumJSErrorWithoutCode(
             'cannot validate header: blockchain has no `validateHeader` method',
-          )
+          );
         }
       }
-      await block.validateData()
+      await block.validateData();
     }
   }
   if (vm.common.isActivatedEIP(4788)) {
     if (vm.DEBUG) {
-      debug(`accumulate parentBeaconBlockRoot`)
+      debug(`accumulate parentBeaconBlockRoot`);
     }
     await accumulateParentBeaconBlockRoot(
       vm,
       block.header.parentBeaconBlockRoot!,
       block.header.timestamp,
-    )
+    );
   }
   if (vm.common.isActivatedEIP(2935)) {
     if (vm.DEBUG) {
-      debug(`accumulate parentBlockHash `)
+      debug(`accumulate parentBlockHash `);
     }
 
-    await accumulateParentBlockHash(vm, block.header.number, block.header.parentHash)
+    await accumulateParentBlockHash(vm, block.header.number, block.header.parentHash);
   }
 
   if (enableProfiler) {
     // eslint-disable-next-line no-console
-    console.timeEnd(stateRootCPLabel)
+    console.timeEnd(stateRootCPLabel);
   }
 
   // Apply transactions
   if (vm.DEBUG) {
-    debug(`Apply transactions`)
+    debug(`Apply transactions`);
   }
 
-  const blockResults = await applyTransactions(vm, block, opts)
+  const blockResults = await applyTransactions(vm, block, opts);
 
   if (enableProfiler) {
     // eslint-disable-next-line no-console
-    console.time(withdrawalsRewardsCommitLabel)
+    console.time(withdrawalsRewardsCommitLabel);
   }
 
   // Add txResult preimages to the blockResults preimages
@@ -465,49 +465,49 @@ async function applyBlock(vm: VM, block: Block, opts: RunBlockOpts): Promise<App
     if (vm.evm.stateManager.getAppliedKey === undefined) {
       throw EthereumJSErrorWithoutCode(
         'applyBlock: evm.stateManager.getAppliedKey can not be undefined if reportPreimages is true',
-      )
+      );
     }
     blockResults.preimages.set(
       bytesToHex(vm.evm.stateManager.getAppliedKey(block.header.coinbase.toBytes())),
       block.header.coinbase.toBytes(),
-    )
+    );
     for (const txResult of blockResults.results) {
       if (txResult.preimages !== undefined) {
         for (const [key, preimage] of txResult.preimages) {
-          blockResults.preimages.set(key, preimage)
+          blockResults.preimages.set(key, preimage);
         }
       }
     }
   }
 
   if (vm.common.isActivatedEIP(4895)) {
-    if (opts.reportPreimages === true) vm.evm.journal.startReportingPreimages!()
-    await assignWithdrawals(vm, block)
+    if (opts.reportPreimages === true) vm.evm.journal.startReportingPreimages!();
+    await assignWithdrawals(vm, block);
     if (opts.reportPreimages === true && vm.evm.journal.preimages !== undefined) {
       for (const [key, preimage] of vm.evm.journal.preimages) {
-        blockResults.preimages.set(key, preimage)
+        blockResults.preimages.set(key, preimage);
       }
     }
-    await vm.evm.journal.cleanup()
+    await vm.evm.journal.cleanup();
   }
   // Pay ommers and miners
   if (block.common.consensusType() === ConsensusType.ProofOfWork) {
-    await assignBlockRewards(vm, block)
+    await assignBlockRewards(vm, block);
   }
 
   // Merge systemVerkleAccessWitness with verkleAccessWitness
   if (vm.common.isActivatedEIP(6800) && vm.evm.systemVerkleAccessWitness !== undefined) {
-    vm.evm.systemVerkleAccessWitness?.commit()
+    vm.evm.systemVerkleAccessWitness?.commit();
     if (vm.DEBUG) {
-      debug('Verkle access witness aggregate costs:')
-      vm.evm.verkleAccessWitness?.debugWitnessCost()
-      debug('System verkle access witness aggregate costs:')
-      vm.evm.systemVerkleAccessWitness?.debugWitnessCost()
+      debug('Verkle access witness aggregate costs:');
+      vm.evm.verkleAccessWitness?.debugWitnessCost();
+      debug('System verkle access witness aggregate costs:');
+      vm.evm.systemVerkleAccessWitness?.debugWitnessCost();
     }
-    vm.evm.verkleAccessWitness?.merge(vm.evm.systemVerkleAccessWitness)
+    vm.evm.verkleAccessWitness?.merge(vm.evm.systemVerkleAccessWitness);
   }
 
-  return blockResults
+  return blockResults;
 }
 
 /**
@@ -527,78 +527,80 @@ export async function accumulateParentBlockHash(
   if (!vm.common.isActivatedEIP(2935)) {
     throw EthereumJSErrorWithoutCode(
       'Cannot call `accumulateParentBlockHash`: EIP 2935 is not active',
-    )
+    );
   }
-  const historyAddress = new Address(bigIntToAddressBytes(vm.common.param('historyStorageAddress')))
-  const historyServeWindow = vm.common.param('historyServeWindow')
+  const historyAddress = new Address(
+    bigIntToAddressBytes(vm.common.param('historyStorageAddress')),
+  );
+  const historyServeWindow = vm.common.param('historyServeWindow');
 
   // getAccount with historyAddress will throw error as witnesses are not bundled
   // but we need to put account so as to query later for slot
-  const code = await vm.stateManager.getCode(historyAddress)
+  const code = await vm.stateManager.getCode(historyAddress);
 
   if (code.length === 0) {
     // Exit early, system contract has no code so no storage is written
-    return
+    return;
   }
 
   async function putBlockHash(vm: VM, hash: Uint8Array, number: bigint) {
     // ringKey is the key the hash is actually put in (it is a ring buffer)
-    const ringKey = number % historyServeWindow
+    const ringKey = number % historyServeWindow;
 
     // generate access witness
     if (vm.common.isActivatedEIP(6800)) {
       if (vm.evm.systemVerkleAccessWitness === undefined) {
-        throw Error(`verkleAccessWitness required if verkle (EIP-6800) is activated`)
+        throw Error(`verkleAccessWitness required if verkle (EIP-6800) is activated`);
       }
       // Add to system verkle access witness so that it doesn't warm up tx accesses
-      vm.evm.systemVerkleAccessWitness.writeAccountStorage(historyAddress, ringKey)
+      vm.evm.systemVerkleAccessWitness.writeAccountStorage(historyAddress, ringKey);
     }
-    const key = setLengthLeft(bigIntToBytes(ringKey), 32)
-    await vm.stateManager.putStorage(historyAddress, key, hash)
+    const key = setLengthLeft(bigIntToBytes(ringKey), 32);
+    await vm.stateManager.putStorage(historyAddress, key, hash);
   }
-  await putBlockHash(vm, parentHash, currentBlockNumber - BIGINT_1)
+  await putBlockHash(vm, parentHash, currentBlockNumber - BIGINT_1);
 
   // do cleanup if the code was not deployed
-  await vm.evm.journal.cleanup()
+  await vm.evm.journal.cleanup();
 }
 
 export async function accumulateParentBeaconBlockRoot(vm: VM, root: Uint8Array, timestamp: bigint) {
   if (!vm.common.isActivatedEIP(4788)) {
     throw EthereumJSErrorWithoutCode(
       'Cannot call `accumulateParentBeaconBlockRoot`: EIP 4788 is not active',
-    )
+    );
   }
   // Save the parentBeaconBlockRoot to the beaconroot stateful precompile ring buffers
-  const historicalRootsLength = BigInt(vm.common.param('historicalRootsLength'))
-  const timestampIndex = timestamp % historicalRootsLength
-  const timestampExtended = timestampIndex + historicalRootsLength
+  const historicalRootsLength = BigInt(vm.common.param('historicalRootsLength'));
+  const timestampIndex = timestamp % historicalRootsLength;
+  const timestampExtended = timestampIndex + historicalRootsLength;
 
   /**
    * Note: (by Gabriel)
    * Get account will throw an error in stateless execution b/c witnesses are not bundled
    * But we do need an account so we are able to put the storage
    */
-  const code = await vm.stateManager.getCode(parentBeaconBlockRootAddress)
+  const code = await vm.stateManager.getCode(parentBeaconBlockRootAddress);
 
   if (code.length === 0) {
     // Exit early, system contract has no code so no storage is written
     // TODO: verify with Gabriel that this is fine regarding verkle (should we put an empty account?)
-    return
+    return;
   }
 
   await vm.stateManager.putStorage(
     parentBeaconBlockRootAddress,
     setLengthLeft(bigIntToBytes(timestampIndex), 32),
     bigIntToBytes(timestamp),
-  )
+  );
   await vm.stateManager.putStorage(
     parentBeaconBlockRootAddress,
     setLengthLeft(bigIntToBytes(timestampExtended), 32),
     root,
-  )
+  );
 
   // do cleanup if the code was not deployed
-  await vm.evm.journal.cleanup()
+  await vm.evm.journal.cleanup();
 }
 
 /**
@@ -611,41 +613,41 @@ export async function accumulateParentBeaconBlockRoot(vm: VM, root: Uint8Array, 
 async function applyTransactions(vm: VM, block: Block, opts: RunBlockOpts) {
   if (enableProfiler) {
     // eslint-disable-next-line no-console
-    console.time(processTxsLabel)
+    console.time(processTxsLabel);
   }
 
-  const bloom = new Bloom(undefined, vm.common)
+  const bloom = new Bloom(undefined, vm.common);
   // the total amount of gas used processing these transactions
-  let gasUsed = BIGINT_0
+  let gasUsed = BIGINT_0;
 
-  let receiptTrie: MerklePatriciaTrie | undefined = undefined
+  let receiptTrie: MerklePatriciaTrie | undefined = undefined;
   if (block.transactions.length !== 0) {
-    receiptTrie = new MerklePatriciaTrie({ common: vm.common })
+    receiptTrie = new MerklePatriciaTrie({ common: vm.common });
   }
 
-  const receipts: readonly TxReceipt[] = []
-  const txResults: readonly RunTxResult[] = []
+  const receipts: readonly TxReceipt[] = [];
+  const txResults: readonly RunTxResult[] = [];
 
   /*
    * Process transactions
    */
   for (let txIdx = 0; txIdx < block.transactions.length; txIdx++) {
-    const tx = block.transactions[txIdx]
+    const tx = block.transactions[txIdx];
 
-    let maxGasLimit
+    let maxGasLimit;
     if (vm.common.isActivatedEIP(1559)) {
-      maxGasLimit = block.header.gasLimit * vm.common.param('elasticityMultiplier')
+      maxGasLimit = block.header.gasLimit * vm.common.param('elasticityMultiplier');
     } else {
-      maxGasLimit = block.header.gasLimit
+      maxGasLimit = block.header.gasLimit;
     }
-    const gasLimitIsHigherThanBlock = maxGasLimit < tx.gasLimit + gasUsed
+    const gasLimitIsHigherThanBlock = maxGasLimit < tx.gasLimit + gasUsed;
     if (gasLimitIsHigherThanBlock) {
-      const msg = _errorMsg('tx has a higher gas limit than the block', vm, block)
-      throw EthereumJSErrorWithoutCode(msg)
+      const msg = _errorMsg('tx has a higher gas limit than the block', vm, block);
+      throw EthereumJSErrorWithoutCode(msg);
     }
 
     // Run the tx through the VM
-    const { skipBalance, skipNonce, skipHardForkValidation, reportPreimages } = opts
+    const { skipBalance, skipNonce, skipHardForkValidation, reportPreimages } = opts;
 
     const txRes = await runTx(vm, {
       tx,
@@ -655,33 +657,33 @@ async function applyTransactions(vm: VM, block: Block, opts: RunBlockOpts) {
       skipHardForkValidation,
       blockGasUsed: gasUsed,
       reportPreimages,
-    })
-    txResults.push(txRes)
+    });
+    txResults.push(txRes);
     if (vm.DEBUG) {
-      debug('-'.repeat(100))
+      debug('-'.repeat(100));
     }
 
     // Add to total block gas usage
-    gasUsed += txRes.totalGasSpent
+    gasUsed += txRes.totalGasSpent;
     if (vm.DEBUG) {
-      debug(`Add tx gas used (${txRes.totalGasSpent}) to total block gas usage (-> ${gasUsed})`)
+      debug(`Add tx gas used (${txRes.totalGasSpent}) to total block gas usage (-> ${gasUsed})`);
     }
 
     // Combine blooms via bitwise OR
-    bloom.or(txRes.bloom)
+    bloom.or(txRes.bloom);
 
     // Add receipt to trie to later calculate receipt root
-    receipts.push(txRes.receipt)
-    const encodedReceipt = encodeReceipt(txRes.receipt, tx.type)
-    await receiptTrie!.put(RLP.encode(txIdx), encodedReceipt)
+    receipts.push(txRes.receipt);
+    const encodedReceipt = encodeReceipt(txRes.receipt, tx.type);
+    await receiptTrie!.put(RLP.encode(txIdx), encodedReceipt);
   }
 
   if (enableProfiler) {
     // eslint-disable-next-line no-console
-    console.timeEnd(processTxsLabel)
+    console.timeEnd(processTxsLabel);
   }
 
-  const receiptsRoot = receiptTrie !== undefined ? receiptTrie.root() : KECCAK256_RLP
+  const receiptsRoot = receiptTrie !== undefined ? receiptTrie.root() : KECCAK256_RLP;
 
   return {
     bloom,
@@ -690,18 +692,18 @@ async function applyTransactions(vm: VM, block: Block, opts: RunBlockOpts) {
     receiptsRoot,
     receipts,
     results: txResults,
-  }
+  };
 }
 
 async function assignWithdrawals(vm: VM, block: Block): Promise<void> {
-  const withdrawals = block.withdrawals!
+  const withdrawals = block.withdrawals!;
   for (const withdrawal of withdrawals) {
-    const { address, amount } = withdrawal
+    const { address, amount } = withdrawal;
     // Withdrawal amount is represented in Gwei so needs to be
     // converted to wei
     // Note: event if amount is 0, still reward the account
     // such that the account is touched and marked for cleanup if it is empty
-    await rewardAccount(vm.evm, address, amount * GWEI_TO_WEI, vm.common)
+    await rewardAccount(vm.evm, address, amount * GWEI_TO_WEI, vm.common);
   }
 }
 
@@ -711,23 +713,23 @@ async function assignWithdrawals(vm: VM, block: Block): Promise<void> {
  */
 async function assignBlockRewards(vm: VM, block: Block): Promise<void> {
   if (vm.DEBUG) {
-    debug(`Assign block rewards`)
+    debug(`Assign block rewards`);
   }
-  const minerReward = vm.common.param('minerReward')
-  const ommers = block.uncleHeaders
+  const minerReward = vm.common.param('minerReward');
+  const ommers = block.uncleHeaders;
   // Reward ommers
   for (const ommer of ommers) {
-    const reward = calculateOmmerReward(ommer.number, block.header.number, minerReward)
-    const account = await rewardAccount(vm.evm, ommer.coinbase, reward, vm.common)
+    const reward = calculateOmmerReward(ommer.number, block.header.number, minerReward);
+    const account = await rewardAccount(vm.evm, ommer.coinbase, reward, vm.common);
     if (vm.DEBUG) {
-      debug(`Add uncle reward ${reward} to account ${ommer.coinbase} (-> ${account.balance})`)
+      debug(`Add uncle reward ${reward} to account ${ommer.coinbase} (-> ${account.balance})`);
     }
   }
   // Reward miner
-  const reward = calculateMinerReward(minerReward, ommers.length)
-  const account = await rewardAccount(vm.evm, block.header.coinbase, reward, vm.common)
+  const reward = calculateMinerReward(minerReward, ommers.length);
+  const account = await rewardAccount(vm.evm, block.header.coinbase, reward, vm.common);
   if (vm.DEBUG) {
-    debug(`Add miner reward ${reward} to account ${block.header.coinbase} (-> ${account.balance})`)
+    debug(`Add miner reward ${reward} to account ${block.header.coinbase} (-> ${account.balance})`);
   }
 }
 
@@ -736,20 +738,20 @@ function calculateOmmerReward(
   blockNumber: bigint,
   minerReward: bigint,
 ): bigint {
-  const heightDiff = blockNumber - ommerBlockNumber
-  let reward = ((BIGINT_8 - heightDiff) * minerReward) / BIGINT_8
+  const heightDiff = blockNumber - ommerBlockNumber;
+  let reward = ((BIGINT_8 - heightDiff) * minerReward) / BIGINT_8;
   if (reward < BIGINT_0) {
-    reward = BIGINT_0
+    reward = BIGINT_0;
   }
-  return reward
+  return reward;
 }
 
 export function calculateMinerReward(minerReward: bigint, ommersNum: number): bigint {
   // calculate nibling reward
-  const niblingReward = minerReward / BigInt(32)
-  const totalNiblingReward = niblingReward * BigInt(ommersNum)
-  const reward = minerReward + totalNiblingReward
-  return reward
+  const niblingReward = minerReward / BigInt(32);
+  const totalNiblingReward = niblingReward * BigInt(ommersNum);
+  const reward = minerReward + totalNiblingReward;
+  return reward;
 }
 
 export async function rewardAccount(
@@ -758,28 +760,28 @@ export async function rewardAccount(
   reward: bigint,
   common: Common,
 ): Promise<Account> {
-  let account = await evm.stateManager.getAccount(address)
+  let account = await evm.stateManager.getAccount(address);
   if (account === undefined) {
     if (common.isActivatedEIP(6800) === true && reward !== BIGINT_0) {
       if (evm.systemVerkleAccessWitness === undefined) {
-        throw Error(`verkleAccessWitness required if verkle (EIP-6800) is activated`)
+        throw Error(`verkleAccessWitness required if verkle (EIP-6800) is activated`);
       }
-      evm.systemVerkleAccessWitness.writeAccountHeader(address)
+      evm.systemVerkleAccessWitness.writeAccountHeader(address);
     }
-    account = new Account()
+    account = new Account();
   }
-  account.balance += reward
-  await evm.journal.putAccount(address, account)
+  account.balance += reward;
+  await evm.journal.putAccount(address, account);
 
   if (common.isActivatedEIP(6800) === true && reward !== BIGINT_0) {
     if (evm.systemVerkleAccessWitness === undefined) {
-      throw Error(`verkleAccessWitness required if verkle (EIP-6800) is activated`)
+      throw Error(`verkleAccessWitness required if verkle (EIP-6800) is activated`);
     }
     // use vm utility to build access but the computed gas is not charged and hence free
-    evm.systemVerkleAccessWitness.writeAccountBasicData(address)
-    evm.systemVerkleAccessWitness.readAccountCodeHash(address)
+    evm.systemVerkleAccessWitness.writeAccountBasicData(address);
+    evm.systemVerkleAccessWitness.readAccountCodeHash(address);
   }
-  return account
+  return account;
 }
 
 /**
@@ -792,62 +794,62 @@ export function encodeReceipt(receipt: TxReceipt, txType: TransactionType) {
     bigIntToBytes(receipt.cumulativeBlockGasUsed),
     receipt.bitvector,
     receipt.logs,
-  ])
+  ]);
 
   if (txType === TransactionType.Legacy) {
-    return encoded
+    return encoded;
   }
 
   // Serialize receipt according to EIP-2718:
   // `typed-receipt = tx-type || receipt-data`
-  return concatBytes(intToBytes(txType), encoded)
+  return concatBytes(intToBytes(txType), encoded);
 }
 
 /**
  * Apply the DAO fork changes to the VM
  */
 async function _applyDAOHardfork(evm: EVMInterface) {
-  const state = evm.stateManager
+  const state = evm.stateManager;
 
   /* DAO account list */
-  const DAOAccountList = DAOConfig.DAOAccounts
-  const DAORefundContract = DAOConfig.DAORefundContract
+  const DAOAccountList = DAOConfig.DAOAccounts;
+  const DAORefundContract = DAOConfig.DAORefundContract;
 
-  const DAORefundContractAddress = new Address(unprefixedHexToBytes(DAORefundContract))
+  const DAORefundContractAddress = new Address(unprefixedHexToBytes(DAORefundContract));
   if ((await state.getAccount(DAORefundContractAddress)) === undefined) {
-    await evm.journal.putAccount(DAORefundContractAddress, new Account())
+    await evm.journal.putAccount(DAORefundContractAddress, new Account());
   }
-  let DAORefundAccount = await state.getAccount(DAORefundContractAddress)
+  let DAORefundAccount = await state.getAccount(DAORefundContractAddress);
   if (DAORefundAccount === undefined) {
-    DAORefundAccount = new Account()
+    DAORefundAccount = new Account();
   }
 
   for (const addr of DAOAccountList) {
     // retrieve the account and add it to the DAO's Refund accounts' balance.
-    const address = new Address(unprefixedHexToBytes(addr))
-    let account = await state.getAccount(address)
+    const address = new Address(unprefixedHexToBytes(addr));
+    let account = await state.getAccount(address);
     if (account === undefined) {
-      account = new Account()
+      account = new Account();
     }
-    DAORefundAccount.balance += account.balance
+    DAORefundAccount.balance += account.balance;
     // clear the accounts' balance
-    account.balance = BIGINT_0
-    await evm.journal.putAccount(address, account)
+    account.balance = BIGINT_0;
+    await evm.journal.putAccount(address, account);
   }
 
   // finally, put the Refund Account
-  await evm.journal.putAccount(DAORefundContractAddress, DAORefundAccount)
+  await evm.journal.putAccount(DAORefundContractAddress, DAORefundAccount);
 }
 
 async function _genTxTrie(block: Block) {
   if (block.transactions.length === 0) {
-    return KECCAK256_RLP
+    return KECCAK256_RLP;
   }
-  const trie = new MerklePatriciaTrie({ common: block.common })
+  const trie = new MerklePatriciaTrie({ common: block.common });
   for (const [i, tx] of block.transactions.entries()) {
-    await trie.put(RLP.encode(i), tx.serialize())
+    await trie.put(RLP.encode(i), tx.serialize());
   }
-  return trie.root()
+  return trie.root();
 }
 
 /**
@@ -857,10 +859,10 @@ async function _genTxTrie(block: Block) {
  * @hidden
  */
 function _errorMsg(msg: string, vm: VM, block: Block) {
-  const blockErrorStr = 'errorStr' in block ? block.errorStr() : 'block'
+  const blockErrorStr = 'errorStr' in block ? block.errorStr() : 'block';
 
-  const errorMsg = `${msg} (${vm.errorStr()} -> ${blockErrorStr})`
-  return errorMsg
+  const errorMsg = `${msg} (${vm.errorStr()} -> ${blockErrorStr})`;
+  return errorMsg;
 }
 
 const DAOConfig = {
@@ -983,4 +985,4 @@ const DAOConfig = {
     '807640a13483f8ac783c557fcdf27be11ea4ac7a',
   ],
   DAORefundContract: 'bf4ed7b27f1d666546e30d74d50d173d20bca754',
-}
+};

@@ -1,24 +1,24 @@
-import { Hardfork } from '@ethereumjs/common'
-import { EthereumJSErrorWithoutCode } from '@ethereumjs/util'
+import { Hardfork } from '@ethereumjs/common';
+import { EthereumJSErrorWithoutCode } from '@ethereumjs/util';
 
-import { handlers } from './functions.js'
-import { dynamicGasHandlers } from './gas.js'
-import { getFullname } from './util.js'
+import { handlers } from './functions.js';
+import { dynamicGasHandlers } from './gas.js';
+import { getFullname } from './util.js';
 
-import type { CustomOpcode } from '../types.js'
-import type { OpHandler } from './functions.js'
-import type { AsyncDynamicGasHandler, SyncDynamicGasHandler } from './gas.js'
-import type { Common } from '@ethereumjs/common'
+import type { CustomOpcode } from '../types.js';
+import type { OpHandler } from './functions.js';
+import type { AsyncDynamicGasHandler, SyncDynamicGasHandler } from './gas.js';
+import type { Common } from '@ethereumjs/common';
 
 export class Opcode {
-  readonly code: number
-  readonly name: string
-  readonly fullName: string
-  readonly fee: number
-  readonly feeBigInt: bigint
-  readonly isAsync: boolean
-  readonly dynamicGas: boolean
-  readonly isInvalid: boolean
+  readonly code: number;
+  readonly name: string;
+  readonly fullName: string;
+  readonly fee: number;
+  readonly feeBigInt: bigint;
+  readonly isAsync: boolean;
+  readonly dynamicGas: boolean;
+  readonly isInvalid: boolean;
 
   constructor({
     code,
@@ -28,44 +28,44 @@ export class Opcode {
     isAsync,
     dynamicGas,
   }: {
-    code: number
-    name: string
-    fullName: string
-    fee: number
-    isAsync: boolean
-    dynamicGas: boolean
+    code: number;
+    name: string;
+    fullName: string;
+    fee: number;
+    isAsync: boolean;
+    dynamicGas: boolean;
   }) {
-    this.code = code
-    this.name = name
-    this.fullName = fullName
-    this.fee = fee
-    this.feeBigInt = BigInt(fee)
-    this.isAsync = isAsync
-    this.dynamicGas = dynamicGas
-    this.isInvalid = this.name === 'INVALID'
+    this.code = code;
+    this.name = name;
+    this.fullName = fullName;
+    this.fee = fee;
+    this.feeBigInt = BigInt(fee);
+    this.isAsync = isAsync;
+    this.dynamicGas = dynamicGas;
+    this.isInvalid = this.name === 'INVALID';
 
     // Opcode isn't subject to change, thus all further modifications are prevented.
-    Object.freeze(this)
+    Object.freeze(this);
   }
 }
 
-export type OpcodeList = Map<number, Opcode>
-type OpcodeEntry = { [key: number]: { name: string; isAsync: boolean; dynamicGas: boolean } }
-type OpcodeEntryFee = OpcodeEntry & { [key: number]: { fee: number } }
+export type OpcodeList = Map<number, Opcode>;
+type OpcodeEntry = { [key: number]: { name: string; isAsync: boolean; dynamicGas: boolean } };
+type OpcodeEntryFee = OpcodeEntry & { [key: number]: { fee: number } };
 
 // Default: sync and no dynamic gas
 const defaultOp = (name: string) => {
-  return { name, isAsync: false, dynamicGas: false }
-}
+  return { name, isAsync: false, dynamicGas: false };
+};
 const dynamicGasOp = (name: string) => {
-  return { name, isAsync: false, dynamicGas: true }
-}
+  return { name, isAsync: false, dynamicGas: true };
+};
 const asyncOp = (name: string) => {
-  return { name, isAsync: true, dynamicGas: false }
-}
+  return { name, isAsync: true, dynamicGas: false };
+};
 const asyncAndDynamicGasOp = (name: string) => {
-  return { name, isAsync: true, dynamicGas: true }
-}
+  return { name, isAsync: true, dynamicGas: true };
+};
 
 // Base opcode list. The opcode list is extended in future hardforks
 const opcodes: OpcodeEntry = {
@@ -220,7 +220,7 @@ const opcodes: OpcodeEntry = {
   // '0x70', range - other
   0xfe: defaultOp('INVALID'),
   0xff: asyncAndDynamicGasOp('SELFDESTRUCT'),
-}
+};
 
 // Array of hard forks in order. These changes are repeatedly applied to `opcodes` until the hard fork is in the future based upon the common
 // TODO: All gas price changes should be moved to common
@@ -279,7 +279,7 @@ const hardforkOpcodes: { hardfork: Hardfork; opcodes: OpcodeEntry }[] = [
       0x44: asyncOp('PREVRANDAO'), // EIP-4399
     },
   },
-]
+];
 
 const eipOpcodes: { eip: number; opcodes: OpcodeEntry }[] = [
   {
@@ -373,7 +373,7 @@ const eipOpcodes: { eip: number; opcodes: OpcodeEntry }[] = [
       0xee: asyncAndDynamicGasOp('RETURNCONTRACT'),
     },
   },
-]
+];
 
 /**
  * Convert basic opcode info dictionary into complete OpcodeList instance.
@@ -382,10 +382,10 @@ const eipOpcodes: { eip: number; opcodes: OpcodeEntry }[] = [
  * @returns {OpcodeList} Complete Opcode list
  */
 function createOpcodes(opcodes: OpcodeEntryFee): OpcodeList {
-  const result: OpcodeList = new Map()
+  const result: OpcodeList = new Map();
   for (const [key, value] of Object.entries(opcodes)) {
-    const code = parseInt(key, 10)
-    if (isNaN(value.fee)) value.fee = 0
+    const code = parseInt(key, 10);
+    if (isNaN(value.fee)) value.fee = 0;
     result.set(
       code,
       new Opcode({
@@ -393,24 +393,24 @@ function createOpcodes(opcodes: OpcodeEntryFee): OpcodeList {
         fullName: getFullname(code, value.name),
         ...value,
       }),
-    )
+    );
   }
-  return result
+  return result;
 }
 
 type OpcodeContext = {
-  dynamicGasHandlers: Map<number, AsyncDynamicGasHandler | SyncDynamicGasHandler>
-  handlers: Map<number, OpHandler>
-  opcodes: OpcodeList
-  opcodeMap: OpcodeMap
-}
+  dynamicGasHandlers: Map<number, AsyncDynamicGasHandler | SyncDynamicGasHandler>;
+  handlers: Map<number, OpHandler>;
+  opcodes: OpcodeList;
+  opcodeMap: OpcodeMap;
+};
 
 export type OpcodeMapEntry = {
-  opcodeInfo: Opcode
-  opHandler: OpHandler
-  gasHandler: AsyncDynamicGasHandler | SyncDynamicGasHandler
-}
-export type OpcodeMap = OpcodeMapEntry[]
+  opcodeInfo: Opcode;
+  opHandler: OpHandler;
+  gasHandler: AsyncDynamicGasHandler | SyncDynamicGasHandler;
+};
+export type OpcodeMap = OpcodeMapEntry[];
 
 /**
  * Get suitable opcodes for the required hardfork.
@@ -420,44 +420,44 @@ export type OpcodeMap = OpcodeMapEntry[]
  * @returns {OpcodeList} Opcodes dictionary object.
  */
 export function getOpcodesForHF(common: Common, customOpcodes?: CustomOpcode[]): OpcodeContext {
-  let opcodeBuilder: unknown = { ...opcodes }
+  let opcodeBuilder: unknown = { ...opcodes };
 
-  const handlersCopy = new Map(handlers)
-  const dynamicGasHandlersCopy = new Map(dynamicGasHandlers)
+  const handlersCopy = new Map(handlers);
+  const dynamicGasHandlersCopy = new Map(dynamicGasHandlers);
 
   for (let fork = 0; fork < hardforkOpcodes.length; fork++) {
     if (common.gteHardfork(hardforkOpcodes[fork].hardfork)) {
-      opcodeBuilder = { ...opcodeBuilder, ...hardforkOpcodes[fork].opcodes }
+      opcodeBuilder = { ...opcodeBuilder, ...hardforkOpcodes[fork].opcodes };
     }
   }
   for (const eipOps of eipOpcodes) {
     if (common.isActivatedEIP(eipOps.eip)) {
-      opcodeBuilder = { ...opcodeBuilder, ...eipOps.opcodes }
+      opcodeBuilder = { ...opcodeBuilder, ...eipOps.opcodes };
     }
   }
 
   for (const key in opcodeBuilder) {
-    const baseFee = Number(common.param(`${opcodeBuilder[key].name.toLowerCase()}Gas`))
+    const baseFee = Number(common.param(`${opcodeBuilder[key].name.toLowerCase()}Gas`));
     // explicitly verify that we have defined a base fee
     if (baseFee === undefined) {
-      throw EthereumJSErrorWithoutCode(`base fee not defined for: ${opcodeBuilder[key].name}`)
+      throw EthereumJSErrorWithoutCode(`base fee not defined for: ${opcodeBuilder[key].name}`);
     }
-    opcodeBuilder[key].fee = baseFee
+    opcodeBuilder[key].fee = baseFee;
   }
 
   if (customOpcodes) {
     for (const _code of customOpcodes) {
-      const code = <any>_code
+      const code = <any>_code;
       if (code.logicFunction === undefined) {
-        delete opcodeBuilder[code.opcode]
-        continue
+        delete opcodeBuilder[code.opcode];
+        continue;
       }
 
       // Sanity checks
       if (code.opcodeName === undefined || code.baseFee === undefined) {
         throw EthereumJSErrorWithoutCode(
           `Custom opcode ${code.opcode} does not have the required values: opcodeName and baseFee are required`,
-        )
+        );
       }
       const entry = {
         [code.opcode]: {
@@ -467,37 +467,37 @@ export function getOpcodesForHF(common: Common, customOpcodes?: CustomOpcode[]):
           fee: code.baseFee,
           feeBigInt: BigInt(code.baseFee),
         },
-      }
-      opcodeBuilder = { ...opcodeBuilder, ...entry }
+      };
+      opcodeBuilder = { ...opcodeBuilder, ...entry };
       if (code.gasFunction !== undefined) {
-        dynamicGasHandlersCopy.set(code.opcode, code.gasFunction)
+        dynamicGasHandlersCopy.set(code.opcode, code.gasFunction);
       }
       // logicFunction is never undefined
-      handlersCopy.set(code.opcode, code.logicFunction)
+      handlersCopy.set(code.opcode, code.logicFunction);
     }
   }
 
   //const dynamicGasHandlers = dynamicGasHandlersCopy
   //const handlers = handlersCopy
-  const ops = createOpcodes(opcodeBuilder)
+  const ops = createOpcodes(opcodeBuilder);
 
-  const opcodeMap: OpcodeMap = []
+  const opcodeMap: OpcodeMap = [];
 
   for (const [opNumber, op] of ops) {
-    const dynamicGas = dynamicGasHandlersCopy.get(opNumber)!
-    const handler = handlersCopy.get(opNumber)!
+    const dynamicGas = dynamicGasHandlersCopy.get(opNumber)!;
+    const handler = handlersCopy.get(opNumber)!;
     opcodeMap[opNumber] = {
       opcodeInfo: op,
       opHandler: handler,
       gasHandler: dynamicGas,
-    }
+    };
   }
 
-  const INVALID = opcodeMap[0xfe]
+  const INVALID = opcodeMap[0xfe];
 
   for (let i = 0x0; i <= 0xff; i++) {
     if (opcodeMap[i] === undefined) {
-      opcodeMap[i] = INVALID
+      opcodeMap[i] = INVALID;
     }
   }
 
@@ -506,5 +506,5 @@ export function getOpcodesForHF(common: Common, customOpcodes?: CustomOpcode[]):
     handlers: handlersCopy,
     opcodes: ops,
     opcodeMap,
-  }
+  };
 }

@@ -1,4 +1,4 @@
-import type { GenesisState } from '@ethereumjs/util'
+import type { GenesisState } from '@ethereumjs/util';
 
 export const goerliGenesis: GenesisState = {
   '0x0000000000000000000000000000000000000000': '0x1',
@@ -261,4 +261,4 @@ export const goerliGenesis: GenesisState = {
   '0xa8e8f14732658e4b51e8711931053a8a69baf2b1': '0x152d02c7e14af6800000',
   '0xd9a5179f091d85051d3c982785efd1455cec8699': '0x84595161401484a000000',
   '0xe0a2bd4258d2768837baa26a28fe71dc079f84c7': '0x4a47e3c12448f4ad000000',
-}
+};

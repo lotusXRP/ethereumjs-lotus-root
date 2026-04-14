@@ -1,16 +1,16 @@
-import { addHexPrefix, bigIntToHex } from './bytes.js'
-import { isHexString } from './internal.js'
+import { addHexPrefix, bigIntToHex } from './bytes.js';
+import { isHexString } from './internal.js';
 
-import type { PrefixedHexString } from './types.js'
+import type { PrefixedHexString } from './types.js';
 
-export type StoragePair = [key: PrefixedHexString, value: PrefixedHexString]
+export type StoragePair = [key: PrefixedHexString, value: PrefixedHexString];
 
 export type AccountState = [
   balance: PrefixedHexString,
   code: PrefixedHexString,
   storage: Array<StoragePair>,
   nonce: PrefixedHexString,
-]
+];
 
 /**
  * If you are using a custom chain {@link Common}, pass the genesis state.
@@ -37,7 +37,7 @@ export type AccountState = [
  * ```
  */
 export interface GenesisState {
-  [key: string]: PrefixedHexString | AccountState
+  [key: string]: PrefixedHexString | AccountState;
 }
 
 /**
@@ -45,16 +45,16 @@ export interface GenesisState {
  * @param json representing the `alloc` key in a Geth genesis file
  */
 export function parseGethGenesisState(json: unknown) {
-  const state: GenesisState = {}
+  const state: GenesisState = {};
   for (const address of Object.keys(json.alloc)) {
-    let { balance, code, storage, nonce } = json.alloc[address]
+    let { balance, code, storage, nonce } = json.alloc[address];
     // create a map with lowercase for easy lookups
-    const prefixedAddress = addHexPrefix(address.toLowerCase())
-    balance = isHexString(balance) ? balance : bigIntToHex(BigInt(balance))
-    code = code !== undefined ? addHexPrefix(code) : undefined
-    storage = storage !== undefined ? Object.entries(storage) : undefined
-    nonce = nonce !== undefined ? addHexPrefix(nonce) : undefined
-    state[prefixedAddress] = [balance, code, storage, nonce]
+    const prefixedAddress = addHexPrefix(address.toLowerCase());
+    balance = isHexString(balance) ? balance : bigIntToHex(BigInt(balance));
+    code = code !== undefined ? addHexPrefix(code) : undefined;
+    storage = storage !== undefined ? Object.entries(storage) : undefined;
+    nonce = nonce !== undefined ? addHexPrefix(nonce) : undefined;
+    state[prefixedAddress] = [balance, code, storage, nonce];
   }
-  return state
+  return state;
 }

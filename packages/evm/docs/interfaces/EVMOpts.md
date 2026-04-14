@@ -32,7 +32,7 @@ Default: `false` [ONLY set to `true` during debugging]
 
 [types.ts:223](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L223)
 
-___
+---
 
 ### allowUnlimitedInitCodeSize
 
@@ -45,7 +45,7 @@ Gas cost for initcode size analysis will still be charged. Use with caution.
 
 [types.ts:229](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L229)
 
-___
+---
 
 ### blockchain
 
@@ -55,7 +55,7 @@ ___
 
 [types.ts:269](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L269)
 
-___
+---
 
 ### common
 
@@ -101,7 +101,7 @@ Use a Common instance for EVM instantiation.
 - [EIP-7516](https://eips.ethereum.org/EIPS/eip-7516) - BLOBBASEFEE opcode (Cancun)
 - [EIP-7685](https://eips.ethereum.org/EIPS/eip-7685) - General purpose execution layer requests (Prague)
 
-*Annotations:*
+_Annotations:_
 
 - `experimental`: behaviour can change on patch versions
 
@@ -109,7 +109,7 @@ Use a Common instance for EVM instantiation.
 
 [types.ts:215](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L215)
 
-___
+---
 
 ### customOpcodes
 
@@ -121,16 +121,16 @@ To delete an opcode, add an entry of format `{opcode: number}`. This will delete
 If this opcode is then used in the EVM, the `INVALID` opcode would instead be used.
 To add an opcode, add an entry of the following format:
 {
-   // The opcode number which will invoke the custom opcode logic
-   opcode: number
-   // The name of the opcode (as seen in the `step` event)
-   opcodeName: string
-   // The base fee of the opcode
-   baseFee: number
-   // If the opcode charges dynamic gas, add this here. To charge the gas, use the `i` methods of the BN, to update the charged gas
-   gasFunction?: function(runState: RunState, gas: BN, common: Common)
-   // The logic of the opcode which holds the logic of changing the current state
-   logicFunction: function(runState: RunState)
+// The opcode number which will invoke the custom opcode logic
+opcode: number
+// The name of the opcode (as seen in the `step` event)
+opcodeName: string
+// The base fee of the opcode
+baseFee: number
+// If the opcode charges dynamic gas, add this here. To charge the gas, use the `i` methods of the BN, to update the charged gas
+gasFunction?: function(runState: RunState, gas: BN, common: Common)
+// The logic of the opcode which holds the logic of changing the current state
+logicFunction: function(runState: RunState)
 }
 Note: gasFunction and logicFunction can both be async or synchronous functions
 
@@ -138,7 +138,7 @@ Note: gasFunction and logicFunction can both be async or synchronous functions
 
 [types.ts:251](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L251)
 
-___
+---
 
 ### customPrecompiles
 
@@ -148,7 +148,7 @@ ___
 
 [types.ts:259](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L259)
 
-___
+---
 
 ### profiler
 
@@ -158,7 +158,7 @@ ___
 
 [types.ts:274](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L274)
 
-___
+---
 
 ### stateManager
 

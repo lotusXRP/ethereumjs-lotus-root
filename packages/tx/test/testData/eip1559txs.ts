@@ -49,4 +49,4 @@ export const eip1559TxsData = [
       type: '0x02',
     },
   },
-]
+];

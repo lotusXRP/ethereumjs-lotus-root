@@ -1,4 +1,4 @@
-import * as promClient from 'prom-client'
+import * as promClient from 'prom-client';
 
 export const setupMetrics = () => {
   return {
@@ -18,5 +18,5 @@ export const setupMetrics = () => {
       name: 'blob_eip_4844_transactions_in_transaction_pool',
       help: 'Number of blob EIP 4844 transactions in the client transaction pool',
     }),
-  }
-}
+  };
+};

@@ -63,14 +63,14 @@ All default exports for the libraries have been removed since these cause reoccu
 So imports needs to be updated as follows:
 
 ```ts
-import Wallet from 'ethereumjs-wallet'
-import { Wallet } from '@ethereumjs/wallet'
+import Wallet from 'ethereumjs-wallet';
+import { Wallet } from '@ethereumjs/wallet';
 
-import { thirdparty } from 'ethereumjs-wallet'
-import { thirdparty } from '@ethereumjs/wallet'
+import { thirdparty } from 'ethereumjs-wallet';
+import { thirdparty } from '@ethereumjs/wallet';
 
-import { hdkey } from 'ethereumjs-wallet'
-import { hdkey } from '@ethereumjs/wallet'
+import { hdkey } from 'ethereumjs-wallet';
+import { hdkey } from '@ethereumjs/wallet';
 ```
 
 ### Hybrid CJS/ESM Build
@@ -84,15 +84,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -111,15 +111,15 @@ For this library you should check if you use one of the following constructors, 
 
 ```ts
 // wallet
-Wallet.fromPrivateKey()
-Wallet.getPublicKey()
-Wallet.verifyPublicKey()
-Wallet.getAddress()
-Wallet.toV3String()
-Wallet.toV3()
+Wallet.fromPrivateKey();
+Wallet.getPublicKey();
+Wallet.verifyPublicKey();
+Wallet.getAddress();
+Wallet.toV3String();
+Wallet.toV3();
 
 // hdkey
-EthereumHDKey.fromMasterSeed()
+EthereumHDKey.fromMasterSeed();
 ```
 
 We have converted existing Buffer conversion methods to Uint8Array conversion methods in the [@ethereumjs/util](https://github.com/ethereumjs/ethereumjs-monorepo/tree/master/packages/util) `bytes` module, see the respective README section for guidance.
@@ -162,13 +162,13 @@ The way submodules are exposed has been changed along the `TypeScript` rewrite a
 Node.js / ES5:
 
 ```js
-const { hdkey } = require('ethereumjs-wallet')
+const { hdkey } = require('ethereumjs-wallet');
 ```
 
 ESM / TypeScript:
 
 ```js
-import { hdkey } from 'ethereumjs-wallet'
+import { hdkey } from 'ethereumjs-wallet';
 ```
 
 See [README](https://github.com/ethereumjs/ethereumjs-wallet#wallet-api) for examples on the other submodules.
@@ -186,10 +186,10 @@ One example for this is the `Wallet.fromPublicKey()` function, here is the old c
 ```js
 Wallet.fromPublicKey = function (pub, nonStrict) {
   if (nonStrict) {
-    pub = ethUtil.importPublic(pub)
+    pub = ethUtil.importPublic(pub);
   }
-  return new Wallet(null, pub)
-}
+  return new Wallet(null, pub);
+};
 ```
 
 and here the new `TypeScript` code:

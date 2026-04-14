@@ -19,7 +19,7 @@
 
 [node/types.ts:11](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/types.ts#L11)
 
-___
+---
 
 ### 1
 

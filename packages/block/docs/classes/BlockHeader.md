@@ -79,10 +79,10 @@ varying data types. For a default empty header, use [fromHeaderData](BlockHeader
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `headerData` | [`HeaderData`](../interfaces/HeaderData.md) |
-| `opts` | [`BlockOptions`](../interfaces/BlockOptions.md) |
+| Name         | Type                                            |
+| :----------- | :---------------------------------------------- |
+| `headerData` | [`HeaderData`](../interfaces/HeaderData.md)     |
+| `opts`       | [`BlockOptions`](../interfaces/BlockOptions.md) |
 
 #### Defined in
 
@@ -98,7 +98,7 @@ varying data types. For a default empty header, use [fromHeaderData](BlockHeader
 
 [header.ts:61](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L61)
 
-___
+---
 
 ### blobGasUsed
 
@@ -108,7 +108,7 @@ ___
 
 [header.ts:63](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L63)
 
-___
+---
 
 ### coinbase
 
@@ -118,7 +118,7 @@ ___
 
 [header.ts:48](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L48)
 
-___
+---
 
 ### common
 
@@ -128,7 +128,7 @@ ___
 
 [header.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L67)
 
-___
+---
 
 ### difficulty
 
@@ -138,7 +138,7 @@ ___
 
 [header.ts:53](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L53)
 
-___
+---
 
 ### excessBlobGas
 
@@ -148,7 +148,7 @@ ___
 
 [header.ts:64](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L64)
 
-___
+---
 
 ### extraData
 
@@ -158,7 +158,7 @@ ___
 
 [header.ts:58](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L58)
 
-___
+---
 
 ### gasLimit
 
@@ -168,7 +168,7 @@ ___
 
 [header.ts:55](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L55)
 
-___
+---
 
 ### gasUsed
 
@@ -178,7 +178,7 @@ ___
 
 [header.ts:56](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L56)
 
-___
+---
 
 ### logsBloom
 
@@ -188,7 +188,7 @@ ___
 
 [header.ts:52](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L52)
 
-___
+---
 
 ### mixHash
 
@@ -198,7 +198,7 @@ ___
 
 [header.ts:59](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L59)
 
-___
+---
 
 ### nonce
 
@@ -208,7 +208,7 @@ ___
 
 [header.ts:60](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L60)
 
-___
+---
 
 ### number
 
@@ -218,7 +218,7 @@ ___
 
 [header.ts:54](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L54)
 
-___
+---
 
 ### parentBeaconBlockRoot
 
@@ -228,7 +228,7 @@ ___
 
 [header.ts:65](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L65)
 
-___
+---
 
 ### parentHash
 
@@ -238,7 +238,7 @@ ___
 
 [header.ts:46](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L46)
 
-___
+---
 
 ### receiptTrie
 
@@ -248,7 +248,7 @@ ___
 
 [header.ts:51](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L51)
 
-___
+---
 
 ### stateRoot
 
@@ -258,7 +258,7 @@ ___
 
 [header.ts:49](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L49)
 
-___
+---
 
 ### timestamp
 
@@ -268,7 +268,7 @@ ___
 
 [header.ts:57](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L57)
 
-___
+---
 
 ### transactionsTrie
 
@@ -278,7 +278,7 @@ ___
 
 [header.ts:50](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L50)
 
-___
+---
 
 ### uncleHash
 
@@ -288,7 +288,7 @@ ___
 
 [header.ts:47](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L47)
 
-___
+---
 
 ### withdrawalsRoot
 
@@ -324,8 +324,8 @@ Returns the total fee for blob gas spent for including blobs in block.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name       | Type     | Description                              |
+| :--------- | :------- | :--------------------------------------- |
 | `numBlobs` | `number` | number of blobs in the transaction/block |
 
 #### Returns
@@ -338,7 +338,7 @@ the total blob gas fee for numBlobs blobs
 
 [header.ts:621](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L621)
 
-___
+---
 
 ### calcNextBaseFee
 
@@ -354,7 +354,7 @@ Calculates the base fee for a potential next block
 
 [header.ts:552](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L552)
 
-___
+---
 
 ### calcNextBlobGasPrice
 
@@ -372,7 +372,7 @@ The blob gas price
 
 [header.ts:648](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L648)
 
-___
+---
 
 ### calcNextExcessBlobGas
 
@@ -388,7 +388,7 @@ Calculates the excess blob gas for next (hopefully) post EIP 4844 block.
 
 [header.ts:632](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L632)
 
-___
+---
 
 ### cliqueEpochTransitionSigners
 
@@ -409,7 +409,7 @@ in conjunction with [cliqueIsEpochTransition](BlockHeader.md#cliqueisepochtransi
 
 [header.ts:870](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L870)
 
-___
+---
 
 ### cliqueExtraSeal
 
@@ -426,7 +426,7 @@ Returns extra seal data
 
 [header.ts:837](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L837)
 
-___
+---
 
 ### cliqueExtraVanity
 
@@ -443,7 +443,7 @@ Returns extra vanity data
 
 [header.ts:828](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L828)
 
-___
+---
 
 ### cliqueIsEpochTransition
 
@@ -460,7 +460,7 @@ header (only clique PoA, throws otherwise)
 
 [header.ts:816](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L816)
 
-___
+---
 
 ### cliqueSigHash
 
@@ -476,7 +476,7 @@ PoA clique signature hash without the seal.
 
 [header.ts:805](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L805)
 
-___
+---
 
 ### cliqueSigner
 
@@ -492,7 +492,7 @@ Returns the signer address
 
 [header.ts:907](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L907)
 
-___
+---
 
 ### cliqueVerifySignature
 
@@ -501,12 +501,12 @@ ___
 Verifies the signature of the block (last 65 bytes of extraData field)
 (only clique PoA, throws otherwise)
 
- Method throws if signature is invalid
+Method throws if signature is invalid
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name         | Type        |
+| :----------- | :---------- |
 | `signerList` | `Address`[] |
 
 #### Returns
@@ -517,7 +517,7 @@ Verifies the signature of the block (last 65 bytes of extraData field)
 
 [header.ts:895](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L895)
 
-___
+---
 
 ### errorStr
 
@@ -533,7 +533,7 @@ Return a compact error string representation of the object
 
 [header.ts:994](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L994)
 
-___
+---
 
 ### ethashCanonicalDifficulty
 
@@ -543,8 +543,8 @@ Returns the canonical difficulty for this block.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name                | Type                            | Description                                       |
+| :------------------ | :------------------------------ | :------------------------------------------------ |
 | `parentBlockHeader` | [`BlockHeader`](BlockHeader.md) | the header from the parent `Block` of this header |
 
 #### Returns
@@ -555,7 +555,7 @@ Returns the canonical difficulty for this block.
 
 [header.ts:734](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L734)
 
-___
+---
 
 ### getBlobGasPrice
 
@@ -573,7 +573,7 @@ the price in gwei per unit of blob gas spent
 
 [header.ts:596](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L596)
 
-___
+---
 
 ### hash
 
@@ -589,7 +589,7 @@ Returns the hash of the block header.
 
 [header.ts:703](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L703)
 
-___
+---
 
 ### isGenesis
 
@@ -605,7 +605,7 @@ Checks if the block header is a genesis header.
 
 [header.ts:716](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L716)
 
-___
+---
 
 ### raw
 
@@ -621,7 +621,7 @@ Returns a Uint8Array Array of the raw Bytes in this header, in order.
 
 [header.ts:655](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L655)
 
-___
+---
 
 ### serialize
 
@@ -637,7 +637,7 @@ Returns the rlp encoding of the block header.
 
 [header.ts:924](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L924)
 
-___
+---
 
 ### toJSON
 
@@ -653,7 +653,7 @@ Returns the block header in JSON format.
 
 [header.ts:931](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L931)
 
-___
+---
 
 ### validateGasLimit
 
@@ -664,8 +664,8 @@ Throws if out of bounds.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name                | Type                            | Description                                       |
+| :------------------ | :------------------------------ | :------------------------------------------------ |
 | `parentBlockHeader` | [`BlockHeader`](BlockHeader.md) | the header from the parent `Block` of this header |
 
 #### Returns
@@ -676,7 +676,7 @@ Throws if out of bounds.
 
 [header.ts:505](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L505)
 
-___
+---
 
 ### fromHeaderData
 
@@ -686,10 +686,10 @@ Static constructor to create a block header from a header data dictionary
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `headerData` | [`HeaderData`](../interfaces/HeaderData.md) |
-| `opts` | [`BlockOptions`](../interfaces/BlockOptions.md) |
+| Name         | Type                                            |
+| :----------- | :---------------------------------------------- |
+| `headerData` | [`HeaderData`](../interfaces/HeaderData.md)     |
+| `opts`       | [`BlockOptions`](../interfaces/BlockOptions.md) |
 
 #### Returns
 
@@ -699,7 +699,7 @@ Static constructor to create a block header from a header data dictionary
 
 [header.ts:94](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L94)
 
-___
+---
 
 ### fromRLPSerializedHeader
 
@@ -709,10 +709,10 @@ Static constructor to create a block header from a RLP-serialized header
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `serializedHeaderData` | `Uint8Array` |
-| `opts` | [`BlockOptions`](../interfaces/BlockOptions.md) |
+| Name                   | Type                                            |
+| :--------------------- | :---------------------------------------------- |
+| `serializedHeaderData` | `Uint8Array`                                    |
+| `opts`                 | [`BlockOptions`](../interfaces/BlockOptions.md) |
 
 #### Returns
 
@@ -722,7 +722,7 @@ Static constructor to create a block header from a RLP-serialized header
 
 [header.ts:104](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/header.ts#L104)
 
-___
+---
 
 ### fromValuesArray
 
@@ -732,10 +732,10 @@ Static constructor to create a block header from an array of Bytes values
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                                                |
+| :------- | :-------------------------------------------------- |
 | `values` | [`BlockHeaderBytes`](../README.md#blockheaderbytes) |
-| `opts` | [`BlockOptions`](../interfaces/BlockOptions.md) |
+| `opts`   | [`BlockOptions`](../interfaces/BlockOptions.md)     |
 
 #### Returns
 

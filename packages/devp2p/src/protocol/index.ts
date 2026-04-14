@@ -1,4 +1,4 @@
-'use strict'
+'use strict';
 
-export * from './eth.js'
-export * from './snap.js'
+export * from './eth.js';
+export * from './snap.js';

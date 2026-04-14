@@ -31,10 +31,10 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `obj` | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
-| `maxAge?` | `number` |
+| Name      | Type                                                                |
+| :-------- | :------------------------------------------------------------------ |
+| `obj`     | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
+| `maxAge?` | `number`                                                            |
 
 #### Returns
 
@@ -44,7 +44,7 @@
 
 [packages/devp2p/src/dpt/ban-list.ts:22](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/dpt/ban-list.ts#L22)
 
-___
+---
 
 ### has
 
@@ -52,8 +52,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type                                                                |
+| :---- | :------------------------------------------------------------------ |
 | `obj` | `string` \| `Uint8Array` \| [`PeerInfo`](../interfaces/PeerInfo.md) |
 
 #### Returns

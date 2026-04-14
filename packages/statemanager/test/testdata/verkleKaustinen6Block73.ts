@@ -2558,4 +2558,4 @@ export const verkleKaustinen6Block73Data = {
       },
     },
   },
-}
+};

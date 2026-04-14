@@ -1199,4 +1199,4 @@ export const kaustinen2Data = {
       },
     },
   },
-}
+};

@@ -129,4 +129,4 @@ export const invalidData = {
       out: 'ffffffffffffffffff0001020304050607',
     },
   },
-}
+};

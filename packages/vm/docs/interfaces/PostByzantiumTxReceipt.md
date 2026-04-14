@@ -38,7 +38,7 @@ Bloom bitvector
 
 [vm/src/types.ts:21](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L21)
 
-___
+---
 
 ### cumulativeBlockGasUsed
 
@@ -54,7 +54,7 @@ Cumulative gas used in the block including this tx
 
 [vm/src/types.ts:17](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L17)
 
-___
+---
 
 ### logs
 
@@ -70,11 +70,11 @@ Logs emitted
 
 [vm/src/types.ts:25](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L25)
 
-___
+---
 
 ### status
 
-• **status**: ``0`` \| ``1``
+• **status**: `0` \| `1`
 
 Status of transaction, `1` if successful, `0` if an exception occurred
 

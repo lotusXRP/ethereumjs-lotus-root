@@ -19,4 +19,4 @@ export const testdataFromRPCWithUnclesUncleBlockData = {
   totalDifficulty: '0x3013314518ca304d350',
   transactionsRoot: '0xa92a88edc17fda4eaf8623274e5c1917f48e820c5dde1df239dba99dd1cae9c2',
   uncles: [],
-}
+};

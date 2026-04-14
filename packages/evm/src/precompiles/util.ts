@@ -1,6 +1,6 @@
-import { short } from '@ethereumjs/util'
+import { short } from '@ethereumjs/util';
 
-import type { PrecompileInput } from './index.js'
+import type { PrecompileInput } from './index.js';
 
 /**
  * Checks that the gas used remain under the gas limit.
@@ -16,17 +16,17 @@ export const gasLimitCheck = (opts: PrecompileInput, gasUsed: bigint, pName: str
       `Run ${pName} precompile data=${short(opts.data)} length=${
         opts.data.length
       } gasLimit=${opts.gasLimit} gasUsed=${gasUsed}`,
-    )
+    );
   }
 
   if (opts.gasLimit < gasUsed) {
     if (opts._debug !== undefined) {
-      opts._debug(`${pName} failed: OOG`)
+      opts._debug(`${pName} failed: OOG`);
     }
-    return false
+    return false;
   }
-  return true
-}
+  return true;
+};
 
 /**
  * Checks that the length of the provided data is equal to `length`.
@@ -41,12 +41,12 @@ export const equalityLengthCheck = (opts: PrecompileInput, length: number, pName
     if (opts._debug !== undefined) {
       opts._debug(
         `${pName} failed: Invalid input length length=${opts.data.length} (expected: ${length})`,
-      )
+      );
     }
-    return false
+    return false;
   }
-  return true
-}
+  return true;
+};
 
 /**
  * Checks that the total length of the provided data input can be subdivided into k equal parts
@@ -62,9 +62,9 @@ export const moduloLengthCheck = (opts: PrecompileInput, length: number, pName: 
     if (opts._debug !== undefined) {
       opts._debug(
         `${pName} failed: Invalid input length length=${opts.data.length} (expected: ${length}*k bytes)`,
-      )
+      );
     }
-    return false
+    return false;
   }
-  return true
-}
+  return true;
+};

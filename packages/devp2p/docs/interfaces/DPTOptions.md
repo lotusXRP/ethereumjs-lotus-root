@@ -30,7 +30,7 @@ Default: dgram-created socket
 
 [packages/devp2p/src/types.ts:62](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L62)
 
-___
+---
 
 ### dnsAddr
 
@@ -42,7 +42,7 @@ DNS server to query DNS TXT records from for peer discovery
 
 [packages/devp2p/src/types.ts:104](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L104)
 
-___
+---
 
 ### dnsNetworks
 
@@ -56,7 +56,7 @@ Default: (network dependent)
 
 [packages/devp2p/src/types.ts:99](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L99)
 
-___
+---
 
 ### dnsRefreshQuantity
 
@@ -71,7 +71,7 @@ Default: 25
 
 [packages/devp2p/src/types.ts:92](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L92)
 
-___
+---
 
 ### endpoint
 
@@ -85,7 +85,7 @@ Default: 0.0.0.0, no UDP or TCP port provided
 
 [packages/devp2p/src/types.ts:55](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L55)
 
-___
+---
 
 ### refreshInterval
 
@@ -99,7 +99,7 @@ Default: 60s
 
 [packages/devp2p/src/types.ts:69](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L69)
 
-___
+---
 
 ### shouldFindNeighbours
 
@@ -114,7 +114,7 @@ Default: true
 
 [packages/devp2p/src/types.ts:77](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L77)
 
-___
+---
 
 ### shouldGetDnsPeers
 
@@ -128,7 +128,7 @@ Default: false
 
 [packages/devp2p/src/types.ts:84](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L84)
 
-___
+---
 
 ### timeout
 

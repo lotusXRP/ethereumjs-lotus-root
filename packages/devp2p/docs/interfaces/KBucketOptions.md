@@ -29,8 +29,8 @@ Defaults to vectorClock arbiter function.
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name        | Type                    |
+| :---------- | :---------------------- |
 | `incumbent` | [`Contact`](Contact.md) |
 | `candidate` | [`Contact`](Contact.md) |
 
@@ -42,7 +42,7 @@ Defaults to vectorClock arbiter function.
 
 [packages/devp2p/src/types.ts:162](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L162)
 
-___
+---
 
 ### distance
 
@@ -56,9 +56,9 @@ An optional distance function that gets two id Uint8Arrays and return distance b
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `firstId` | `Uint8Array` |
+| Name       | Type         |
+| :--------- | :----------- |
+| `firstId`  | `Uint8Array` |
 | `secondId` | `Uint8Array` |
 
 ##### Returns
@@ -69,7 +69,7 @@ An optional distance function that gets two id Uint8Arrays and return distance b
 
 [packages/devp2p/src/types.ts:156](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L156)
 
-___
+---
 
 ### localNodeId
 
@@ -82,7 +82,7 @@ If not provided, a local node id will be created via `randomBytes(20)`.
 
 [packages/devp2p/src/types.ts:141](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L141)
 
-___
+---
 
 ### metadata
 
@@ -97,7 +97,7 @@ implementation-specific data.
 
 [packages/devp2p/src/types.ts:169](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L169)
 
-___
+---
 
 ### numberOfNodesPerKBucket
 
@@ -110,7 +110,7 @@ Defaults to 20.
 
 [packages/devp2p/src/types.ts:146](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/types.ts#L146)
 
-___
+---
 
 ### numberOfNodesToPing
 

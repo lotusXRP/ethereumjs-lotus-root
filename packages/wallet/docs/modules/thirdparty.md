@@ -27,11 +27,11 @@
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `fromEtherCamp` | (`passphrase`: `string`) => [`Wallet`](../classes/Wallet.md) |
-| `fromEtherWallet` | (`input`: `string` \| [`EtherWalletOptions`](../interfaces/thirdparty.EtherWalletOptions.md), `password`: `string`) => `Promise`<[`Wallet`](../classes/Wallet.md)\> |
-| `fromQuorumWallet` | (`passphrase`: `string`, `userid`: `string`) => [`Wallet`](../classes/Wallet.md) |
+| Name               | Type                                                                                                                                                                |
+| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `fromEtherCamp`    | (`passphrase`: `string`) => [`Wallet`](../classes/Wallet.md)                                                                                                        |
+| `fromEtherWallet`  | (`input`: `string` \| [`EtherWalletOptions`](../interfaces/thirdparty.EtherWalletOptions.md), `password`: `string`) => `Promise`<[`Wallet`](../classes/Wallet.md)\> |
+| `fromQuorumWallet` | (`passphrase`: `string`, `userid`: `string`) => [`Wallet`](../classes/Wallet.md)                                                                                    |
 
 #### Defined in
 
@@ -47,8 +47,8 @@ Third Party API: Import a brain wallet used by Ether.Camp
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name         | Type     |
+| :----------- | :------- |
 | `passphrase` | `string` |
 
 #### Returns
@@ -59,7 +59,7 @@ Third Party API: Import a brain wallet used by Ether.Camp
 
 [thirdparty.ts:167](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L167)
 
-___
+---
 
 ### fromEtherWallet
 
@@ -67,10 +67,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `input` | `string` \| [`EtherWalletOptions`](../interfaces/thirdparty.EtherWalletOptions.md) |
-| `password` | `string` |
+| Name       | Type                                                                               |
+| :--------- | :--------------------------------------------------------------------------------- |
+| `input`    | `string` \| [`EtherWalletOptions`](../interfaces/thirdparty.EtherWalletOptions.md) |
+| `password` | `string`                                                                           |
 
 #### Returns
 
@@ -80,7 +80,7 @@ ___
 
 [thirdparty.ts:118](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/thirdparty.ts#L118)
 
-___
+---
 
 ### fromQuorumWallet
 
@@ -90,10 +90,10 @@ Third Party API: Import a brain wallet used by Quorum Wallet
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name         | Type     |
+| :----------- | :------- |
 | `passphrase` | `string` |
-| `userid` | `string` |
+| `userid`     | `string` |
 
 #### Returns
 

@@ -25,7 +25,7 @@ Default: 0 (deactivated)
 
 [types.ts:84](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L84)
 
-___
+---
 
 ### db
 
@@ -37,7 +37,7 @@ A database instance.
 
 [types.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L67)
 
-___
+---
 
 ### root
 
@@ -49,7 +49,7 @@ A `Uint8Array` for the root of a previously stored tree
 
 [types.ts:72](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L72)
 
-___
+---
 
 ### useRootPersistence
 

@@ -43,8 +43,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type          |
+| :----- | :------------ |
 | `opts` | `MessageOpts` |
 
 #### Defined in
@@ -61,7 +61,7 @@
 
 [message.ts:52](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L52)
 
-___
+---
 
 ### accessWitness
 
@@ -71,7 +71,7 @@ ___
 
 [message.ts:77](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L77)
 
-___
+---
 
 ### authcallOrigin
 
@@ -84,7 +84,7 @@ the purpose is to figure out where `value` should be taken from (not from `calle
 
 [message.ts:71](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L71)
 
-___
+---
 
 ### blobVersionedHashes
 
@@ -96,7 +96,7 @@ List of versioned hashes if message is a blob transaction in the outer VM
 
 [message.ts:76](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L76)
 
-___
+---
 
 ### caller
 
@@ -106,7 +106,7 @@ ___
 
 [message.ts:47](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L47)
 
-___
+---
 
 ### chargeCodeAccesses
 
@@ -116,7 +116,7 @@ ___
 
 [message.ts:57](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L57)
 
-___
+---
 
 ### code
 
@@ -126,7 +126,7 @@ ___
 
 [message.ts:51](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L51)
 
-___
+---
 
 ### containerCode
 
@@ -136,7 +136,7 @@ ___
 
 [message.ts:56](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L56)
 
-___
+---
 
 ### createdAddresses
 
@@ -148,7 +148,7 @@ Map of addresses which were created (used in EIP 6780)
 
 [message.ts:65](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L65)
 
-___
+---
 
 ### data
 
@@ -158,7 +158,7 @@ ___
 
 [message.ts:49](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L49)
 
-___
+---
 
 ### delegatecall
 
@@ -168,7 +168,7 @@ ___
 
 [message.ts:66](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L66)
 
-___
+---
 
 ### depth
 
@@ -178,7 +178,7 @@ ___
 
 [message.ts:50](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L50)
 
-___
+---
 
 ### gasLimit
 
@@ -188,7 +188,7 @@ ___
 
 [message.ts:48](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L48)
 
-___
+---
 
 ### gasRefund
 
@@ -198,7 +198,7 @@ ___
 
 [message.ts:72](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L72)
 
-___
+---
 
 ### isCompiled
 
@@ -208,7 +208,7 @@ ___
 
 [message.ts:54](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L54)
 
-___
+---
 
 ### isStatic
 
@@ -218,7 +218,7 @@ ___
 
 [message.ts:53](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L53)
 
-___
+---
 
 ### salt
 
@@ -228,7 +228,7 @@ ___
 
 [message.ts:55](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L55)
 
-___
+---
 
 ### selfdestruct
 
@@ -240,7 +240,7 @@ Set of addresses to selfdestruct. Key is the unprefixed address.
 
 [message.ts:61](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L61)
 
-___
+---
 
 ### to
 
@@ -250,7 +250,7 @@ ___
 
 [message.ts:45](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/message.ts#L45)
 
-___
+---
 
 ### value
 

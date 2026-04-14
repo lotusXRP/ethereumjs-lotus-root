@@ -1,4 +1,4 @@
-import type { BlockData } from '../../src/index.js'
+import type { BlockData } from '../../src/index.js';
 
 export const blocksGoerliData: readonly BlockData[] = [
   {
@@ -162,4 +162,4 @@ export const blocksGoerliData: readonly BlockData[] = [
     transactions: [],
     uncleHeaders: [],
   },
-]
+];

@@ -22,7 +22,7 @@
 
 [types.ts:75](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L75)
 
-___
+---
 
 ### d
 
@@ -32,7 +32,7 @@ ___
 
 [types.ts:76](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L76)
 
-___
+---
 
 ### depthExtensionPresent
 
@@ -42,7 +42,7 @@ ___
 
 [types.ts:77](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L77)
 
-___
+---
 
 ### ipaProof
 
@@ -50,17 +50,17 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `cl` | `string`[] |
-| `cr` | `string`[] |
-| `finalEvaluation` | `string` |
+| Name              | Type       |
+| :---------------- | :--------- |
+| `cl`              | `string`[] |
+| `cr`              | `string`[] |
+| `finalEvaluation` | `string`   |
 
 #### Defined in
 
 [types.ts:78](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L78)
 
-___
+---
 
 ### otherStems
 

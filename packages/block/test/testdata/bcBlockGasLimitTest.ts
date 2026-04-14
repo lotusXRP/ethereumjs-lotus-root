@@ -4719,4 +4719,4 @@ export const bcBlockGasLimitTestData = {
       },
     },
   },
-}
+};

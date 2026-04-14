@@ -24,7 +24,7 @@
 
 [types.ts:65](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L65)
 
-___
+---
 
 ### comment
 
@@ -34,7 +34,7 @@ ___
 
 [types.ts:68](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L68)
 
-___
+---
 
 ### id
 
@@ -44,7 +44,7 @@ ___
 
 [types.ts:66](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L66)
 
-___
+---
 
 ### ip
 
@@ -54,7 +54,7 @@ ___
 
 [types.ts:62](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L62)
 
-___
+---
 
 ### location
 
@@ -64,7 +64,7 @@ ___
 
 [types.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L67)
 
-___
+---
 
 ### network
 
@@ -74,7 +74,7 @@ ___
 
 [types.ts:64](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L64)
 
-___
+---
 
 ### port
 

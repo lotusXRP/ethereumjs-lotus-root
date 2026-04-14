@@ -134,4 +134,4 @@ export const eip2565Data = [
     Name: 'nagydani-5-pow0x10001',
     Gas: 87381,
   },
-]
+];

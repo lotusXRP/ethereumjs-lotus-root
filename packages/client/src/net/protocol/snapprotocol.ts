@@ -5,41 +5,41 @@ import {
   bigIntToUnpaddedBytes,
   bytesToBigInt,
   setLengthLeft,
-} from '@ethereumjs/util'
+} from '@ethereumjs/util';
 
-import { Protocol } from './protocol.js'
+import { Protocol } from './protocol.js';
 
-import type { Chain } from '../../blockchain/index.js'
-import type { Message, ProtocolOptions } from './protocol.js'
-import type { AccountBodyBytes } from '@ethereumjs/util'
+import type { Chain } from '../../blockchain/index.js';
+import type { Message, ProtocolOptions } from './protocol.js';
+import type { AccountBodyBytes } from '@ethereumjs/util';
 
 interface SnapProtocolOptions extends ProtocolOptions {
   /* Blockchain */
-  chain: Chain
+  chain: Chain;
   /**
    * If to convert slim body received of an account to normal while decoding.
    * Encoding is always converted to slim
    */
-  convertSlimBody?: boolean
+  convertSlimBody?: boolean;
 }
 
 export type AccountData = {
-  hash: Uint8Array
-  body: AccountBodyBytes
-}
+  hash: Uint8Array;
+  body: AccountBodyBytes;
+};
 
 type GetAccountRangeOpts = {
   /* Request id (default: next internal id) */
-  reqId?: bigint
-  root: Uint8Array
-  origin: Uint8Array
-  limit: Uint8Array
-  bytes: bigint
-}
+  reqId?: bigint;
+  root: Uint8Array;
+  origin: Uint8Array;
+  limit: Uint8Array;
+  bytes: bigint;
+};
 
 type GetStorageRangesOpts = {
-  reqId?: bigint
-  root: Uint8Array
+  reqId?: bigint;
+  root: Uint8Array;
 
   // If multiple accounts' storage is requested, serving nodes
   // should reply with the entire storage ranges (thus no Merkle
@@ -52,29 +52,29 @@ type GetStorageRangesOpts = {
   // starting hash, up to the last one or until the packet fills
   // up. It the entire storage range is not being returned, a
   // Merkle proof must be attached.
-  accounts: Uint8Array[]
-  origin: Uint8Array
-  limit: Uint8Array
-  bytes: bigint
-}
+  accounts: Uint8Array[];
+  origin: Uint8Array;
+  limit: Uint8Array;
+  bytes: bigint;
+};
 
 export type StorageData = {
-  hash: Uint8Array
-  body: Uint8Array
-}
+  hash: Uint8Array;
+  body: Uint8Array;
+};
 
 type GetByteCodesOpts = {
-  reqId?: bigint
-  hashes: Uint8Array[]
-  bytes: bigint
-}
+  reqId?: bigint;
+  hashes: Uint8Array[];
+  bytes: bigint;
+};
 
 type GetTrieNodesOpts = {
-  reqId?: bigint
-  root: Uint8Array
-  paths: Uint8Array[][]
-  bytes: bigint
-}
+  reqId?: bigint;
+  root: Uint8Array;
+  paths: Uint8Array[][];
+  bytes: bigint;
+};
 /*
  * Messages with responses that are added as
  * methods in camelCase to BoundProtocol.
@@ -82,14 +82,14 @@ type GetTrieNodesOpts = {
 export interface SnapProtocolMethods {
   getAccountRange: (
     opts: GetAccountRangeOpts,
-  ) => Promise<{ reqId: bigint; accounts: AccountData[]; proof: Uint8Array[] }>
+  ) => Promise<{ reqId: bigint; accounts: AccountData[]; proof: Uint8Array[] }>;
   getStorageRanges: (opts: GetStorageRangesOpts) => Promise<{
-    reqId: bigint
-    slots: StorageData[][]
-    proof: Uint8Array[]
-  }>
-  getByteCodes: (opts: GetByteCodesOpts) => Promise<{ reqId: bigint; codes: Uint8Array[] }>
-  getTrieNodes: (opts: GetTrieNodesOpts) => Promise<{ reqId: bigint; nodes: Uint8Array[] }>
+    reqId: bigint;
+    slots: StorageData[][];
+    proof: Uint8Array[];
+  }>;
+  getByteCodes: (opts: GetByteCodesOpts) => Promise<{ reqId: bigint; codes: Uint8Array[] }>;
+  getTrieNodes: (opts: GetTrieNodesOpts) => Promise<{ reqId: bigint; nodes: Uint8Array[] }>;
 }
 
 /**
@@ -97,10 +97,10 @@ export interface SnapProtocolMethods {
  * @memberof module:net/protocol
  */
 export class SnapProtocol extends Protocol {
-  private chain: Chain
+  private chain: Chain;
   /** If to convert slim body received of an account to normal */
-  private convertSlimBody?: boolean
-  private nextReqId = BIGINT_0
+  private convertSlimBody?: boolean;
+  private nextReqId = BIGINT_0;
 
   /* eslint-disable no-invalid-this */
   private protocolMessages: Message[] = [
@@ -116,7 +116,7 @@ export class SnapProtocol extends Protocol {
           setLengthLeft(origin, 32),
           setLengthLeft(limit, 32),
           bigIntToUnpaddedBytes(bytes),
-        ]
+        ];
       },
       decode: ([reqId, root, origin, limit, bytes]: unknown) => {
         return {
@@ -125,7 +125,7 @@ export class SnapProtocol extends Protocol {
           origin,
           limit,
           bytes: bytesToBigInt(bytes),
-        }
+        };
       },
     },
     {
@@ -137,9 +137,9 @@ export class SnapProtocol extends Protocol {
         accounts,
         proof,
       }: {
-        reqId: bigint
-        accounts: AccountData[]
-        proof: Uint8Array[]
+        reqId: bigint;
+        accounts: AccountData[];
+        proof: Uint8Array[];
       }) => {
         return [
           bigIntToUnpaddedBytes(reqId ?? ++this.nextReqId),
@@ -148,7 +148,7 @@ export class SnapProtocol extends Protocol {
             accountBodyToSlim(account.body),
           ]),
           proof,
-        ]
+        ];
       },
       decode: ([reqId, accounts, proof]: unknown) => {
         return {
@@ -161,7 +161,7 @@ export class SnapProtocol extends Protocol {
               }) as AccountData,
           ),
           proof,
-        }
+        };
       },
     },
     {
@@ -177,7 +177,7 @@ export class SnapProtocol extends Protocol {
           origin,
           limit,
           bigIntToUnpaddedBytes(bytes),
-        ]
+        ];
       },
       decode: ([reqId, root, accounts, origin, limit, bytes]: unknown) => {
         return {
@@ -187,7 +187,7 @@ export class SnapProtocol extends Protocol {
           origin,
           limit,
           bytes: bytesToBigInt(bytes),
-        }
+        };
       },
     },
     {
@@ -199,9 +199,9 @@ export class SnapProtocol extends Protocol {
         slots,
         proof,
       }: {
-        reqId: bigint
-        slots: StorageData[][]
-        proof: Uint8Array[]
+        reqId: bigint;
+        slots: StorageData[][];
+        proof: Uint8Array[];
       }) => {
         return [
           bigIntToUnpaddedBytes(reqId ?? ++this.nextReqId),
@@ -209,7 +209,7 @@ export class SnapProtocol extends Protocol {
             accSlots.map((slotData) => [setLengthLeft(slotData.hash, 32), slotData.body]),
           ),
           proof,
-        ]
+        ];
       },
       decode: ([reqId, slots, proof]: unknown) => {
         return {
@@ -218,7 +218,7 @@ export class SnapProtocol extends Protocol {
             accSlots.map(([hash, body]: unknown) => ({ hash, body }) as StorageData),
           ),
           proof,
-        }
+        };
       },
     },
     {
@@ -231,14 +231,14 @@ export class SnapProtocol extends Protocol {
           bigIntToUnpaddedBytes(reqId ?? ++this.nextReqId),
           hashes.map((hash) => setLengthLeft(hash, 32)),
           bigIntToUnpaddedBytes(bytes),
-        ]
+        ];
       },
       decode: ([reqId, hashes, bytes]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           hashes,
           bytes: bytesToBigInt(bytes),
-        }
+        };
       },
     },
     {
@@ -246,13 +246,13 @@ export class SnapProtocol extends Protocol {
       code: 0x05,
       // [reqID: P, codes: [code1: B, code2: B, ...]]
       encode: ({ reqId, codes }: { reqId: bigint; codes: Uint8Array[] }) => {
-        return [bigIntToUnpaddedBytes(reqId ?? ++this.nextReqId), codes]
+        return [bigIntToUnpaddedBytes(reqId ?? ++this.nextReqId), codes];
       },
       decode: ([reqId, codes]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           codes,
-        }
+        };
       },
     },
     {
@@ -266,7 +266,7 @@ export class SnapProtocol extends Protocol {
           setLengthLeft(root, 32),
           paths,
           bigIntToUnpaddedBytes(bytes),
-        ]
+        ];
       },
       decode: ([reqId, root, paths, bytes]: unknown) => {
         return {
@@ -274,7 +274,7 @@ export class SnapProtocol extends Protocol {
           root,
           paths,
           bytes: bytesToBigInt(bytes),
-        }
+        };
       },
     },
     {
@@ -282,46 +282,46 @@ export class SnapProtocol extends Protocol {
       code: 0x07,
       // [reqID: P, nodes: [node1: B, node2: B, ...]]
       encode: ({ reqId, nodes }: { reqId: bigint; nodes: Uint8Array[] }) => {
-        return [bigIntToUnpaddedBytes(reqId ?? ++this.nextReqId), nodes]
+        return [bigIntToUnpaddedBytes(reqId ?? ++this.nextReqId), nodes];
       },
       decode: ([reqId, nodes]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           nodes,
-        }
+        };
       },
     },
-  ]
+  ];
 
   /**
    * Create snap protocol
    */
   constructor(options: SnapProtocolOptions) {
-    super(options)
+    super(options);
 
-    this.chain = options.chain
-    this.convertSlimBody = options.convertSlimBody
+    this.chain = options.chain;
+    this.convertSlimBody = options.convertSlimBody;
   }
 
   /**
    * Name of protocol
    */
   get name() {
-    return 'snap'
+    return 'snap';
   }
 
   /**
    * Protocol versions supported
    */
   get versions() {
-    return [1]
+    return [1];
   }
 
   /**
    * Messages defined by this protocol
    */
   get messages() {
-    return this.protocolMessages
+    return this.protocolMessages;
   }
 
   /**
@@ -329,9 +329,9 @@ export class SnapProtocol extends Protocol {
    */
   async open(): Promise<boolean | void> {
     if (this.opened) {
-      return false
+      return false;
     }
-    await this.chain.open()
-    this.opened = true
+    await this.chain.open();
+    this.opened = true;
   }
 }

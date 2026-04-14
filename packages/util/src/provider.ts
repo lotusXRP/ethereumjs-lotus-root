@@ -1,9 +1,9 @@
-import { EthereumJSErrorWithoutCode } from './errors.js'
+import { EthereumJSErrorWithoutCode } from './errors.js';
 
 type rpcParams = {
-  method: string
-  params: (string | string[] | boolean | number)[]
-}
+  method: string;
+  params: (string | string[] | boolean | number)[];
+};
 
 /**
  * Makes a simple RPC call to a remote Ethereum JSON-RPC provider and passes through the response.
@@ -29,7 +29,7 @@ export const fetchFromProvider = async (url: string, params: rpcParams) => {
     params: params.params,
     jsonrpc: '2.0',
     id: 1,
-  })
+  });
 
   const res = await fetch(url, {
     headers: {
@@ -37,7 +37,7 @@ export const fetchFromProvider = async (url: string, params: rpcParams) => {
     },
     method: 'POST',
     body: data,
-  })
+  });
   if (!res.ok) {
     throw EthereumJSErrorWithoutCode(
       `JSONRPCError: ${JSON.stringify(
@@ -45,18 +45,18 @@ export const fetchFromProvider = async (url: string, params: rpcParams) => {
           method: params.method,
           status: res.status,
           message: await res.text().catch(() => {
-            return 'Could not parse error message likely because of a network error'
+            return 'Could not parse error message likely because of a network error';
           }),
         },
         null,
         2,
       )}`,
-    )
+    );
   }
-  const json = await res.json()
+  const json = await res.json();
   // TODO we should check json.error here
-  return json.result
-}
+  return json.result;
+};
 
 /**
  *
@@ -65,13 +65,13 @@ export const fetchFromProvider = async (url: string, params: rpcParams) => {
  */
 export const getProvider = (provider: string | EthersProvider) => {
   if (typeof provider === 'string') {
-    return provider
+    return provider;
   } else if (typeof provider === 'object' && provider._getConnection !== undefined) {
-    return provider._getConnection().url
+    return provider._getConnection().url;
   } else {
-    throw EthereumJSErrorWithoutCode('Must provide valid provider URL or Web3Provider')
+    throw EthereumJSErrorWithoutCode('Must provide valid provider URL or Web3Provider');
   }
-}
+};
 
 /**
  * A partial interface for an `ethers` `JSONRPCProvider`
@@ -80,6 +80,6 @@ export const getProvider = (provider: string | EthersProvider) => {
  */
 export interface EthersProvider {
   _getConnection: () => {
-    url: string
-  }
+    url: string;
+  };
 }

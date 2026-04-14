@@ -2,5 +2,5 @@
  * @module execution
  */
 
-export * from './execution.js'
-export * from './vmexecution.js'
+export * from './execution.js';
+export * from './vmexecution.js';

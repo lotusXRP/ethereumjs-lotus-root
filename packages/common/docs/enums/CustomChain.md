@@ -17,7 +17,7 @@
 
 ### ArbitrumOne
 
-• **ArbitrumOne** = ``"arbitrum-one"``
+• **ArbitrumOne** = `"arbitrum-one"`
 
 Arbitrum One - mainnet for Arbitrum roll-up
 
@@ -27,11 +27,11 @@ Arbitrum One - mainnet for Arbitrum roll-up
 
 [enums.ts:108](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/enums.ts#L108)
 
-___
+---
 
 ### OptimisticEthereum
 
-• **OptimisticEthereum** = ``"optimistic-ethereum"``
+• **OptimisticEthereum** = `"optimistic-ethereum"`
 
 Optimistic Ethereum - mainnet for Optimism roll-up
 
@@ -41,11 +41,11 @@ Optimistic Ethereum - mainnet for Optimism roll-up
 
 [enums.ts:129](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/enums.ts#L129)
 
-___
+---
 
 ### OptimisticKovan
 
-• **OptimisticKovan** = ``"optimistic-kovan"``
+• **OptimisticKovan** = `"optimistic-kovan"`
 
 Optimistic Kovan - testnet for Optimism roll-up
 
@@ -55,11 +55,11 @@ Optimistic Kovan - testnet for Optimism roll-up
 
 [enums.ts:122](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/enums.ts#L122)
 
-___
+---
 
 ### PolygonMainnet
 
-• **PolygonMainnet** = ``"polygon-mainnet"``
+• **PolygonMainnet** = `"polygon-mainnet"`
 
 Polygon (Matic) Mainnet
 
@@ -69,11 +69,11 @@ Polygon (Matic) Mainnet
 
 [enums.ts:94](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/enums.ts#L94)
 
-___
+---
 
 ### PolygonMumbai
 
-• **PolygonMumbai** = ``"polygon-mumbai"``
+• **PolygonMumbai** = `"polygon-mumbai"`
 
 Polygon (Matic) Mumbai Testnet
 
@@ -83,11 +83,11 @@ Polygon (Matic) Mumbai Testnet
 
 [enums.ts:101](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/enums.ts#L101)
 
-___
+---
 
 ### xDaiChain
 
-• **xDaiChain** = ``"x-dai-chain"``
+• **xDaiChain** = `"x-dai-chain"`
 
 xDai EVM sidechain with a native stable token
 

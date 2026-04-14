@@ -46,8 +46,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                    |
+| :-------- | :---------------------- |
 | `options` | `VerkleLeafNodeOptions` |
 
 #### Overrides
@@ -68,7 +68,7 @@
 
 [node/leafNode.ts:11](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L11)
 
-___
+---
 
 ### c2
 
@@ -78,7 +78,7 @@ ___
 
 [node/leafNode.ts:12](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L12)
 
-___
+---
 
 ### commitment
 
@@ -92,7 +92,7 @@ ___
 
 [node/baseVerkleNode.ts:8](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L8)
 
-___
+---
 
 ### depth
 
@@ -106,7 +106,7 @@ ___
 
 [node/baseVerkleNode.ts:9](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L9)
 
-___
+---
 
 ### stem
 
@@ -116,7 +116,7 @@ ___
 
 [node/leafNode.ts:9](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L9)
 
-___
+---
 
 ### type
 
@@ -126,7 +126,7 @@ ___
 
 [node/leafNode.ts:13](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L13)
 
-___
+---
 
 ### values
 
@@ -154,27 +154,27 @@ ___
 
 [node/leafNode.ts:48](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L48)
 
-___
+---
 
 ### getValue
 
-▸ **getValue**(`index`): ``null`` \| `Uint8Array`
+▸ **getValue**(`index`): `null` \| `Uint8Array`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type     |
+| :------ | :------- |
 | `index` | `number` |
 
 #### Returns
 
-``null`` \| `Uint8Array`
+`null` \| `Uint8Array`
 
 #### Defined in
 
 [node/leafNode.ts:52](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L52)
 
-___
+---
 
 ### hash
 
@@ -192,7 +192,7 @@ ___
 
 [node/baseVerkleNode.ts:19](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L19)
 
-___
+---
 
 ### insert
 
@@ -200,10 +200,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `key` | `Uint8Array` |
-| `value` | `Uint8Array` |
+| Name             | Type         |
+| :--------------- | :----------- |
+| `key`            | `Uint8Array` |
+| `value`          | `Uint8Array` |
 | `nodeResolverFn` | () => `void` |
 
 #### Returns
@@ -218,7 +218,7 @@ ___
 
 [node/leafNode.ts:56](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L56)
 
-___
+---
 
 ### insertMultiple
 
@@ -226,9 +226,9 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `key` | `Uint8Array` |
+| Name     | Type           |
+| :------- | :------------- |
+| `key`    | `Uint8Array`   |
 | `values` | `Uint8Array`[] |
 
 #### Returns
@@ -239,7 +239,7 @@ ___
 
 [node/leafNode.ts:62](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L62)
 
-___
+---
 
 ### insertStem
 
@@ -247,11 +247,11 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `key` | `Uint8Array` |
-| `value` | `Uint8Array`[] |
-| `resolver` | () => `void` |
+| Name       | Type           |
+| :--------- | :------------- |
+| `key`      | `Uint8Array`   |
+| `value`    | `Uint8Array`[] |
+| `resolver` | () => `void`   |
 
 #### Returns
 
@@ -261,7 +261,7 @@ ___
 
 [node/leafNode.ts:66](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L66)
 
-___
+---
 
 ### raw
 
@@ -279,7 +279,7 @@ ___
 
 [node/leafNode.ts:71](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L71)
 
-___
+---
 
 ### serialize
 
@@ -299,7 +299,7 @@ the RLP serialized node
 
 [node/baseVerkleNode.ts:30](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L30)
 
-___
+---
 
 ### setDepth
 
@@ -307,8 +307,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type     |
+| :------ | :------- |
 | `depth` | `number` |
 
 #### Returns
@@ -319,7 +319,7 @@ ___
 
 [node/leafNode.ts:82](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L82)
 
-___
+---
 
 ### create
 
@@ -327,9 +327,9 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `stem` | `Uint8Array` |
+| Name     | Type           |
+| :------- | :------------- |
+| `stem`   | `Uint8Array`   |
 | `values` | `Uint8Array`[] |
 
 #### Returns
@@ -340,7 +340,7 @@ ___
 
 [node/leafNode.ts:24](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/leafNode.ts#L24)
 
-___
+---
 
 ### fromRawNode
 
@@ -348,10 +348,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type           |
+| :-------- | :------------- |
 | `rawNode` | `Uint8Array`[] |
-| `depth` | `number` |
+| `depth`   | `number`       |
 
 #### Returns
 

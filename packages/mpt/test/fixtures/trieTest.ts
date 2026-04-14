@@ -135,4 +135,4 @@ export const trieTestData = {
       root: '0x7a320748f780ad9ad5b0837302075ce0eeba6c26e3d8562c67ccc0f1b273298a',
     },
   },
-}
+};

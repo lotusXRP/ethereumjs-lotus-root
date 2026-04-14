@@ -1,6 +1,6 @@
-import { createBlock, createBlockHeader } from '@ethereumjs/block'
-import { Blockchain, createBlockchain } from '@ethereumjs/blockchain'
-import { Common, Hardfork, Mainnet, createCommonFromGethGenesis } from '@ethereumjs/common'
+import { createBlock, createBlockHeader } from '@ethereumjs/block';
+import { Blockchain, createBlockchain } from '@ethereumjs/blockchain';
+import { Common, Hardfork, Mainnet, createCommonFromGethGenesis } from '@ethereumjs/common';
 import {
   Blob4844Tx,
   EOACode7702Tx,
@@ -9,7 +9,7 @@ import {
   createFeeMarket1559Tx,
   createLegacyTx,
   createTx,
-} from '@ethereumjs/tx'
+} from '@ethereumjs/tx';
 import {
   Account,
   Address,
@@ -22,18 +22,18 @@ import {
   createZeroAddress,
   equalsBytes,
   hexToBytes,
-} from '@ethereumjs/util'
-import { trustedSetup } from '@paulmillr/trusted-setups/fast.js'
-import { KZG as microEthKZG } from 'micro-eth-signer/kzg'
-import { assert, describe, it } from 'vitest'
+} from '@ethereumjs/util';
+import { trustedSetup } from '@paulmillr/trusted-setups/fast.js';
+import { KZG as microEthKZG } from 'micro-eth-signer/kzg';
+import { assert, describe, it } from 'vitest';
 
-import { createVM, runTx } from '../../src/index.js'
+import { createVM, runTx } from '../../src/index.js';
 
-import { Goerli } from './testdata/goerliCommon.js'
-import { createAccountWithDefaults, getTransaction, setBalance } from './utils.js'
+import { Goerli } from './testdata/goerliCommon.js';
+import { createAccountWithDefaults, getTransaction, setBalance } from './utils.js';
 
-import type { VM } from '../../src/vm.js'
-import type { FeeMarketEIP1559TxData, LegacyTx, TypedTxData } from '@ethereumjs/tx'
+import type { VM } from '../../src/vm.js';
+import type { FeeMarketEIP1559TxData, LegacyTx, TypedTxData } from '@ethereumjs/tx';
 
 const TRANSACTION_TYPES = [
   {
@@ -48,153 +48,153 @@ const TRANSACTION_TYPES = [
     type: TransactionType.FeeMarketEIP1559,
     name: 'EIP1559 tx',
   },
-]
+];
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.London });
 
 describe('runTx() -> successful API parameter usage', async () => {
   async function simpleRun(vm: VM, msg: string) {
     for (const txType of TRANSACTION_TYPES) {
-      const tx = getTransaction(vm.common, txType.type, true)
+      const tx = getTransaction(vm.common, txType.type, true);
 
-      const caller = tx.getSenderAddress()
-      const acc = createAccountWithDefaults()
-      await vm.stateManager.putAccount(caller, acc)
-      let block
+      const caller = tx.getSenderAddress();
+      const acc = createAccountWithDefaults();
+      await vm.stateManager.putAccount(caller, acc);
+      let block;
       if (vm.common.consensusType() === 'poa') {
         // Setup block with correct extraData for POA
-        block = createBlock({ header: { extraData: new Uint8Array(97) } }, { common: vm.common })
+        block = createBlock({ header: { extraData: new Uint8Array(97) } }, { common: vm.common });
       }
 
-      const res = await runTx(vm, { tx, block })
-      assert.isTrue(res.totalGasSpent > BigInt(0), `${msg} (${txType.name})`)
+      const res = await runTx(vm, { tx, block });
+      assert.isTrue(res.totalGasSpent > BigInt(0), `${msg} (${txType.name})`);
     }
   }
 
   it('simple run (unmodified options)', async () => {
-    let common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
-    let vm = await createVM({ common })
-    await simpleRun(vm, 'mainnet (PoW), london HF, default SM - should run without errors')
+    let common = new Common({ chain: Mainnet, hardfork: Hardfork.London });
+    let vm = await createVM({ common });
+    await simpleRun(vm, 'mainnet (PoW), london HF, default SM - should run without errors');
 
-    common = new Common({ chain: Goerli, hardfork: Hardfork.London })
+    common = new Common({ chain: Goerli, hardfork: Hardfork.London });
     vm = await createVM({
       common,
       blockchain: await createBlockchain({ validateConsensus: false, validateBlocks: false }),
-    })
-    await simpleRun(vm, 'goerli (PoA), london HF, default SM - should run without errors')
-  })
+    });
+    await simpleRun(vm, 'goerli (PoA), london HF, default SM - should run without errors');
+  });
 
   it('test successful hardfork matching', async () => {
-    const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
+    const common = new Common({ chain: Mainnet, hardfork: Hardfork.London });
     const vm = await createVM({
       common,
       blockchain: await createBlockchain({ validateConsensus: false, validateBlocks: false }),
-    })
-    const tx = getTransaction(vm.common, 0, true)
-    const caller = tx.getSenderAddress()
-    const acc = createAccountWithDefaults()
-    await vm.stateManager.putAccount(caller, acc)
-    const block = createBlock({}, { common: vm.common.copy() })
-    await runTx(vm, { tx, block })
-    assert.ok(true, 'matched hardfork should run without throwing')
-  })
+    });
+    const tx = getTransaction(vm.common, 0, true);
+    const caller = tx.getSenderAddress();
+    const acc = createAccountWithDefaults();
+    await vm.stateManager.putAccount(caller, acc);
+    const block = createBlock({}, { common: vm.common.copy() });
+    await runTx(vm, { tx, block });
+    assert.ok(true, 'matched hardfork should run without throwing');
+  });
 
   it('test hardfork mismatch', async () => {
-    const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
+    const common = new Common({ chain: Mainnet, hardfork: Hardfork.London });
     const vm = await createVM({
       common,
       blockchain: await createBlockchain({ validateConsensus: false, validateBlocks: false }),
-    })
-    const tx = getTransaction(vm.common, 0, true)
-    const caller = tx.getSenderAddress()
-    const acc = createAccountWithDefaults()
-    await vm.stateManager.putAccount(caller, acc)
-    const block = createBlock({}, { common: vm.common.copy() })
+    });
+    const tx = getTransaction(vm.common, 0, true);
+    const caller = tx.getSenderAddress();
+    const acc = createAccountWithDefaults();
+    await vm.stateManager.putAccount(caller, acc);
+    const block = createBlock({}, { common: vm.common.copy() });
 
-    block.common.setHardfork(Hardfork.Paris)
+    block.common.setHardfork(Hardfork.Paris);
     try {
-      await runTx(vm, { tx, block })
-      assert.fail('vm/block mismatched hardfork should have failed')
+      await runTx(vm, { tx, block });
+      assert.fail('vm/block mismatched hardfork should have failed');
     } catch (e) {
       assert.equal(
         (e as Error).message.includes('block has a different hardfork than the vm'),
         true,
         'block has a different hardfork than the vm',
-      )
-      assert.ok(true, 'vm/tx mismatched hardfork correctly failed')
+      );
+      assert.ok(true, 'vm/tx mismatched hardfork correctly failed');
     }
 
-    tx.common.setHardfork(Hardfork.London)
-    block.common.setHardfork(Hardfork.Paris)
+    tx.common.setHardfork(Hardfork.London);
+    block.common.setHardfork(Hardfork.Paris);
     try {
-      await runTx(vm, { tx, block })
-      assert.fail('vm/tx mismatched hardfork should have failed')
+      await runTx(vm, { tx, block });
+      assert.fail('vm/tx mismatched hardfork should have failed');
     } catch (e) {
       assert.equal(
         (e as Error).message.includes('block has a different hardfork than the vm'),
         true,
         'block has a different hardfork than the vm',
-      )
-      assert.ok(true, 'vm/tx mismatched hardfork correctly failed')
+      );
+      assert.ok(true, 'vm/tx mismatched hardfork correctly failed');
     }
 
-    await runTx(vm, { tx, block, skipHardForkValidation: true })
-    assert.ok(true, 'runTx should not fail with mismatching hardforks if validation skipped')
-  })
+    await runTx(vm, { tx, block, skipHardForkValidation: true });
+    assert.ok(true, 'runTx should not fail with mismatching hardforks if validation skipped');
+  });
 
   it('should use passed in blockGasUsed to generate tx receipt', async () => {
-    const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul })
-    const vm = await createVM({ common })
+    const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul });
+    const vm = await createVM({ common });
 
-    const tx = getTransaction(vm.common, 0, true)
+    const tx = getTransaction(vm.common, 0, true);
 
-    const caller = tx.getSenderAddress()
-    const acc = createAccountWithDefaults()
-    await vm.stateManager.putAccount(caller, acc)
+    const caller = tx.getSenderAddress();
+    const acc = createAccountWithDefaults();
+    await vm.stateManager.putAccount(caller, acc);
 
-    const blockGasUsed = BigInt(1000)
-    const res = await runTx(vm, { tx, blockGasUsed })
+    const blockGasUsed = BigInt(1000);
+    const res = await runTx(vm, { tx, blockGasUsed });
     assert.equal(
       res.receipt.cumulativeBlockGasUsed,
       blockGasUsed + res.totalGasSpent,
       'receipt.gasUsed should equal block gas used + tx gas used',
-    )
-  })
+    );
+  });
 
   it('Legacy Transaction with HF set to pre-Berlin', async () => {
-    const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul })
-    const vm = await createVM({ common })
+    const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul });
+    const vm = await createVM({ common });
 
-    const tx = getTransaction(vm.common, 0, true)
+    const tx = getTransaction(vm.common, 0, true);
 
-    const caller = tx.getSenderAddress()
-    const acc = createAccountWithDefaults()
-    await vm.stateManager.putAccount(caller, acc)
+    const caller = tx.getSenderAddress();
+    const acc = createAccountWithDefaults();
+    await vm.stateManager.putAccount(caller, acc);
 
-    const res = await runTx(vm, { tx })
+    const res = await runTx(vm, { tx });
     assert.isTrue(
       res.totalGasSpent > BigInt(0),
       `mainnet (PoW), istanbul HF, default SM - should run without errors (${TRANSACTION_TYPES[0].name})`,
-    )
-  })
+    );
+  });
 
   it('custom block (block option), disabled block gas limit validation (skipBlockGasLimitValidation: true)', async () => {
     for (const txType of TRANSACTION_TYPES) {
-      const vm = await createVM({ common })
+      const vm = await createVM({ common });
 
       const privateKey = hexToBytes(
         '0xe331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109',
-      )
-      const address = createAddressFromPrivateKey(privateKey)
-      const initialBalance = BigInt(10) ** BigInt(18)
+      );
+      const address = createAddressFromPrivateKey(privateKey);
+      const initialBalance = BigInt(10) ** BigInt(18);
 
-      const account = await vm.stateManager.getAccount(address)
+      const account = await vm.stateManager.getAccount(address);
       await vm.stateManager.putAccount(
         address,
         createAccount({ ...account, balance: initialBalance }),
-      )
+      );
 
-      const transferCost = 21000
+      const transferCost = 21000;
       const unsignedTx = createTx(
         {
           to: address,
@@ -206,10 +206,10 @@ describe('runTx() -> successful API parameter usage', async () => {
           maxFeePerGas: 50,
         } as TypedTxData,
         { common },
-      )
-      const tx = unsignedTx.sign(privateKey)
+      );
+      const tx = unsignedTx.sign(privateKey);
 
-      const coinbase = hexToBytes('0x00000000000000000000000000000000000000ff')
+      const coinbase = hexToBytes('0x00000000000000000000000000000000000000ff');
       const block = createBlock(
         {
           header: {
@@ -219,410 +219,410 @@ describe('runTx() -> successful API parameter usage', async () => {
           },
         },
         { common },
-      )
+      );
 
       const result = await runTx(vm, {
         tx,
         block,
         skipBlockGasLimitValidation: true,
-      })
+      });
 
-      const coinbaseAccount = await vm.stateManager.getAccount(new Address(coinbase))
+      const coinbaseAccount = await vm.stateManager.getAccount(new Address(coinbase));
 
       // calculate expected coinbase balance
-      const baseFee = block.header.baseFeePerGas!
+      const baseFee = block.header.baseFeePerGas!;
       const inclusionFeePerGas =
         tx instanceof FeeMarket1559Tx || tx instanceof Blob4844Tx || tx instanceof EOACode7702Tx
           ? tx.maxPriorityFeePerGas < tx.maxFeePerGas - baseFee
             ? tx.maxPriorityFeePerGas
             : tx.maxFeePerGas - baseFee
-          : tx.gasPrice - baseFee
+          : tx.gasPrice - baseFee;
       const expectedCoinbaseBalance = common.isActivatedEIP(1559)
         ? result.totalGasSpent * inclusionFeePerGas
-        : result.amountSpent
+        : result.amountSpent;
 
       assert.equal(
         coinbaseAccount!.balance,
         expectedCoinbaseBalance,
         `should use custom block (${txType.name})`,
-      )
+      );
 
       assert.equal(
         result.execResult.exceptionError,
         undefined,
         `should run ${txType.name} without errors`,
-      )
+      );
     }
-  })
-})
+  });
+});
 
 describe('runTx() -> API parameter usage/data errors', () => {
   it('Typed Transaction with HF set to pre-Berlin', async () => {
-    const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul })
-    const vm = await createVM({ common })
+    const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul });
+    const vm = await createVM({ common });
 
-    const tx = getTransaction(new Common({ chain: Mainnet, hardfork: Hardfork.Berlin }), 1, true)
+    const tx = getTransaction(new Common({ chain: Mainnet, hardfork: Hardfork.Berlin }), 1, true);
 
-    const caller = tx.getSenderAddress()
-    const acc = createAccountWithDefaults()
-    await vm.stateManager.putAccount(caller, acc)
+    const caller = tx.getSenderAddress();
+    const acc = createAccountWithDefaults();
+    await vm.stateManager.putAccount(caller, acc);
 
     try {
-      await runTx(vm, { tx, skipHardForkValidation: true })
+      await runTx(vm, { tx, skipHardForkValidation: true });
       // TODO uncomment:
       // assert.fail('should throw error')
     } catch (e: unknown) {
       assert.ok(
         e.message.includes('(EIP-2718) not activated'),
         `should fail for ${TRANSACTION_TYPES[1].name}`,
-      )
+      );
     }
-  })
+  });
 
   it('simple run (reportAccessList option)', async () => {
-    const vm = await createVM({ common })
+    const vm = await createVM({ common });
 
-    const tx = getTransaction(vm.common, 0, true)
+    const tx = getTransaction(vm.common, 0, true);
 
-    const caller = tx.getSenderAddress()
-    const acc = createAccountWithDefaults()
-    await vm.stateManager.putAccount(caller, acc)
+    const caller = tx.getSenderAddress();
+    const acc = createAccountWithDefaults();
+    await vm.stateManager.putAccount(caller, acc);
 
-    const res = await runTx(vm, { tx, reportAccessList: true })
+    const res = await runTx(vm, { tx, reportAccessList: true });
     assert.isTrue(
       res.totalGasSpent > BigInt(0),
       `mainnet (PoW), istanbul HF, default SM - should run without errors (${TRANSACTION_TYPES[0].name})`,
-    )
-    assert.deepEqual(res.accessList, [])
-  })
+    );
+    assert.deepEqual(res.accessList, []);
+  });
 
   it('simple run (reportPreimages option)', async () => {
-    const vm = await createVM({ common })
+    const vm = await createVM({ common });
 
-    const tx = getTransaction(vm.common, 0, true)
+    const tx = getTransaction(vm.common, 0, true);
 
-    const caller = tx.getSenderAddress()
-    const acc = createAccountWithDefaults()
-    await vm.stateManager.putAccount(caller, acc)
+    const caller = tx.getSenderAddress();
+    const acc = createAccountWithDefaults();
+    await vm.stateManager.putAccount(caller, acc);
 
-    const res = await runTx(vm, { tx, reportPreimages: true })
+    const res = await runTx(vm, { tx, reportPreimages: true });
 
-    const hashedCallerKey = vm.stateManager.getAppliedKey!(caller.bytes)
+    const hashedCallerKey = vm.stateManager.getAppliedKey!(caller.bytes);
 
-    const retrievedPreimage = res.preimages?.get(bytesToHex(hashedCallerKey))
+    const retrievedPreimage = res.preimages?.get(bytesToHex(hashedCallerKey));
 
-    assert.ok(retrievedPreimage !== undefined && equalsBytes(retrievedPreimage, caller.bytes))
-  })
+    assert.ok(retrievedPreimage !== undefined && equalsBytes(retrievedPreimage, caller.bytes));
+  });
 
   it('run without signature', async () => {
     for (const txType of TRANSACTION_TYPES) {
-      const vm = await createVM({ common })
-      const tx = getTransaction(vm.common, txType.type, false)
+      const vm = await createVM({ common });
+      const tx = getTransaction(vm.common, txType.type, false);
       try {
-        await runTx(vm, { tx })
-        assert.fail('should throw error')
+        await runTx(vm, { tx });
+        assert.fail('should throw error');
       } catch (e: unknown) {
         assert.ok(
           e.message.includes('not signed') === true ||
             e.message.includes('Invalid Signature') === true,
           `should fail for ${txType.name}`,
-        )
+        );
       }
     }
-  })
+  });
 
   it('run with insufficient funds', async () => {
     for (const txType of TRANSACTION_TYPES) {
-      const vm = await createVM({ common })
-      const tx = getTransaction(vm.common, txType.type, true)
+      const vm = await createVM({ common });
+      const tx = getTransaction(vm.common, txType.type, true);
       try {
-        await runTx(vm, { tx })
+        await runTx(vm, { tx });
       } catch (e: unknown) {
         assert.ok(
           e.message.toLowerCase().includes('enough funds'),
           `should fail for ${txType.name}`,
-        )
+        );
       }
     }
 
     // EIP-1559
     // Fail if signer.balance < gas_limit * max_fee_per_gas
-    const vm = await createVM({ common })
-    let tx = getTransaction(vm.common, 2, true) as FeeMarket1559Tx
-    const address = tx.getSenderAddress()
-    tx = Object.create(tx)
-    const maxCost: bigint = tx.gasLimit * tx.maxFeePerGas
+    const vm = await createVM({ common });
+    let tx = getTransaction(vm.common, 2, true) as FeeMarket1559Tx;
+    const address = tx.getSenderAddress();
+    tx = Object.create(tx);
+    const maxCost: bigint = tx.gasLimit * tx.maxFeePerGas;
     await vm.stateManager.putAccount(
       address,
       createAccountWithDefaults(BigInt(0), maxCost - BigInt(1)),
-    )
+    );
     try {
-      await runTx(vm, { tx })
-      assert.fail('should throw error')
+      await runTx(vm, { tx });
+      assert.fail('should throw error');
     } catch (e: unknown) {
       assert.ok(
         e.message.toLowerCase().includes('max cost'),
         `should fail if max cost exceeds balance`,
-      )
+      );
     }
     // set sufficient balance
-    await vm.stateManager.putAccount(address, createAccountWithDefaults(BigInt(0), maxCost))
-    const res = await runTx(vm, { tx })
-    assert.ok(res, 'should pass if balance is sufficient')
-  })
+    await vm.stateManager.putAccount(address, createAccountWithDefaults(BigInt(0), maxCost));
+    const res = await runTx(vm, { tx });
+    assert.ok(res, 'should pass if balance is sufficient');
+  });
 
   it('run with insufficient eip1559 funds', async () => {
-    const vm = await createVM({ common })
-    const tx = getTransaction(common, 2, true, '0x0', false)
-    const address = tx.getSenderAddress()
-    await vm.stateManager.putAccount(address, new Account())
-    const account = await vm.stateManager.getAccount(address)
-    account!.balance = BigInt(9000000) // This is the maxFeePerGas multiplied with the gasLimit of 90000
-    await vm.stateManager.putAccount(address, account!)
-    await runTx(vm, { tx })
-    account!.balance = BigInt(9000000)
-    await vm.stateManager.putAccount(address, account!)
-    const tx2 = getTransaction(common, 2, true, '0x64', false) // Send 100 wei; now balance < maxFeePerGas*gasLimit + callvalue
+    const vm = await createVM({ common });
+    const tx = getTransaction(common, 2, true, '0x0', false);
+    const address = tx.getSenderAddress();
+    await vm.stateManager.putAccount(address, new Account());
+    const account = await vm.stateManager.getAccount(address);
+    account!.balance = BigInt(9000000); // This is the maxFeePerGas multiplied with the gasLimit of 90000
+    await vm.stateManager.putAccount(address, account!);
+    await runTx(vm, { tx });
+    account!.balance = BigInt(9000000);
+    await vm.stateManager.putAccount(address, account!);
+    const tx2 = getTransaction(common, 2, true, '0x64', false); // Send 100 wei; now balance < maxFeePerGas*gasLimit + callvalue
     try {
-      await runTx(vm, { tx: tx2 })
-      assert.fail('cannot reach this')
+      await runTx(vm, { tx: tx2 });
+      assert.fail('cannot reach this');
     } catch (e: unknown) {
-      assert.ok(true, 'successfully threw on insufficient balance for transaction')
+      assert.ok(true, 'successfully threw on insufficient balance for transaction');
     }
-  })
+  });
 
   it('should throw on wrong nonces', async () => {
-    const vm = await createVM({ common })
-    const tx = getTransaction(common, 2, true, '0x0', false)
-    const address = tx.getSenderAddress()
-    await vm.stateManager.putAccount(address, new Account())
-    const account = await vm.stateManager.getAccount(address)
-    account!.balance = BigInt(9000000) // This is the maxFeePerGas multiplied with the gasLimit of 90000
-    account!.nonce = BigInt(1)
-    await vm.stateManager.putAccount(address, account!)
+    const vm = await createVM({ common });
+    const tx = getTransaction(common, 2, true, '0x0', false);
+    const address = tx.getSenderAddress();
+    await vm.stateManager.putAccount(address, new Account());
+    const account = await vm.stateManager.getAccount(address);
+    account!.balance = BigInt(9000000); // This is the maxFeePerGas multiplied with the gasLimit of 90000
+    account!.nonce = BigInt(1);
+    await vm.stateManager.putAccount(address, account!);
     try {
-      await runTx(vm, { tx })
-      assert.fail('cannot reach this')
+      await runTx(vm, { tx });
+      assert.fail('cannot reach this');
     } catch (e: unknown) {
-      assert.ok(true, 'successfully threw on wrong nonces')
+      assert.ok(true, 'successfully threw on wrong nonces');
     }
-  })
+  });
 
   it("run with maxBaseFee less than block's baseFee", async () => {
     // EIP-1559
     // Fail if transaction.maxFeePerGas < block.baseFeePerGas
     for (const txType of TRANSACTION_TYPES) {
-      const vm = await createVM({ common })
-      const tx = getTransaction(vm.common, txType.type, true)
-      const block = createBlock({ header: { baseFeePerGas: 100000 } }, { common })
+      const vm = await createVM({ common });
+      const tx = getTransaction(vm.common, txType.type, true);
+      const block = createBlock({ header: { baseFeePerGas: 100000 } }, { common });
       try {
-        await runTx(vm, { tx, block })
-        assert.fail('should fail')
+        await runTx(vm, { tx, block });
+        assert.fail('should fail');
       } catch (e: unknown) {
         assert.ok(
           e.message.includes("is less than the block's baseFeePerGas"),
           'should fail with appropriate error',
-        )
+        );
       }
     }
-  })
-})
+  });
+});
 
 describe('runTx() -> runtime behavior', () => {
   it('storage cache', async () => {
     for (const txType of TRANSACTION_TYPES) {
-      const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin })
-      const vm = await createVM({ common })
+      const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin });
+      const vm = await createVM({ common });
       const privateKey = hexToBytes(
         '0xe331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109',
-      )
+      );
       /* Code which is deployed here:
         PUSH1 01
         PUSH1 00
         SSTORE
         INVALID
       */
-      const code = hexToBytes('0x6001600055FE')
-      const address = new Address(hexToBytes('0x00000000000000000000000000000000000000ff'))
-      await vm.stateManager.putCode(address, code)
+      const code = hexToBytes('0x6001600055FE');
+      const address = new Address(hexToBytes('0x00000000000000000000000000000000000000ff'));
+      await vm.stateManager.putCode(address, code);
       await vm.stateManager.putStorage(
         address,
         hexToBytes(`0x${'00'.repeat(32)}`),
         hexToBytes(`0x${'00'.repeat(31)}01`),
-      )
+      );
       const txParams: unknown = {
         nonce: '0x00',
         gasPrice: 1,
         gasLimit: 100000,
         to: address,
-      }
+      };
       if (txType.type === TransactionType.AccessListEIP2930) {
-        txParams['chainId'] = common.chainId()
-        txParams['accessList'] = []
-        txParams['type'] = txType.type
+        txParams['chainId'] = common.chainId();
+        txParams['accessList'] = [];
+        txParams['type'] = txType.type;
       }
-      const tx = createTx(txParams, { common }).sign(privateKey)
+      const tx = createTx(txParams, { common }).sign(privateKey);
 
-      await vm.stateManager.putAccount(tx.getSenderAddress(), createAccountWithDefaults())
+      await vm.stateManager.putAccount(tx.getSenderAddress(), createAccountWithDefaults());
 
-      await runTx(vm, { tx }) // this tx will fail, but we have to ensure that the cache is cleared
+      await runTx(vm, { tx }); // this tx will fail, but we have to ensure that the cache is cleared
 
       assert.equal(
         (<any>vm.stateManager).originalStorageCache.map.size,
         0,
         `should clear storage cache after every ${txType.name}`,
-      )
+      );
     }
-  })
-})
+  });
+});
 
 describe('runTx() -> runtime errors', () => {
   it('account balance overflows (call)', async () => {
     for (const txType of TRANSACTION_TYPES) {
-      const vm = await createVM({ common })
-      const tx = getTransaction(vm.common, txType.type, true, '0x01')
+      const vm = await createVM({ common });
+      const tx = getTransaction(vm.common, txType.type, true, '0x01');
 
-      const caller = tx.getSenderAddress()
-      const from = createAccountWithDefaults()
-      await vm.stateManager.putAccount(caller, from)
+      const caller = tx.getSenderAddress();
+      const from = createAccountWithDefaults();
+      await vm.stateManager.putAccount(caller, from);
 
-      const to = createAccountWithDefaults(BigInt(0), MAX_INTEGER)
-      await vm.stateManager.putAccount(tx.to!, to)
+      const to = createAccountWithDefaults(BigInt(0), MAX_INTEGER);
+      await vm.stateManager.putAccount(tx.to!, to);
 
-      const res = await runTx(vm, { tx })
+      const res = await runTx(vm, { tx });
 
       assert.equal(
         res.execResult!.exceptionError!.error,
         'value overflow',
         `result should have 'value overflow' error set (${txType.name})`,
-      )
+      );
       assert.equal(
         (<any>vm.stateManager)._checkpointCount,
         0,
         `checkpoint count should be 0 (${txType.name})`,
-      )
+      );
     }
-  })
+  });
 
   it('account balance overflows (create)', async () => {
     for (const txType of TRANSACTION_TYPES) {
-      const vm = await createVM({ common })
-      const tx = getTransaction(vm.common, txType.type, true, '0x01', true)
+      const vm = await createVM({ common });
+      const tx = getTransaction(vm.common, txType.type, true, '0x01', true);
 
-      const caller = tx.getSenderAddress()
-      const from = createAccountWithDefaults()
-      await vm.stateManager.putAccount(caller, from)
+      const caller = tx.getSenderAddress();
+      const from = createAccountWithDefaults();
+      await vm.stateManager.putAccount(caller, from);
 
-      const contractAddress = createAddressFromString('0x61de9dc6f6cff1df2809480882cfd3c2364b28f7')
-      const to = createAccountWithDefaults(BigInt(0), MAX_INTEGER)
-      await vm.stateManager.putAccount(contractAddress, to)
+      const contractAddress = createAddressFromString('0x61de9dc6f6cff1df2809480882cfd3c2364b28f7');
+      const to = createAccountWithDefaults(BigInt(0), MAX_INTEGER);
+      await vm.stateManager.putAccount(contractAddress, to);
 
-      const res = await runTx(vm, { tx })
+      const res = await runTx(vm, { tx });
 
       assert.equal(
         res.execResult!.exceptionError!.error,
         'value overflow',
         `result should have 'value overflow' error set (${txType.name})`,
-      )
+      );
       assert.equal(
         (<any>vm.stateManager)._checkpointCount,
         0,
         `checkpoint count should be 0 (${txType.name})`,
-      )
+      );
     }
-  })
-})
+  });
+});
 
 // TODO: complete on result values and add more usage scenario test cases
 describe('runTx() -> API return values', () => {
   it('simple run, common return values', async () => {
     for (const txType of TRANSACTION_TYPES) {
-      const vm = await createVM({ common })
-      const tx = getTransaction(vm.common, txType.type, true)
+      const vm = await createVM({ common });
+      const tx = getTransaction(vm.common, txType.type, true);
 
-      const caller = tx.getSenderAddress()
-      const acc = createAccountWithDefaults()
-      await vm.stateManager.putAccount(caller, acc)
+      const caller = tx.getSenderAddress();
+      const acc = createAccountWithDefaults();
+      await vm.stateManager.putAccount(caller, acc);
 
-      const res = await runTx(vm, { tx })
+      const res = await runTx(vm, { tx });
       assert.equal(
         res.execResult.executionGasUsed,
         BigInt(0),
         `execution result -> gasUsed -> 0 (${txType.name})`,
-      )
+      );
       assert.equal(
         res.execResult.exceptionError,
         undefined,
         `execution result -> exception error -> undefined (${txType.name})`,
-      )
+      );
       assert.deepEqual(
         res.execResult.returnValue,
         Uint8Array.from([]),
         `execution result -> return value -> empty Uint8Array (${txType.name})`,
-      )
-      assert.equal(res.gasRefund, BigInt(0), `gasRefund -> 0 (${txType.name})`)
+      );
+      assert.equal(res.gasRefund, BigInt(0), `gasRefund -> 0 (${txType.name})`);
     }
-  })
+  });
 
   it('simple run, runTx default return values', async () => {
     for (const txType of TRANSACTION_TYPES) {
-      const vm = await createVM({ common })
-      const tx = getTransaction(vm.common, txType.type, true)
+      const vm = await createVM({ common });
+      const tx = getTransaction(vm.common, txType.type, true);
 
-      const caller = tx.getSenderAddress()
-      const acc = createAccountWithDefaults()
-      await vm.stateManager.putAccount(caller, acc)
+      const caller = tx.getSenderAddress();
+      const acc = createAccountWithDefaults();
+      await vm.stateManager.putAccount(caller, acc);
 
-      const res = await runTx(vm, { tx })
+      const res = await runTx(vm, { tx });
 
       assert.equal(
         res.totalGasSpent,
         tx.getIntrinsicGas(),
         `runTx result -> gasUsed -> tx.getIntrinsicGas() (${txType.name})`,
-      )
+      );
       if (tx instanceof FeeMarket1559Tx) {
-        const baseFee = BigInt(7)
+        const baseFee = BigInt(7);
         const inclusionFeePerGas =
           tx.maxPriorityFeePerGas < tx.maxFeePerGas - baseFee
             ? tx.maxPriorityFeePerGas
-            : tx.maxFeePerGas - baseFee
-        const gasPrice = inclusionFeePerGas + baseFee
+            : tx.maxFeePerGas - baseFee;
+        const gasPrice = inclusionFeePerGas + baseFee;
         assert.equal(
           res.amountSpent,
           res.totalGasSpent * gasPrice,
           `runTx result -> amountSpent -> gasUsed * gasPrice (${txType.name})`,
-        )
+        );
       } else {
         assert.equal(
           res.amountSpent,
           res.totalGasSpent * (<LegacyTx>tx).gasPrice,
           `runTx result -> amountSpent -> gasUsed * gasPrice (${txType.name})`,
-        )
+        );
       }
 
       assert.deepEqual(
         res.bloom.bitvector,
         hexToBytes(`0x${'00'.repeat(256)}`),
         `runTx result -> bloom.bitvector -> should be empty (${txType.name})`,
-      )
+      );
       assert.equal(
         res.receipt.cumulativeBlockGasUsed,
         res.totalGasSpent,
         `runTx result -> receipt.gasUsed -> result.gasUsed (${txType.name})`,
-      )
+      );
       assert.deepEqual(
         res.receipt.bitvector,
         res.bloom.bitvector,
         `runTx result -> receipt.bitvector -> result.bloom.bitvector (${txType.name})`,
-      )
+      );
       assert.deepEqual(
         res.receipt.logs,
         [],
         `runTx result -> receipt.logs -> empty array (${txType.name})`,
-      )
+      );
     }
-  })
-})
+  });
+});
 
 describe('runTx() -> consensus bugs', () => {
   it('validate out-of-gas does not give any refunds', async () => {
@@ -642,27 +642,27 @@ describe('runTx() -> consensus bugs', () => {
       s: '0x4a16b7d119cdc34e454fa2cc0a152904f7deb23e2a5f2966f70981361c853874',
       v: '0x26',
       value: '0x0',
-    } as TypedTxData
-    const beforeBalance = BigInt(149123788000000000)
-    const afterBalance = BigInt(129033829000000000)
+    } as TypedTxData;
+    const beforeBalance = BigInt(149123788000000000);
+    const afterBalance = BigInt(129033829000000000);
 
-    const common = new Common({ chain: Mainnet, hardfork: Hardfork.SpuriousDragon })
-    common.setHardforkBy({ blockNumber: 2772981 })
-    const vm = await createVM({ common })
+    const common = new Common({ chain: Mainnet, hardfork: Hardfork.SpuriousDragon });
+    common.setHardforkBy({ blockNumber: 2772981 });
+    const vm = await createVM({ common });
 
-    const addr = createAddressFromString('0xd3563d8f19a85c95beab50901fd59ca4de69174c')
-    await vm.stateManager.putAccount(addr, new Account())
-    const acc = await vm.stateManager.getAccount(addr)
-    acc!.balance = beforeBalance
-    acc!.nonce = BigInt(2)
-    await vm.stateManager.putAccount(addr, acc!)
+    const addr = createAddressFromString('0xd3563d8f19a85c95beab50901fd59ca4de69174c');
+    await vm.stateManager.putAccount(addr, new Account());
+    const acc = await vm.stateManager.getAccount(addr);
+    acc!.balance = beforeBalance;
+    acc!.nonce = BigInt(2);
+    await vm.stateManager.putAccount(addr, acc!);
 
-    const tx = createLegacyTx(txData, { common })
-    await runTx(vm, { tx })
+    const tx = createLegacyTx(txData, { common });
+    await runTx(vm, { tx });
 
-    const newBalance = (await vm.stateManager.getAccount(addr))!.balance
-    assert.equal(newBalance, afterBalance)
-  })
+    const newBalance = (await vm.stateManager.getAccount(addr))!.balance;
+    assert.equal(newBalance, afterBalance);
+  });
 
   it('validate REVERT opcode does not consume all gas', async () => {
     /* This test simulates the Kintsugi devnet transaction: 0x1fb8a5ac000196a54dfe63dfda60542340b790a874b1d319b0aa834ef2ea1425.
@@ -670,7 +670,7 @@ describe('runTx() -> consensus bugs', () => {
        REVERT puts an "error message" in the RETURNDATA buffer. This buffer would contain the contract code to deploy if the message would not fail.
        In this case, REVERT puts a message in the RETURNDATA buffer which is larger than the `maxCodeSize`
        This should not consume all gas: it should only consume the gas spent by the attempt to create the contract */
-    const pkey = new Uint8Array(32).fill(1)
+    const pkey = new Uint8Array(32).fill(1);
     const txData: FeeMarketEIP1559TxData = {
       gasLimit: 100000,
       maxPriorityFeePerGas: 1000,
@@ -683,120 +683,122 @@ describe('runTx() -> consensus bugs', () => {
           storageKeys: ['0x0000000000000000000000000000000000000000000000000000000000000008'],
         },
       ],
-    }
+    };
 
-    const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
-    const vm = await createVM({ common })
+    const common = new Common({ chain: Mainnet, hardfork: Hardfork.London });
+    const vm = await createVM({ common });
 
-    const addr = createAddressFromPrivateKey(pkey)
-    await vm.stateManager.putAccount(addr, new Account())
-    const acc = await vm.stateManager.getAccount(addr)
-    acc!.balance = BigInt(10000000000000)
-    await vm.stateManager.putAccount(addr, acc!)
+    const addr = createAddressFromPrivateKey(pkey);
+    await vm.stateManager.putAccount(addr, new Account());
+    const acc = await vm.stateManager.getAccount(addr);
+    acc!.balance = BigInt(10000000000000);
+    await vm.stateManager.putAccount(addr, acc!);
 
-    const tx = createFeeMarket1559Tx(txData, { common }).sign(pkey)
+    const tx = createFeeMarket1559Tx(txData, { common }).sign(pkey);
 
-    const block = createBlock({ header: { baseFeePerGas: 0x0c } }, { common })
-    const result = await runTx(vm, { tx, block })
+    const block = createBlock({ header: { baseFeePerGas: 0x0c } }, { common });
+    const result = await runTx(vm, { tx, block });
 
     assert.equal(
       result.totalGasSpent,
       BigInt(66382),
       'should use the right amount of gas and not consume all',
-    )
-  })
-})
+    );
+  });
+});
 
 describe('runTx() -> RunTxOptions', () => {
   it('should throw on negative value args', async () => {
-    const vm = await createVM({ common })
-    await setBalance(vm, createZeroAddress(), BigInt(10000000000))
+    const vm = await createVM({ common });
+    await setBalance(vm, createZeroAddress(), BigInt(10000000000));
     for (const txType of TRANSACTION_TYPES) {
-      const tx = getTransaction(vm.common, txType.type, false)
-      tx.getSenderAddress = () => createZeroAddress()
+      const tx = getTransaction(vm.common, txType.type, false);
+      tx.getSenderAddress = () => createZeroAddress();
       // @ts-ignore overwrite read-only property
-      tx.value -= BigInt(1)
+      tx.value -= BigInt(1);
 
       for (const skipBalance of [true, false]) {
         try {
           await runTx(vm, {
             tx,
             skipBalance,
-          })
-          assert.fail('should not accept a negative call value')
+          });
+          assert.fail('should not accept a negative call value');
         } catch (err: unknown) {
           assert.ok(
             err.message.includes('value field cannot be negative'),
             'throws on negative call value',
-          )
+          );
         }
       }
     }
-  })
-})
+  });
+});
 
 it('runTx() -> skipBalance behavior', async () => {
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin })
-  const vm = await createVM({ common })
-  const senderKey = hexToBytes('0xe331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109')
-  const sender = createAddressFromPrivateKey(senderKey)
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin });
+  const vm = await createVM({ common });
+  const senderKey = hexToBytes(
+    '0xe331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109',
+  );
+  const sender = createAddressFromPrivateKey(senderKey);
 
   for (const balance of [undefined, BigInt(5)]) {
     if (balance !== undefined) {
-      await vm.stateManager.modifyAccountFields(sender, { nonce: BigInt(0), balance })
+      await vm.stateManager.modifyAccountFields(sender, { nonce: BigInt(0), balance });
     }
     const tx = createLegacyTx({
       gasLimit: BigInt(21000),
       value: BigInt(1),
       to: createZeroAddress(),
-    }).sign(senderKey)
+    }).sign(senderKey);
 
-    const res = await runTx(vm, { tx, skipBalance: true, skipHardForkValidation: true })
-    assert.ok(true, 'runTx should not throw with no balance and skipBalance')
-    const afterTxBalance = (await vm.stateManager.getAccount(sender))!.balance
+    const res = await runTx(vm, { tx, skipBalance: true, skipHardForkValidation: true });
+    assert.ok(true, 'runTx should not throw with no balance and skipBalance');
+    const afterTxBalance = (await vm.stateManager.getAccount(sender))!.balance;
     assert.equal(
       afterTxBalance,
       balance !== undefined ? balance - 1n : BigInt(0),
       `sender balance should be >= 0 after transaction with skipBalance`,
-    )
-    assert.equal(res.execResult.exceptionError, undefined, 'no exceptionError with skipBalance')
+    );
+    assert.equal(res.execResult.exceptionError, undefined, 'no exceptionError with skipBalance');
   }
-})
+});
 
 it('Validate EXTCODEHASH puts KECCAK256_NULL on stack if calling account has no balance and zero nonce (but it did exist)', async () => {
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin })
-  const vm = await createVM({ common })
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin });
+  const vm = await createVM({ common });
 
-  const pkey = new Uint8Array(32).fill(1)
+  const pkey = new Uint8Array(32).fill(1);
 
   // CALLER EXTCODEHASH PUSH 0 SSTORE STOP
   // Puts EXTCODEHASH of CALLER into slot 0
-  const code = hexToBytes('0x333F60005500')
-  const codeAddr = createAddressFromString('0x' + '20'.repeat(20))
-  await vm.stateManager.putCode(codeAddr, code)
+  const code = hexToBytes('0x333F60005500');
+  const codeAddr = createAddressFromString('0x' + '20'.repeat(20));
+  await vm.stateManager.putCode(codeAddr, code);
 
   const tx = createLegacyTx({
     gasLimit: 100000,
     gasPrice: 1,
     to: codeAddr,
-  }).sign(pkey)
+  }).sign(pkey);
 
-  const addr = createAddressFromPrivateKey(pkey)
-  await vm.stateManager.putAccount(addr, new Account())
-  const acc = await vm.stateManager.getAccount(addr)
-  acc!.balance = BigInt(tx.gasLimit * tx.gasPrice)
-  await vm.stateManager.putAccount(addr, acc!)
-  await runTx(vm, { tx, skipHardForkValidation: true })
+  const addr = createAddressFromPrivateKey(pkey);
+  await vm.stateManager.putAccount(addr, new Account());
+  const acc = await vm.stateManager.getAccount(addr);
+  acc!.balance = BigInt(tx.gasLimit * tx.gasPrice);
+  await vm.stateManager.putAccount(addr, acc!);
+  await runTx(vm, { tx, skipHardForkValidation: true });
 
-  const hash = await vm.stateManager.getStorage(codeAddr, new Uint8Array(32))
-  assert.deepEqual(hash, KECCAK256_NULL, 'hash ok')
-})
+  const hash = await vm.stateManager.getStorage(codeAddr, new Uint8Array(32));
+  assert.deepEqual(hash, KECCAK256_NULL, 'hash ok');
+});
 
 it('Validate CALL does not charge new account gas when calling CALLER and caller is non-empty', async () => {
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin })
-  const vm = await createVM({ common })
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin });
+  const vm = await createVM({ common });
 
-  const pkey = new Uint8Array(32).fill(1)
+  const pkey = new Uint8Array(32).fill(1);
 
   // PUSH 0 DUP DUP DUP
   // CALLVALUE CALLER GAS
@@ -804,72 +806,72 @@ it('Validate CALL does not charge new account gas when calling CALLER and caller
   // STOP
 
   // Calls CALLER and sends back the ETH just sent with the transaction
-  const code = hexToBytes('0x600080808034335AF100')
-  const codeAddr = createAddressFromString('0x' + '20'.repeat(20))
-  await vm.stateManager.putCode(codeAddr, code)
+  const code = hexToBytes('0x600080808034335AF100');
+  const codeAddr = createAddressFromString('0x' + '20'.repeat(20));
+  await vm.stateManager.putCode(codeAddr, code);
 
   const tx = createLegacyTx({
     gasLimit: 100000,
     gasPrice: 1,
     value: 1,
     to: codeAddr,
-  }).sign(pkey)
+  }).sign(pkey);
 
-  const addr = createAddressFromPrivateKey(pkey)
-  await vm.stateManager.putAccount(addr, new Account())
-  const acc = await vm.stateManager.getAccount(addr)
-  acc!.balance = BigInt(tx.gasLimit * tx.gasPrice + tx.value)
-  await vm.stateManager.putAccount(addr, acc!)
+  const addr = createAddressFromPrivateKey(pkey);
+  await vm.stateManager.putAccount(addr, new Account());
+  const acc = await vm.stateManager.getAccount(addr);
+  acc!.balance = BigInt(tx.gasLimit * tx.gasPrice + tx.value);
+  await vm.stateManager.putAccount(addr, acc!);
   assert.equal(
     (await runTx(vm, { tx, skipHardForkValidation: true })).totalGasSpent,
     BigInt(27818),
     'did not charge callNewAccount',
-  )
-})
+  );
+});
 
 it('Validate SELFDESTRUCT does not charge new account gas when calling CALLER and caller is non-empty', async () => {
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin })
-  const vm = await createVM({ common })
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin });
+  const vm = await createVM({ common });
 
-  const pkey = new Uint8Array(32).fill(1)
+  const pkey = new Uint8Array(32).fill(1);
 
   // CALLER EXTCODEHASH PUSH 0 SSTORE STOP
   // Puts EXTCODEHASH of CALLER into slot 0
-  const code = hexToBytes('0x33FF')
-  const codeAddr = createAddressFromString('0x' + '20'.repeat(20))
-  await vm.stateManager.putCode(codeAddr, code)
+  const code = hexToBytes('0x33FF');
+  const codeAddr = createAddressFromString('0x' + '20'.repeat(20));
+  await vm.stateManager.putCode(codeAddr, code);
 
   const tx = createLegacyTx({
     gasLimit: 100000,
     gasPrice: 1,
     value: 1,
     to: codeAddr,
-  }).sign(pkey)
+  }).sign(pkey);
 
-  const addr = createAddressFromPrivateKey(pkey)
-  await vm.stateManager.putAccount(addr, new Account())
-  const acc = await vm.stateManager.getAccount(addr)
-  acc!.balance = BigInt(tx.gasLimit * tx.gasPrice + tx.value)
-  await vm.stateManager.putAccount(addr, acc!)
+  const addr = createAddressFromPrivateKey(pkey);
+  await vm.stateManager.putAccount(addr, new Account());
+  const acc = await vm.stateManager.getAccount(addr);
+  acc!.balance = BigInt(tx.gasLimit * tx.gasPrice + tx.value);
+  await vm.stateManager.putAccount(addr, acc!);
   assert.equal(
     (await runTx(vm, { tx, skipHardForkValidation: true })).totalGasSpent,
     BigInt(13001),
     'did not charge callNewAccount',
-  )
-})
+  );
+});
 
 describe('EIP 4844 transaction tests', () => {
-  const kzg = new microEthKZG(trustedSetup)
+  const kzg = new microEthKZG(trustedSetup);
   it('should work', async () => {
-    const { hardfork4844Data } = await import('../../../block/test/testdata/4844-hardfork.js')
+    const { hardfork4844Data } = await import('../../../block/test/testdata/4844-hardfork.js');
     const common = createCommonFromGethGenesis(hardfork4844Data, {
       chain: 'customChain',
       hardfork: Hardfork.Cancun,
       customCrypto: { kzg },
-    })
+    });
 
-    common.setHardfork(Hardfork.Cancun)
-    const oldGetBlockFunction = Blockchain.prototype.getBlock
+    common.setHardfork(Hardfork.Cancun);
+    const oldGetBlockFunction = Blockchain.prototype.getBlock;
 
     // Stub getBlock to produce a valid parent header under EIP 4844
     Blockchain.prototype.getBlock = async () => {
@@ -892,15 +894,15 @@ describe('EIP 4844 transaction tests', () => {
           common,
           skipConsensusFormatValidation: true,
         },
-      )
-    }
+      );
+    };
     const blockchain = await createBlockchain({
       validateBlocks: false,
       validateConsensus: false,
-    })
-    const vm = await createVM({ common, blockchain })
+    });
+    const vm = await createVM({ common, blockchain });
 
-    const tx = getTransaction(common, 3, true) as Blob4844Tx
+    const tx = getTransaction(common, 3, true) as Blob4844Tx;
 
     const block = createBlock(
       {
@@ -917,10 +919,10 @@ describe('EIP 4844 transaction tests', () => {
         ),
       },
       { common, skipConsensusFormatValidation: true },
-    )
-    const res = await runTx(vm, { tx, block, skipBalance: true })
-    assert.ok(res.execResult.exceptionError === undefined, 'simple blob tx run succeeds')
-    assert.equal(res.blobGasUsed, 131072n, 'returns correct blob gas used for 1 blob')
-    Blockchain.prototype.getBlock = oldGetBlockFunction
-  })
-})
+    );
+    const res = await runTx(vm, { tx, block, skipBalance: true });
+    assert.ok(res.execResult.exceptionError === undefined, 'simple blob tx run succeeds');
+    assert.equal(res.blobGasUsed, 131072n, 'returns correct blob gas used for 1 blob');
+    Blockchain.prototype.getBlock = oldGetBlockFunction;
+  });
+});

@@ -45,11 +45,11 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `version` | `number` |
-| `peer` | [`Peer`](Peer.md) |
-| `send` | [`SendMethod`](../README.md#sendmethod) |
+| Name      | Type                                    |
+| :-------- | :-------------------------------------- |
+| `version` | `number`                                |
+| `peer`    | [`Peer`](Peer.md)                       |
+| `send`    | [`SendMethod`](../README.md#sendmethod) |
 
 #### Overrides
 
@@ -67,18 +67,18 @@ Protocol.constructor
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`ETH`](ETH-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
 [packages/devp2p/src/protocol/eth.ts:53](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L53)
 
-___
+---
 
 ### eth63
 
@@ -86,18 +86,18 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`ETH`](ETH-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
 [packages/devp2p/src/protocol/eth.ts:54](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L54)
 
-___
+---
 
 ### eth64
 
@@ -105,18 +105,18 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`ETH`](ETH-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
 [packages/devp2p/src/protocol/eth.ts:55](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L55)
 
-___
+---
 
 ### eth65
 
@@ -124,18 +124,18 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`ETH`](ETH-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
 [packages/devp2p/src/protocol/eth.ts:56](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L56)
 
-___
+---
 
 ### eth66
 
@@ -143,18 +143,18 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`ETH`](ETH-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
 [packages/devp2p/src/protocol/eth.ts:57](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L57)
 
-___
+---
 
 ### eth67
 
@@ -162,18 +162,18 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`ETH`](ETH-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
 [packages/devp2p/src/protocol/eth.ts:58](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L58)
 
-___
+---
 
 ### eth68
 
@@ -181,12 +181,12 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                     |
+| :------------ | :----------------------- |
 | `constructor` | typeof [`ETH`](ETH-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                 |
+| `name`        | `string`                 |
+| `version`     | `number`                 |
 
 #### Defined in
 
@@ -196,12 +196,12 @@ ___
 
 ### \_forkHashFromForkId
 
-▸ **_forkHashFromForkId**(`forkId`): `string`
+▸ **\_forkHashFromForkId**(`forkId`): `string`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type         |
+| :------- | :----------- |
 | `forkId` | `Uint8Array` |
 
 #### Returns
@@ -212,16 +212,16 @@ ___
 
 [packages/devp2p/src/protocol/eth.ts:246](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L246)
 
-___
+---
 
 ### \_getStatusString
 
-▸ **_getStatusString**(`status`): `string`
+▸ **\_getStatusString**(`status`): `string`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                                          |
+| :------- | :-------------------------------------------- |
 | `status` | [`StatusMsg`](../interfaces/ETH.StatusMsg.md) |
 
 #### Returns
@@ -232,18 +232,18 @@ ___
 
 [packages/devp2p/src/protocol/eth.ts:254](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L254)
 
-___
+---
 
 ### \_handleMessage
 
-▸ **_handleMessage**(`code`, `data`): `void`
+▸ **\_handleMessage**(`code`, `data`): `void`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                             |
+| :----- | :----------------------------------------------- |
 | `code` | [`MESSAGE_CODES`](../enums/ETH.MESSAGE_CODES.md) |
-| `data` | `Uint8Array` |
+| `data` | `Uint8Array`                                     |
 
 #### Returns
 
@@ -257,11 +257,11 @@ Protocol.\_handleMessage
 
 [packages/devp2p/src/protocol/eth.ts:61](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L61)
 
-___
+---
 
 ### \_handleStatus
 
-▸ **_handleStatus**(): `void`
+▸ **\_handleStatus**(): `void`
 
 #### Returns
 
@@ -271,16 +271,16 @@ ___
 
 [packages/devp2p/src/protocol/eth.ts:184](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L184)
 
-___
+---
 
 ### \_nextForkFromForkId
 
-▸ **_nextForkFromForkId**(`forkId`): `number`
+▸ **\_nextForkFromForkId**(`forkId`): `number`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type         |
+| :------- | :----------- |
 | `forkId` | `Uint8Array` |
 
 #### Returns
@@ -291,18 +291,18 @@ ___
 
 [packages/devp2p/src/protocol/eth.ts:250](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L250)
 
-___
+---
 
 ### \_validateForkId
 
-▸ **_validateForkId**(`forkId`): `void`
+▸ **\_validateForkId**(`forkId`): `void`
 
 Eth 64 Fork ID validation (EIP-2124)
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name     | Type           | Description    |
+| :------- | :------------- | :------------- |
 | `forkId` | `Uint8Array`[] | Remote fork ID |
 
 #### Returns
@@ -313,7 +313,7 @@ Eth 64 Fork ID validation (EIP-2124)
 
 [packages/devp2p/src/protocol/eth.ts:141](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L141)
 
-___
+---
 
 ### getMsgPrefix
 
@@ -321,8 +321,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                                             |
+| :-------- | :----------------------------------------------- |
 | `msgCode` | [`MESSAGE_CODES`](../enums/ETH.MESSAGE_CODES.md) |
 
 #### Returns
@@ -333,7 +333,7 @@ ___
 
 [packages/devp2p/src/protocol/eth.ts:380](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L380)
 
-___
+---
 
 ### getVersion
 
@@ -347,7 +347,7 @@ ___
 
 [packages/devp2p/src/protocol/eth.ts:242](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L242)
 
-___
+---
 
 ### sendMessage
 
@@ -355,10 +355,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `code` | [`MESSAGE_CODES`](../enums/ETH.MESSAGE_CODES.md) |
-| `payload` | `Input` |
+| Name      | Type                                             |
+| :-------- | :----------------------------------------------- |
+| `code`    | [`MESSAGE_CODES`](../enums/ETH.MESSAGE_CODES.md) |
+| `payload` | `Input`                                          |
 
 #### Returns
 
@@ -368,7 +368,7 @@ ___
 
 [packages/devp2p/src/protocol/eth.ts:325](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/eth.ts#L325)
 
-___
+---
 
 ### sendStatus
 
@@ -376,8 +376,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                                         |
+| :------- | :------------------------------------------- |
 | `status` | [`StatusOpts`](../modules/ETH.md#statusopts) |
 
 #### Returns

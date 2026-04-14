@@ -38,7 +38,7 @@ The blockchain the VM operates on
 
 [vm/src/vm.ts:42](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/vm.ts#L42)
 
-___
+---
 
 ### common
 
@@ -48,7 +48,7 @@ ___
 
 [vm/src/vm.ts:44](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/vm.ts#L44)
 
-___
+---
 
 ### events
 
@@ -58,7 +58,7 @@ ___
 
 [vm/src/vm.ts:46](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/vm.ts#L46)
 
-___
+---
 
 ### evm
 
@@ -70,7 +70,7 @@ The EVM used for bytecode execution
 
 [vm/src/vm.ts:50](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/vm.ts#L50)
 
-___
+---
 
 ### stateManager
 
@@ -97,8 +97,8 @@ or discarded with [revert](BlockBuilder.md#revert).
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                                |
+| :----- | :-------------------------------------------------- |
 | `opts` | [`BuildBlockOpts`](../interfaces/BuildBlockOpts.md) |
 
 #### Returns
@@ -106,6 +106,7 @@ or discarded with [revert](BlockBuilder.md#revert).
 `Promise`<[`BlockBuilder`](BlockBuilder.md)\>
 
 An instance of [BlockBuilder](BlockBuilder.md) with methods:
+
 - [addTransaction](BlockBuilder.md#addtransaction)
 - [build](BlockBuilder.md#build)
 - [revert](BlockBuilder.md#revert)
@@ -114,7 +115,7 @@ An instance of [BlockBuilder](BlockBuilder.md) with methods:
 
 [vm/src/vm.ts:222](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/vm.ts#L222)
 
-___
+---
 
 ### errorStr
 
@@ -130,7 +131,7 @@ Return a compact error string representation of the object
 
 [vm/src/vm.ts:264](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/vm.ts#L264)
 
-___
+---
 
 ### runBlock
 
@@ -144,9 +145,9 @@ invalid. If an error is thrown from an event handler, the state may or may not b
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `opts` | [`RunBlockOpts`](../interfaces/RunBlockOpts.md) | Default values for options:  - `generate`: false |
+| Name   | Type                                            | Description                                     |
+| :----- | :---------------------------------------------- | :---------------------------------------------- |
+| `opts` | [`RunBlockOpts`](../interfaces/RunBlockOpts.md) | Default values for options: - `generate`: false |
 
 #### Returns
 
@@ -156,7 +157,7 @@ invalid. If an error is thrown from an event handler, the state may or may not b
 
 [vm/src/vm.ts:191](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/vm.ts#L191)
 
-___
+---
 
 ### runTx
 
@@ -170,8 +171,8 @@ reverted.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                      |
+| :----- | :---------------------------------------- |
 | `opts` | [`RunTxOpts`](../interfaces/RunTxOpts.md) |
 
 #### Returns
@@ -182,7 +183,7 @@ reverted.
 
 [vm/src/vm.ts:204](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/vm.ts#L204)
 
-___
+---
 
 ### shallowCopy
 
@@ -200,9 +201,9 @@ the `downlevelCaches` option to `false`.
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `downlevelCaches` | `boolean` | `true` | Downlevel (so: adopted for short-term usage) associated state caches (default: true) |
+| Name              | Type      | Default value | Description                                                                          |
+| :---------------- | :-------- | :------------ | :----------------------------------------------------------------------------------- |
+| `downlevelCaches` | `boolean` | `true`        | Downlevel (so: adopted for short-term usage) associated state caches (default: true) |
 
 #### Returns
 
@@ -212,7 +213,7 @@ the `downlevelCaches` option to `false`.
 
 [vm/src/vm.ts:239](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/vm.ts#L239)
 
-___
+---
 
 ### create
 
@@ -222,8 +223,8 @@ VM async constructor. Creates engine instance and initializes it.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name   | Type                                | Description                   |
+| :----- | :---------------------------------- | :---------------------------- |
 | `opts` | [`VMOpts`](../interfaces/VMOpts.md) | VM engine constructor options |
 
 #### Returns

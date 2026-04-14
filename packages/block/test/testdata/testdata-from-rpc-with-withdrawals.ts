@@ -1,4 +1,4 @@
-import type { JSONRPCBlock } from '../../src/index.js'
+import type { JSONRPCBlock } from '../../src/index.js';
 
 export const testdataFromRPCWithWithdrawalsData: JSONRPCBlock = {
   baseFeePerGas: '0x127d82ba5b',
@@ -236,4 +236,4 @@ export const testdataFromRPCWithWithdrawalsData: JSONRPCBlock = {
     },
   ],
   withdrawalsRoot: '0xb3dfca16034b4c90b8d83359b4549a46dd931bce765dd204eb230c5339a933e4',
-}
+};

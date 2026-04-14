@@ -40,23 +40,23 @@ Initialization can then be done like the following:
 ```ts
 // ./examples/initKzg.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { trustedSetup } from '@paulmillr/trusted-setups/fast.js'
-import { KZG as microEthKZG } from 'micro-eth-signer/kzg'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { trustedSetup } from '@paulmillr/trusted-setups/fast.js';
+import { KZG as microEthKZG } from 'micro-eth-signer/kzg';
 
 const main = async () => {
-  const kzg = new microEthKZG(trustedSetup)
+  const kzg = new microEthKZG(trustedSetup);
   // Instantiate `common`
   const common = new Common({
     chain: Mainnet,
     hardfork: Hardfork.Cancun,
     customCrypto: { kzg },
-  })
+  });
 
-  console.log(common.customCrypto.kzg) // should output the KZG API as an object
-}
+  console.log(common.customCrypto.kzg); // should output the KZG API as an object
+};
 
-void main()
+void main();
 ```
 
 Note: Manual addition is necessary because we did not want to bundle our libraries with WASM code by default, since some projects are then prevented from using our libraries.
@@ -124,20 +124,20 @@ See the following code snipped for an example on how to instantiate (using the `
 ```ts
 // ./examples/blobTx.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createBlob4844Tx } from '@ethereumjs/tx'
-import { bytesToHex } from '@ethereumjs/util'
-import { trustedSetup } from '@paulmillr/trusted-setups/fast.js'
-import { KZG as microEthKZG } from 'micro-eth-signer/kzg'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createBlob4844Tx } from '@ethereumjs/tx';
+import { bytesToHex } from '@ethereumjs/util';
+import { trustedSetup } from '@paulmillr/trusted-setups/fast.js';
+import { KZG as microEthKZG } from 'micro-eth-signer/kzg';
 
 const main = async () => {
-  const kzg = new microEthKZG(trustedSetup)
+  const kzg = new microEthKZG(trustedSetup);
   const common = new Common({
     chain: Mainnet,
     hardfork: Hardfork.Shanghai,
     eips: [4844],
     customCrypto: { kzg },
-  })
+  });
 
   const txData = {
     data: '0x1a8451e600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
@@ -155,14 +155,14 @@ const main = async () => {
     accessList: [],
     type: '0x05',
     blobsData: ['abcd'],
-  }
+  };
 
-  const tx = createBlob4844Tx(txData, { common })
+  const tx = createBlob4844Tx(txData, { common });
 
-  console.log(bytesToHex(tx.hash())) //0x3c3e7c5e09c250d2200bcc3530f4a9088d7e3fb4ea3f4fccfd09f535a3539e84
-}
+  console.log(bytesToHex(tx.hash())); //0x3c3e7c5e09c250d2200bcc3530f4a9088d7e3fb4ea3f4fccfd09f535a3539e84
+};
 
-void main()
+void main();
 ```
 
 Note that `versionedHashes` and `kzgCommitments` have a real length of 32 bytes, `blobs` have a real length of `4096` bytes and values are trimmed here for brevity.
@@ -182,11 +182,11 @@ This is the recommended tx type starting with the activation of the `london` HF,
 ```ts
 // ./examples/londonTx.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createFeeMarket1559Tx } from '@ethereumjs/tx'
-import { bytesToHex } from '@ethereumjs/util'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createFeeMarket1559Tx } from '@ethereumjs/tx';
+import { bytesToHex } from '@ethereumjs/util';
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.London });
 
 const txData = {
   data: '0x1a8451e600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
@@ -202,10 +202,10 @@ const txData = {
   chainId: '0x01',
   accessList: [],
   type: '0x02',
-}
+};
 
-const tx = createFeeMarket1559Tx(txData, { common })
-console.log(bytesToHex(tx.hash())) // 0x6f9ef69ccb1de1aea64e511efd6542541008ced321887937c95b03779358ec8a
+const tx = createFeeMarket1559Tx(txData, { common });
+console.log(bytesToHex(tx.hash())); // 0x6f9ef69ccb1de1aea64e511efd6542541008ced321887937c95b03779358ec8a
 ```
 
 #### EOA Code Transaction (EIP-7702) (outdated)
@@ -221,13 +221,13 @@ The following is a simple example how to use an `EOACodeEIP7702Transaction` with
 ```ts
 // ./examples/EOACodeTx.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createEOACode7702Tx } from '@ethereumjs/tx'
-import { type PrefixedHexString, createAddressFromPrivateKey, randomBytes } from '@ethereumjs/util'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createEOACode7702Tx } from '@ethereumjs/tx';
+import { type PrefixedHexString, createAddressFromPrivateKey, randomBytes } from '@ethereumjs/util';
 
-const ones32 = `0x${'01'.repeat(32)}` as PrefixedHexString
+const ones32 = `0x${'01'.repeat(32)}` as PrefixedHexString;
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.Cancun, eips: [7702] })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.Cancun, eips: [7702] });
 const tx = createEOACode7702Tx(
   {
     authorizationList: [
@@ -243,11 +243,11 @@ const tx = createEOACode7702Tx(
     to: createAddressFromPrivateKey(randomBytes(32)),
   },
   { common },
-)
+);
 
 console.log(
   `EIP-7702 EOA code tx created with ${tx.authorizationList.length} authorization list item(s).`,
-)
+);
 ```
 
 Note: Things move fast with `EIP-7702` and the currently released implementation is based on [this](https://github.com/ethereum/EIPs/blob/14400434e1199c57d912082127b1d22643788d11/EIPS/eip-7702.md) commit and therefore already outdated. An up-to-date version will be released along our breaking release round planned for early September 2024.
@@ -263,11 +263,11 @@ This transaction type has been introduced along the `berlin` HF. See the followi
 ```ts
 // ./examples/accessListTx.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createAccessList2930Tx } from '@ethereumjs/tx'
-import { bytesToHex } from '@ethereumjs/util'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createAccessList2930Tx } from '@ethereumjs/tx';
+import { bytesToHex } from '@ethereumjs/util';
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin });
 
 const txData = {
   data: '0x1a8451e600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
@@ -290,10 +290,10 @@ const txData = {
     },
   ],
   type: '0x01',
-}
+};
 
-const tx = createAccessList2930Tx(txData, { common })
-console.log(bytesToHex(tx.hash())) // 0x9150cdebad74e88b038e6c6b964d99af705f9c0883d7f0bbc0f3e072358f5b1d
+const tx = createAccessList2930Tx(txData, { common });
+console.log(bytesToHex(tx.hash())); // 0x9150cdebad74e88b038e6c6b964d99af705f9c0883d7f0bbc0f3e072358f5b1d
 ```
 
 For generating access lists from tx data based on a certain network state there is a `reportAccessList` option
@@ -311,10 +311,10 @@ See this [example script](./examples/transactions.ts) or the following code exam
 ```ts
 // ./examples/legacyTx.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { createLegacyTx } from '@ethereumjs/tx'
-import { bytesToHex } from '@ethereumjs/util'
-import { hexToBytes } from 'ethereum-cryptography/utils'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { createLegacyTx } from '@ethereumjs/tx';
+import { bytesToHex } from '@ethereumjs/util';
+import { hexToBytes } from 'ethereum-cryptography/utils';
 
 const txParams = {
   nonce: '0x0',
@@ -323,17 +323,17 @@ const txParams = {
   to: '0x0000000000000000000000000000000000000000',
   value: '0x00',
   data: '0x7f7465737432000000000000000000000000000000000000000000000000000000600057',
-}
+};
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul })
-const tx = createLegacyTx(txParams, { common })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.Istanbul });
+const tx = createLegacyTx(txParams, { common });
 
-const privateKey = hexToBytes('0xe331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109')
+const privateKey = hexToBytes('0xe331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109');
 
-const signedTx = tx.sign(privateKey)
+const signedTx = tx.sign(privateKey);
 
-const _serializedTx = signedTx.serialize()
-console.log(bytesToHex(signedTx.hash())) // 0x894b72d87f8333fccd29d1b3aca39af69d97a6bc281e7e7a3a60640690a3cd2b
+const _serializedTx = signedTx.serialize();
+console.log(bytesToHex(signedTx.hash())); // 0x894b72d87f8333fccd29d1b3aca39af69d97a6bc281e7e7a3a60640690a3cd2b
 ```
 
 ### Transaction Factory
@@ -343,20 +343,20 @@ If you only know on runtime which tx type will be used within your code or if yo
 ```ts
 // ./examples/txFactory.ts
 
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { Capability, createTx } from '@ethereumjs/tx'
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { Capability, createTx } from '@ethereumjs/tx';
 
-import type { EIP1559CompatibleTx } from '@ethereumjs/tx'
+import type { EIP1559CompatibleTx } from '@ethereumjs/tx';
 
-const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
+const common = new Common({ chain: Mainnet, hardfork: Hardfork.London });
 
-const txData = { type: 2, maxFeePerGas: BigInt(20) } // Creates an EIP-1559 compatible transaction
-const tx = createTx(txData, { common })
+const txData = { type: 2, maxFeePerGas: BigInt(20) }; // Creates an EIP-1559 compatible transaction
+const tx = createTx(txData, { common });
 
 if (tx.supports(Capability.EIP1559FeeMarket)) {
   console.log(
     `The max fee per gas for this transaction is ${(tx as EIP1559CompatibleTx).maxFeePerGas}`,
-  )
+  );
 }
 ```
 
@@ -378,14 +378,14 @@ This library has been tested to work with various L2 networks (`v3.3.0`+). All p
 ```ts
 // ./examples/l2tx.ts
 
-import { Mainnet, createCustomCommon } from '@ethereumjs/common'
-import { createLegacyTx } from '@ethereumjs/tx'
-import { bytesToHex, createAddressFromString, hexToBytes } from '@ethereumjs/util'
+import { Mainnet, createCustomCommon } from '@ethereumjs/common';
+import { createLegacyTx } from '@ethereumjs/tx';
+import { bytesToHex, createAddressFromString, hexToBytes } from '@ethereumjs/util';
 
-const pk = hexToBytes('0x076247989df60a82f6e86e58104368676096f84e60972282ee00d4673a2bc9b9')
+const pk = hexToBytes('0x076247989df60a82f6e86e58104368676096f84e60972282ee00d4673a2bc9b9');
 // xDai chain ID
-const common = createCustomCommon({ chainId: 100 }, Mainnet)
-const to = createAddressFromString('0x256e8f0ba532ad83a0debde7501669511a41a1f3')
+const common = createCustomCommon({ chainId: 100 }, Mainnet);
+const to = createAddressFromString('0x256e8f0ba532ad83a0debde7501669511a41a1f3');
 
 const txData = {
   nonce: 0,
@@ -393,11 +393,11 @@ const txData = {
   gasLimit: 21000,
   to,
   value: 1,
-}
+};
 
-const tx = createLegacyTx(txData, { common })
-const signedTx = tx.sign(pk)
-console.log(bytesToHex(signedTx.hash())) // 0xbf98f6f8700812ed6f2314275070256e11945fa48afd80fb301265f6a41a2dc2
+const tx = createLegacyTx(txData, { common });
+const signedTx = tx.sign(pk);
+console.log(bytesToHex(signedTx.hash())); // 0xbf98f6f8700812ed6f2314275070256e11945fa48afd80fb301265f6a41a2dc2
 ```
 
 The following L2 networks have been tested to work with `@ethereumjs/tx`, see usage examples as well as some notes on peculiarities in the issues linked below:
@@ -417,7 +417,7 @@ The London hardfork is targeted to implement on Optimism in Q1.22.
 For a non-predefined custom chain it is also possible to just provide a chain ID as well as other parameters to `Common`:
 
 ```ts
-const common = Common.custom({ chainId: 1234 })
+const common = Common.custom({ chainId: 1234 });
 ```
 
 ## Browser
@@ -437,42 +437,42 @@ A legacy transaction will return a Buffer list of the values, and a Typed Transa
 Here is an example of signing txs with `@ledgerhq/hw-app-eth` as of `v6.5.0`:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-import { LegacyTransaction, FeeMarketEIP1559Transaction } from '@ethereumjs/tx'
-import { bytesToHex } from '@ethereumjs/util'
-import { RLP } from '@ethereumjs/rlp'
-import Eth from '@ledgerhq/hw-app-eth'
+import { Chain, Common } from '@ethereumjs/common';
+import { LegacyTransaction, FeeMarketEIP1559Transaction } from '@ethereumjs/tx';
+import { bytesToHex } from '@ethereumjs/util';
+import { RLP } from '@ethereumjs/rlp';
+import Eth from '@ledgerhq/hw-app-eth';
 
-const eth = new Eth(transport)
-const common = new Common({ chain: Chain.Sepolia })
+const eth = new Eth(transport);
+const common = new Common({ chain: Chain.Sepolia });
 
-let txData: any = { value: 1 }
-let tx: LegacyTransaction | FeeMarketEIP1559Transaction
-let unsignedTx: Uint8Array[] | Uint8Array
-let signedTx: typeof tx
-const bip32Path = "44'/60'/0'/0/0"
+let txData: any = { value: 1 };
+let tx: LegacyTransaction | FeeMarketEIP1559Transaction;
+let unsignedTx: Uint8Array[] | Uint8Array;
+let signedTx: typeof tx;
+const bip32Path = "44'/60'/0'/0/0";
 
 const run = async () => {
   // Signing a legacy tx
-  tx = LegacyTransaction.fromTxData(txData, { common })
-  tx = tx.getMessageToSign()
+  tx = LegacyTransaction.fromTxData(txData, { common });
+  tx = tx.getMessageToSign();
   // ledger signTransaction API expects it to be serialized
-  let { v, r, s } = await eth.signTransaction(bip32Path, RLP.encode(tx))
-  tx.addSignature(v, r, s, true)
-  let from = tx.getSenderAddress().toString()
-  console.log(`signedTx: ${bytesToHex(tx.serialize())}\nfrom: ${from}`)
+  let { v, r, s } = await eth.signTransaction(bip32Path, RLP.encode(tx));
+  tx.addSignature(v, r, s, true);
+  let from = tx.getSenderAddress().toString();
+  console.log(`signedTx: ${bytesToHex(tx.serialize())}\nfrom: ${from}`);
 
   // Signing a 1559 tx
-  txData = { value: 1 }
-  tx = FeeMarketEIP1559Transaction.fromTxData(txData, { common })
-  tx = tx.getMessageToSign()
-  ;({ v, r, s } = await eth.signTransaction(bip32Path, unsignedTx)) // this syntax is: object destructuring - assignment without declaration
-  tx.addSignature(v, r, s)
-  from = tx.getSenderAddress().toString()
-  console.log(`signedTx: ${bytesToHex(tx.serialize())}\nfrom: ${from}`)
-}
+  txData = { value: 1 };
+  tx = FeeMarketEIP1559Transaction.fromTxData(txData, { common });
+  tx = tx.getMessageToSign();
+  ({ v, r, s } = await eth.signTransaction(bip32Path, unsignedTx)); // this syntax is: object destructuring - assignment without declaration
+  tx.addSignature(v, r, s);
+  from = tx.getSenderAddress().toString();
+  console.log(`signedTx: ${bytesToHex(tx.serialize())}\nfrom: ${from}`);
+};
 
-run()
+run();
 ```
 
 ## API
@@ -488,13 +488,13 @@ With the breaking releases from Summer 2023 we have started to ship our librarie
 If you use an ES6-style `import` in your code files from the ESM build will be used:
 
 ```ts
-import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]'
+import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]';
 ```
 
 If you use Node.js specific `require`, the CJS build will be used:
 
 ```ts
-const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]')
+const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]');
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.

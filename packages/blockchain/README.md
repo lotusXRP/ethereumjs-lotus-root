@@ -38,19 +38,19 @@ The following is an example to instantiate a simple Blockchain object, put block
 ```ts
 // ./examples/simple.ts
 
-import { createBlock } from '@ethereumjs/block'
-import { createBlockchain } from '@ethereumjs/blockchain'
-import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
-import { bytesToHex } from '@ethereumjs/util'
+import { createBlock } from '@ethereumjs/block';
+import { createBlockchain } from '@ethereumjs/blockchain';
+import { Common, Hardfork, Mainnet } from '@ethereumjs/common';
+import { bytesToHex } from '@ethereumjs/util';
 
 const main = async () => {
-  const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
+  const common = new Common({ chain: Mainnet, hardfork: Hardfork.London });
   // Use the safe static constructor which awaits the init method
   const blockchain = await createBlockchain({
     validateBlocks: false, // Skipping validation so we can make a simple chain without having to provide complete blocks
     validateConsensus: false,
     common,
-  })
+  });
 
   // We use minimal data to provide a sequence of blocks (increasing number, difficulty, and then setting parent hash to previous block)
   const block = createBlock(
@@ -62,7 +62,7 @@ const main = async () => {
       },
     },
     { common, setHardfork: true },
-  )
+  );
   const block2 = createBlock(
     {
       header: {
@@ -72,22 +72,22 @@ const main = async () => {
       },
     },
     { common, setHardfork: true },
-  )
+  );
   // See @ethereumjs/block for more details on how to create a block
-  await blockchain.putBlock(block)
-  await blockchain.putBlock(block2)
+  await blockchain.putBlock(block);
+  await blockchain.putBlock(block2);
 
   // We iterate over the blocks in the chain to the current head (block 2)
   await blockchain.iterator('i', (block) => {
-    const blockNumber = block.header.number.toString()
-    const blockHash = bytesToHex(block.hash())
-    console.log(`Block ${blockNumber}: ${blockHash}`)
-  })
+    const blockNumber = block.header.number.toString();
+    const blockHash = bytesToHex(block.hash());
+    console.log(`Block ${blockNumber}: ${blockHash}`);
+  });
 
   // Block 1: 0xa1a061528d74ba81f560e1ebc4f29d6b58171fc13b72b876cdffe6e43b01bdc5
   // Block 2: 0x5583be91cf9fb14f5dbeb03ad56e8cef19d1728f267c35a25ba5a355a528f602
-}
-void main()
+};
+void main();
 ```
 
 ### Database Abstraction / Removed LevelDB Dependency
@@ -141,28 +141,28 @@ For many custom chains we might come across a genesis configuration, which can b
 ```ts
 // ./examples/gethGenesis.ts
 
-import { createBlockchain } from '@ethereumjs/blockchain'
-import { createCommonFromGethGenesis } from '@ethereumjs/common'
-import { bytesToHex, parseGethGenesisState } from '@ethereumjs/util'
+import { createBlockchain } from '@ethereumjs/blockchain';
+import { createCommonFromGethGenesis } from '@ethereumjs/common';
+import { bytesToHex, parseGethGenesisState } from '@ethereumjs/util';
 
-import gethGenesisJSON from './genesisData/post-merge.json'
+import gethGenesisJSON from './genesisData/post-merge.json';
 
 const main = async () => {
   // Load geth genesis json file into lets say `gethGenesisJSON`
-  const common = createCommonFromGethGenesis(gethGenesisJSON, { chain: 'customChain' })
-  const genesisState = parseGethGenesisState(gethGenesisJSON)
+  const common = createCommonFromGethGenesis(gethGenesisJSON, { chain: 'customChain' });
+  const genesisState = parseGethGenesisState(gethGenesisJSON);
   const blockchain = await createBlockchain({
     genesisState,
     common,
-  })
-  const genesisBlockHash = blockchain.genesisBlock.hash()
-  common.setForkHashes(genesisBlockHash)
+  });
+  const genesisBlockHash = blockchain.genesisBlock.hash();
+  common.setForkHashes(genesisBlockHash);
   console.log(
     `Genesis hash from geth genesis parameters - ${bytesToHex(blockchain.genesisBlock.hash())}`,
-  )
-}
+  );
+};
 
-void main()
+void main();
 ```
 
 The genesis block from the initialized `Blockchain` can be retrieved via the `Blockchain.genesisBlock` getter. For creating a genesis block from the params in `@ethereumjs/common`, the `createGenesisBlock(stateRoot: Buffer): Block` method can be used.
@@ -208,13 +208,13 @@ With the breaking releases from Summer 2023 we have started to ship our librarie
 If you use an ES6-style `import` in your code files from the ESM build will be used:
 
 ```ts
-import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]'
+import { EthereumJSClass } from '@ethereumjs/[PACKAGE_NAME]';
 ```
 
 If you use Node.js specific `require`, the CJS build will be used:
 
 ```ts
-const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]')
+const { EthereumJSClass } = require('@ethereumjs/[PACKAGE_NAME]');
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.

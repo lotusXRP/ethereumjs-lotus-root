@@ -4,9 +4,9 @@
 
 ## Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `T` | extends [`EventMap`](../interfaces/EventMap.md) |
+| Name | Type                                            |
+| :--- | :---------------------------------------------- |
+| `T`  | extends [`EventMap`](../interfaces/EventMap.md) |
 
 ## Hierarchy
 
@@ -61,14 +61,14 @@
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `T` | extends [`EventMap`](../interfaces/EventMap.md) |
+| Name | Type                                            |
+| :--- | :---------------------------------------------- |
+| `T`  | extends [`EventMap`](../interfaces/EventMap.md) |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name       | Type                  |
+| :--------- | :-------------------- |
 | `options?` | `EventEmitterOptions` |
 
 #### Inherited from
@@ -93,7 +93,7 @@ EventEmitter.captureRejectionSymbol
 
 node_modules/@types/node/ts4.8/events.d.ts:328
 
-___
+---
 
 ### captureRejections
 
@@ -109,7 +109,7 @@ EventEmitter.captureRejections
 
 node_modules/@types/node/ts4.8/events.d.ts:333
 
-___
+---
 
 ### defaultMaxListeners
 
@@ -123,7 +123,7 @@ EventEmitter.defaultMaxListeners
 
 node_modules/@types/node/ts4.8/events.d.ts:334
 
-___
+---
 
 ### errorMonitor
 
@@ -153,16 +153,16 @@ node_modules/@types/node/ts4.8/events.d.ts:327
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
-| `listener` | `T`[`E`] |
+| Name       | Type           |
+| :--------- | :------------- |
+| `event`    | `E` & `string` |
+| `listener` | `T`[`E`]       |
 
 #### Returns
 
@@ -176,7 +176,7 @@ EventEmitter.addListener
 
 [packages/util/src/asyncEventEmitter.ts:173](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L173)
 
-___
+---
 
 ### after
 
@@ -184,17 +184,17 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
-| `target` | `T`[`E`] |
-| `listener` | `T`[`E`] |
+| Name       | Type           |
+| :--------- | :------------- |
+| `event`    | `E` & `string` |
+| `target`   | `T`[`E`]       |
+| `listener` | `T`[`E`]       |
 
 #### Returns
 
@@ -204,7 +204,7 @@ ___
 
 [packages/util/src/asyncEventEmitter.ts:127](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L127)
 
-___
+---
 
 ### before
 
@@ -212,17 +212,17 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
-| `target` | `T`[`E`] |
-| `listener` | `T`[`E`] |
+| Name       | Type           |
+| :--------- | :------------- |
+| `event`    | `E` & `string` |
+| `target`   | `T`[`E`]       |
+| `listener` | `T`[`E`]       |
 
 #### Returns
 
@@ -232,7 +232,7 @@ ___
 
 [packages/util/src/asyncEventEmitter.ts:123](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L123)
 
-___
+---
 
 ### emit
 
@@ -240,15 +240,15 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
+| Name      | Type                    |
+| :-------- | :---------------------- |
+| `event`   | `E` & `string`          |
 | `...args` | `Parameters`<`T`[`E`]\> |
 
 #### Returns
@@ -263,7 +263,7 @@ EventEmitter.emit
 
 [packages/util/src/asyncEventEmitter.ts:50](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L50)
 
-___
+---
 
 ### eventNames
 
@@ -281,7 +281,7 @@ EventEmitter.eventNames
 
 [packages/util/src/asyncEventEmitter.ts:193](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L193)
 
-___
+---
 
 ### first
 
@@ -289,16 +289,16 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
-| `listener` | `T`[`E`] |
+| Name       | Type           |
+| :--------- | :------------- |
+| `event`    | `E` & `string` |
+| `listener` | `T`[`E`]       |
 
 #### Returns
 
@@ -308,7 +308,7 @@ ___
 
 [packages/util/src/asyncEventEmitter.ts:105](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L105)
 
-___
+---
 
 ### getMaxListeners
 
@@ -326,7 +326,7 @@ EventEmitter.getMaxListeners
 
 [packages/util/src/asyncEventEmitter.ts:205](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L205)
 
-___
+---
 
 ### listenerCount
 
@@ -334,8 +334,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type                 |
+| :------ | :------------------- |
 | `event` | keyof `T` & `string` |
 
 #### Returns
@@ -350,7 +350,7 @@ EventEmitter.listenerCount
 
 [packages/util/src/asyncEventEmitter.ts:201](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L201)
 
-___
+---
 
 ### listeners
 
@@ -358,14 +358,14 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type           |
+| :------ | :------------- |
 | `event` | `E` & `string` |
 
 #### Returns
@@ -380,7 +380,7 @@ EventEmitter.listeners
 
 [packages/util/src/asyncEventEmitter.ts:197](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L197)
 
-___
+---
 
 ### off
 
@@ -394,10 +394,10 @@ v10.0.0
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `eventName` | `string` \| `symbol` |
-| `listener` | (...`args`: `any`[]) => `void` |
+| Name        | Type                           |
+| :---------- | :----------------------------- |
+| `eventName` | `string` \| `symbol`           |
+| `listener`  | (...`args`: `any`[]) => `void` |
 
 #### Returns
 
@@ -411,7 +411,7 @@ EventEmitter.off
 
 node_modules/@types/node/ts4.8/events.d.ts:499
 
-___
+---
 
 ### on
 
@@ -419,16 +419,16 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
-| `listener` | `T`[`E`] |
+| Name       | Type           |
+| :--------- | :------------- |
+| `event`    | `E` & `string` |
+| `listener` | `T`[`E`]       |
 
 #### Returns
 
@@ -442,7 +442,7 @@ EventEmitter.on
 
 [packages/util/src/asyncEventEmitter.ts:169](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L169)
 
-___
+---
 
 ### once
 
@@ -450,16 +450,16 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
-| `listener` | `T`[`E`] |
+| Name       | Type           |
+| :--------- | :------------- |
+| `event`    | `E` & `string` |
+| `listener` | `T`[`E`]       |
 
 #### Returns
 
@@ -473,7 +473,7 @@ EventEmitter.once
 
 [packages/util/src/asyncEventEmitter.ts:79](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L79)
 
-___
+---
 
 ### prependListener
 
@@ -481,16 +481,16 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
-| `listener` | `T`[`E`] |
+| Name       | Type           |
+| :--------- | :------------- |
+| `event`    | `E` & `string` |
+| `listener` | `T`[`E`]       |
 
 #### Returns
 
@@ -504,7 +504,7 @@ EventEmitter.prependListener
 
 [packages/util/src/asyncEventEmitter.ts:177](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L177)
 
-___
+---
 
 ### prependOnceListener
 
@@ -512,16 +512,16 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
-| `listener` | `T`[`E`] |
+| Name       | Type           |
+| :--------- | :------------- |
+| `event`    | `E` & `string` |
+| `listener` | `T`[`E`]       |
 
 #### Returns
 
@@ -535,7 +535,7 @@ EventEmitter.prependOnceListener
 
 [packages/util/src/asyncEventEmitter.ts:181](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L181)
 
-___
+---
 
 ### rawListeners
 
@@ -574,8 +574,8 @@ v9.4.0
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name        | Type                 |
+| :---------- | :------------------- |
 | `eventName` | `string` \| `symbol` |
 
 #### Returns
@@ -590,7 +590,7 @@ EventEmitter.rawListeners
 
 node_modules/@types/node/ts4.8/events.d.ts:569
 
-___
+---
 
 ### removeAllListeners
 
@@ -598,8 +598,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                 |
+| :------- | :------------------- |
 | `event?` | keyof `T` & `string` |
 
 #### Returns
@@ -614,7 +614,7 @@ EventEmitter.removeAllListeners
 
 [packages/util/src/asyncEventEmitter.ts:185](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L185)
 
-___
+---
 
 ### removeListener
 
@@ -622,16 +622,16 @@ ___
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `E` | extends `string` \| `number` \| `symbol` |
+| Name | Type                                     |
+| :--- | :--------------------------------------- |
+| `E`  | extends `string` \| `number` \| `symbol` |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `event` | `E` & `string` |
-| `listener` | `T`[`E`] |
+| Name       | Type           |
+| :--------- | :------------- |
+| `event`    | `E` & `string` |
+| `listener` | `T`[`E`]       |
 
 #### Returns
 
@@ -645,7 +645,7 @@ EventEmitter.removeListener
 
 [packages/util/src/asyncEventEmitter.ts:189](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L189)
 
-___
+---
 
 ### setMaxListeners
 
@@ -653,8 +653,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name           | Type     |
+| :------------- | :------- |
 | `maxListeners` | `number` |
 
 #### Returns
@@ -669,7 +669,7 @@ EventEmitter.setMaxListeners
 
 [packages/util/src/asyncEventEmitter.ts:209](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/util/src/asyncEventEmitter.ts#L209)
 
-___
+---
 
 ### getEventListeners
 
@@ -706,10 +706,10 @@ v15.2.0, v14.17.0
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                                |
+| :-------- | :---------------------------------- |
 | `emitter` | `EventEmitter` \| `_DOMEventTarget` |
-| `name` | `string` \| `symbol` |
+| `name`    | `string` \| `symbol`                |
 
 #### Returns
 
@@ -723,7 +723,7 @@ EventEmitter.getEventListeners
 
 node_modules/@types/node/ts4.8/events.d.ts:299
 
-___
+---
 
 ### listenerCount
 
@@ -750,10 +750,10 @@ Since v3.2.0 - Use `listenerCount` instead.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `emitter` | `EventEmitter` | The emitter to query |
-| `eventName` | `string` \| `symbol` | The event name |
+| Name        | Type                 | Description          |
+| :---------- | :------------------- | :------------------- |
+| `emitter`   | `EventEmitter`       | The emitter to query |
+| `eventName` | `string` \| `symbol` | The event name       |
 
 #### Returns
 
@@ -767,7 +767,7 @@ EventEmitter.listenerCount
 
 node_modules/@types/node/ts4.8/events.d.ts:271
 
-___
+---
 
 ### on
 
@@ -833,11 +833,11 @@ v13.6.0, v12.16.0
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `emitter` | `EventEmitter` | - |
-| `eventName` | `string` | The name of the event being listened for |
-| `options?` | `StaticEventEmitterOptions` | - |
+| Name        | Type                        | Description                              |
+| :---------- | :-------------------------- | :--------------------------------------- |
+| `emitter`   | `EventEmitter`              | -                                        |
+| `eventName` | `string`                    | The name of the event being listened for |
+| `options?`  | `StaticEventEmitterOptions` | -                                        |
 
 #### Returns
 
@@ -853,7 +853,7 @@ EventEmitter.on
 
 node_modules/@types/node/ts4.8/events.d.ts:254
 
-___
+---
 
 ### once
 
@@ -945,11 +945,11 @@ v11.13.0, v10.16.0
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `emitter` | `_NodeEventTarget` |
-| `eventName` | `string` \| `symbol` |
-| `options?` | `StaticEventEmitterOptions` |
+| Name        | Type                        |
+| :---------- | :-------------------------- |
+| `emitter`   | `_NodeEventTarget`          |
+| `eventName` | `string` \| `symbol`        |
+| `options?`  | `StaticEventEmitterOptions` |
 
 #### Returns
 
@@ -967,11 +967,11 @@ node_modules/@types/node/ts4.8/events.d.ts:194
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `emitter` | `_DOMEventTarget` |
-| `eventName` | `string` |
-| `options?` | `StaticEventEmitterOptions` |
+| Name        | Type                        |
+| :---------- | :-------------------------- |
+| `emitter`   | `_DOMEventTarget`           |
+| `eventName` | `string`                    |
+| `options?`  | `StaticEventEmitterOptions` |
 
 #### Returns
 
@@ -985,17 +985,14 @@ EventEmitter.once
 
 node_modules/@types/node/ts4.8/events.d.ts:195
 
-___
+---
 
 ### setMaxListeners
 
 ▸ `Static` **setMaxListeners**(`n?`, ...`eventTargets`): `void`
 
 ```js
-const {
-  setMaxListeners,
-  EventEmitter
-} = require('events');
+const { setMaxListeners, EventEmitter } = require('events');
 
 const target = new EventTarget();
 const emitter = new EventEmitter();
@@ -1009,10 +1006,10 @@ v15.4.0
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `n?` | `number` | A non-negative number. The maximum number of listeners per `EventTarget` event. |
-| `...eventTargets` | (`EventEmitter` \| `_DOMEventTarget`)[] | - |
+| Name              | Type                                    | Description                                                                     |
+| :---------------- | :-------------------------------------- | :------------------------------------------------------------------------------ |
+| `n?`              | `number`                                | A non-negative number. The maximum number of listeners per `EventTarget` event. |
+| `...eventTargets` | (`EventEmitter` \| `_DOMEventTarget`)[] | -                                                                               |
 
 #### Returns
 

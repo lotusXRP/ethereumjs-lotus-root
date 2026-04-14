@@ -6,4 +6,4 @@
 
 ### Enumerations
 
-- [MESSAGE\_CODES](../enums/SNAP.MESSAGE_CODES.md)
+- [MESSAGE_CODES](../enums/SNAP.MESSAGE_CODES.md)

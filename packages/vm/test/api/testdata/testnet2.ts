@@ -57,4 +57,4 @@ export const testnet2Data = {
       comment: '',
     },
   ],
-}
+};

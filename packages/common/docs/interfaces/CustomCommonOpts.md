@@ -32,7 +32,7 @@ a standard chain used to base the custom chain params on.
 
 [types.ts:147](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L147)
 
-___
+---
 
 ### customCrypto
 
@@ -55,7 +55,7 @@ BaseOpts.customCrypto
 
 [types.ts:112](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L112)
 
-___
+---
 
 ### eips
 
@@ -72,7 +72,7 @@ BaseOpts.eips
 
 [types.ts:101](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L101)
 
-___
+---
 
 ### hardfork
 

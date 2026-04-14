@@ -186,4 +186,4 @@ export const transactionTestEip155VitalikTestsData = [
       value: '0x0157',
     },
   },
-]
+];

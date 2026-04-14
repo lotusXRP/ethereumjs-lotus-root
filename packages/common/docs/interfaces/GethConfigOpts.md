@@ -29,7 +29,7 @@
 
 [types.ts:151](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L151)
 
-___
+---
 
 ### customCrypto
 
@@ -52,7 +52,7 @@ BaseOpts.customCrypto
 
 [types.ts:112](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L112)
 
-___
+---
 
 ### eips
 
@@ -69,7 +69,7 @@ BaseOpts.eips
 
 [types.ts:101](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L101)
 
-___
+---
 
 ### genesisHash
 
@@ -79,7 +79,7 @@ ___
 
 [types.ts:152](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L152)
 
-___
+---
 
 ### hardfork
 
@@ -97,7 +97,7 @@ BaseOpts.hardfork
 
 [types.ts:96](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/common/src/types.ts#L96)
 
-___
+---
 
 ### mergeForkIdPostMerge
 

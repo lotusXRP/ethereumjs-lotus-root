@@ -1,4 +1,4 @@
-const fs = require('fs')
+const fs = require('fs');
 
 // https://github.com/ethereum/go-ethereum/blob/master/params/bootnodes.go
 const bootnodes = {
@@ -42,7 +42,7 @@ const bootnodes = {
     3: 'enode://740e1c8ea64e71762c71a463a04e2046070a0c9394fcab5891d41301dc473c0cff00ebab5a9bc87fbcb610ab98ac18225ff897bc8b7b38def5975d5ceb0a7d7c@108.61.170.124:30303',
     4: 'enode://2909846f78c37510cc0e306f185323b83bb2209e5ff4fdd279d93c60e3f365e3c6e62ad1d2133ff11f9fd6d23ad9c3dad73bb974d53a22f7d1ac5b7dea79d0b0@157.230.31.163:30303',
   },
-}
+};
 
 /*
 parse string and generate:
@@ -55,12 +55,12 @@ parse string and generate:
 }
 */
 const generateJson = (bootnodes) => {
-  const nodes = []
+  const nodes = [];
   for (const b in bootnodes) {
-    let enode = bootnodes[b]
-    enode = enode.replace('enode://', '')
-    const [id, rest] = enode.split('@')
-    const [ip, port] = rest.split(':')
+    let enode = bootnodes[b];
+    enode = enode.replace('enode://', '');
+    const [id, rest] = enode.split('@');
+    const [ip, port] = rest.split(':');
     const node = {
       ip,
       port: parseInt(port),
@@ -70,24 +70,24 @@ const generateJson = (bootnodes) => {
           ? b.replace('bootnode-aws-', '').replace('bootnode-azure-', '')
           : '',
       comment: b,
-    }
-    console.log('node', node)
-    nodes.push(node)
+    };
+    console.log('node', node);
+    nodes.push(node);
   }
-  return nodes
-}
+  return nodes;
+};
 
 const nameToJsonFile = {
   MainnetBootnodes: 'mainnet',
   GoerliBootnodes: 'goerli',
   KovanBootnodes: 'kovan',
-}
+};
 
 for (let configName in bootnodes) {
-  console.log('process ', configName)
-  const fileName = nameToJsonFile[configName]
-  const filePath = `./src/chains/${fileName}.json`
-  const _newConfig = JSON.parse(fs.readFileSync(filePath))
-  _newConfig.bootstrapNodes = generateJson(bootnodes[configName])
-  fs.writeFileSync(filePath, `${JSON.stringify(_newConfig, null, 2)}\n`)
+  console.log('process ', configName);
+  const fileName = nameToJsonFile[configName];
+  const filePath = `./src/chains/${fileName}.json`;
+  const _newConfig = JSON.parse(fs.readFileSync(filePath));
+  _newConfig.bootstrapNodes = generateJson(bootnodes[configName]);
+  fs.writeFileSync(filePath, `${JSON.stringify(_newConfig, null, 2)}\n`);
 }

@@ -1,4 +1,4 @@
-import type { BeaconPayloadJSON } from '../../src/index.js'
+import type { BeaconPayloadJSON } from '../../src/index.js';
 
 export const payloadSlot87335Data: BeaconPayloadJSON = {
   parent_hash: '0xe8609e4e6ea2c555294006574d88c24110c674c205222d6216ca78ada4a8a8c7',
@@ -25,4 +25,4 @@ export const payloadSlot87335Data: BeaconPayloadJSON = {
   excess_blob_gas: '262144',
   blob_gas_used: '524288',
   parent_beacon_block_root: '0x1344ac29ccbab1c5208e04edf83d897b9679143cda921caf9959d4e7547267ea',
-}
+};

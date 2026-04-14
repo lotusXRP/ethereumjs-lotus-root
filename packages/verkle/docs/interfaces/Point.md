@@ -31,8 +31,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                |
+| :------- | :------------------ |
 | `point1` | [`Point`](Point.md) |
 | `point2` | [`Point`](Point.md) |
 
@@ -44,7 +44,7 @@
 
 [types.ts:41](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L41)
 
-___
+---
 
 ### bytes
 
@@ -58,7 +58,7 @@ ___
 
 [types.ts:13](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L13)
 
-___
+---
 
 ### bytesUncompressed
 
@@ -72,7 +72,7 @@ ___
 
 [types.ts:15](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L15)
 
-___
+---
 
 ### double
 
@@ -80,8 +80,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                |
+| :------- | :------------------ |
 | `point1` | [`Point`](Point.md) |
 
 #### Returns
@@ -92,7 +92,7 @@ ___
 
 [types.ts:38](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L38)
 
-___
+---
 
 ### equal
 
@@ -100,8 +100,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                |
+| :------------ | :------------------ |
 | `secondPoint` | [`Point`](Point.md) |
 
 #### Returns
@@ -112,7 +112,7 @@ ___
 
 [types.ts:32](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L32)
 
-___
+---
 
 ### isOnCurve
 
@@ -126,7 +126,7 @@ ___
 
 [types.ts:47](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L47)
 
-___
+---
 
 ### mapToBaseField
 
@@ -140,7 +140,7 @@ ___
 
 [types.ts:26](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L26)
 
-___
+---
 
 ### mapToScalarField
 
@@ -148,8 +148,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type          |
+| :------ | :------------ |
 | `field` | [`Fr`](Fr.md) |
 
 #### Returns
@@ -160,7 +160,7 @@ ___
 
 [types.ts:29](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L29)
 
-___
+---
 
 ### neg
 
@@ -174,7 +174,7 @@ ___
 
 [types.ts:55](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L55)
 
-___
+---
 
 ### normalise
 
@@ -188,7 +188,7 @@ ___
 
 [types.ts:49](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L49)
 
-___
+---
 
 ### scalarMul
 
@@ -196,10 +196,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `point1` | [`Point`](Point.md) |
-| `scalarMont` | [`Fr`](Fr.md) |
+| Name         | Type                |
+| :----------- | :------------------ |
+| `point1`     | [`Point`](Point.md) |
+| `scalarMont` | [`Fr`](Fr.md)       |
 
 #### Returns
 
@@ -209,7 +209,7 @@ ___
 
 [types.ts:58](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L58)
 
-___
+---
 
 ### set
 
@@ -223,7 +223,7 @@ ___
 
 [types.ts:52](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L52)
 
-___
+---
 
 ### setBytes
 
@@ -231,8 +231,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type         |
+| :------ | :----------- |
 | `bytes` | `Uint8Array` |
 
 #### Returns
@@ -243,7 +243,7 @@ ___
 
 [types.ts:20](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L20)
 
-___
+---
 
 ### setBytesUncompressed
 
@@ -251,10 +251,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `bytes` | `Uint8Array` |
-| `trusted` | `boolean` |
+| Name      | Type         |
+| :-------- | :----------- |
+| `bytes`   | `Uint8Array` |
+| `trusted` | `boolean`    |
 
 #### Returns
 
@@ -264,7 +264,7 @@ ___
 
 [types.ts:23](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L23)
 
-___
+---
 
 ### setIdentity
 
@@ -278,7 +278,7 @@ ___
 
 [types.ts:35](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L35)
 
-___
+---
 
 ### sub
 
@@ -286,8 +286,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type                |
+| :------- | :------------------ |
 | `point1` | [`Point`](Point.md) |
 | `point2` | [`Point`](Point.md) |
 

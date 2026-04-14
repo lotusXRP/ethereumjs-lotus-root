@@ -34,11 +34,11 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `version` | `number` |
-| `peer` | [`Peer`](Peer.md) |
-| `send` | [`SendMethod`](../README.md#sendmethod) |
+| Name      | Type                                    |
+| :-------- | :-------------------------------------- |
+| `version` | `number`                                |
+| `peer`    | [`Peer`](Peer.md)                       |
+| `send`    | [`SendMethod`](../README.md#sendmethod) |
 
 #### Overrides
 
@@ -56,12 +56,12 @@ Protocol.constructor
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                       |
+| :------------ | :------------------------- |
 | `constructor` | typeof [`SNAP`](SNAP-1.md) |
-| `length` | `number` |
-| `name` | `string` |
-| `version` | `number` |
+| `length`      | `number`                   |
+| `name`        | `string`                   |
+| `version`     | `number`                   |
 
 #### Defined in
 
@@ -71,14 +71,14 @@ Protocol.constructor
 
 ### \_handleMessage
 
-▸ **_handleMessage**(`code`, `data`): `void`
+▸ **\_handleMessage**(`code`, `data`): `void`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                                              |
+| :----- | :------------------------------------------------ |
 | `code` | [`MESSAGE_CODES`](../enums/SNAP.MESSAGE_CODES.md) |
-| `data` | `Uint8Array` |
+| `data` | `Uint8Array`                                      |
 
 #### Returns
 
@@ -92,7 +92,7 @@ Protocol.\_handleMessage
 
 [packages/devp2p/src/protocol/snap.ts:20](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/snap.ts#L20)
 
-___
+---
 
 ### getMsgPrefix
 
@@ -100,8 +100,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                                              |
+| :-------- | :------------------------------------------------ |
 | `msgCode` | [`MESSAGE_CODES`](../enums/SNAP.MESSAGE_CODES.md) |
 
 #### Returns
@@ -112,7 +112,7 @@ ___
 
 [packages/devp2p/src/protocol/snap.ts:95](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/snap.ts#L95)
 
-___
+---
 
 ### getVersion
 
@@ -126,7 +126,7 @@ ___
 
 [packages/devp2p/src/protocol/snap.ts:99](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/snap.ts#L99)
 
-___
+---
 
 ### sendMessage
 
@@ -134,10 +134,10 @@ ___
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `code` | [`MESSAGE_CODES`](../enums/SNAP.MESSAGE_CODES.md) | Message code |
-| `payload` | `any` | Payload (including reqId, e.g. `[1, [437000, 1, 0, 0]]`) |
+| Name      | Type                                              | Description                                              |
+| :-------- | :------------------------------------------------ | :------------------------------------------------------- |
+| `code`    | [`MESSAGE_CODES`](../enums/SNAP.MESSAGE_CODES.md) | Message code                                             |
+| `payload` | `any`                                             | Payload (including reqId, e.g. `[1, [437000, 1, 0, 0]]`) |
 
 #### Returns
 
@@ -147,7 +147,7 @@ ___
 
 [packages/devp2p/src/protocol/snap.ts:59](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/protocol/snap.ts#L59)
 
-___
+---
 
 ### sendStatus
 

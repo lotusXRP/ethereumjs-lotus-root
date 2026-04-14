@@ -39,10 +39,10 @@
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `privateKey?` | `Uint8Array` | `undefined` |
-| `publicKey` | `undefined` \| `Uint8Array` | `undefined` |
+| Name          | Type                        | Default value |
+| :------------ | :-------------------------- | :------------ |
+| `privateKey?` | `Uint8Array`                | `undefined`   |
+| `publicKey`   | `undefined` \| `Uint8Array` | `undefined`   |
 
 #### Defined in
 
@@ -64,7 +64,7 @@ Returns the wallet's address.
 
 [wallet.ts:548](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L548)
 
-___
+---
 
 ### getAddressString
 
@@ -80,7 +80,7 @@ Returns the wallet's address as a "0x" prefixed hex string
 
 [wallet.ts:555](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L555)
 
-___
+---
 
 ### getChecksumAddressString
 
@@ -97,7 +97,7 @@ according to [EIP 55](https://github.com/ethereum/EIPs/issues/55).
 
 [wallet.ts:563](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L563)
 
-___
+---
 
 ### getPrivateKey
 
@@ -113,7 +113,7 @@ Returns the wallet's private key.
 
 [wallet.ts:523](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L523)
 
-___
+---
 
 ### getPrivateKeyString
 
@@ -127,7 +127,7 @@ ___
 
 [wallet.ts:527](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L527)
 
-___
+---
 
 ### getPublicKey
 
@@ -143,7 +143,7 @@ Returns the wallet's public key.
 
 [wallet.ts:534](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L534)
 
-___
+---
 
 ### getPublicKeyString
 
@@ -159,7 +159,7 @@ Returns the wallet's public key as a "0x" prefixed hex string
 
 [wallet.ts:541](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L541)
 
-___
+---
 
 ### getV3Filename
 
@@ -169,8 +169,8 @@ Return the suggested filename for V3 keystores.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name         | Type     |
+| :----------- | :------- |
 | `timestamp?` | `number` |
 
 #### Returns
@@ -181,7 +181,7 @@ Return the suggested filename for V3 keystores.
 
 [wallet.ts:633](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L633)
 
-___
+---
 
 ### toV3
 
@@ -191,10 +191,10 @@ Returns an Etherem Version 3 Keystore Format object representing the wallet
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `password` | `string` | The password used to encrypt the Keystore. |
-| `opts?` | `Partial`<`V3Params`\> | The options for the keystore. See [its spec](https://github.com/ethereum/wiki/wiki/Web3-Secret-Storage-Definition) for more info. |
+| Name       | Type                   | Description                                                                                                                       |
+| :--------- | :--------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| `password` | `string`               | The password used to encrypt the Keystore.                                                                                        |
+| `opts?`    | `Partial`<`V3Params`\> | The options for the keystore. See [its spec](https://github.com/ethereum/wiki/wiki/Web3-Secret-Storage-Definition) for more info. |
 
 #### Returns
 
@@ -204,7 +204,7 @@ Returns an Etherem Version 3 Keystore Format object representing the wallet
 
 [wallet.ts:573](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L573)
 
-___
+---
 
 ### toV3String
 
@@ -212,10 +212,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `password` | `string` |
-| `opts?` | `Partial`<`V3Params`\> |
+| Name       | Type                   |
+| :--------- | :--------------------- |
+| `password` | `string`               |
+| `opts?`    | `Partial`<`V3Params`\> |
 
 #### Returns
 
@@ -225,7 +225,7 @@ ___
 
 [wallet.ts:654](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L654)
 
-___
+---
 
 ### verifyPublicKey
 
@@ -235,8 +235,8 @@ Verify the publicKey, privateKey pair
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name        | Type         | Description                                                    |
+| :---------- | :----------- | :------------------------------------------------------------- |
 | `publicKey` | `Uint8Array` | the public key to verify against the private key of the wallet |
 
 #### Returns
@@ -247,7 +247,7 @@ Verify the publicKey, privateKey pair
 
 [wallet.ts:663](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L663)
 
-___
+---
 
 ### fromEthSale
 
@@ -255,10 +255,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `input` | `string` \| `EthSaleKeystore` |
-| `password` | `string` |
+| Name       | Type                          |
+| :--------- | :---------------------------- |
+| `input`    | `string` \| `EthSaleKeystore` |
+| `password` | `string`                      |
 
 #### Returns
 
@@ -268,7 +268,7 @@ ___
 
 [wallet.ts:465](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L465)
 
-___
+---
 
 ### fromExtendedPrivateKey
 
@@ -278,8 +278,8 @@ Create an instance based on a BIP32 extended private key (xprv)
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name                 | Type     |
+| :------------------- | :------- |
 | `extendedPrivateKey` | `string` |
 
 #### Returns
@@ -290,7 +290,7 @@ Create an instance based on a BIP32 extended private key (xprv)
 
 [wallet.ts:357](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L357)
 
-___
+---
 
 ### fromExtendedPublicKey
 
@@ -300,8 +300,8 @@ Create an instance based on a BIP32 extended public key (xpub)
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name                | Type     |
+| :------------------ | :------- |
 | `extendedPublicKey` | `string` |
 
 #### Returns
@@ -312,7 +312,7 @@ Create an instance based on a BIP32 extended public key (xpub)
 
 [wallet.ts:338](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L338)
 
-___
+---
 
 ### fromPrivateKey
 
@@ -322,8 +322,8 @@ Create an instance based on a raw private key
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name         | Type         |
+| :----------- | :----------- |
 | `privateKey` | `Uint8Array` |
 
 #### Returns
@@ -334,7 +334,7 @@ Create an instance based on a raw private key
 
 [wallet.ts:350](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L350)
 
-___
+---
 
 ### fromPublicKey
 
@@ -347,10 +347,10 @@ the `nonStrict` flag is set to true.
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `publicKey` | `Uint8Array` | `undefined` |
-| `nonStrict` | `boolean` | `false` |
+| Name        | Type         | Default value |
+| :---------- | :----------- | :------------ |
+| `publicKey` | `Uint8Array` | `undefined`   |
+| `nonStrict` | `boolean`    | `false`       |
 
 #### Returns
 
@@ -360,7 +360,7 @@ the `nonStrict` flag is set to true.
 
 [wallet.ts:328](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L328)
 
-___
+---
 
 ### fromV1
 
@@ -370,10 +370,10 @@ Import a wallet (Version 1 of the Ethereum wallet format).
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `input` | `string` \| `V1Keystore` | A JSON serialized string, or an object representing V1 Keystore. |
-| `password` | `string` | The keystore password. |
+| Name       | Type                     | Description                                                      |
+| :--------- | :----------------------- | :--------------------------------------------------------------- |
+| `input`    | `string` \| `V1Keystore` | A JSON serialized string, or an object representing V1 Keystore. |
+| `password` | `string`                 | The keystore password.                                           |
 
 #### Returns
 
@@ -383,7 +383,7 @@ Import a wallet (Version 1 of the Ethereum wallet format).
 
 [wallet.ts:374](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L374)
 
-___
+---
 
 ### fromV3
 
@@ -393,11 +393,11 @@ Import a wallet (Version 3 of the Ethereum wallet format). Set `nonStrict` true 
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `input` | `string` \| `V3Keystore` | `undefined` | A JSON serialized string, or an object representing V3 Keystore. |
-| `password` | `string` | `undefined` | The keystore password. |
-| `nonStrict` | `boolean` | `false` | - |
+| Name        | Type                     | Default value | Description                                                      |
+| :---------- | :----------------------- | :------------ | :--------------------------------------------------------------- |
+| `input`     | `string` \| `V3Keystore` | `undefined`   | A JSON serialized string, or an object representing V3 Keystore. |
+| `password`  | `string`                 | `undefined`   | The keystore password.                                           |
+| `nonStrict` | `boolean`                | `false`       | -                                                                |
 
 #### Returns
 
@@ -407,7 +407,7 @@ Import a wallet (Version 3 of the Ethereum wallet format). Set `nonStrict` true 
 
 [wallet.ts:407](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L407)
 
-___
+---
 
 ### generate
 
@@ -417,9 +417,9 @@ Create an instance based on a new random key.
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `icapDirect` | `boolean` | `false` | setting this to `true` will generate an address suitable for the `ICAP Direct mode` |
+| Name         | Type      | Default value | Description                                                                         |
+| :----------- | :-------- | :------------ | :---------------------------------------------------------------------------------- |
+| `icapDirect` | `boolean` | `false`       | setting this to `true` will generate an address suitable for the `ICAP Direct mode` |
 
 #### Returns
 
@@ -429,7 +429,7 @@ Create an instance based on a new random key.
 
 [wallet.ts:290](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/wallet/src/wallet.ts#L290)
 
-___
+---
 
 ### generateVanityAddress
 
@@ -439,8 +439,8 @@ Create an instance where the address is valid against the supplied pattern (**th
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                 |
+| :-------- | :------------------- |
 | `pattern` | `string` \| `RegExp` |
 
 #### Returns

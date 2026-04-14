@@ -299,4 +299,4 @@ export const eip1559baseFeeData = [
     parentTargetGasUsed: 5000000,
     expectedBaseFee: 8,
   },
-]
+];

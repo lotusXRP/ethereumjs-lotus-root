@@ -59,14 +59,14 @@ Use the static factory methods to assist in creating a Block object from varying
 
 #### Parameters
 
-| Name | Type | Default value |
-| :------ | :------ | :------ |
-| `header?` | [`BlockHeader`](BlockHeader.md) | `undefined` |
-| `transactions` | `TypedTransaction`[] | `[]` |
-| `uncleHeaders` | [`BlockHeader`](BlockHeader.md)[] | `[]` |
-| `withdrawals?` | `Withdrawal`[] | `undefined` |
-| `opts` | [`BlockOptions`](../interfaces/BlockOptions.md) | `{}` |
-| `executionWitness?` | ``null`` \| [`VerkleExecutionWitness`](../interfaces/VerkleExecutionWitness.md) | `undefined` |
+| Name                | Type                                                                          | Default value |
+| :------------------ | :---------------------------------------------------------------------------- | :------------ |
+| `header?`           | [`BlockHeader`](BlockHeader.md)                                               | `undefined`   |
+| `transactions`      | `TypedTransaction`[]                                                          | `[]`          |
+| `uncleHeaders`      | [`BlockHeader`](BlockHeader.md)[]                                             | `[]`          |
+| `withdrawals?`      | `Withdrawal`[]                                                                | `undefined`   |
+| `opts`              | [`BlockOptions`](../interfaces/BlockOptions.md)                               | `{}`          |
+| `executionWitness?` | `null` \| [`VerkleExecutionWitness`](../interfaces/VerkleExecutionWitness.md) | `undefined`   |
 
 #### Defined in
 
@@ -82,11 +82,11 @@ Use the static factory methods to assist in creating a Block object from varying
 
 [block.ts:53](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L53)
 
-___
+---
 
 ### executionWitness
 
-• `Optional` `Readonly` **executionWitness**: ``null`` \| [`VerkleExecutionWitness`](../interfaces/VerkleExecutionWitness.md)
+• `Optional` `Readonly` **executionWitness**: `null` \| [`VerkleExecutionWitness`](../interfaces/VerkleExecutionWitness.md)
 
 EIP-6800: Verkle Proof Data (experimental)
 null implies that the non default executionWitness might exist but not available
@@ -96,7 +96,7 @@ and will not lead to execution of the block via vm with verkle stateless manager
 
 [block.ts:61](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L61)
 
-___
+---
 
 ### header
 
@@ -106,7 +106,7 @@ ___
 
 [block.ts:49](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L49)
 
-___
+---
 
 ### transactions
 
@@ -116,7 +116,7 @@ ___
 
 [block.ts:50](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L50)
 
-___
+---
 
 ### uncleHeaders
 
@@ -126,7 +126,7 @@ ___
 
 [block.ts:51](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L51)
 
-___
+---
 
 ### withdrawals
 
@@ -152,7 +152,7 @@ Return a compact error string representation of the object
 
 [block.ts:806](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L806)
 
-___
+---
 
 ### ethashCanonicalDifficulty
 
@@ -162,8 +162,8 @@ Returns the canonical difficulty for this block.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name          | Type                | Description                |
+| :------------ | :------------------ | :------------------------- |
 | `parentBlock` | [`Block`](Block.md) | the parent of this `Block` |
 
 #### Returns
@@ -174,7 +174,7 @@ Returns the canonical difficulty for this block.
 
 [block.ts:772](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L772)
 
-___
+---
 
 ### genTxTrie
 
@@ -190,7 +190,7 @@ Generates transaction trie for validation.
 
 [block.ts:520](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L520)
 
-___
+---
 
 ### getTransactionsValidationErrors
 
@@ -208,7 +208,7 @@ an array of error strings
 
 [block.ts:547](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L547)
 
-___
+---
 
 ### hash
 
@@ -224,7 +224,7 @@ Returns the hash of the block.
 
 [block.ts:499](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L499)
 
-___
+---
 
 ### isGenesis
 
@@ -240,7 +240,7 @@ Determines if this block is the genesis block.
 
 [block.ts:506](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L506)
 
-___
+---
 
 ### raw
 
@@ -256,7 +256,7 @@ Returns a Array of the raw Bytes Arrays of this block, in order.
 
 [block.ts:477](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L477)
 
-___
+---
 
 ### serialize
 
@@ -272,7 +272,7 @@ Returns the rlp encoding of the block.
 
 [block.ts:513](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L513)
 
-___
+---
 
 ### toJSON
 
@@ -288,7 +288,7 @@ Returns the block in JSON format.
 
 [block.ts:789](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L789)
 
-___
+---
 
 ### transactionsAreValid
 
@@ -306,7 +306,7 @@ True if all transactions are valid, false otherwise
 
 [block.ts:597](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L597)
 
-___
+---
 
 ### transactionsTrieIsValid
 
@@ -325,7 +325,7 @@ True if the transaction trie is valid, false otherwise
 
 [block.ts:529](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L529)
 
-___
+---
 
 ### uncleHashIsValid
 
@@ -343,7 +343,7 @@ true if the uncle's hash is valid, false otherwise.
 
 [block.ts:718](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L718)
 
-___
+---
 
 ### validateBlobTransactions
 
@@ -355,8 +355,8 @@ blob gas per block
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name           | Type                            | Description            |
+| :------------- | :------------------------------ | :--------------------- |
 | `parentHeader` | [`BlockHeader`](BlockHeader.md) | header of parent block |
 
 #### Returns
@@ -367,7 +367,7 @@ blob gas per block
 
 [block.ts:670](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L670)
 
-___
+---
 
 ### validateData
 
@@ -376,16 +376,17 @@ ___
 Validates the block data, throwing if invalid.
 This can be checked on the Block itself without needing access to any parent block
 It checks:
+
 - All transactions are valid
 - The transactions trie is valid
 - The uncle hash is valid
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `onlyHeader` | `boolean` | `false` | if only passed the header, skip validating txTrie and unclesHash (default: false) |
-| `verifyTxs` | `boolean` | `true` | if set to `false`, will not check for transaction validation errors (default: true) |
+| Name         | Type      | Default value | Description                                                                         |
+| :----------- | :-------- | :------------ | :---------------------------------------------------------------------------------- |
+| `onlyHeader` | `boolean` | `false`       | if only passed the header, skip validating txTrie and unclesHash (default: false)   |
+| `verifyTxs`  | `boolean` | `true`        | if set to `false`, will not check for transaction validation errors (default: true) |
 
 #### Returns
 
@@ -395,7 +396,7 @@ It checks:
 
 [block.ts:613](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L613)
 
-___
+---
 
 ### validateGasLimit
 
@@ -406,8 +407,8 @@ Throws if invalid
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
+| Name          | Type                | Description                |
+| :------------ | :------------------ | :------------------------- |
 | `parentBlock` | [`Block`](Block.md) | the parent of this `Block` |
 
 #### Returns
@@ -418,7 +419,7 @@ Throws if invalid
 
 [block.ts:782](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L782)
 
-___
+---
 
 ### validateUncles
 
@@ -440,7 +441,7 @@ Header does not count an uncle twice.
 
 [block.ts:748](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L748)
 
-___
+---
 
 ### withdrawalsTrieIsValid
 
@@ -458,7 +459,7 @@ true if the withdrawals trie root is valid, false otherwise
 
 [block.ts:728](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L728)
 
-___
+---
 
 ### fromBeaconPayloadJson
 
@@ -468,10 +469,10 @@ Method to retrieve a block from a beacon payload json
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `payload` | `BeaconPayloadJson` | json of a beacon beacon fetched from beacon apis |
-| `opts?` | [`BlockOptions`](../interfaces/BlockOptions.md) | [BlockOptions](../interfaces/BlockOptions.md) |
+| Name      | Type                                            | Description                                      |
+| :-------- | :---------------------------------------------- | :----------------------------------------------- |
+| `payload` | `BeaconPayloadJson`                             | json of a beacon beacon fetched from beacon apis |
+| `opts?`   | [`BlockOptions`](../interfaces/BlockOptions.md) | [BlockOptions](../interfaces/BlockOptions.md)    |
 
 #### Returns
 
@@ -483,7 +484,7 @@ the block constructed block
 
 [block.ts:393](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L393)
 
-___
+---
 
 ### fromBlockData
 
@@ -493,10 +494,10 @@ Static constructor to create a block from a block data dictionary
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `blockData` | [`BlockData`](../interfaces/BlockData.md) |
-| `opts?` | [`BlockOptions`](../interfaces/BlockOptions.md) |
+| Name        | Type                                            |
+| :---------- | :---------------------------------------------- |
+| `blockData` | [`BlockData`](../interfaces/BlockData.md)       |
+| `opts?`     | [`BlockOptions`](../interfaces/BlockOptions.md) |
 
 #### Returns
 
@@ -506,7 +507,7 @@ Static constructor to create a block from a block data dictionary
 
 [block.ts:99](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L99)
 
-___
+---
 
 ### fromExecutionPayload
 
@@ -516,10 +517,10 @@ Method to retrieve a block from an execution payload
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `payload` | [`ExecutionPayload`](../README.md#executionpayload) | - |
-| `opts?` | [`BlockOptions`](../interfaces/BlockOptions.md) | [BlockOptions](../interfaces/BlockOptions.md) |
+| Name      | Type                                                | Description                                   |
+| :-------- | :-------------------------------------------------- | :-------------------------------------------- |
+| `payload` | [`ExecutionPayload`](../README.md#executionpayload) | -                                             |
+| `opts?`   | [`BlockOptions`](../interfaces/BlockOptions.md)     | [BlockOptions](../interfaces/BlockOptions.md) |
 
 #### Returns
 
@@ -531,7 +532,7 @@ the block constructed block
 
 [block.ts:320](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L320)
 
-___
+---
 
 ### fromJsonRpcProvider
 
@@ -541,11 +542,11 @@ Method to retrieve a block from a JSON-RPC provider and format as a [Block](Bloc
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `provider` | `string` \| `EthersProvider` | either a url for a remote provider or an Ethers JsonRpcProvider object |
-| `blockTag` | `string` \| `bigint` | block hash or block number to be run |
-| `opts` | [`BlockOptions`](../interfaces/BlockOptions.md) | [BlockOptions](../interfaces/BlockOptions.md) |
+| Name       | Type                                            | Description                                                            |
+| :--------- | :---------------------------------------------- | :--------------------------------------------------------------------- |
+| `provider` | `string` \| `EthersProvider`                    | either a url for a remote provider or an Ethers JsonRpcProvider object |
+| `blockTag` | `string` \| `bigint`                            | block hash or block number to be run                                   |
+| `opts`     | [`BlockOptions`](../interfaces/BlockOptions.md) | [BlockOptions](../interfaces/BlockOptions.md)                          |
 
 #### Returns
 
@@ -557,7 +558,7 @@ the block specified by `blockTag`
 
 [block.ts:260](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L260)
 
-___
+---
 
 ### fromRLPSerializedBlock
 
@@ -567,10 +568,10 @@ Static constructor to create a block from a RLP-serialized block
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `serialized` | `Uint8Array` |
-| `opts?` | [`BlockOptions`](../interfaces/BlockOptions.md) |
+| Name         | Type                                            |
+| :----------- | :---------------------------------------------- |
+| `serialized` | `Uint8Array`                                    |
+| `opts?`      | [`BlockOptions`](../interfaces/BlockOptions.md) |
 
 #### Returns
 
@@ -580,7 +581,7 @@ Static constructor to create a block from a RLP-serialized block
 
 [block.ts:153](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L153)
 
-___
+---
 
 ### fromRPC
 
@@ -590,11 +591,11 @@ Creates a new block object from Ethereum JSON RPC.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `blockData` | [`JsonRpcBlock`](../interfaces/JsonRpcBlock.md) | - |
-| `uncles?` | `any`[] | Optional list of Ethereum JSON RPC of uncles (eth_getUncleByBlockHashAndIndex) |
-| `opts?` | [`BlockOptions`](../interfaces/BlockOptions.md) | An object describing the blockchain |
+| Name        | Type                                            | Description                                                                    |
+| :---------- | :---------------------------------------------- | :----------------------------------------------------------------------------- |
+| `blockData` | [`JsonRpcBlock`](../interfaces/JsonRpcBlock.md) | -                                                                              |
+| `uncles?`   | `any`[]                                         | Optional list of Ethereum JSON RPC of uncles (eth_getUncleByBlockHashAndIndex) |
+| `opts?`     | [`BlockOptions`](../interfaces/BlockOptions.md) | An object describing the blockchain                                            |
 
 #### Returns
 
@@ -604,7 +605,7 @@ Creates a new block object from Ethereum JSON RPC.
 
 [block.ts:249](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L249)
 
-___
+---
 
 ### fromValuesArray
 
@@ -614,10 +615,10 @@ Static constructor to create a block from an array of Bytes values
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `values` | [`BlockBytes`](../README.md#blockbytes) |
-| `opts?` | [`BlockOptions`](../interfaces/BlockOptions.md) |
+| Name     | Type                                            |
+| :------- | :---------------------------------------------- |
+| `values` | [`BlockBytes`](../README.md#blockbytes)         |
+| `opts?`  | [`BlockOptions`](../interfaces/BlockOptions.md) |
 
 #### Returns
 
@@ -627,7 +628,7 @@ Static constructor to create a block from an array of Bytes values
 
 [block.ts:169](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L169)
 
-___
+---
 
 ### genTransactionsTrieRoot
 
@@ -637,10 +638,10 @@ Returns the txs trie root for array of TypedTransaction
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `txs` | `TypedTransaction`[] | array of TypedTransaction to compute the root of |
-| `emptyTrie?` | `Trie` | - |
+| Name         | Type                 | Description                                      |
+| :----------- | :------------------- | :----------------------------------------------- |
+| `txs`        | `TypedTransaction`[] | array of TypedTransaction to compute the root of |
+| `emptyTrie?` | `Trie`               | -                                                |
 
 #### Returns
 
@@ -650,7 +651,7 @@ Returns the txs trie root for array of TypedTransaction
 
 [block.ts:85](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/block.ts#L85)
 
-___
+---
 
 ### genWithdrawalsTrieRoot
 
@@ -660,10 +661,10 @@ Returns the withdrawals trie root for array of Withdrawal.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `wts` | `Withdrawal`[] | array of Withdrawal to compute the root of |
-| `emptyTrie?` | `Trie` | - |
+| Name         | Type           | Description                                |
+| :----------- | :------------- | :----------------------------------------- |
+| `wts`        | `Withdrawal`[] | array of Withdrawal to compute the root of |
+| `emptyTrie?` | `Trie`         | -                                          |
 
 #### Returns
 

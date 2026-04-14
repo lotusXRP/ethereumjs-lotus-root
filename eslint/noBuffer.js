@@ -8,9 +8,9 @@ module.exports = {
           context.report({
             node: node.parent,
             message: 'No Buffers - use Uint8Array instead',
-          })
+          });
         }
       },
-    }
+    };
   },
-}
+};

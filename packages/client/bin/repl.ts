@@ -1,16 +1,16 @@
-import process from 'process'
-import repl from 'repl'
+import process from 'process';
+import repl from 'repl';
 
-import { createInlineClient } from '../src/util/index.js'
+import { createInlineClient } from '../src/util/index.js';
 
-import { startRPCServers } from './startRPC.js'
-import { generateClientConfig, getArgs } from './utils.js'
+import { startRPCServers } from './startRPC.js';
+import { generateClientConfig, getArgs } from './utils.js';
 
-import type { Config } from '../src/config.js'
-import type { EthereumClient } from '../src/index.js'
-import type { ClientOpts } from '../src/types.js'
-import type { Common } from '@ethereumjs/common'
-import type { GenesisState } from '@ethereumjs/util'
+import type { Config } from '../src/config.js';
+import type { EthereumClient } from '../src/index.js';
+import type { ClientOpts } from '../src/types.js';
+import type { Common } from '@ethereumjs/common';
+import type { GenesisState } from '@ethereumjs/util';
 
 const setupClient = async (
   config: Config,
@@ -24,7 +24,7 @@ const setupClient = async (
     customGenesisState,
     args.dataDir ?? '',
     true,
-  )
+  );
   const servers = startRPCServers(client, {
     rpc: true,
     rpcAddr: args.rpcAddr ?? '0.0.0.0',
@@ -43,30 +43,30 @@ const setupClient = async (
     jwtSecret: '',
     rpcEngineAuth: false,
     rpcCors: '',
-  })
+  });
 
-  return { client, executionRPC: servers[0], engineRPC: servers[1] }
-}
+  return { client, executionRPC: servers[0], engineRPC: servers[1] };
+};
 
 const activateRPCMethods = async (replServer: repl.REPLServer, allRPCMethods: unknown) => {
   function defineRPCAction(context: repl.REPLServer, methodName: string, params: string) {
-    let parsedParams
+    let parsedParams;
     if (params !== undefined && params.length > 0) {
       // only parse params if actually provided
       try {
-        parsedParams = JSON.parse(params)
+        parsedParams = JSON.parse(params);
       } catch (e) {
         // eslint-disable-next-line no-console
-        console.log(e)
+        console.log(e);
       }
     }
     allRPCMethods[methodName]
       .handler(params === '' ? '[]' : parsedParams)
       /* eslint-disable no-console */
       .then((result: unknown) => console.log(result))
-      .catch((err: unknown) => console.error(err))
+      .catch((err: unknown) => console.error(err));
     /* eslint-enable no-console */
-    context.displayPrompt()
+    context.displayPrompt();
   }
 
   // activate all rpc methods (execution and engine) as repl commands
@@ -74,57 +74,57 @@ const activateRPCMethods = async (replServer: repl.REPLServer, allRPCMethods: un
     replServer.defineCommand(methodName, {
       help: `Execute ${methodName}. Example usage: .${methodName} [params].`, // TODO see if there is a better way to format or self document, here
       action(params) {
-        defineRPCAction(this, methodName, params)
+        defineRPCAction(this, methodName, params);
       },
-    })
+    });
   }
 
   replServer.defineCommand('logLevel', {
     help: `Sets the log level.  Example usage: .logLevel info`,
     action(params) {
-      const level = params
+      const level = params;
       if (['debug', 'info', 'warn', 'error'].includes(level)) {
         for (const transport of (replServer.context.client as EthereumClient).config.logger
           .transports) {
-          transport.level = level
+          transport.level = level;
         }
       } else {
         // eslint-disable-next-line no-console
-        console.log('Invalid log level. Valid levels are: debug, info, warn, error.')
+        console.log('Invalid log level. Valid levels are: debug, info, warn, error.');
       }
-      this.displayPrompt()
+      this.displayPrompt();
     },
-  })
-}
+  });
+};
 
 const setupRepl = async (args: ClientOpts) => {
-  const { config, customGenesisState, common } = await generateClientConfig(args)
+  const { config, customGenesisState, common } = await generateClientConfig(args);
   const { client, executionRPC, engineRPC } = await setupClient(
     config,
     customGenesisState!, // TODO: figure out if this param is mandatory
     common,
     args,
-  )
+  );
   //@ts-ignore  the `_methods` function is not documented in the jayson types
-  const allRPCMethods = { ...executionRPC._methods, ...engineRPC._methods }
+  const allRPCMethods = { ...executionRPC._methods, ...engineRPC._methods };
 
   const replServer = repl.start({
     prompt: 'EthJS > ',
     ignoreUndefined: true,
-  })
+  });
 
-  replServer.context.client = client
+  replServer.context.client = client;
   replServer.on('exit', async () => {
     // eslint-disable-next-line no-console
-    console.log('Exiting REPL...')
-    await client.stop()
-    replServer.close()
-    process.exit()
-  })
+    console.log('Exiting REPL...');
+    await client.stop();
+    replServer.close();
+    process.exit();
+  });
 
-  await activateRPCMethods(replServer, allRPCMethods)
+  await activateRPCMethods(replServer, allRPCMethods);
 
   // TODO define more commands similar to geth admin package to allow basic tasks like knowing when the client is fully synced
-}
+};
 
-await setupRepl(getArgs())
+await setupRepl(getArgs());

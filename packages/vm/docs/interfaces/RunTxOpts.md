@@ -31,7 +31,7 @@ If omitted, a default blank block will be used.
 
 [vm/src/types.ts:342](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L342)
 
-___
+---
 
 ### blockGasUsed
 
@@ -43,7 +43,7 @@ To obtain an accurate tx receipt input the block gas used up until this tx.
 
 [vm/src/types.ts:390](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L390)
 
-___
+---
 
 ### reportAccessList
 
@@ -62,7 +62,7 @@ StateManager.generateAccessList must be implemented.
 
 [vm/src/types.ts:379](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L379)
 
-___
+---
 
 ### reportPreimages
 
@@ -75,7 +75,7 @@ to the `RunTxResult` returned.
 
 [vm/src/types.ts:385](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L385)
 
-___
+---
 
 ### skipBalance
 
@@ -87,7 +87,7 @@ Skip balance checks if true. Adds transaction cost to balance to ensure executio
 
 [vm/src/types.ts:355](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L355)
 
-___
+---
 
 ### skipBlockGasLimitValidation
 
@@ -100,7 +100,7 @@ against the block's gas limit.
 
 [vm/src/types.ts:361](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L361)
 
-___
+---
 
 ### skipHardForkValidation
 
@@ -113,7 +113,7 @@ and tx
 
 [vm/src/types.ts:367](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L367)
 
-___
+---
 
 ### skipNonce
 
@@ -125,7 +125,7 @@ If true, skips the nonce check
 
 [vm/src/types.ts:350](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L350)
 
-___
+---
 
 ### tx
 

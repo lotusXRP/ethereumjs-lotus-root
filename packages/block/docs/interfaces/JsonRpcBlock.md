@@ -44,7 +44,7 @@
 
 [types.ts:245](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L245)
 
-___
+---
 
 ### blobGasUsed
 
@@ -54,7 +54,7 @@ ___
 
 [types.ts:248](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L248)
 
-___
+---
 
 ### difficulty
 
@@ -64,7 +64,7 @@ ___
 
 [types.ts:236](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L236)
 
-___
+---
 
 ### excessBlobGas
 
@@ -74,17 +74,17 @@ ___
 
 [types.ts:249](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L249)
 
-___
+---
 
 ### executionWitness
 
-• `Optional` **executionWitness**: ``null`` \| [`VerkleExecutionWitness`](VerkleExecutionWitness.md)
+• `Optional` **executionWitness**: `null` \| [`VerkleExecutionWitness`](VerkleExecutionWitness.md)
 
 #### Defined in
 
 [types.ts:251](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L251)
 
-___
+---
 
 ### extraData
 
@@ -94,7 +94,7 @@ ___
 
 [types.ts:238](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L238)
 
-___
+---
 
 ### gasLimit
 
@@ -104,7 +104,7 @@ ___
 
 [types.ts:240](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L240)
 
-___
+---
 
 ### gasUsed
 
@@ -114,7 +114,7 @@ ___
 
 [types.ts:241](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L241)
 
-___
+---
 
 ### hash
 
@@ -124,7 +124,7 @@ ___
 
 [types.ts:226](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L226)
 
-___
+---
 
 ### logsBloom
 
@@ -134,7 +134,7 @@ ___
 
 [types.ts:231](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L231)
 
-___
+---
 
 ### miner
 
@@ -144,7 +144,7 @@ ___
 
 [types.ts:235](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L235)
 
-___
+---
 
 ### mixHash
 
@@ -154,7 +154,7 @@ ___
 
 [types.ts:228](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L228)
 
-___
+---
 
 ### nonce
 
@@ -164,7 +164,7 @@ ___
 
 [types.ts:229](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L229)
 
-___
+---
 
 ### number
 
@@ -174,7 +174,7 @@ ___
 
 [types.ts:225](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L225)
 
-___
+---
 
 ### parentBeaconBlockRoot
 
@@ -184,7 +184,7 @@ ___
 
 [types.ts:250](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L250)
 
-___
+---
 
 ### parentHash
 
@@ -194,7 +194,7 @@ ___
 
 [types.ts:227](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L227)
 
-___
+---
 
 ### receiptsRoot
 
@@ -204,7 +204,7 @@ ___
 
 [types.ts:234](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L234)
 
-___
+---
 
 ### sha3Uncles
 
@@ -214,7 +214,7 @@ ___
 
 [types.ts:230](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L230)
 
-___
+---
 
 ### size
 
@@ -224,7 +224,7 @@ ___
 
 [types.ts:239](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L239)
 
-___
+---
 
 ### stateRoot
 
@@ -234,7 +234,7 @@ ___
 
 [types.ts:233](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L233)
 
-___
+---
 
 ### timestamp
 
@@ -244,7 +244,7 @@ ___
 
 [types.ts:242](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L242)
 
-___
+---
 
 ### totalDifficulty
 
@@ -254,7 +254,7 @@ ___
 
 [types.ts:237](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L237)
 
-___
+---
 
 ### transactions
 
@@ -264,7 +264,7 @@ ___
 
 [types.ts:243](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L243)
 
-___
+---
 
 ### transactionsRoot
 
@@ -274,7 +274,7 @@ ___
 
 [types.ts:232](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L232)
 
-___
+---
 
 ### uncles
 
@@ -284,7 +284,7 @@ ___
 
 [types.ts:244](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L244)
 
-___
+---
 
 ### withdrawals
 
@@ -294,7 +294,7 @@ ___
 
 [types.ts:246](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L246)
 
-___
+---
 
 ### withdrawalsRoot
 

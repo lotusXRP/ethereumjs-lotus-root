@@ -1,13 +1,13 @@
-import { assert, describe, it } from 'vitest'
+import { assert, describe, it } from 'vitest';
 
-import { parseGethGenesisState } from '../src/genesis.js'
+import { parseGethGenesisState } from '../src/genesis.js';
 
 // kiln genesis with deposit contract storage set
-import { gethGenesisKilnData } from './testdata/gethGenesisKiln.js'
+import { gethGenesisKilnData } from './testdata/gethGenesisKiln.js';
 
 describe('[Util/genesis]', () => {
   it('should properly generate stateRoot from gethGenesis', () => {
-    const genesisState = parseGethGenesisState(gethGenesisKilnData)
+    const genesisState = parseGethGenesisState(gethGenesisKilnData);
     // just check for deposit contract inclusion
     assert.equal(
       genesisState['0x4242424242424242424242424242424242424242'][1].includes(
@@ -16,6 +16,6 @@ describe('[Util/genesis]', () => {
       ),
       true,
       'should have deposit contract',
-    )
-  })
-})
+    );
+  });
+});

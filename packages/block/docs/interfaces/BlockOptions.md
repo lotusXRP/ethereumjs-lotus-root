@@ -34,7 +34,7 @@ Note that this option has no effect on networks other than PoW/Ethash networks
 
 [types.ts:50](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L50)
 
-___
+---
 
 ### cliqueSigner
 
@@ -47,7 +47,7 @@ Will throw if provided on a non-PoA chain.
 
 [types.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L67)
 
-___
+---
 
 ### common
 
@@ -67,7 +67,7 @@ Current default hardfork: `merge`
 
 [types.ts:31](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L31)
 
-___
+---
 
 ### freeze
 
@@ -87,7 +87,7 @@ Default: true
 
 [types.ts:62](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L62)
 
-___
+---
 
 ### setHardfork
 
@@ -105,7 +105,7 @@ Default: `false` (HF is set to whatever default HF is set by the Common instance
 
 [types.ts:41](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L41)
 
-___
+---
 
 ### skipConsensusFormatValidation
 

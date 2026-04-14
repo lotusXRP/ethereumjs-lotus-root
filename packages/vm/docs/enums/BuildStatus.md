@@ -14,27 +14,27 @@
 
 ### Build
 
-• **Build** = ``"build"``
+• **Build** = `"build"`
 
 #### Defined in
 
 [vm/src/buildBlock.ts:36](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L36)
 
-___
+---
 
 ### Pending
 
-• **Pending** = ``"pending"``
+• **Pending** = `"pending"`
 
 #### Defined in
 
 [vm/src/buildBlock.ts:37](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L37)
 
-___
+---
 
 ### Reverted
 
-• **Reverted** = ``"reverted"``
+• **Reverted** = `"reverted"`
 
 #### Defined in
 

@@ -47,7 +47,7 @@
 
 [types.ts:174](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L174)
 
-___
+---
 
 ### BlockBytes
 
@@ -57,7 +57,7 @@ ___
 
 [types.ts:159](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L159)
 
-___
+---
 
 ### BlockHeaderBytes
 
@@ -69,7 +69,7 @@ BlockHeaderBuffer is a Buffer array, except for the Verkle PreState which is an 
 
 [types.ts:173](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L173)
 
-___
+---
 
 ### ExecutionPayload
 
@@ -77,33 +77,33 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `baseFeePerGas` | `PrefixedHexString` |
-| `blobGasUsed?` | `PrefixedHexString` |
-| `blockHash` | `PrefixedHexString` |
-| `blockNumber` | `PrefixedHexString` |
-| `excessBlobGas?` | `PrefixedHexString` |
-| `executionWitness?` | [`VerkleExecutionWitness`](interfaces/VerkleExecutionWitness.md) \| ``null`` |
-| `extraData` | `PrefixedHexString` |
-| `feeRecipient` | `PrefixedHexString` |
-| `gasLimit` | `PrefixedHexString` |
-| `gasUsed` | `PrefixedHexString` |
-| `logsBloom` | `PrefixedHexString` |
-| `parentBeaconBlockRoot?` | `PrefixedHexString` |
-| `parentHash` | `PrefixedHexString` |
-| `prevRandao` | `PrefixedHexString` |
-| `receiptsRoot` | `PrefixedHexString` |
-| `stateRoot` | `PrefixedHexString` |
-| `timestamp` | `PrefixedHexString` |
-| `transactions` | `PrefixedHexString`[] |
-| `withdrawals?` | [`WithdrawalV1`](README.md#withdrawalv1)[] |
+| Name                     | Type                                                                       |
+| :----------------------- | :------------------------------------------------------------------------- |
+| `baseFeePerGas`          | `PrefixedHexString`                                                        |
+| `blobGasUsed?`           | `PrefixedHexString`                                                        |
+| `blockHash`              | `PrefixedHexString`                                                        |
+| `blockNumber`            | `PrefixedHexString`                                                        |
+| `excessBlobGas?`         | `PrefixedHexString`                                                        |
+| `executionWitness?`      | [`VerkleExecutionWitness`](interfaces/VerkleExecutionWitness.md) \| `null` |
+| `extraData`              | `PrefixedHexString`                                                        |
+| `feeRecipient`           | `PrefixedHexString`                                                        |
+| `gasLimit`               | `PrefixedHexString`                                                        |
+| `gasUsed`                | `PrefixedHexString`                                                        |
+| `logsBloom`              | `PrefixedHexString`                                                        |
+| `parentBeaconBlockRoot?` | `PrefixedHexString`                                                        |
+| `parentHash`             | `PrefixedHexString`                                                        |
+| `prevRandao`             | `PrefixedHexString`                                                        |
+| `receiptsRoot`           | `PrefixedHexString`                                                        |
+| `stateRoot`              | `PrefixedHexString`                                                        |
+| `timestamp`              | `PrefixedHexString`                                                        |
+| `transactions`           | `PrefixedHexString`[]                                                      |
+| `withdrawals?`           | [`WithdrawalV1`](README.md#withdrawalv1)[]                                 |
 
 #### Defined in
 
 [types.ts:263](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L263)
 
-___
+---
 
 ### ExecutionWitnessBytes
 
@@ -113,7 +113,7 @@ ___
 
 [types.ts:157](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L157)
 
-___
+---
 
 ### TransactionsBytes
 
@@ -125,7 +125,7 @@ TransactionsBytes can be an array of serialized txs for Typed Transactions or an
 
 [types.ts:178](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L178)
 
-___
+---
 
 ### UncleHeadersBytes
 
@@ -135,7 +135,7 @@ ___
 
 [types.ts:179](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L179)
 
-___
+---
 
 ### WithdrawalV1
 
@@ -143,18 +143,18 @@ ___
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
-| `address` | `PrefixedHexString` |
-| `amount` | `PrefixedHexString` |
-| `index` | `PrefixedHexString` |
+| Name             | Type                |
+| :--------------- | :------------------ |
+| `address`        | `PrefixedHexString` |
+| `amount`         | `PrefixedHexString` |
+| `index`          | `PrefixedHexString` |
 | `validatorIndex` | `PrefixedHexString` |
 
 #### Defined in
 
 [types.ts:255](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/block/src/types.ts#L255)
 
-___
+---
 
 ### WithdrawalsBytes
 
@@ -175,8 +175,8 @@ The JSON data can be retrieved from a consensus layer (CL) client on this Beacon
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                |
+| :-------- | :------------------ |
 | `payload` | `BeaconPayloadJson` |
 
 #### Returns

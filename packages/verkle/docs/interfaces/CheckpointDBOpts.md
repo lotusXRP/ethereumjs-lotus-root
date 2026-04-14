@@ -21,7 +21,7 @@ Cache size (default: 0)
 
 [types.ts:101](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L101)
 
-___
+---
 
 ### db
 

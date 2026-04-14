@@ -38,9 +38,9 @@
 
 ### Variables
 
-- [NODE\_WIDTH](README.md#node_width)
-- [POINT\_IDENTITY](README.md#point_identity)
-- [ROOT\_DB\_KEY](README.md#root_db_key)
+- [NODE_WIDTH](README.md#node_width)
+- [POINT_IDENTITY](README.md#point_identity)
+- [ROOT_DB_KEY](README.md#root_db_key)
 
 ### Functions
 
@@ -62,20 +62,20 @@
 
 #### Type declaration
 
-| Name | Type |
-| :------ | :------ |
+| Name          | Type                                          |
+| :------------ | :-------------------------------------------- |
 | `keyValueMap` | `Map`<`string`, `Uint8Array` \| `undefined`\> |
-| `root` | `Uint8Array` |
+| `root`        | `Uint8Array`                                  |
 
 #### Defined in
 
 [types.ts:104](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L104)
 
-___
+---
 
 ### FoundNodeFunction
 
-Ƭ **FoundNodeFunction**: (`nodeRef`: `Uint8Array`, `node`: [`VerkleNode`](README.md#verklenode) \| ``null``, `key`: `Uint8Array`, `walkController`: [`WalkController`](classes/WalkController.md)) => `void`
+Ƭ **FoundNodeFunction**: (`nodeRef`: `Uint8Array`, `node`: [`VerkleNode`](README.md#verklenode) \| `null`, `key`: `Uint8Array`, `walkController`: [`WalkController`](classes/WalkController.md)) => `void`
 
 #### Type declaration
 
@@ -83,12 +83,12 @@ ___
 
 ##### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `nodeRef` | `Uint8Array` |
-| `node` | [`VerkleNode`](README.md#verklenode) \| ``null`` |
-| `key` | `Uint8Array` |
-| `walkController` | [`WalkController`](classes/WalkController.md) |
+| Name             | Type                                           |
+| :--------------- | :--------------------------------------------- |
+| `nodeRef`        | `Uint8Array`                                   |
+| `node`           | [`VerkleNode`](README.md#verklenode) \| `null` |
+| `key`            | `Uint8Array`                                   |
+| `walkController` | [`WalkController`](classes/WalkController.md)  |
 
 ##### Returns
 
@@ -98,7 +98,7 @@ ___
 
 [types.ts:111](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L111)
 
-___
+---
 
 ### Proof
 
@@ -108,7 +108,7 @@ ___
 
 [types.ts:61](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/types.ts#L61)
 
-___
+---
 
 ### VerkleNode
 
@@ -118,11 +118,11 @@ ___
 
 [node/types.ts:15](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/types.ts#L15)
 
-___
+---
 
 ### VerkleTreeOptsWithDefaults
 
-Ƭ **VerkleTreeOptsWithDefaults**: [`VerkleTreeOpts`](interfaces/VerkleTreeOpts.md) & { `cacheSize`: `number` ; `useRootPersistence`: `boolean`  }
+Ƭ **VerkleTreeOptsWithDefaults**: [`VerkleTreeOpts`](interfaces/VerkleTreeOpts.md) & { `cacheSize`: `number` ; `useRootPersistence`: `boolean` }
 
 #### Defined in
 
@@ -130,29 +130,29 @@ ___
 
 ## Variables
 
-### NODE\_WIDTH
+### NODE_WIDTH
 
-• `Const` **NODE\_WIDTH**: ``256``
+• `Const` **NODE_WIDTH**: `256`
 
 #### Defined in
 
 [node/types.ts:49](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/types.ts#L49)
 
-___
+---
 
-### POINT\_IDENTITY
+### POINT_IDENTITY
 
-• `Const` **POINT\_IDENTITY**: [`Point`](interfaces/Point.md)
+• `Const` **POINT_IDENTITY**: [`Point`](interfaces/Point.md)
 
 #### Defined in
 
 [util/crypto.ts:81](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/crypto.ts#L81)
 
-___
+---
 
-### ROOT\_DB\_KEY
+### ROOT_DB_KEY
 
-• `Const` **ROOT\_DB\_KEY**: `Uint8Array`
+• `Const` **ROOT_DB_KEY**: `Uint8Array`
 
 #### Defined in
 
@@ -166,8 +166,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type         |
+| :---- | :----------- |
 | `raw` | `Uint8Array` |
 
 #### Returns
@@ -178,7 +178,7 @@ ___
 
 [node/util.ts:20](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/util.ts#L20)
 
-___
+---
 
 ### decodeRawNode
 
@@ -186,8 +186,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name  | Type           |
+| :---- | :------------- |
 | `raw` | `Uint8Array`[] |
 
 #### Returns
@@ -198,7 +198,7 @@ ___
 
 [node/util.ts:7](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/util.ts#L7)
 
-___
+---
 
 ### getKey
 
@@ -214,9 +214,9 @@ Assumes that the verkle node width = 256
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `stem` | `Uint8Array` | The 31-bytes verkle tree stem as a Uint8Array. |
+| Name       | Type         | Description                                                        |
+| :--------- | :----------- | :----------------------------------------------------------------- |
+| `stem`     | `Uint8Array` | The 31-bytes verkle tree stem as a Uint8Array.                     |
 | `subIndex` | `Uint8Array` | The sub index of the tree to generate the key for as a Uint8Array. |
 
 #### Returns
@@ -229,7 +229,7 @@ The tree key as a Uint8Array.
 
 [util/crypto.ts:67](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/crypto.ts#L67)
 
-___
+---
 
 ### getStem
 
@@ -245,10 +245,10 @@ Assumes that the verkle node width = 256
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `address` | `Address` | `undefined` | The address to generate the tree key for. |
-| `treeIndex` | `number` \| `bigint` | `0` | The index of the tree to generate the key for. Defaults to 0. |
+| Name        | Type                 | Default value | Description                                                   |
+| :---------- | :------------------- | :------------ | :------------------------------------------------------------ |
+| `address`   | `Address`            | `undefined`   | The address to generate the tree key for.                     |
+| `treeIndex` | `number` \| `bigint` | `0`           | The index of the tree to generate the key for. Defaults to 0. |
 
 #### Returns
 
@@ -260,7 +260,7 @@ The 31-bytes verkle tree stem as a Uint8Array.
 
 [util/crypto.ts:43](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/crypto.ts#L43)
 
-___
+---
 
 ### isRawNode
 
@@ -268,8 +268,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                           |
+| :----- | :----------------------------- |
 | `node` | `Uint8Array` \| `Uint8Array`[] |
 
 #### Returns
@@ -280,7 +280,7 @@ node is Uint8Array[]
 
 [node/util.ts:28](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/util.ts#L28)
 
-___
+---
 
 ### matchingBytesLength
 
@@ -292,9 +292,9 @@ Compares two byte arrays and returns the count of consecutively matching items f
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `bytes1` | `Uint8Array` | The first Uint8Array to compare. |
+| Name     | Type         | Description                       |
+| :------- | :----------- | :-------------------------------- |
+| `bytes1` | `Uint8Array` | The first Uint8Array to compare.  |
 | `bytes2` | `Uint8Array` | The second Uint8Array to compare. |
 
 #### Returns
@@ -307,7 +307,7 @@ The count of consecutively matching items from the start.
 
 [util/bytes.ts:9](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/bytes.ts#L9)
 
-___
+---
 
 ### pedersenHash
 
@@ -315,8 +315,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name    | Type         |
+| :------ | :----------- |
 | `input` | `Uint8Array` |
 
 #### Returns
@@ -327,7 +327,7 @@ ___
 
 [util/crypto.ts:14](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/crypto.ts#L14)
 
-___
+---
 
 ### verifyProof
 
@@ -335,10 +335,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `root` | `Uint8Array` |
-| `proof` | `Uint8Array` |
+| Name        | Type                 |
+| :---------- | :------------------- |
+| `root`      | `Uint8Array`         |
+| `proof`     | `Uint8Array`         |
 | `keyValues` | `Map`<`any`, `any`\> |
 
 #### Returns
@@ -349,7 +349,7 @@ ___
 
 [util/crypto.ts:72](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/util/crypto.ts#L72)
 
-___
+---
 
 ### verifyUpdate
 
@@ -357,10 +357,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `root` | `Uint8Array` |
-| `proof` | `Uint8Array` |
+| Name        | Type                 |
+| :---------- | :------------------- |
+| `root`      | `Uint8Array`         |
+| `proof`     | `Uint8Array`         |
 | `keyValues` | `Map`<`any`, `any`\> |
 
 #### Returns

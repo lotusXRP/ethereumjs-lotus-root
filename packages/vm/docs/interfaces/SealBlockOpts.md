@@ -24,7 +24,7 @@ Overrides the value passed in the constructor.
 
 [vm/src/types.ts:210](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L210)
 
-___
+---
 
 ### nonce
 

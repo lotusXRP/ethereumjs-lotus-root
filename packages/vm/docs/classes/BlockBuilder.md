@@ -37,9 +37,9 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `vm` | [`VM`](VM.md) |
+| Name   | Type                                                |
+| :----- | :-------------------------------------------------- |
+| `vm`   | [`VM`](VM.md)                                       |
 | `opts` | [`BuildBlockOpts`](../interfaces/BuildBlockOpts.md) |
 
 #### Defined in
@@ -58,7 +58,7 @@ The cumulative blob gas used by the blobs in a block
 
 [vm/src/buildBlock.ts:52](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L52)
 
-___
+---
 
 ### gasUsed
 
@@ -84,7 +84,7 @@ The cumulative gas used by the transactions added to the block.
 
 [vm/src/buildBlock.ts:72](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L72)
 
-___
+---
 
 ### transactionReceipts
 
@@ -111,11 +111,11 @@ the remaining gas in the block.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `tx` | `TypedTransaction` |
-| `__namedParameters` | `Object` |
-| `__namedParameters.skipHardForkValidation?` | `boolean` |
+| Name                                        | Type               |
+| :------------------------------------------ | :----------------- |
+| `tx`                                        | `TypedTransaction` |
+| `__namedParameters`                         | `Object`           |
+| `__namedParameters.skipHardForkValidation?` | `boolean`          |
 
 #### Returns
 
@@ -125,7 +125,7 @@ the remaining gas in the block.
 
 [vm/src/buildBlock.ts:203](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L203)
 
-___
+---
 
 ### build
 
@@ -133,18 +133,19 @@ ___
 
 This method returns the finalized block.
 It also:
- - Assigns the reward for miner (PoW)
- - Commits the checkpoint on the StateManager
- - Sets the tip of the VM's blockchain to this block
-For PoW, optionally seals the block with params `nonce` and `mixHash`,
-which is validated along with the block number and difficulty by ethash.
-For PoA, please pass `blockOption.cliqueSigner` into the buildBlock constructor,
-as the signer will be awarded the txs amount spent on gas as they are added.
+
+- Assigns the reward for miner (PoW)
+- Commits the checkpoint on the StateManager
+- Sets the tip of the VM's blockchain to this block
+  For PoW, optionally seals the block with params `nonce` and `mixHash`,
+  which is validated along with the block number and difficulty by ethash.
+  For PoA, please pass `blockOption.cliqueSigner` into the buildBlock constructor,
+  as the signer will be awarded the txs amount spent on gas as they are added.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name        | Type                                              |
+| :---------- | :------------------------------------------------ |
 | `sealOpts?` | [`SealBlockOpts`](../interfaces/SealBlockOpts.md) |
 
 #### Returns
@@ -155,7 +156,7 @@ as the signer will be awarded the txs amount spent on gas as they are added.
 
 [vm/src/buildBlock.ts:293](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L293)
 
-___
+---
 
 ### getStatus
 
@@ -169,7 +170,7 @@ ___
 
 [vm/src/buildBlock.ts:128](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L128)
 
-___
+---
 
 ### initState
 
@@ -183,7 +184,7 @@ ___
 
 [vm/src/buildBlock.ts:357](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L357)
 
-___
+---
 
 ### logsBloom
 
@@ -199,7 +200,7 @@ Calculates and returns the logs bloom for the block.
 
 [vm/src/buildBlock.ts:142](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L142)
 
-___
+---
 
 ### receiptTrie
 
@@ -215,7 +216,7 @@ Calculates and returns the receiptTrie for the block.
 
 [vm/src/buildBlock.ts:154](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L154)
 
-___
+---
 
 ### revert
 
@@ -231,7 +232,7 @@ Reverts the checkpoint on the StateManager to reset the state from any transacti
 
 [vm/src/buildBlock.ts:274](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/buildBlock.ts#L274)
 
-___
+---
 
 ### transactionsTrie
 

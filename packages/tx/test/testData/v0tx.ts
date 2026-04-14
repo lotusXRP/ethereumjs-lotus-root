@@ -19,4 +19,4 @@ export const v0txData = {
   v: '0x0',
   r: '0x2e6e55a09bbc97e0bb6f80d54c5e63a4604dcaa5bffadb991669792553e075b4',
   s: '0x601a59743e1704bced353df169c1bd1af188ddd6738a7032b4a6f7f9c52c3143',
-}
+};

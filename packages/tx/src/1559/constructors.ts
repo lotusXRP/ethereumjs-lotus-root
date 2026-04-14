@@ -1,19 +1,19 @@
-import { RLP } from '@ethereumjs/rlp'
+import { RLP } from '@ethereumjs/rlp';
 import {
   EthereumJSErrorWithoutCode,
   bytesToBigInt,
   bytesToHex,
   equalsBytes,
   validateNoLeadingZeroes,
-} from '@ethereumjs/util'
+} from '@ethereumjs/util';
 
-import { TransactionType } from '../types.js'
-import { txTypeBytes, validateNotArray } from '../util.js'
+import { TransactionType } from '../types.js';
+import { txTypeBytes, validateNotArray } from '../util.js';
 
-import { FeeMarket1559Tx } from './tx.js'
+import { FeeMarket1559Tx } from './tx.js';
 
-import type { TxOptions } from '../types.js'
-import type { TxData, TxValuesArray } from './tx.js'
+import type { TxOptions } from '../types.js';
+import type { TxData, TxValuesArray } from './tx.js';
 
 /**
  * Instantiate a transaction from a data dictionary.
@@ -26,7 +26,7 @@ import type { TxData, TxValuesArray } from './tx.js'
  * - All parameters are optional and have some basic default values
  */
 export function createFeeMarket1559Tx(txData: TxData, opts: TxOptions = {}) {
-  return new FeeMarket1559Tx(txData, opts)
+  return new FeeMarket1559Tx(txData, opts);
 }
 
 /**
@@ -39,7 +39,7 @@ export function create1559FeeMarketTxFromBytesArray(values: TxValuesArray, opts:
   if (values.length !== 9 && values.length !== 12) {
     throw EthereumJSErrorWithoutCode(
       'Invalid EIP-1559 transaction. Only expecting 9 values (for unsigned tx) or 12 values (for signed tx).',
-    )
+    );
   }
 
   const [
@@ -55,10 +55,10 @@ export function create1559FeeMarketTxFromBytesArray(values: TxValuesArray, opts:
     v,
     r,
     s,
-  ] = values
+  ] = values;
 
-  validateNotArray({ chainId, v })
-  validateNoLeadingZeroes({ nonce, maxPriorityFeePerGas, maxFeePerGas, gasLimit, value, v, r, s })
+  validateNotArray({ chainId, v });
+  validateNoLeadingZeroes({ nonce, maxPriorityFeePerGas, maxFeePerGas, gasLimit, value, v, r, s });
 
   return new FeeMarket1559Tx(
     {
@@ -76,7 +76,7 @@ export function create1559FeeMarketTxFromBytesArray(values: TxValuesArray, opts:
       s,
     },
     opts,
-  )
+  );
 }
 
 /**
@@ -93,14 +93,14 @@ export function createFeeMarket1559TxFromRLP(serialized: Uint8Array, opts: TxOpt
       `Invalid serialized tx input: not an EIP-1559 transaction (wrong tx type, expected: ${
         TransactionType.FeeMarketEIP1559
       }, received: ${bytesToHex(serialized.subarray(0, 1))}`,
-    )
+    );
   }
 
-  const values = RLP.decode(serialized.subarray(1))
+  const values = RLP.decode(serialized.subarray(1));
 
   if (!Array.isArray(values)) {
-    throw EthereumJSErrorWithoutCode('Invalid serialized tx input: must be array')
+    throw EthereumJSErrorWithoutCode('Invalid serialized tx input: must be array');
   }
 
-  return create1559FeeMarketTxFromBytesArray(values as TxValuesArray, opts)
+  return create1559FeeMarketTxFromBytesArray(values as TxValuesArray, opts);
 }

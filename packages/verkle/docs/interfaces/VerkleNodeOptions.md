@@ -19,7 +19,7 @@
 
 [node/types.ts:45](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/types.ts#L45)
 
-___
+---
 
 ### 1
 

@@ -32,7 +32,7 @@ provided from the `common` will be used.
 
 [types.ts:101](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L101)
 
-___
+---
 
 ### genesisState
 
@@ -65,7 +65,7 @@ A complex genesis state with Contract and EoA states would have the following fo
 
 [types.ts:127](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L127)
 
-___
+---
 
 ### genesisStateRoot
 

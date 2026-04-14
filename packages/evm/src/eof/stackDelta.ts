@@ -2,12 +2,12 @@
 
 export const stackDelta: {
   [key: number]: {
-    inputs: number // Number of inputs to this operation
-    outputs: number // Number of outputs after this operation
-    name: string // Name of the opcode
-    intermediates: number // Intermediate bytes (such as 2 intermediates after a PUSH2)
-    terminating?: boolean // Marks the opcode as terminating. This opcode will exit the current CALL frame. (Such as STOP/RETURN)
-  }
+    inputs: number; // Number of inputs to this operation
+    outputs: number; // Number of outputs after this operation
+    name: string; // Name of the opcode
+    intermediates: number; // Intermediate bytes (such as 2 intermediates after a PUSH2)
+    terminating?: boolean; // Marks the opcode as terminating. This opcode will exit the current CALL frame. (Such as STOP/RETURN)
+  };
 } = {
   0x00: { inputs: 0, outputs: 0, name: 'STOP', intermediates: 0, terminating: true },
   0x01: { inputs: 2, outputs: 1, name: 'ADD', intermediates: 0 },
@@ -165,4 +165,4 @@ export const stackDelta: {
   0xfb: { inputs: 3, outputs: 1, name: 'EXTSTATICCALL', intermediates: 0 },
   0xfd: { inputs: 2, outputs: 0, name: 'REVERT', intermediates: 0, terminating: true },
   0xfe: { inputs: 0, outputs: 0, name: 'INVALID', intermediates: 0, terminating: true },
-}
+};

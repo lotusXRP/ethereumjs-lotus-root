@@ -38,7 +38,7 @@ If not provided this defaults to chain `mainnet` and hardfork `chainstart`
 
 [types.ts:145](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L145)
 
-___
+---
 
 ### consensus
 
@@ -50,7 +50,7 @@ Optional custom consensus that implements the [Consensus](Consensus.md) class
 
 [types.ts:186](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L186)
 
-___
+---
 
 ### db
 
@@ -63,7 +63,7 @@ Can be any database implementation that adheres to the `DB` interface
 
 [types.ts:162](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L162)
 
-___
+---
 
 ### genesisBlock
 
@@ -83,7 +83,7 @@ provided from the `common` will be used.
 
 [types.ts:101](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L101)
 
-___
+---
 
 ### genesisState
 
@@ -120,7 +120,7 @@ A complex genesis state with Contract and EoA states would have the following fo
 
 [types.ts:127](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L127)
 
-___
+---
 
 ### genesisStateRoot
 
@@ -136,7 +136,7 @@ State root of the genesis state
 
 [types.ts:132](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L132)
 
-___
+---
 
 ### hardforkByHeadBlockNumber
 
@@ -154,7 +154,7 @@ Default: `false` (HF is set to whatever default HF is set by the Common instance
 
 [types.ts:156](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L156)
 
-___
+---
 
 ### validateBlocks
 
@@ -168,7 +168,7 @@ see Block#validate for details.
 
 [types.ts:181](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/blockchain/src/types.ts#L181)
 
-___
+---
 
 ### validateConsensus
 
@@ -178,9 +178,10 @@ This flags indicates if a block should be validated along the consensus algorith
 or protocol used by the chain, e.g. by verifying the PoW on the block.
 
 Supported consensus types and algorithms (taken from the `Common` instance):
+
 - 'pow' with 'ethash' algorithm (validates the proof-of-work)
 - 'poa' with 'clique' algorithm (verifies the block signatures)
-Default: `true`.
+  Default: `true`.
 
 #### Defined in
 

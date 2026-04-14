@@ -50,12 +50,12 @@ There is a new Common API for simplification and better tree shaking, see PR [#3
 
 ```ts
 // old
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 
 // new
-import { Common, Mainnet } from '@ethereumjs/common'
-const common = new Common({ chain: Mainnet })
+import { Common, Mainnet } from '@ethereumjs/common';
+const common = new Common({ chain: Mainnet });
 ```
 
 ### New SimpleStateManager
@@ -65,19 +65,19 @@ We have added a new < 200 LoC state manager `SimpleStateManager`, which has less
 The new state manager can be used like this:
 
 ```ts
-import { Account, createAddressFromPrivateKey, randomBytes } from '@ethereumjs/util'
+import { Account, createAddressFromPrivateKey, randomBytes } from '@ethereumjs/util';
 
-import { SimpleStateManager } from '@ethereumjs/statemanager'
+import { SimpleStateManager } from '@ethereumjs/statemanager';
 
 const main = async () => {
-  const sm = new SimpleStateManager()
-  const address = createAddressFromPrivateKey(randomBytes(32))
-  const account = new Account(0n, 0xfffffn)
-  await sm.putAccount(address, account)
-  console.log(await sm.getAccount(address))
-}
+  const sm = new SimpleStateManager();
+  const address = createAddressFromPrivateKey(randomBytes(32));
+  const account = new Account(0n, 0xfffffn);
+  await sm.putAccount(address, account);
+  console.log(await sm.getAccount(address));
+};
 
-void main()
+void main();
 ```
 
 ### Cache API Refactor
@@ -89,9 +89,9 @@ This allows for a cleaner separation of cache and pure state access code and als
 The API along cache initialization slightly changes along with this. There is a new `caches` option and a a `Caches` object must be created and passed in explicitly along state manager initialization if caches should be used:
 
 ```ts
-import { Caches, MerkleStateManager } from '@ethereumjs/statemanager'
+import { Caches, MerkleStateManager } from '@ethereumjs/statemanager';
 
-const sm = new MerkleStateManager({ caches: new Caches() })
+const sm = new MerkleStateManager({ caches: new Caches() });
 ```
 
 ### TypeScript: StateManagerInterface Refactoring/Simplification
@@ -151,17 +151,17 @@ This WASM KZG library can now be used for KZG initialization (replacing the old 
 Note that `kzg-wasm` needs to be added manually to your own dependencies and the KZG initialization code needs to be adopted like the following (which you will likely want to do in most cases, so if you deal with post Dencun EVM bytecode and/or 4844 blob txs in any way):
 
 ```typescript
-import { loadKZG } from 'kzg-wasm'
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
+import { loadKZG } from 'kzg-wasm';
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
 
-const kzg = await loadKZG()
+const kzg = await loadKZG();
 
 // Instantiate `common`
 const common = new Common({
   chain: Chain.Mainnet,
   hardfork: Hardfork.Cancun,
   customCrypto: { kzg },
-})
+});
 ```
 
 Manual addition is necessary because we did not want to bundle our libraries with WASM code by default, since some projects are then prevented from using our libraries.
@@ -290,15 +290,15 @@ The Shanghai hardfork is now the default HF in `@ethereumjs/common` and therefor
 Also the Merge HF has been renamed to Paris (`Hardfork.Paris`) which is the correct HF name on the execution side, see [#2652](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2652). To set the HF to Paris in Common you can do:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Paris });
 ```
 
 And third on hardforks 🙂: the upcoming Cancun hardfork is now fully supported and all EIPs are included (see PRs [#2659](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2659) and [#2892](https://github.com/ethereumjs/ethereumjs-monorepo/pull/2892)). The Cancun HF can be activated with:
 
 ```ts
-import { Chain, Common, Hardfork } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun })
+import { Chain, Common, Hardfork } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Cancun });
 ```
 
 Note that not all Cancun EIPs are in a `FINAL` EIP state though and particularly `EIP-4844` will likely still receive some changes.
@@ -345,7 +345,7 @@ clearCaches(): void // new
 The `StateManagerInterface` has now been moved to the `@ethereum/common` package for more universal access and should be loaded from there with:
 
 ```ts
-import type { StateManagerInterface } from '@ethereumjs/common'
+import type { StateManagerInterface } from '@ethereumjs/common';
 ```
 
 ### Hybrid CJS/ESM Build
@@ -359,15 +359,15 @@ Both builds have respective separate entrypoints in the distributed `package.jso
 A CommonJS import of our libraries can then be done like this:
 
 ```ts
-const { Chain, Common } = require('@ethereumjs/common')
-const common = new Common({ chain: Chain.Mainnet })
+const { Chain, Common } = require('@ethereumjs/common');
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 And this is how an ESM import looks like:
 
 ```ts
-import { Chain, Common } from '@ethereumjs/common'
-const common = new Common({ chain: Chain.Mainnet })
+import { Chain, Common } from '@ethereumjs/common';
+const common = new Common({ chain: Chain.Mainnet });
 ```
 
 Using ESM will give you additional advantages over CJS beyond browser usage like static code analysis / Tree Shaking which CJS can not provide.
@@ -438,7 +438,7 @@ Added `EthersStateManager` to direct exports (if you use please fix our deep imp
 Import is now simplified to:
 
 ```ts
-import { EthersStateManager } from '@ethereumjs/statemanager'
+import { EthersStateManager } from '@ethereumjs/statemanager';
 ```
 
 ## 1.0.1 - 2022-10-18
@@ -517,17 +517,17 @@ Since our [@ethereumjs/common](https://github.com/ethereumjs/ethereumjs-monorepo
 So Common import and usage is changing from:
 
 ```ts
-import Common, { Chain, Hardfork } from '@ethereumjs/common'
+import Common, { Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 to:
 
 ```ts
-import { Common, Chain, Hardfork } from '@ethereumjs/common'
+import { Common, Chain, Hardfork } from '@ethereumjs/common';
 
-const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
+const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge });
 ```
 
 ### Removed Default Imports in this Library
@@ -535,13 +535,13 @@ const common = new Common({ chain: Chain.Mainnet, hardfork: Hardfork.Merge })
 The main `DefaultStateManager` class import has been updated, so import changes from:
 
 ```ts
-import DefaultStateManager from '@ethereumjs/statemanager'
+import DefaultStateManager from '@ethereumjs/statemanager';
 ```
 
 to:
 
 ```ts
-import { DefaultStateManager } from '@ethereumjs/statemanager'
+import { DefaultStateManager } from '@ethereumjs/statemanager';
 ```
 
 ## Other Changes

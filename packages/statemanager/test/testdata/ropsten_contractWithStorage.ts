@@ -1,4 +1,4 @@
-import type { Proof } from '@ethereumjs/common'
+import type { Proof } from '@ethereumjs/common';
 
 export const ropstenContractWithStorageData: Proof = {
   accountProof: [
@@ -34,4 +34,4 @@ export const ropstenContractWithStorageData: Proof = {
       value: '0x0',
     },
   ],
-}
+};

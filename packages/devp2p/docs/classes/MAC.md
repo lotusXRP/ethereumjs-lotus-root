@@ -23,8 +23,8 @@
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name     | Type         |
+| :------- | :----------- |
 | `secret` | `Uint8Array` |
 
 #### Defined in
@@ -45,7 +45,7 @@
 
 [packages/devp2p/src/rlpx/mac.ts:34](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/mac.ts#L34)
 
-___
+---
 
 ### update
 
@@ -53,8 +53,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                     |
+| :----- | :----------------------- |
 | `data` | `string` \| `Uint8Array` |
 
 #### Returns
@@ -65,7 +65,7 @@ ___
 
 [packages/devp2p/src/rlpx/mac.ts:16](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/mac.ts#L16)
 
-___
+---
 
 ### updateBody
 
@@ -73,8 +73,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                     |
+| :----- | :----------------------- |
 | `data` | `string` \| `Uint8Array` |
 
 #### Returns
@@ -85,7 +85,7 @@ ___
 
 [packages/devp2p/src/rlpx/mac.ts:26](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/devp2p/src/rlpx/mac.ts#L26)
 
-___
+---
 
 ### updateHeader
 
@@ -93,8 +93,8 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name   | Type                     |
+| :----- | :----------------------- |
 | `data` | `string` \| `Uint8Array` |
 
 #### Returns

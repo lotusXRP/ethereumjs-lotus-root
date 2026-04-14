@@ -31,7 +31,7 @@ Amount of blob gas consumed by the transaction
 
 [types.ts:331](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L331)
 
-___
+---
 
 ### createdAddresses
 
@@ -43,7 +43,7 @@ Map of addresses which were created (used in EIP 6780)
 
 [types.ts:323](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L323)
 
-___
+---
 
 ### exceptionError
 
@@ -55,7 +55,7 @@ Description of the exception, if any occurred
 
 [types.ts:299](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L299)
 
-___
+---
 
 ### executionGasUsed
 
@@ -67,7 +67,7 @@ Amount of gas the code used to run
 
 [types.ts:307](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L307)
 
-___
+---
 
 ### gas
 
@@ -79,7 +79,7 @@ Amount of gas left
 
 [types.ts:303](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L303)
 
-___
+---
 
 ### gasRefund
 
@@ -91,7 +91,7 @@ The gas refund counter
 
 [types.ts:327](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L327)
 
-___
+---
 
 ### logs
 
@@ -103,7 +103,7 @@ Array of logs that the contract emitted
 
 [types.ts:315](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L315)
 
-___
+---
 
 ### returnValue
 
@@ -115,7 +115,7 @@ Return value from the contract
 
 [types.ts:311](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L311)
 
-___
+---
 
 ### runState
 
@@ -125,7 +125,7 @@ ___
 
 [types.ts:295](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/evm/src/types.ts#L295)
 
-___
+---
 
 ### selfdestruct
 

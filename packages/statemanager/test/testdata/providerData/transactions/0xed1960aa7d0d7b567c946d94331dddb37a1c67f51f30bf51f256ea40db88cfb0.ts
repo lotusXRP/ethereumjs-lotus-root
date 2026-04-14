@@ -18,4 +18,4 @@ export const tx = {
   type: '0x2',
   v: '0x1',
   value: '0x3c305ddbcbc1f5',
-}
+};

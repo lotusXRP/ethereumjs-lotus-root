@@ -4,9 +4,9 @@
 
 ## Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `T` | extends [`VerkleNodeType`](../enums/VerkleNodeType.md) |
+| Name | Type                                                   |
+| :--- | :----------------------------------------------------- |
+| `T`  | extends [`VerkleNodeType`](../enums/VerkleNodeType.md) |
 
 ## Hierarchy
 
@@ -47,14 +47,14 @@
 
 #### Type parameters
 
-| Name | Type |
-| :------ | :------ |
-| `T` | extends [`VerkleNodeType`](../enums/VerkleNodeType.md) |
+| Name | Type                                                   |
+| :--- | :----------------------------------------------------- |
+| `T`  | extends [`VerkleNodeType`](../enums/VerkleNodeType.md) |
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
+| Name      | Type                                                           |
+| :-------- | :------------------------------------------------------------- |
 | `options` | [`VerkleNodeOptions`](../interfaces/VerkleNodeOptions.md)[`T`] |
 
 #### Defined in
@@ -71,7 +71,7 @@
 
 [node/baseVerkleNode.ts:8](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L8)
 
-___
+---
 
 ### depth
 
@@ -99,7 +99,7 @@ ___
 
 [node/baseVerkleNode.ts:16](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L16)
 
-___
+---
 
 ### hash
 
@@ -117,7 +117,7 @@ ___
 
 [node/baseVerkleNode.ts:19](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L19)
 
-___
+---
 
 ### insert
 
@@ -125,10 +125,10 @@ ___
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `key` | `Uint8Array` |
-| `value` | `Uint8Array` |
+| Name             | Type         |
+| :--------------- | :----------- |
+| `key`            | `Uint8Array` |
+| `value`          | `Uint8Array` |
 | `nodeResolverFn` | () => `void` |
 
 #### Returns
@@ -139,7 +139,7 @@ ___
 
 [node/baseVerkleNode.ts:23](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L23)
 
-___
+---
 
 ### raw
 
@@ -153,7 +153,7 @@ ___
 
 [node/baseVerkleNode.ts:25](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/baseVerkleNode.ts#L25)
 
-___
+---
 
 ### serialize
 

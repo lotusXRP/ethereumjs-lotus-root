@@ -14,4 +14,4 @@ export const optimismTxData = {
   v: '0x0',
   r: '0x0',
   s: '0x0',
-}
+};

@@ -28,7 +28,7 @@
 
 [node/types.ts:18](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/types.ts#L18)
 
-___
+---
 
 ### hash
 
@@ -42,7 +42,7 @@ ___
 
 [node/types.ts:19](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/verkle/src/node/types.ts#L19)
 
-___
+---
 
 ### serialize
 

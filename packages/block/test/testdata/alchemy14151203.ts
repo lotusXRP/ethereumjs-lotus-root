@@ -1,4 +1,4 @@
-import type { JSONRPCBlock } from '../../src/index.js'
+import type { JSONRPCBlock } from '../../src/index.js';
 
 export const alchemy14151203Data: JSONRPCBlock = {
   number: '0xd7ee23',
@@ -271,4 +271,4 @@ export const alchemy14151203Data: JSONRPCBlock = {
   transactionsRoot: '0x5af7f04a77d3dcda0751a1dafe07a387890c103ab2b24b042ebe7975a9d5c491',
   uncles: [],
   baseFeePerGas: '0xc4bba96fe',
-}
+};

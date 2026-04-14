@@ -1,34 +1,34 @@
-import { createBlock } from '@ethereumjs/block'
-import { Hardfork } from '@ethereumjs/common'
+import { createBlock } from '@ethereumjs/block';
+import { Hardfork } from '@ethereumjs/common';
 
-import { Chain } from '../../../src/blockchain/index.js'
+import { Chain } from '../../../src/blockchain/index.js';
 
-import type { ChainOptions } from '../../../src/blockchain/index.js'
-import type { Block } from '@ethereumjs/block'
+import type { ChainOptions } from '../../../src/blockchain/index.js';
+import type { Block } from '@ethereumjs/block';
 
 interface MockChainOptions extends ChainOptions {
-  height?: number
+  height?: number;
 }
 
 export class MockChain extends Chain {
-  public height: number
+  public height: number;
 
   constructor(options: MockChainOptions) {
-    super(options)
-    this.height = options.height ?? 10
+    super(options);
+    this.height = options.height ?? 10;
   }
 
   async open() {
     if (this.opened) {
-      return false
+      return false;
     }
-    await super.open()
-    await this.build()
+    await super.open();
+    await this.build();
   }
 
   async build() {
-    const common = this.config.chainCommon
-    const blocks: readonly Block[] = []
+    const common = this.config.chainCommon;
+    const blocks: readonly Block[] = [];
     for (let number = 0; number < this.height; number++) {
       const block = createBlock(
         {
@@ -39,9 +39,9 @@ export class MockChain extends Chain {
           },
         },
         { common },
-      )
-      blocks.push(block)
+      );
+      blocks.push(block);
     }
-    await this.putBlocks(blocks, true)
+    await this.putBlocks(blocks, true);
   }
 }

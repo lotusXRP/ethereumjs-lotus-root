@@ -40,7 +40,7 @@ EIP-2930 access list generated for the tx (see `reportAccessList` option)
 
 [vm/src/types.ts:427](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L427)
 
-___
+---
 
 ### amountSpent
 
@@ -52,7 +52,7 @@ The amount of ether used by this transaction
 
 [vm/src/types.ts:405](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L405)
 
-___
+---
 
 ### blobGasUsed
 
@@ -64,7 +64,7 @@ This is the blob gas units times the fee per blob gas for 4844 transactions
 
 [vm/src/types.ts:442](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L442)
 
-___
+---
 
 ### bloom
 
@@ -76,7 +76,7 @@ Bloom filter resulted from transaction
 
 [vm/src/types.ts:400](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L400)
 
-___
+---
 
 ### createdAddress
 
@@ -92,7 +92,7 @@ EVMResult.createdAddress
 
 evm/dist/cjs/types.d.ts:248
 
-___
+---
 
 ### execResult
 
@@ -108,7 +108,7 @@ EVMResult.execResult
 
 evm/dist/cjs/types.d.ts:252
 
-___
+---
 
 ### gasRefund
 
@@ -120,7 +120,7 @@ The amount of gas as that was refunded during the transaction (i.e. `gasUsed = t
 
 [vm/src/types.ts:422](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L422)
 
-___
+---
 
 ### minerValue
 
@@ -132,7 +132,7 @@ The value that accrues to the miner by this transaction
 
 [vm/src/types.ts:437](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L437)
 
-___
+---
 
 ### preimages
 
@@ -144,7 +144,7 @@ Preimages mapping of the touched accounts from the tx (see `reportPreimages` opt
 
 [vm/src/types.ts:432](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L432)
 
-___
+---
 
 ### receipt
 
@@ -156,7 +156,7 @@ The tx receipt
 
 [vm/src/types.ts:410](https://github.com/ethereumjs/ethereumjs-monorepo/blob/master/packages/vm/src/types.ts#L410)
 
-___
+---
 
 ### totalGasSpent
 

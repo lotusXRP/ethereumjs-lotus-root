@@ -1,4 +1,4 @@
-import type { BlockData } from '@ethereumjs/block'
+import type { BlockData } from '@ethereumjs/block';
 
 export const goerliData: readonly BlockData[] = [
   {
@@ -162,4 +162,4 @@ export const goerliData: readonly BlockData[] = [
     transactions: [],
     uncleHeaders: [],
   },
-]
+];
