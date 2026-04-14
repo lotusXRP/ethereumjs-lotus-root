@@ -28,7 +28,7 @@ async function getNonce(client: Client, account: string) {
   return nonce.result
 }
 
-async function run(data: any) {
+async function run(data: unknown) {
   const common = createCommonFromGethGenesis(genesisJSON, {
     chain: genesisJSON.ChainName ?? 'devnet',
     hardfork: Hardfork.Cancun,

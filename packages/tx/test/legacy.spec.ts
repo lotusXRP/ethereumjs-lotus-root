@@ -25,7 +25,7 @@ import type { TransactionType, TxData, TypedTransaction } from '../src/index.js'
 import type { PrefixedHexString } from '@ethereumjs/util'
 
 describe('[Transaction]', () => {
-  const transactions: TypedTransaction[] = []
+  const transactions: readonly TypedTransaction[] = []
 
   it(`cannot input decimal or negative values`, () => {
     const values = ['gasPrice', 'gasLimit', 'nonce', 'value', 'v', 'r', 's']
@@ -49,7 +49,7 @@ describe('[Transaction]', () => {
       Number.MAX_SAFE_INTEGER + 1,
     ]
     for (const value of values) {
-      const txData: any = {}
+      const txData: unknown = {}
       for (const testCase of cases) {
         txData[value] = testCase
         assert.throws(() => {

@@ -639,7 +639,7 @@ export class MerkleStateManager implements StateManagerInterface {
    * Will error if there are uncommitted checkpoints on the instance.
    * @param initState address -> balance | [balance, code, storage]
    */
-  async generateCanonicalGenesis(initState: any): Promise<void> {
+  async generateCanonicalGenesis(initState: unknown): Promise<void> {
     if (this._checkpointCount !== 0) {
       throw EthereumJSErrorWithoutCode('Cannot create genesis state with uncommitted checkpoints')
     }

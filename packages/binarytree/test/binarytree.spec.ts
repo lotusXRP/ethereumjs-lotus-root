@@ -53,7 +53,7 @@ describe('insert', () => {
     try {
       tree2.root(Uint8Array.from([1, 2, 3]))
       assert.fail('Should have thrown an error')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.equal(e.message, `Invalid root length. Roots are ${tree['_hashLen']} bytes`)
     }
 
@@ -354,7 +354,7 @@ describe('insert', () => {
     try {
       await tree1.revert()
       assert.fail('Should have thrown an error')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.equal(e.message, 'trying to revert when not checkpointed')
     }
 
@@ -369,7 +369,7 @@ describe('insert', () => {
     try {
       await tree1.commit()
       assert.fail('Should have thrown an error')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.equal(e.message, 'trying to commit when not checkpointed')
     }
   })

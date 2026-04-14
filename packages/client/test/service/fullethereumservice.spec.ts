@@ -78,7 +78,7 @@ describe('initialize', async () => {
 })
 
 describe('should open', async () => {
-  const server = new RlpxServer({} as any)
+  const server = new RlpxServer({} as unknown)
   const config = new Config({ server, accountCache: 10000, storageCache: 1000 })
 
   const chain = await Chain.create({ config })
@@ -110,7 +110,7 @@ describe('should open', async () => {
 })
 
 describe('should start/stop', async () => {
-  const server = new RlpxServer({} as any)
+  const server = new RlpxServer({} as unknown)
   const config = new Config({ server, accountCache: 10000, storageCache: 1000 })
   const chain = await Chain.create({ config })
 
@@ -131,7 +131,7 @@ describe('should correctly handle GetBlockHeaders', async () => {
   vi.unmock('../../src/blockchain')
   await import('../../src/blockchain/index.js')
   const chain = await Chain.create({ config })
-  chain.getHeaders = () => [{ number: 1n }] as any
+  chain.getHeaders = () => [{ number: 1n }] as unknown
   const service = new FullEthereumService({ config, chain })
   await service.handle(
     {
@@ -141,7 +141,7 @@ describe('should correctly handle GetBlockHeaders', async () => {
     'eth',
     {
       eth: {
-        send: (title: string, msg: any) => {
+        send: (title: string, msg: unknown) => {
           it('should send empty headers', () => {
             assert.ok(
               title === 'BlockHeaders' && msg.headers.length === 0,
@@ -149,10 +149,10 @@ describe('should correctly handle GetBlockHeaders', async () => {
             )
           })
         },
-      } as any,
-    } as any,
+      } as unknown,
+    } as unknown,
   )
-  ;(service.chain as any)._headers = {
+  ;(service.chain as unknown)._headers = {
     height: 5n,
     td: null,
     latest: 5n,
@@ -166,7 +166,7 @@ describe('should correctly handle GetBlockHeaders', async () => {
     'eth',
     {
       eth: {
-        send: (title: string, msg: any) => {
+        send: (title: string, msg: unknown) => {
           it('should send 1 header', () => {
             assert.ok(
               title === 'BlockHeaders' && msg.headers.length === 1,
@@ -174,8 +174,8 @@ describe('should correctly handle GetBlockHeaders', async () => {
             )
           })
         },
-      } as any,
-    } as any,
+      } as unknown,
+    } as unknown,
   )
 })
 
@@ -184,12 +184,12 @@ describe('should call handleNewBlock on NewBlock and handleNewBlockHashes on New
   const chain = await Chain.create({ config })
   const service = new FullEthereumService({ config, chain })
   it('should handle new block', async () => {
-    await service.handle({ name: 'NewBlock', data: [{}, BigInt(1)] }, 'eth', undefined as any)
-    expect((service.synchronizer as any).handleNewBlock).toBeCalled()
+    await service.handle({ name: 'NewBlock', data: [{}, BigInt(1)] }, 'eth', undefined as unknown)
+    expect((service.synchronizer as unknown).handleNewBlock).toBeCalled()
   })
   it('should handle new blockhashes', async () => {
-    await service.handle({ name: 'NewBlockHashes', data: [{}, BigInt(1)] }, 'eth', undefined as any)
-    expect((service.synchronizer as any).handleNewBlockHashes).toBeCalledWith([{}, BigInt(1)])
+    await service.handle({ name: 'NewBlockHashes', data: [{}, BigInt(1)] }, 'eth', undefined as unknown)
+    expect((service.synchronizer as unknown).handleNewBlockHashes).toBeCalledWith([{}, BigInt(1)])
   })
   // should not call when using BeaconSynchronizer
   // (would error if called since handleNewBlock and handleNewBlockHashes are not available on BeaconSynchronizer)
@@ -215,8 +215,8 @@ describe('should ban peer for sending NewBlock/NewBlockHashes after merge', asyn
     })
   }
 
-  await service.handle({ name: 'NewBlock', data: [{}, BigInt(1)] }, 'eth', { id: 1 } as any)
-  await service.handle({ name: 'NewBlockHashes', data: [] }, 'eth', { id: 1 } as any)
+  await service.handle({ name: 'NewBlock', data: [{}, BigInt(1)] }, 'eth', { id: 1 } as unknown)
+  await service.handle({ name: 'NewBlockHashes', data: [] }, 'eth', { id: 1 } as unknown)
 })
 
 describe('should send Receipts on GetReceipts', async () => {
@@ -250,9 +250,9 @@ describe('should send Receipts on GetReceipts', async () => {
   ]
   service.execution = {
     receiptsManager: { getReceipts: vi.fn().mockReturnValue(receipts) },
-  } as any
+  } as unknown
 
-  const peer = { eth: { send: vi.fn() } } as any
+  const peer = { eth: { send: vi.fn() } } as unknown
   it('should handle getReceipts', async () => {
     await service.handle({ name: 'GetReceipts', data: [BigInt(1), [blockHash]] }, 'eth', peer)
     expect(peer.eth.send).toBeCalledWith('Receipts', { reqId: BigInt(1), receipts })
@@ -275,7 +275,7 @@ describe('should handle Transactions', async () => {
       data: [createTx({ type: 2 })],
     },
     'eth',
-    undefined as any,
+    undefined as unknown,
   )
 })
 
@@ -299,7 +299,7 @@ describe('should handle NewPooledTransactionHashes', async () => {
       eth: {
         versions: [66],
       },
-    } as any,
+    } as unknown,
   )
 })
 
@@ -307,7 +307,7 @@ describe('should handle GetPooledTransactions', async () => {
   const config = new Config({ accountCache: 10000, storageCache: 1000 })
   const chain = await Chain.create({ config })
   const service = new FullEthereumService({ config, chain })
-  ;(service.txPool as any).validate = () => {}
+  ;(service.txPool as unknown).validate = () => {}
 
   const tx = createTx({ type: 2 }).sign(randomBytes(32))
   await service.txPool.add(tx)
@@ -317,13 +317,13 @@ describe('should handle GetPooledTransactions', async () => {
     'eth',
     {
       eth: {
-        send: (_: string, data: any): any => {
+        send: (_: string, data: unknown): unknown => {
           it('should handle getPooledTransactions', () => {
             assert.ok(equalsBytes(data.txs[0].hash(), tx.hash()), 'handled getPooledTransactions')
           })
         },
-      } as any,
-    } as any,
+      } as unknown,
+    } as unknown,
   )
 })
 
@@ -333,11 +333,11 @@ describe('should handle decoding NewPooledTransactionHashes with eth/68 message 
   const config = new Config({ accountCache: 10000, storageCache: 1000 })
   const chain = await Chain.create({ config })
   const service = new FullEthereumService({ config, chain })
-  ;(service.txPool as any).validate = () => {}
-  ;(service.txPool as any).handleAnnouncedTxHashes = (
+  ;(service.txPool as unknown).validate = () => {}
+  ;(service.txPool as unknown).handleAnnouncedTxHashes = (
     hashes: Uint8Array[],
-    _peer: any,
-    _pool: any,
+    _peer: unknown,
+    _pool: unknown,
   ) => {
     it('should get correct tx hash from eth68 message', () => {
       assert.deepEqual(hashes[0], txHash)
@@ -351,7 +351,7 @@ describe('should handle decoding NewPooledTransactionHashes with eth/68 message 
       eth: {
         versions: [67, 68],
       },
-    } as any,
+    } as unknown,
   )
 })
 
@@ -360,20 +360,20 @@ describe.skip('should handle structuring NewPooledTransactionHashes with eth/68 
   const config = new Config({ accountCache: 10000, storageCache: 1000 })
   const chain = await Chain.create({ config })
   const service = new FullEthereumService({ config, chain })
-  ;(service.txPool as any).validate = () => {}
+  ;(service.txPool as unknown).validate = () => {}
   service.txPool.sendNewTxHashes(
     [[1], [100], [txHash]],
     [
       {
         eth: {
           versions: [67, 68],
-          request: (data: any): any => {
+          request: (data: unknown): unknown => {
             it('should handle', () => {
               assert.ok(equalsBytes(data[0][2], txHash), 'handled getPooledTransactions')
             })
           },
         },
-      } as any,
+      } as unknown,
     ],
   )
 })

@@ -130,9 +130,9 @@ export function startRPCServers(client: EthereumClient, args: RPCArgs) {
           withEngineMethods && rpcEngineAuth
             ? {
                 jwtSecret,
-                unlessFn: (req: any) =>
+                unlessFn: (req: unknown) =>
                   Array.isArray(req.body)
-                    ? req.body.some((r: any) => r.method.includes('engine_')) === false
+                    ? req.body.some((r: unknown) => r.method.includes('engine_')) === false
                     : req.body.method.includes('engine_') === false,
               }
             : undefined,
@@ -150,7 +150,7 @@ export function startRPCServers(client: EthereumClient, args: RPCArgs) {
       )
     }
     if (ws) {
-      const opts: any = {
+      const opts: unknown = {
         rpcCors,
         server,
         withEngineMiddleware: withEngineMethods && rpcEngineAuth ? { jwtSecret } : undefined,
@@ -203,7 +203,7 @@ export function startRPCServers(client: EthereumClient, args: RPCArgs) {
     )
 
     if (ws) {
-      const opts: any = {
+      const opts: unknown = {
         rpcCors,
         server,
         withEngineMiddleware: rpcEngineAuth ? { jwtSecret } : undefined,
@@ -241,7 +241,7 @@ export function helpRPC() {
   console.log()
   for (const modName of modules.list) {
     console.log(`${modName}:`)
-    const methods = RPCManager.getMethodNames((modules as any)[modName])
+    const methods = RPCManager.getMethodNames((modules as unknown)[modName])
     for (const methodName of methods) {
       console.log(`-> ${modName.toLowerCase()}_${methodName}`)
     }

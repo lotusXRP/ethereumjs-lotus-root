@@ -5,8 +5,8 @@
  */
 declare module 'qheap' {
   type QHeapOptions = {
-    comparBefore?(a: any, b: any): boolean
-    compar?(a: any, b: any): number
+    comparBefore?(a: unknown, b: unknown): boolean
+    compar?(a: unknown, b: unknown): number
     freeSpace?: number
     size?: number
   }

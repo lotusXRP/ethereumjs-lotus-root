@@ -35,7 +35,7 @@ describe('[RlpxPeer]', async () => {
   })
 
   it('should compute capabilities', async () => {
-    const protocols: any = [
+    const protocols: unknown = [
       { name: 'eth', versions: [66] },
       { name: 'snap', versions: [1] },
     ]
@@ -56,7 +56,7 @@ describe('[RlpxPeer]', async () => {
 
   it('should connect to peer', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const proto0 = { name: 'les', versions: [4] } as any
+    const proto0 = { name: 'les', versions: [4] } as unknown
     const peer = new RlpxPeer({
       config,
       id: 'abcdef0123',
@@ -78,11 +78,11 @@ describe('[RlpxPeer]', async () => {
       host: '10.0.0.1',
       port: 1234,
     })
-    const rlpxPeer = { id: 'zyx321', getDisconnectPrefix: vi.fn() } as any
-    ;(peer as any).bindProtocols = vi.fn().mockResolvedValue(undefined)
+    const rlpxPeer = { id: 'zyx321', getDisconnectPrefix: vi.fn() } as unknown
+    ;(peer as unknown).bindProtocols = vi.fn().mockResolvedValue(undefined)
     peer.rlpxPeer = rlpxPeer
 
-    rlpxPeer.getDisconnectPrefix = vi.fn().mockImplementation((param: any) => {
+    rlpxPeer.getDisconnectPrefix = vi.fn().mockImplementation((param: unknown) => {
       if (param === 'reason') {
         return 'reason'
       }
@@ -101,7 +101,7 @@ describe('[RlpxPeer]', async () => {
     peer.rlpx!.events.emit('peer:error', rlpxPeer, new Error('err0'))
     peer.rlpx!.events.emit('peer:added', rlpxPeer)
     peer.rlpx!.events.emit('peer:removed', rlpxPeer, 'reason', true)
-    ;(peer as any).bindProtocols = vi.fn().mockRejectedValue(new Error('err1'))
+    ;(peer as unknown).bindProtocols = vi.fn().mockRejectedValue(new Error('err1'))
     rlpxPeer.getDisconnectPrefix = vi.fn().mockImplementation((param: string) => {
       if (param === 'reason') throw new Error('err2')
     })
@@ -119,7 +119,7 @@ describe('[RlpxPeer]', async () => {
 
   it('should accept peer connection', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const peer: any = new RlpxPeer({
+    const peer: unknown = new RlpxPeer({
       config,
       id: 'abcdef0123',
       host: '10.0.0.1',
@@ -127,13 +127,13 @@ describe('[RlpxPeer]', async () => {
     })
     peer.bindProtocols = vi.fn().mockResolvedValue(null)
 
-    await peer.accept('rlpxpeer' as any, 'server')
+    await peer.accept('rlpxpeer' as unknown, 'server')
     assert.equal(peer.server, 'server', 'server set')
   })
 
   it('should bind protocols', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const protocols = [{ name: 'proto0' }] as any
+    const protocols = [{ name: 'proto0' }] as unknown
     const peer = new RlpxPeer({
       config,
       id: 'abcdef0123',
@@ -151,7 +151,7 @@ describe('[RlpxPeer]', async () => {
 
     const rlpxPeer = {
       getProtocols: vi.fn().mockReturnValue([proto0]),
-    } as any
+    } as unknown
     peer['addProtocol'] = vi.fn().mockResolvedValue(undefined)
 
     await peer['bindProtocols'](rlpxPeer)

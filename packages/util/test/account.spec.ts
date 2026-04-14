@@ -63,7 +63,7 @@ describe('Account', () => {
   })
 
   it('from Array data', () => {
-    const raw: PrefixedHexString[] = [
+    const raw: readonly PrefixedHexString[] = [
       '0x02', // nonce
       '0x0384', // balance
       '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421', // storageRoot
@@ -192,7 +192,7 @@ describe('Account', () => {
     const data = { balance: BigInt(5) }
     assert.throws(
       () => {
-        createAccountFromRLP(data as any)
+        createAccountFromRLP(data as unknown)
       },
       undefined,
       undefined,
@@ -321,10 +321,10 @@ describe('Utility Functions', () => {
     assert.ok(isValidPublic(pubKey), 'should work otherwise')
 
     pubKey =
-      '0x3a443d8381a6798a70c6ff9304bdc8cb0163c23211d11628fae52ef9e0dca11a001cf066d56a8156fc201cd5df8a36ef694eecd258903fca7086c1fae7441e1d' as any
+      '0x3a443d8381a6798a70c6ff9304bdc8cb0163c23211d11628fae52ef9e0dca11a001cf066d56a8156fc201cd5df8a36ef694eecd258903fca7086c1fae7441e1d' as unknown
     try {
       isValidPublic((<unknown>pubKey) as Uint8Array)
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('This method only supports Uint8Array'),
         'should throw if input is not Uint8Array',
@@ -420,7 +420,7 @@ describe('Utility Functions', () => {
     )
 
     pubKey =
-      '0x3a443d8381a6798a70c6ff9304bdc8cb0163c23211d11628fae52ef9e0dca11a001cf066d56a8156fc201cd5df8a36ef694eecd258903fca7086c1fae7441e1d' as any
+      '0x3a443d8381a6798a70c6ff9304bdc8cb0163c23211d11628fae52ef9e0dca11a001cf066d56a8156fc201cd5df8a36ef694eecd258903fca7086c1fae7441e1d' as unknown
     assert.throws(
       function () {
         publicToAddress(pubKey)
@@ -460,10 +460,10 @@ describe('Utility Functions', () => {
       "shouldn't produce a public key given an invalid private key",
     )
 
-    privateKey = '0xea54bdc52d163f88c93ab0615782cf718a2efb9e51a7989aab1b08067e9c1c5f' as any
+    privateKey = '0xea54bdc52d163f88c93ab0615782cf718a2efb9e51a7989aab1b08067e9c1c5f' as unknown
     try {
       privateToPublic((<unknown>privateKey) as Uint8Array)
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('This method only supports Uint8Array'),
         'should throw if private key is not Uint8Array',
@@ -702,7 +702,7 @@ describe('Utility Functions', () => {
 
       assert.throws(
         function () {
-          toChecksumAddress('0xde709f2102306220921060314715629080e2fb77', '1234' as any)
+          toChecksumAddress('0xde709f2102306220921060314715629080e2fb77', '1234' as unknown)
         },
         undefined,
         undefined,

@@ -21,7 +21,7 @@ describe('should sync blocks', async () => {
   const [remoteServer, remoteService] = await setup({ location: '127.0.0.2', height: 20, common })
   const [localServer, localService] = await setup({ location: '127.0.0.1', height: 0, common })
   const next = await remoteService.chain.getCanonicalHeadHeader()
-  ;(localService.synchronizer as any).skeleton.status.progress.subchains = [
+  ;(localService.synchronizer as unknown).skeleton.status.progress.subchains = [
     {
       head: BigInt(21),
       tail: BigInt(21),
@@ -51,7 +51,7 @@ describe('should not sync with stale peers', async () => {
       await localServer.discover('remotePeer', '127.0.0.2')
       await wait(300)
       assert.fail('should not sync')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok('did not sync')
     }
   })
@@ -76,7 +76,7 @@ describe('should sync with best peer', async () => {
     common,
     minPeers: 2,
   })
-  ;(localService.synchronizer as any).skeleton.status.progress.subchains = [
+  ;(localService.synchronizer as unknown).skeleton.status.progress.subchains = [
     {
       head: BigInt(11),
       tail: BigInt(11),

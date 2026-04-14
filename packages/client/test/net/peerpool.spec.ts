@@ -11,8 +11,8 @@ describe('should initialize', () => {
   const config = new Config({ accountCache: 10000, storageCache: 1000 })
   const pool = new PeerPool({ config })
   it('should open/close', async () => {
-    assert.notOk((pool as any).pool.size, 'empty pool')
-    assert.notOk((pool as any).opened, 'not open')
+    assert.notOk((pool as unknown).pool.size, 'empty pool')
+    assert.notOk((pool as unknown).opened, 'not open')
     const peer = new MockPeer({
       id: 'peer',
       location: 'abc',
@@ -31,29 +31,29 @@ describe('should initialize', () => {
     pool.remove(peer)
     assert.equal(await pool.open(), false, 'already opened')
     await pool.close()
-    assert.notOk((pool as any).opened, 'closed')
+    assert.notOk((pool as unknown).opened, 'closed')
   })
 })
 
 describe('should connect/disconnect peer', () => {
-  const peer = new EventEmitter() as any
+  const peer = new EventEmitter() as unknown
   const config = new Config({ accountCache: 10000, storageCache: 1000 })
   const pool = new PeerPool({ config })
-  ;(peer as any).id = 'abc'
-  ;(peer as any).handleMessageQueue = vi.fn()
-  ;(pool as any).connected(peer)
-  pool.config.events.on(Event.PROTOCOL_MESSAGE, (msg: any, proto: any, p: any) => {
+  ;(peer as unknown).id = 'abc'
+  ;(peer as unknown).handleMessageQueue = vi.fn()
+  ;(pool as unknown).connected(peer)
+  pool.config.events.on(Event.PROTOCOL_MESSAGE, (msg: unknown, proto: unknown, p: unknown) => {
     it('should get message', () => {
       assert.ok(msg === 'msg0' && proto === 'proto0' && p === peer, 'got message')
     })
   })
   config.events.emit(Event.PROTOCOL_MESSAGE, 'msg0', 'proto0', peer)
   pool.config.events.emit(Event.PEER_ERROR, new Error('err0'), peer)
-  ;(pool as any).disconnected(peer)
-  assert.notOk((pool as any).pool.get('abc'), 'peer removed')
+  ;(pool as unknown).disconnected(peer)
+  assert.notOk((pool as unknown).pool.get('abc'), 'peer removed')
 })
 
-const Peer = function (this: any, id: string) {
+const Peer = function (this: unknown, id: string) {
   this.id = id // eslint-disable-line no-invalid-this
 }
 vi.doMock('../../src/net/peer/peer', () => Peer)
@@ -80,7 +80,7 @@ describe('should get idle peers', () => {
     }
     assert.equal(pool.idle(), peers[1], 'correct idle peer')
     assert.equal(
-      pool.idle((p: any) => p.id > 1),
+      pool.idle((p: unknown) => p.id > 1),
       peers[1],
       'correct idle peer with filter',
     )
@@ -93,16 +93,16 @@ describe('should ban peer', () => {
   const pool = new PeerPool({ config })
   pool.config.events.on(Event.POOL_PEER_BANNED, (peer) => {
     it('should ban peer', () => {
-      assert.equal(peer, peers[1] as any, 'banned peer')
+      assert.equal(peer, peers[1] as unknown, 'banned peer')
     })
   })
   pool.config.events.on(Event.POOL_PEER_REMOVED, (peer) => {
     it('should remove peer', () => {
-      assert.equal(peer, peers[1] as any, 'removed peer')
-      assert.equal(pool.peers[0], peers[0] as any, 'outbound peer not banned')
+      assert.equal(peer, peers[1] as unknown, 'removed peer')
+      assert.equal(pool.peers[0], peers[0] as unknown, 'outbound peer not banned')
     })
   })
-  for (const p of peers as any) {
+  for (const p of peers as unknown) {
     pool.add(p)
     pool.ban(p, 1000)
   }

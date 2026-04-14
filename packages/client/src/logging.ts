@@ -34,7 +34,7 @@ enum LevelColors {
 /**
  * Adds stack trace to error message if included
  */
-const errorFormat = format((info: any) => {
+const errorFormat = format((info: unknown) => {
   if (info.message instanceof Error && info.message.stack !== undefined) {
     return { ...info, message: info.message.stack }
   }
@@ -71,7 +71,7 @@ function logFormat(colors = false) {
         level = color(level)
 
         const regex = /(\w+)=(.+?)(?:\s|$)/g
-        const replaceFn = (_: any, tag: string, char: string) => `${color(tag)}=${char} `
+        const replaceFn = (_: unknown, tag: string, char: string) => `${color(tag)}=${char} `
         info.message = (info.message as string).replace(regex, replaceFn)
         if (typeof info.attentionCL === 'string')
           info.attentionCL = info.attentionCL.replace(regex, replaceFn)
@@ -133,8 +133,8 @@ function logFileTransport(args: LoggerArgs) {
 /**
  * Returns a formatted {@link Logger}
  */
-export function getLogger(args: { [key: string]: any } = { logLevel: 'info' }) {
-  const transports: any[] = [
+export function getLogger(args: { [key: string]: unknown } = { logLevel: 'info' }) {
+  const transports: readonly unknown[] = [
     new wTransports.Console({
       level: args.logLevel,
       silent: args.logLevel === 'off',

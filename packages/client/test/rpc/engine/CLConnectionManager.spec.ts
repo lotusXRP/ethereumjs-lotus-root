@@ -169,8 +169,8 @@ describe('updates connection status correctly', async () => {
 
   it('incremented disconnection check', () => {
     manager['config'].chainCommon.setHardfork('paris')
-    ;(manager as any)._inActivityCb = () => vi.fn()
-    const callbackSpy = vi.spyOn(manager as any, '_inActivityCb')
+    ;(manager as unknown)._inActivityCb = () => vi.fn()
+    const callbackSpy = vi.spyOn(manager as unknown, '_inActivityCb')
     manager['connectionCheck']()
     expect(callbackSpy).toHaveBeenCalledTimes(1)
     assert.equal(manager['disconnectedCheckIndex'], 1, 'disconnection check incremented correctly')

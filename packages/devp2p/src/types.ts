@@ -9,8 +9,8 @@ import type { Socket } from 'net'
 
 export interface RLPxEvent {
   'peer:added': [peer: Peer]
-  'peer:error': [peer: Peer, error: any]
-  'peer:removed': [peer: Peer, reason: any, disconnectWe: boolean | null] // disconnectWe indicates whether the disconnection was initiated by us or not
+  'peer:error': [peer: Peer, error: unknown]
+  'peer:removed': [peer: Peer, reason: unknown, disconnectWe: boolean | null] // disconnectWe indicates whether the disconnection was initiated by us or not
   error: [error: Error]
   close: undefined
   listening: undefined
@@ -19,7 +19,7 @@ export interface RLPxEvent {
 export interface PeerEvent {
   error: [error: Error]
   connect: undefined
-  close: [reason: any, disconnectWe: boolean | null] // disconnectWe indicates whether the disconnection was initiated by us or not
+  close: [reason: unknown, disconnectWe: boolean | null] // disconnectWe indicates whether the disconnection was initiated by us or not
 }
 
 export interface ProtocolEvent {
@@ -53,10 +53,10 @@ export interface ServerEvent {
   listening: undefined
   close: undefined
   error: [error: Error]
-  peers: any[]
+  peers: unknown[]
 }
 interface ProtocolConstructor {
-  new (...args: any[]): Protocol
+  new (...args: unknown[]): Protocol
 }
 
 export interface Capabilities {

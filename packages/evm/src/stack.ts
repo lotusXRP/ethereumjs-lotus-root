@@ -73,7 +73,7 @@ export class Stack {
    * @throws {@link ERROR.STACK_UNDERFLOW}
    */
   peek(num: number = 1): bigint[] {
-    const peekArray: bigint[] = Array(num)
+    const peekArray: readonly bigint[] = Array(num)
     let start = this._len
 
     for (let peek = 0; peek < num; peek++) {

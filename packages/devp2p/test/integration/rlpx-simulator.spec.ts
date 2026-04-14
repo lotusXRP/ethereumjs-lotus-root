@@ -63,7 +63,7 @@ describe('RLPx simulator tests', () => {
     await new Promise((resolve) => {
       rlpxs[0].events.on('peer:added', async (peer) => {
         //@ts-ignore
-        if ((peer['_socket'] as any)._peername.port === basePort + 1) {
+        if ((peer['_socket'] as unknown)._peername.port === basePort + 1) {
           assert.equal(rlpxs[0]['_peersQueue'].length, 0, 'peers queue should contain no peers')
           const peer2 = {
             address: util.localhost,
@@ -74,7 +74,7 @@ describe('RLPx simulator tests', () => {
           await util.delay(500)
           assert.equal(rlpxs[0]['_peersQueue'].length, 1, 'peers queue should contain one peer')
         }
-        if ((peer['_socket'] as any)._peername.port === basePort + 2) {
+        if ((peer['_socket'] as unknown)._peername.port === basePort + 2) {
           assert.equal(rlpxs[0]['_peersQueue'].length, 0, 'peers queue should contain no peers')
           util.destroyRLPXs(rlpxs)
           resolve(undefined)
@@ -93,7 +93,7 @@ describe('RLPx simulator tests', () => {
         throw new Error(`Peering failed: ${e}: ${e.stack}`)
       })
     await new Promise((resolve) => {
-      rlpxs[0].events.once('peer:removed', async (_, reason: any) => {
+      rlpxs[0].events.once('peer:removed', async (_, reason: unknown) => {
         assert.equal(
           reason,
           DISCONNECT_REASON.CLIENT_QUITTING,

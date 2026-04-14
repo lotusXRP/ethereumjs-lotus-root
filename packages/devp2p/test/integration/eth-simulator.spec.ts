@@ -65,7 +65,7 @@ describe('ETH simulator tests', () => {
               try {
                 protocol.sendStatus(status)
                 assert.fail('should have thrown')
-              } catch (err: any) {
+              } catch (err: unknown) {
                 assert.equal(err.message, 'NetworkId mismatch: 0xaa36a7 / 0x01')
               }
               util.destroyRLPXs(rlpxs)
@@ -95,7 +95,7 @@ describe('ETH simulator tests', () => {
               try {
                 protocol.sendStatus(status1)
                 assert.fail('should have thrown')
-              } catch (err: any) {
+              } catch (err: unknown) {
                 assert.equal(
                   err.message,
                   'Genesis block mismatch: 0x0000000000000000000000000000000000000000000000000000000000000000 / 0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3',
@@ -141,7 +141,7 @@ describe('ETH simulator tests', () => {
   })
 
   it('ETH -> Eth65 -> sendStatus(): should throw on non-matching latest block provided', async () => {
-    const status0: any = Object.assign({}, status)
+    const status0: unknown = Object.assign({}, status)
     status0['latestBlock'] = intToBytes(100000)
     const cap = [devp2p.ETH.eth65]
     const common = new Common({ chain: Mainnet, hardfork: Hardfork.Byzantium })
@@ -192,7 +192,7 @@ describe('ETH simulator tests', () => {
   })
 
   it('ETH -> Eth65 -> ForkId validation 1a)', async () => {
-    const status0: any = Object.assign({}, status)
+    const status0: unknown = Object.assign({}, status)
     status0['latestBlock'] = intToBytes(1906009000)
     const cap = [devp2p.ETH.eth65]
     const common = new Common({ chain: Mainnet, hardfork: Hardfork.Byzantium })

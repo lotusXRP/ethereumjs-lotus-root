@@ -12,7 +12,7 @@ import { wait } from './util.js'
 
 async function setup(protocols: EthProtocol[] = []): Promise<[MockServer, PeerPool]> {
   const serverConfig = new Config({ accountCache: 10000, storageCache: 1000 })
-  const server = new MockServer({ config: serverConfig }) as any
+  const server = new MockServer({ config: serverConfig }) as unknown
   server.addProtocols(protocols)
   const config = new Config({ server, accountCache: 10000, storageCache: 1000 })
   await server.start()
@@ -28,12 +28,12 @@ async function destroy(server: MockServer, pool: PeerPool) {
 
 describe('should open', async () => {
   const [server, pool] = await setup()
-  pool.config.events.on(Event.POOL_PEER_ADDED, (peer: any) => {
+  pool.config.events.on(Event.POOL_PEER_ADDED, (peer: unknown) => {
     it('should add peer', () => {
       assert.equal(peer.id, 'peer0', 'added peer')
     })
   })
-  pool.config.events.on(Event.POOL_PEER_REMOVED, (peer: any) => {
+  pool.config.events.on(Event.POOL_PEER_REMOVED, (peer: unknown) => {
     it('should remove peer', () => {
       assert.equal(peer.id, 'peer0', 'removed peer')
     })
@@ -47,12 +47,12 @@ describe('should open', async () => {
 
 describe('should ban peer', async () => {
   const [server, pool] = await setup()
-  pool.config.events.on(Event.POOL_PEER_ADDED, (peer: any) => {
+  pool.config.events.on(Event.POOL_PEER_ADDED, (peer: unknown) => {
     it('should add peer', () => {
       assert.equal(peer.id, 'peer0', 'added peer')
     })
   })
-  pool.config.events.on(Event.POOL_PEER_BANNED, (peer: any) => {
+  pool.config.events.on(Event.POOL_PEER_BANNED, (peer: unknown) => {
     it('should ban peer', () => {
       assert.equal(peer.id, 'peer0', 'banned peer')
     })
@@ -78,12 +78,12 @@ describe('should handle peer messages', async () => {
     }),
   ]
   const [server, pool] = await setup(protocols)
-  config.events.on(Event.POOL_PEER_ADDED, (peer: any) =>
+  config.events.on(Event.POOL_PEER_ADDED, (peer: unknown) =>
     it('should add peer', () => {
       assert.equal(peer.id, 'peer0', 'added peer')
     }),
   )
-  config.events.on(Event.PROTOCOL_MESSAGE, (msg: any, proto: any, peer: any) => {
+  config.events.on(Event.PROTOCOL_MESSAGE, (msg: unknown, proto: unknown, peer: unknown) => {
     it('should get message', () => {
       assert.deepEqual([msg, proto, peer.id], ['msg0', 'proto0', 'peer0'], 'got message')
     })

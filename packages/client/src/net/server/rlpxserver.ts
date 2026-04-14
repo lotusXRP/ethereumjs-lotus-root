@@ -158,7 +158,7 @@ export class RlpxServer extends Server {
     for (const promise of promises) {
       try {
         await promise
-      } catch (e: any) {
+      } catch (e: unknown) {
         this.error(e)
       }
     }
@@ -270,14 +270,14 @@ export class RlpxServer extends Server {
           host: rlpxPeer['_socket'].remoteAddress!,
           port: rlpxPeer['_socket'].remotePort!,
           protocols: Array.from(this.protocols),
-          inbound: (rlpxPeer['_socket'] as any).server !== undefined,
+          inbound: (rlpxPeer['_socket'] as unknown).server !== undefined,
         })
         try {
           await peer.accept(rlpxPeer, this)
           this.peers.set(peer.id, peer)
           this.config.logger.debug(`Peer connected: ${peer}`)
           this.config.events.emit(Event.PEER_CONNECTED, peer)
-        } catch (error: any) {
+        } catch (error: unknown) {
           // Fixes a memory leak where RlpxPeer objects could not be GCed,
           // likely to the complex two-way bound-protocol logic
           peer = null
@@ -285,7 +285,7 @@ export class RlpxServer extends Server {
         }
       })
 
-      this.rlpx.events.on('peer:removed', (rlpxPeer: Devp2pRLPxPeer, reason: any) => {
+      this.rlpx.events.on('peer:removed', (rlpxPeer: Devp2pRLPxPeer, reason: unknown) => {
         const id = bytesToUnprefixedHex(rlpxPeer.getId() as Uint8Array)
         const peer = this.peers.get(id)
         if (peer) {

@@ -408,7 +408,7 @@ export const generateExecutionWitness = async (
   const ew: VerkleExecutionWitness = {
     stateDiff: [],
     parentStateRoot: bytesToHex(parentStateRoot),
-    verkleProof: undefined as any, // Verkle proofs are not implemented (and never will be)
+    verkleProof: undefined as unknown, // Verkle proofs are not implemented (and never will be)
   }
 
   // Generate a map of all stems with their accessed suffixes

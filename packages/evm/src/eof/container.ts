@@ -194,7 +194,7 @@ class EOFHeader {
 
     // Check if there are container sections
     let nextSection = stream.readUint()
-    const containerSizes: number[] = []
+    const containerSizes: readonly number[] = []
     if (nextSection === KIND_CONTAINER) {
       // The optional container section is present, validate that the size is within bounds
       const containerSectionSize = stream.readUint16(EOFError.ContainerSize)
@@ -297,7 +297,7 @@ class EOFBody {
     dataSectionAllowedSmaller = false, // Only for validation: Deployment containers are allowed to have smaller data section size
   ) {
     const stream = new StreamReader(buf)
-    const typeSections: TypeSection[] = []
+    const typeSections: readonly TypeSection[] = []
     // Read and parse each type section, and validate that the type section values are within valid bounds
     for (let i = 0; i < header.typeSize / 4; i++) {
       const inputs = stream.readUint(EOFError.Inputs)

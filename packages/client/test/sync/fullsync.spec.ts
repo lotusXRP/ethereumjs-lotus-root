@@ -8,13 +8,13 @@ import { Event } from '../../src/types.js'
 import { wait } from '../integration/util.js'
 
 describe('[FullSynchronizer]', async () => {
-  const txPool: any = { removeNewBlockTxs: () => {}, checkRunState: () => {} }
-  const execution: any = { run: () => {} }
+  const txPool: unknown = { removeNewBlockTxs: () => {}, checkRunState: () => {} }
+  const execution: unknown = { run: () => {} }
   class PeerPool {
     open() {}
     close() {}
     idle() {}
-    ban(_peer: any) {}
+    ban(_peer: unknown) {}
   }
   PeerPool.prototype.open = vi.fn()
   PeerPool.prototype.close = vi.fn()
@@ -37,7 +37,7 @@ describe('[FullSynchronizer]', async () => {
 
   it('should initialize correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const sync = new FullSynchronizer({ config, pool, chain, txPool, execution })
     assert.equal(sync.type, 'full', 'full type')
@@ -45,7 +45,7 @@ describe('[FullSynchronizer]', async () => {
 
   it('should open', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const sync = new FullSynchronizer({
       config,
@@ -54,8 +54,8 @@ describe('[FullSynchronizer]', async () => {
       txPool,
       execution,
     })
-    ;(sync as any).pool.open = vi.fn().mockResolvedValue(null)
-    ;(sync as any).pool.peers = []
+    ;(sync as unknown).pool.open = vi.fn().mockResolvedValue(null)
+    ;(sync as unknown).pool.peers = []
     await sync.open()
     assert.ok(true, 'opened')
     await sync.close()
@@ -63,7 +63,7 @@ describe('[FullSynchronizer]', async () => {
 
   it('should get height', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const sync = new FullSynchronizer({ config, pool, chain, txPool, execution })
     const peer = {
@@ -90,7 +90,7 @@ describe('[FullSynchronizer]', async () => {
 
   it('should find best', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const sync = new FullSynchronizer({
       config,
@@ -100,20 +100,20 @@ describe('[FullSynchronizer]', async () => {
       txPool,
       execution,
     })
-    ;(sync as any).running = true
+    ;(sync as unknown).running = true
     const peers = [
       { eth: { status: { td: BigInt(1) } }, inbound: false },
       { eth: { status: { td: BigInt(2) } }, inbound: false },
     ]
-    ;(sync as any).height = vi.fn((input) => {
+    ;(sync as unknown).height = vi.fn((input) => {
       if (JSON.stringify(input) === JSON.stringify(peers[0]))
         return Promise.resolve(peers[0].eth.status.td)
       if (JSON.stringify(input) === JSON.stringify(peers[1]))
         return Promise.resolve(peers[1].eth.status.td)
     })
-    ;(sync as any).chain = { blocks: { td: BigInt(1) } }
-    ;(sync as any).pool = { peers }
-    ;(sync as any).forceSync = true
+    ;(sync as unknown).chain = { blocks: { td: BigInt(1) } }
+    ;(sync as unknown).pool = { peers }
+    ;(sync as unknown).forceSync = true
     assert.equal(await sync.best(), <any>peers[1], 'found best')
     await sync.stop()
     await sync.close()
@@ -125,7 +125,7 @@ describe('[FullSynchronizer]', async () => {
       storageCache: 1000,
       safeReorgDistance: 0,
     })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const sync = new FullSynchronizer({
       config,
@@ -144,7 +144,7 @@ describe('[FullSynchronizer]', async () => {
           hash: () => new Uint8Array(0),
         }
       },
-    } as any)
+    } as unknown)
     let count = 0
     BlockFetcher.prototype.fetch = vi.fn(async () => {
       if (count < 2) {
@@ -155,9 +155,9 @@ describe('[FullSynchronizer]', async () => {
         throw new Error('stubbed function called more than twice')
       }
     })
-    ;(sync as any).chain = { blocks: { height: BigInt(3) } }
+    ;(sync as unknown).chain = { blocks: { height: BigInt(3) } }
     assert.notOk(await sync.sync(), 'local height > remote height')
-    ;(sync as any).chain = {
+    ;(sync as unknown).chain = {
       blocks: { height: BigInt(0) },
     }
     setTimeout(() => {
@@ -167,7 +167,7 @@ describe('[FullSynchronizer]', async () => {
     BlockFetcher.prototype.fetch = vi.fn().mockRejectedValue(new Error('err0'))
     try {
       await sync.sync()
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.equal(err.message, 'err0', 'got error')
       await sync.stop()
       await sync.close()
@@ -176,7 +176,7 @@ describe('[FullSynchronizer]', async () => {
 
   it('should send NewBlock/NewBlockHashes to right peers', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const sync = new FullSynchronizer({
       config,
@@ -186,7 +186,7 @@ describe('[FullSynchronizer]', async () => {
       txPool,
       execution,
     })
-    ;(sync as any)._fetcher = {
+    ;(sync as unknown)._fetcher = {
       enqueueByNumberList: (blockNumberList: bigint[], min: bigint) => {
         assert.equal(blockNumberList[0], BigInt(0), 'enqueueing the correct block in the Fetcher')
         assert.equal(blockNumberList.length, 1, 'correct number of blocks enqueued in Fetcher')
@@ -233,7 +233,7 @@ describe('[FullSynchronizer]', async () => {
         inbound: false,
       },
     ]
-    ;(sync as any).pool = { peers }
+    ;(sync as unknown).pool = { peers }
 
     const chainTip = createBlock({
       header: {},
@@ -249,24 +249,24 @@ describe('[FullSynchronizer]', async () => {
         JSON.stringify(input) === JSON.stringify([newBlock]),
         'putBlocks is called as expected',
       )
-    }) as any
+    }) as unknown
     // NewBlock message from Peer 3
-    await sync.handleNewBlock(newBlock, peers[2] as any)
+    await sync.handleNewBlock(newBlock, peers[2] as unknown)
 
     assert.equal(config.syncTargetHeight, BigInt(0), 'sync target height should be set to 0')
     await sync.handleNewBlock(newBlock)
     assert.equal(timesSentToPeer2, 1, 'sent NewBlockHashes to Peer 2 once')
     assert.ok(true, 'did not send NewBlock to Peer 3')
-    ;(sync as any).chain._blocks = {
+    ;(sync as unknown).chain._blocks = {
       latest: chainTip,
     }
-    ;(sync as any).newBlocksKnownByPeer.delete(peers[0].id)
-    await sync.handleNewBlock(newBlock, peers[2] as any)
+    ;(sync as unknown).newBlocksKnownByPeer.delete(peers[0].id)
+    await sync.handleNewBlock(newBlock, peers[2] as unknown)
   })
 
   it('should process blocks', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const sync = new FullSynchronizer({
       config,

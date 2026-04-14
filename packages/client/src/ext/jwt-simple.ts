@@ -39,7 +39,7 @@ const typeMap: Record<string, string> = {
  * private util functions
  */
 
-function assignProperties(dest: any, source: any) {
+function assignProperties(dest: unknown, source: unknown) {
   for (const [attr] of Object.entries(source)) {
     if (Object.prototype.hasOwnProperty.call(source, attr)) {
       dest[attr] = source[attr]
@@ -47,7 +47,7 @@ function assignProperties(dest: any, source: any) {
   }
 }
 
-function assertAlgorithm(alg: any): asserts alg is Algorithm {
+function assertAlgorithm(alg: unknown): asserts alg is Algorithm {
   if (!['HS256', 'HS384', 'HS512', 'RS256'].includes(alg)) {
     throw new Error('Algorithm not supported')
   }
@@ -62,7 +62,7 @@ function base64urlEscape(str: string) {
   return str.replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
 }
 
-function sign(input: any, key: string, method: string, type: string) {
+function sign(input: unknown, key: string, method: string, type: string) {
   let base64str
   if (type === 'hmac') {
     base64str = crypto.createHmac(method, key).update(input).digest('base64')
@@ -75,7 +75,7 @@ function sign(input: any, key: string, method: string, type: string) {
   return base64urlEscape(base64str)
 }
 
-function verify(input: any, key: string, method: string, type: string, signature: string) {
+function verify(input: unknown, key: string, method: string, type: string, signature: string) {
   if (type === 'hmac') {
     return signature === sign(input, key, method, type)
   } else if (type === 'sign') {
@@ -165,10 +165,10 @@ const decode = function jwt_decode(
  * @api public
  */
 const encode = function jwt_encode(
-  payload: any,
+  payload: unknown,
   key: string,
   algorithm: string = '',
-  options: any = undefined,
+  options: unknown = undefined,
 ) {
   // Check key
   if (!key) {

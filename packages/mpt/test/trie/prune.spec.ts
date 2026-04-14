@@ -93,12 +93,12 @@ describe('Pruned trie tests', () => {
   it('should prune when keys are updated or deleted', async () => {
     for (let testID = 0; testID < 1; testID++) {
       const trie = new MerklePatriciaTrie({ useNodePruning: true })
-      const keys: Uint8Array[] = []
+      const keys: readonly Uint8Array[] = []
       for (let i = 0; i < 100; i++) {
         keys.push(randomBytes(32))
       }
 
-      const values: string[] = []
+      const values: readonly string[] = []
       for (let i = 0; i < 1000; i++) {
         let val = Math.floor(Math.random() * 16384)
         while (values.includes(val.toString(16))) {
@@ -208,11 +208,11 @@ describe('Pruned trie tests', () => {
   it('should prune when keys are updated or deleted (with `useRootPersistence` enabled)', async () => {
     for (let testID = 0; testID < 1; testID++) {
       const trie = await createMPT({ useNodePruning: true, useRootPersistence: true })
-      const keys: Uint8Array[] = []
+      const keys: readonly Uint8Array[] = []
       for (let i = 0; i < 100; i++) {
         keys.push(randomBytes(32))
       }
-      const values: string[] = []
+      const values: readonly string[] = []
       for (let i = 0; i < 1000; i++) {
         let val = Math.floor(Math.random() * 16384)
         while (values.includes(val.toString(16))) {

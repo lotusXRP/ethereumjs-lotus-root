@@ -172,7 +172,7 @@ export interface StateManagerInterface {
     get(address: Address, key: Uint8Array): Promise<Uint8Array>
     clear(): void
   }
-  generateCanonicalGenesis?(initState: any): Promise<void> // TODO make input more typesafe
+  generateCanonicalGenesis?(initState: unknown): Promise<void> // TODO make input more typesafe
   initVerkleExecutionWitness?(
     blockNum: bigint,
     executionWitness?: VerkleExecutionWitness | null,

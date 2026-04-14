@@ -166,7 +166,7 @@ export async function runTx(vm: VM, opts: RunTxOpts): Promise<RunTxResult> {
       debug(`tx checkpoint committed`)
     }
     return result
-  } catch (e: any) {
+  } catch (e: unknown) {
     await vm.evm.journal.revert()
     if (vm.DEBUG) {
       debug(`tx checkpoint reverted`)
@@ -847,7 +847,7 @@ async function _runTx(vm: VM, opts: RunTxOpts): Promise<RunTxResult> {
  * @method txLogsBloom
  * @private
  */
-function txLogsBloom(logs?: any[], common?: Common): Bloom {
+function txLogsBloom(logs?: unknown[], common?: Common): Bloom {
   const bloom = new Bloom(undefined, common)
   if (logs) {
     for (let i = 0; i < logs.length; i++) {

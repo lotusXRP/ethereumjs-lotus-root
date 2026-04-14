@@ -128,7 +128,7 @@ export class PendingBlock {
     let withdrawalsBuf = new Uint8Array()
 
     if (withdrawals !== undefined && withdrawals !== null) {
-      const withdrawalsBufTemp: Uint8Array[] = []
+      const withdrawalsBufTemp: readonly Uint8Array[] = []
       for (const withdrawal of withdrawals) {
         const indexBuf = bigIntToUnpaddedBytes(toType(withdrawal.index ?? 0, TypeOutput.BigInt))
         const validatorIndex = bigIntToUnpaddedBytes(
@@ -285,7 +285,7 @@ export class PendingBlock {
       })
     ).filter(
       (tx) =>
-        (builder as any).transactions.some((t: TypedTransaction) =>
+        (builder as unknown).transactions.some((t: TypedTransaction) =>
           equalsBytes(t.hash(), tx.hash()),
         ) === false,
     )
@@ -355,9 +355,9 @@ export class PendingBlock {
         skipHardForkValidation: this.skipHardForkValidation,
       })
       addTxResult = AddTxResult.Success
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (error.message === 'tx has a higher gas limit than the remaining gas in the block') {
-        if (builder.gasUsed > (builder as any).headerData.gasLimit - BigInt(21000)) {
+        if (builder.gasUsed > (builder as unknown).headerData.gasLimit - BigInt(21000)) {
           // If block has less than 21000 gas remaining, consider it full
           this.config.logger.info(`Pending: Assembled block full`)
           addTxResult = AddTxResult.BlockFull

@@ -31,7 +31,7 @@ export async function setBalance(vm: VM, address: Address, balance = BigInt(1000
 }
 
 export async function setupVM(opts: VMOpts & { genesisBlock?: Block } = {}) {
-  const db: any = new LevelDB(new MemoryLevel())
+  const db: unknown = new LevelDB(new MemoryLevel())
   const { common, genesisBlock } = opts
   if (opts.blockchain === undefined) {
     opts.blockchain = await createBlockchain({
@@ -65,7 +65,7 @@ export function getTransaction(
       '0x6080604052348015600f57600080fd5b50603e80601d6000396000f3fe6080604052600080fdfea265627a7a723158204aed884a44fd1747efccba1447a2aa2d9a4b06dd6021c4a3bbb993021e0a909e64736f6c634300050f0032'
   }
 
-  const txParams: any = {
+  const txParams: unknown = {
     nonce,
     gasPrice: 100,
     gasLimit: 90000,

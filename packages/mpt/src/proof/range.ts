@@ -120,7 +120,7 @@ async function unsetInternal(
   let shortForkLeft!: number
   let shortForkRight!: number
   // A stack of modified nodes.
-  const stack: MPTNode[] = []
+  const stack: readonly MPTNode[] = []
 
   // 1. Find the fork point of `left` and `right`
 
@@ -338,7 +338,7 @@ async function verifyMPTWithMerkleProof(
       trie: proofTrie,
       value,
     }
-  } catch (err: any) {
+  } catch (err: unknown) {
     if (err.message === 'Missing node in DB') {
       throw EthereumJSErrorWithoutCode('Invalid proof provided')
     } else {

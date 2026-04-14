@@ -30,7 +30,7 @@ type CreateRPCServerReturn = {
 }
 type CreateRPCServerListenerOpts = {
   RPCCors?: string
-  server: any
+  server: unknown
   withEngineMiddleware?: WithEngineMiddleware
 }
 type CreateWSServerOpts = CreateRPCServerListenerOpts & { httpServer?: HttpServer }
@@ -70,7 +70,7 @@ function checkFilter(method: string, filterStringCSV: string) {
 /**
  * Internal util to pretty print params for logging.
  */
-export function inspectParams(params: any, shorten?: number) {
+export function inspectParams(params: unknown, shorten?: number) {
   let inspected = inspect(params, {
     colors: true,
     maxStringLength: 100,
@@ -89,7 +89,7 @@ export function createRPCServer(
   opts: CreateRPCServerOpts,
 ): CreateRPCServerReturn {
   const { methodConfig, rpcDebug, rpcDebugVerbose, logger } = opts
-  const onRequest = (request: any) => {
+  const onRequest = (request: unknown) => {
     if (checkFilter(request.method, rpcDebugVerbose)) {
       logger?.info(`${request.method} called with params:\n${inspectParams(request.params)}`)
     } else if (checkFilter(request.method, rpcDebug)) {
@@ -97,7 +97,7 @@ export function createRPCServer(
     }
   }
 
-  const handleResponse = (request: any, response: any, batchAddOn = '') => {
+  const handleResponse = (request: unknown, response: unknown, batchAddOn = '') => {
     if (checkFilter(request.method, rpcDebugVerbose)) {
       logger?.info(`${request.method}${batchAddOn} responded with:\n${inspectParams(response)}`)
     } else if (checkFilter(request.method, rpcDebug)) {
@@ -107,7 +107,7 @@ export function createRPCServer(
     }
   }
 
-  const onBatchResponse = (request: any, response: any) => {
+  const onBatchResponse = (request: unknown, response: unknown) => {
     // Batch request
     if (request.length !== undefined) {
       if (response.length === undefined || response.length !== request.length) {
@@ -169,7 +169,7 @@ export function createRPCServer(
   return { server, methods, namespaces }
 }
 
-function checkHeaderAuth(req: any, jwtSecret: Uint8Array): void {
+function checkHeaderAuth(req: unknown, jwtSecret: Uint8Array): void {
   const header = (req.headers['Authorization'] ?? req.headers['authorization']) as string
   if (!header) throw Error(`Missing auth header`)
   const token = header.trim().split(' ')[1]
@@ -184,14 +184,14 @@ function checkHeaderAuth(req: any, jwtSecret: Uint8Array): void {
 export function createRPCServerListener(opts: CreateRPCServerListenerOpts): HttpServer {
   const { server, withEngineMiddleware, RPCCors } = opts
 
-  const app = Connect() as any
+  const app = Connect() as unknown
   if (typeof RPCCors === 'string') app.use(cors({ origin: RPCCors }))
   // GOSSIP_MAX_SIZE_BELLATRIX is proposed to be 10MiB
   app.use(JSONParser({ limit: '11mb' }))
 
   if (withEngineMiddleware) {
     const { jwtSecret, unlessFn } = withEngineMiddleware
-    app.use((req: any, res: any, next: any) => {
+    app.use((req: unknown, res: unknown, next: unknown) => {
       try {
         if (unlessFn && unlessFn(req)) return next()
         checkHeaderAuth(req, jwtSecret)
@@ -235,8 +235,8 @@ export function createWsRPCServerListener(opts: CreateWSServerOpts): HttpServer 
         socket.destroy()
       }
     }
-    ;(wss as any).handleUpgrade(req, socket, head, (ws: any) => {
-      ;(wss as any).emit('connection', ws, req)
+    ;(wss as unknown).handleUpgrade(req, socket, head, (ws: unknown) => {
+      ;(wss as unknown).emit('connection', ws, req)
     })
   })
   // Only return something if a new server was created

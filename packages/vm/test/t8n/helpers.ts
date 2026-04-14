@@ -67,7 +67,7 @@ export function getArguments() {
     .strict()
     .help().argv
 
-  const args = argsParsed as any as T8NOptions
+  const args = argsParsed as unknown as T8NOptions
 
   args.input = {
     alloc: (<any>args)['input.alloc'],
@@ -95,7 +95,7 @@ export function getArguments() {
  * @param input
  * @returns converted input
  */
-export function normalizeNumbers(input: any) {
+export function normalizeNumbers(input: unknown) {
   const keys = [
     'currentGasLimit',
     'currentNumber',

@@ -98,7 +98,7 @@ function runTests(filePath: string) {
                 )
                 assert.equal(tx.getSenderAddress().toString(), result.sender, 'correct sender')
               }
-            } catch (e: any) {
+            } catch (e: unknown) {
               if (result.exception === undefined) {
                 assert.fail('RLP is valid, but decoding failed')
               } else {

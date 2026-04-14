@@ -803,13 +803,13 @@ export class BlockHeader {
     let hash = ''
     try {
       hash = bytesToHex(this.hash())
-    } catch (e: any) {
+    } catch (e: unknown) {
       hash = 'error'
     }
     let hf = ''
     try {
       hf = this.common.hardfork()
-    } catch (e: any) {
+    } catch (e: unknown) {
       hf = 'error'
     }
     let errorStr = `block header number=${this.number} hash=${hash} `

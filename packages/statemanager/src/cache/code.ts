@@ -243,7 +243,7 @@ export class CodeCache extends Cache {
    * @param reset - Whether to reset statistics after retrieval.
    * @returns A dictionary with cache statistics.
    */
-  stats(reset = true): any {
+  stats(reset = true): unknown {
     const stats = { ...this._stats }
     stats.size = this.size()
     if (reset) {

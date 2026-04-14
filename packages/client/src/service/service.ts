@@ -82,7 +82,7 @@ export class Service {
       if (this.running) {
         try {
           await this.handle(message, protocol, peer)
-        } catch (error: any) {
+        } catch (error: unknown) {
           this.config.logger.debug(
             `Error handling message (${protocol}:${message.name}): ${error.message}`,
           )
@@ -217,5 +217,5 @@ export class Service {
    * @param protocol protocol name
    * @param peer peer
    */
-  async handle(_message: any, _protocol: string, _peer: Peer): Promise<any> {}
+  async handle(_message: unknown, _protocol: string, _peer: Peer): Promise<any> {}
 }

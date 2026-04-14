@@ -82,7 +82,7 @@ for (const bls of [undefined, mclbls]) {
                 'return value should match testVectorResult',
               )
               assert.equal(result.executionGasUsed, BigInt(data.Gas))
-            } catch (e: any) {
+            } catch (e: unknown) {
               assert.fail(e.message)
             }
           }
@@ -95,7 +95,7 @@ for (const bls of [undefined, mclbls]) {
 const precompileAddressStart = 0x0b
 const precompileAddressEnd = 0x11
 
-const precompiles: PrefixedHexString[] = []
+const precompiles: readonly PrefixedHexString[] = []
 
 for (let address = precompileAddressStart; address <= precompileAddressEnd; address++) {
   precompiles.push(`0x${address.toString(16).padStart(40, '0')}`)

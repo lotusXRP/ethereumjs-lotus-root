@@ -203,7 +203,7 @@ describe('[EthProtocol]', () => {
     // decode the encoded result and match to the original receipts (without tx type)
     res = p.decode(p.messages.filter((message) => message.name === 'Receipts')[0], res)
     assert.equal(BigInt(res[0]), BigInt(1), 'correctly decoded reqId')
-    const receiptsWithoutTxType = receipts.map((r: any) => {
+    const receiptsWithoutTxType = receipts.map((r: unknown) => {
       delete r.txType
       return r
     })

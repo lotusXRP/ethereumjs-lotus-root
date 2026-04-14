@@ -18,7 +18,7 @@ const falsePredicate = () => false
 export async function getTests(
   onFile: Function,
   fileFilter: RegExp | string[] = /.json$/,
-  skipPredicate: (...args: any[]) => boolean = falsePredicate,
+  skipPredicate: (...args: unknown[]) => boolean = falsePredicate,
   directory: string,
   excludeDir: RegExp | string[] = [],
 ): Promise<string[]> {
@@ -75,7 +75,7 @@ function skipTest(testName: string, skipList = []) {
 export function getTestFromSource(file: string, onFile: Function) {
   const stream = fs.createReadStream(file)
   let contents = ''
-  let test: any = null
+  let test: unknown = null
 
   stream
     .on('data', function (data: string) {
@@ -89,7 +89,7 @@ export function getTestFromSource(file: string, onFile: Function) {
     .on('end', function () {
       try {
         test = JSON.parse(contents)
-      } catch (e: any) {
+      } catch (e: unknown) {
         onFile(e)
       }
 
@@ -108,7 +108,7 @@ export function getTestFromSource(file: string, onFile: Function) {
  * @param args the CLI args
  * @returns the list of test files
  */
-export async function getTestsFromArgs(testType: string, onFile: Function, args: any = {}) {
+export async function getTestsFromArgs(testType: string, onFile: Function, args: unknown = {}) {
   let fileFilter, excludeDir, skipFn
 
   skipFn = (name: string) => {
@@ -116,13 +116,13 @@ export async function getTestsFromArgs(testType: string, onFile: Function, args:
   }
   if (new RegExp(`BlockchainTests`).test(testType)) {
     const forkFilter = new RegExp(`${args.forkConfig}$`)
-    skipFn = (name: string, test: any) => {
+    skipFn = (name: string, test: unknown) => {
       return forkFilter.test(test.network) === false || skipTest(name, args.skipTests)
     }
   }
   if (new RegExp(`GeneralStateTests`).test(testType)) {
     const forkFilter = new RegExp(`${args.forkConfig}$`)
-    skipFn = (name: string, test: any) => {
+    skipFn = (name: string, test: unknown) => {
       return (
         Object.keys(test['post'])
           .map((key) => forkFilter.test(key))

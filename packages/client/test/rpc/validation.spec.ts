@@ -15,7 +15,7 @@ describe(prefix, () => {
   it('should work without `params` when it is optional', async () => {
     const mockMethodName = 'mock'
     const server = startRPC({
-      [mockMethodName]: middleware((_params: any) => true, 0, []),
+      [mockMethodName]: middleware((_params: unknown) => true, 0, []),
     })
     const rpc = Client.http({ port: (server.address()! as AddressInfo).port })
 
@@ -26,7 +26,7 @@ describe(prefix, () => {
   it('should return error without `params` when it is required', async () => {
     const mockMethodName = 'mock'
     const server = startRPC({
-      [mockMethodName]: middleware((_params: any) => true, 1, []),
+      [mockMethodName]: middleware((_params: unknown) => true, 1, []),
     })
     const rpc = Client.http({ port: (server.address()! as AddressInfo).port })
 

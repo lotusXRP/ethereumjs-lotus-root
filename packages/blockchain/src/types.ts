@@ -7,7 +7,7 @@ import type { EventEmitter } from 'eventemitter3'
 export type OnBlock = (block: Block, reorg: boolean) => Promise<void> | void
 
 export type BlockchainEvent = {
-  deletedCanonicalBlocks: (data: Block[], resolve?: (result?: any) => void) => void
+  deletedCanonicalBlocks: (data: Block[], resolve?: (result?: unknown) => void) => void
 }
 
 export interface BlockchainInterface {

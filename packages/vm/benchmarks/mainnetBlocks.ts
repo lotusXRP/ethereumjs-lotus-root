@@ -7,7 +7,7 @@ import { getBlockchain, getPreState, verifyResult } from './util.js'
 
 const BLOCK_FIXTURE = 'benchmarks/fixture/blocks-prestate.json'
 
-const runBlock = async (vm: VM, block: Block, receipts: any) => {
+const runBlock = async (vm: VM, block: Block, receipts: unknown) => {
   await runBlockVM(await vm.shallowCopy(), {
     block,
     generate: true,
@@ -41,7 +41,7 @@ export async function mainnetBlocks(suite?: Benchmark.Suite, numSamples?: number
     }
 
     const stateManager = await getPreState(preState, common)
-    const blockchain = getBlockchain(blockhashes) as any
+    const blockchain = getBlockchain(blockhashes) as unknown
     const vm = await createVM({ stateManager, common, blockchain })
 
     if (suite) {

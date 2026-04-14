@@ -30,10 +30,10 @@ function generateBytesLikeValues(value: PrefixedHexString): BytesLike[] {
 }
 
 interface GenerateCombinationsArgs {
-  options: { [x: string]: any }
+  options: { [x: string]: unknown }
   optionIndex?: number
-  results?: { [x: string]: any }[]
-  current?: { [x: string]: any }
+  results?: { [x: string]: unknown }[]
+  current?: { [x: string]: unknown }
 }
 
 export function generateCombinations({
@@ -214,7 +214,7 @@ describe('[Invalid Access Lists]', () => {
     for (const signed of [false, true]) {
       for (const txType of txTypes) {
         for (const invalidAccessListItem of invalidAccessLists) {
-          let tx: any
+          let tx: unknown
           try {
             tx = createTx({
               type: txType,
@@ -224,7 +224,7 @@ describe('[Invalid Access Lists]', () => {
               tx = tx.sign(hexToBytes(`0x${'42'.repeat(32)}`))
             }
             assert.fail('did not fail on `fromTxData`')
-          } catch (e: any) {
+          } catch (e: unknown) {
             assert.ok(true, 'failed ok on decoding in `fromTxData`')
             tx = createTx({ type: txType })
             if (signed) {

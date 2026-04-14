@@ -147,7 +147,7 @@ export class EVM implements EVMInterface {
    */
   readonly DEBUG: boolean = false
 
-  protected readonly _emit: (topic: string, data: any) => Promise<void>
+  protected readonly _emit: (topic: string, data: unknown) => Promise<void>
 
   private _bn254: EVMBN254Interface
 
@@ -227,7 +227,7 @@ export class EVM implements EVMInterface {
 
     this._bn254 = opts.bn254!
 
-    this._emit = async (topic: string, data: any): Promise<void> => {
+    this._emit = async (topic: string, data: unknown): Promise<void> => {
       const listeners = this.events.listeners(topic as keyof EVMEvent)
       for (const listener of listeners) {
         if (listener.length === 2) {
@@ -344,7 +344,7 @@ export class EVM implements EVMInterface {
     if (!message.delegatecall) {
       try {
         await this._addToBalance(toAccount, message)
-      } catch (e: any) {
+      } catch (e: unknown) {
         errorMessage = e
       }
     }
@@ -531,7 +531,7 @@ export class EVM implements EVMInterface {
     let errorMessage
     try {
       await this._addToBalance(toAccount, message as MessageWithTo)
-    } catch (e: any) {
+    } catch (e: unknown) {
       errorMessage = e
     }
 
@@ -1135,7 +1135,7 @@ export class EVM implements EVMInterface {
       common,
       stateManager: this.stateManager.shallowCopy(),
     }
-    ;(opts.stateManager as any).common = common
+    ;(opts.stateManager as unknown).common = common
     return new EVM(opts)
   }
 

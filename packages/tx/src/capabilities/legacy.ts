@@ -140,7 +140,7 @@ export function getSenderPublicKey(tx: LegacyTxInterface): Uint8Array {
       tx.cache.senderPubKey = sender
     }
     return sender
-  } catch (e: any) {
+  } catch (e: unknown) {
     const msg = errorMsg(tx, 'Invalid Signature')
     throw EthereumJSErrorWithoutCode(msg)
   }
@@ -206,7 +206,7 @@ export function verifySignature(tx: LegacyTxInterface): boolean {
     // Main signature verification is done in `getSenderPublicKey()`
     const publicKey = tx.getSenderPublicKey()
     return unpadBytes(publicKey).length !== 0
-  } catch (e: any) {
+  } catch (e: unknown) {
     return false
   }
 }
@@ -250,8 +250,8 @@ export function sign(
     tx.common.gteHardfork('spuriousDragon') &&
     !tx.supports(Capability.EIP155ReplayProtection)
   ) {
-    // cast as any to edit the protected `activeCapabilities`
-    ;(tx as any).activeCapabilities.push(Capability.EIP155ReplayProtection)
+    // cast as unknown to edit the protected `activeCapabilities`
+    ;(tx as unknown).activeCapabilities.push(Capability.EIP155ReplayProtection)
     hackApplied = true
   }
 
@@ -262,10 +262,10 @@ export function sign(
 
   // Hack part 2
   if (hackApplied) {
-    // cast as any to edit the protected `activeCapabilities`
+    // cast as unknown to edit the protected `activeCapabilities`
     const index = (<any>tx).activeCapabilities.indexOf(Capability.EIP155ReplayProtection)
     if (index > -1) {
-      // cast as any to edit the protected `activeCapabilities`
+      // cast as unknown to edit the protected `activeCapabilities`
       ;(<any>tx).activeCapabilities.splice(index, 1)
     }
   }
@@ -278,19 +278,19 @@ export function getSharedErrorPostfix(tx: LegacyTxInterface) {
   let hash = ''
   try {
     hash = tx.isSigned() ? bytesToHex(tx.hash()) : 'not available (unsigned)'
-  } catch (e: any) {
+  } catch (e: unknown) {
     hash = 'error'
   }
   let isSigned = ''
   try {
     isSigned = tx.isSigned().toString()
-  } catch (e: any) {
+  } catch (e: unknown) {
     hash = 'error'
   }
   let hf = ''
   try {
     hf = tx.common.hardfork()
-  } catch (e: any) {
+  } catch (e: unknown) {
     hf = 'error'
   }
 

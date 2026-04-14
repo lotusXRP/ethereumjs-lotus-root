@@ -28,7 +28,7 @@ describe(method, () => {
     // Disable stateroot validation in TxPool since valid state root isn't available
     const originalSetStateRoot = MerkleStateManager.prototype.setStateRoot
     const originalStateManagerCopy = MerkleStateManager.prototype.shallowCopy
-    MerkleStateManager.prototype.setStateRoot = function (): any {}
+    MerkleStateManager.prototype.setStateRoot = function (): unknown {}
     MerkleStateManager.prototype.shallowCopy = function () {
       return this
     }
@@ -75,7 +75,7 @@ describe(method, () => {
   it('send local tx with gasprice lower than minimum', async () => {
     // Disable stateroot validation in TxPool since valid state root isn't available
     const originalSetStateRoot = MerkleStateManager.prototype.setStateRoot
-    MerkleStateManager.prototype.setStateRoot = (): any => {}
+    MerkleStateManager.prototype.setStateRoot = (): unknown => {}
     const syncTargetHeight = new Common({ chain: Mainnet }).hardforkBlock(Hardfork.London)
     const { rpc } = await baseSetup({ syncTargetHeight, includeVM: true })
 
@@ -102,7 +102,7 @@ describe(method, () => {
   it('call with invalid arguments: not enough balance', async () => {
     // Disable stateroot validation in TxPool since valid state root isn't available
     const originalSetStateRoot = MerkleStateManager.prototype.setStateRoot
-    MerkleStateManager.prototype.setStateRoot = (): any => {}
+    MerkleStateManager.prototype.setStateRoot = (): unknown => {}
     const syncTargetHeight = new Common({ chain: Mainnet }).hardforkBlock(Hardfork.London)
     const { rpc } = await baseSetup({ syncTargetHeight, includeVM: true })
 
@@ -160,9 +160,9 @@ describe(method, () => {
       common,
       freeze: false,
     })
-    ;(tx as any).v = undefined
-    ;(tx as any).r = undefined
-    ;(tx as any).s = undefined
+    ;(tx as unknown).v = undefined
+    ;(tx as unknown).r = undefined
+    ;(tx as unknown).s = undefined
     const txHex = bytesToHex(tx.serialize())
     const res = await rpc.request(method, [txHex])
 
@@ -173,7 +173,7 @@ describe(method, () => {
   it('call with no peers', async () => {
     // Disable stateroot validation in TxPool since valid state root isn't available
     const originalSetStateRoot = MerkleStateManager.prototype.setStateRoot
-    MerkleStateManager.prototype.setStateRoot = (): any => {}
+    MerkleStateManager.prototype.setStateRoot = (): unknown => {}
     const originalStateManagerCopy = MerkleStateManager.prototype.shallowCopy
     MerkleStateManager.prototype.shallowCopy = function () {
       return this
@@ -213,14 +213,14 @@ describe(method, () => {
   it('blob EIP 4844 transaction', async () => {
     // Disable stateroot validation in TxPool since valid state root isn't available
     const originalSetStateRoot = MerkleStateManager.prototype.setStateRoot
-    MerkleStateManager.prototype.setStateRoot = (): any => {}
+    MerkleStateManager.prototype.setStateRoot = (): unknown => {}
     const originalStateManagerCopy = MerkleStateManager.prototype.shallowCopy
     MerkleStateManager.prototype.shallowCopy = function () {
       return this
     }
     // Disable block header consensus format validation
     const consensusFormatValidation = BlockHeader.prototype['_consensusFormatValidation']
-    BlockHeader.prototype['_consensusFormatValidation'] = (): any => {}
+    BlockHeader.prototype['_consensusFormatValidation'] = (): unknown => {}
     const { hardfork4844Data } = await import('../../../../block/test/testdata/4844-hardfork.js')
 
     const common = createCommonFromGethGenesis(hardfork4844Data, {

@@ -417,7 +417,7 @@ export class Wallet {
       throw new Error('Not a V3 wallet')
     }
 
-    let derivedKey: Uint8Array, kdfparams: any
+    let derivedKey: Uint8Array, kdfparams: unknown
     if (json.crypto.kdf === 'scrypt') {
       kdfparams = json.crypto.kdfparams
       // FIXME: support progress reporting callback

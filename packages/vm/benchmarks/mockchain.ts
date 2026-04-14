@@ -1,6 +1,6 @@
 // Mockchain: only used to provide blockhashes for the BLOCKHASH opcode for the VM. Has no other uses.
 export class Mockchain {
-  _hashes: any
+  _hashes: unknown
 
   constructor() {
     this._hashes = {}
@@ -8,7 +8,7 @@ export class Mockchain {
 
   async _init() {}
 
-  getBlock(num: bigint): any {
+  getBlock(num: bigint): unknown {
     const bHash = this._hashes[num.toString()]
     return {
       hash() {

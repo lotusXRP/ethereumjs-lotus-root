@@ -26,8 +26,8 @@ describe('reorg tests', () => {
       { common },
     )
 
-    const blocks_lowTD: Block[] = []
-    const blocks_highTD: Block[] = []
+    const blocks_lowTD: readonly Block[] = []
+    const blocks_highTD: readonly Block[] = []
 
     blocks_lowTD.push(generateConsecutiveBlock(genesis, 0))
 
@@ -159,7 +159,7 @@ describe('reorg tests', () => {
 
     assert.ok(
       !signerStates.find(
-        (s: any) => s[0] === BigInt(2) && s[1].find((a: Address) => a.equals(beneficiary1)),
+        (s: unknown) => s[0] === BigInt(2) && s[1].find((a: Address) => a.equals(beneficiary1)),
       ),
       'should not find reorged signer state',
     )
@@ -167,7 +167,7 @@ describe('reorg tests', () => {
     let signerVotes = (blockchain.consensus as CliqueConsensus)._cliqueLatestVotes
     assert.ok(
       !signerVotes.find(
-        (v: any) =>
+        (v: unknown) =>
           v[0] === BigInt(2) &&
           v[1][0].equal(cliqueSigner(block1_low.header)) &&
           v[1][1].equal(beneficiary1) &&
@@ -179,7 +179,7 @@ describe('reorg tests', () => {
     let blockSigners = (blockchain.consensus as CliqueConsensus)._cliqueLatestBlockSigners
     assert.ok(
       !blockSigners.find(
-        (s: any) => s[0] === BigInt(1) && s[1].equal(cliqueSigner(block1_low.header)),
+        (s: unknown) => s[0] === BigInt(1) && s[1].equal(cliqueSigner(block1_low.header)),
       ),
       'should not find reorged block signer',
     )
@@ -187,7 +187,7 @@ describe('reorg tests', () => {
     signerStates = (blockchain.consensus as CliqueConsensus)._cliqueLatestSignerStates
     assert.ok(
       !!signerStates.find(
-        (s: any) => s[0] === BigInt(3) && s[1].find((a: Address) => a.equals(beneficiary2)),
+        (s: unknown) => s[0] === BigInt(3) && s[1].find((a: Address) => a.equals(beneficiary2)),
       ),
       'should find reorged signer state',
     )
@@ -198,7 +198,7 @@ describe('reorg tests', () => {
     blockSigners = (blockchain.consensus as CliqueConsensus)._cliqueLatestBlockSigners
     assert.ok(
       !!blockSigners.find(
-        (s: any) => s[0] === BigInt(3) && s[1].equals(cliqueSigner(block3_high.header)),
+        (s: unknown) => s[0] === BigInt(3) && s[1].equals(cliqueSigner(block3_high.header)),
       ),
       'should find reorged block signer',
     )

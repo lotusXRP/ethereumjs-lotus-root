@@ -42,7 +42,7 @@ export class VM {
    * set to public due to implementation internals
    * @hidden
    */
-  public readonly _emit: (topic: string, data: any) => Promise<void>
+  public readonly _emit: (topic: string, data: unknown) => Promise<void>
 
   /**
    * VM is run in DEBUG mode (default: false)
@@ -71,7 +71,7 @@ export class VM {
 
     this.events = new EventEmitter<VMEvent>()
 
-    this._emit = async (topic: string, data: any): Promise<void> => {
+    this._emit = async (topic: string, data: unknown): Promise<void> => {
       const listeners = this.events.listeners(topic as keyof VMEvent)
       for (const listener of listeners) {
         if (listener.length === 2) {
@@ -112,7 +112,7 @@ export class VM {
     const blockchain = this.blockchain.shallowCopy()
     const stateManager = this.stateManager.shallowCopy(downlevelCaches)
     const evmOpts = {
-      ...(this.evm as any)._optsCached,
+      ...(this.evm as unknown)._optsCached,
       common: this._opts.evmOpts?.common?.copy() ?? common,
       blockchain: this._opts.evmOpts?.blockchain?.shallowCopy() ?? blockchain,
       stateManager: this._opts.evmOpts?.stateManager?.shallowCopy(downlevelCaches) ?? stateManager,
@@ -135,7 +135,7 @@ export class VM {
     let hf = ''
     try {
       hf = this.common.hardfork()
-    } catch (e: any) {
+    } catch (e: unknown) {
       hf = 'error'
     }
     const errorStr = `vm hf=${hf}`

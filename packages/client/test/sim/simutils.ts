@@ -116,7 +116,7 @@ export async function validateBlockHashesInclusionInBeacon(
   to: number,
   blockHashes: string[],
 ) {
-  const executionHashes: string[] = []
+  const executionHashes: readonly string[] = []
   for (let i = from; i <= to; i++) {
     const res = await (await fetch(`${beaconUrl}/eth/v2/beacon/blocks/${i}`)).json()
     // it could be possible that executionPayload is not provided if the block
@@ -382,7 +382,7 @@ export const createBlobTxs = async (
   },
   opts?: TxOptions,
 ) => {
-  const txHashes: string[] = []
+  const txHashes: readonly string[] = []
   const blobSize = txMeta.blobSize ?? 2 ** 17 - 1
 
   const blobs = getBlobs(bytesToHex(randomBytes(blobSize)))
@@ -437,7 +437,7 @@ export async function setupEngineUpdateRelay(client: EthereumClient, peerBeaconU
 
   // possible values: STARTED, PAUSED, ERRORED, SYNCING, VALID
   let syncState = 'PAUSED'
-  let pollInterval: any | null = null
+  let pollInterval: unknown | null = null
   let waitForStates = ['VALID']
   let errorMessage = ''
   const updateState = (newState: string) => {
@@ -446,7 +446,7 @@ export async function setupEngineUpdateRelay(client: EthereumClient, peerBeaconU
     }
   }
 
-  const playUpdate = async (payload: any, finalizedBlockHash: string, version: string) => {
+  const playUpdate = async (payload: unknown, finalizedBlockHash: string, version: string) => {
     if (version !== 'capella') {
       throw Error('only capella replay supported yet')
     }

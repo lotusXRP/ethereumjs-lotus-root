@@ -3,13 +3,13 @@ import { createServer } from 'http'
 import { resolve } from 'path'
 
 const program = resolve('test/retesteth/transition-child.cts')
-const parameters: any = []
+const parameters: unknown = []
 const options = {
   //stdio: ['pipe', 'pipe', 'pipe', 'ipc'],
   execArgv: ['--loader', 'tsx'],
 }
 
-const children: any = []
+const children: unknown = []
 
 function getChild() {
   let index = -1
@@ -33,7 +33,7 @@ function getChild() {
   return children[index]
 }
 
-function runTest(message: any) {
+function runTest(message: unknown) {
   return new Promise((resolve) => {
     const childObject = getChild()
 
@@ -42,17 +42,17 @@ function runTest(message: any) {
 
     child.send(message)
 
-    child.on('message', (_childMessage: any) => {
+    child.on('message', (_childMessage: unknown) => {
       childObject.active = false
       resolve(undefined)
     })
   })
 }
 
-const server = createServer((request: any, result: any) => {
+const server = createServer((request: unknown, result: unknown) => {
   if (request.method === 'POST') {
     let message = ''
-    request.on('data', (data: any) => {
+    request.on('data', (data: unknown) => {
       message += data.toString()
     })
     request.on('end', async () => {

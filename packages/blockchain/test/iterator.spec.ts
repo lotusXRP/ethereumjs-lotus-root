@@ -28,7 +28,7 @@ describe('blockchain test', () => {
     const { blockchain, error } = await generateBlockchain(25)
     assert.equal(error, null, 'no error')
     let reorged = 0
-    const reorgedBlocks: Block[] = []
+    const reorgedBlocks: readonly Block[] = []
     let servedReorged = 0
 
     const iterated = await blockchain.iterator(
@@ -158,7 +158,7 @@ describe('blockchain test', () => {
       await blockchain.iterator('error', () => {
         throw new Error('iterator func error')
       })
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok(error)
       assert.equal(error.message, 'iterator func error', 'should return correct error')
     }
@@ -184,7 +184,7 @@ describe('blockchain test', () => {
     if (typeof genesis !== 'undefined') {
       assert.deepEqual(head.hash(), genesis.hash(), 'should get head')
       assert.equal(
-        bytesToHex((blockchain as any)._heads['head0']),
+        bytesToHex((blockchain as unknown)._heads['head0']),
         '0xabcd',
         'should get state root heads',
       )

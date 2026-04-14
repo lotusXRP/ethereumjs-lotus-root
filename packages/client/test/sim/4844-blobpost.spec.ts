@@ -27,7 +27,7 @@ if (rpcUrl === undefined) {
   throw Error('Need a valid RPC url to connect to EL client')
 }
 
-const client = Client.https(rpcUrl as any)
+const client = Client.https(rpcUrl as unknown)
 // pick sharding spec which has cancun hf instantiated from genesis itself
 // only override the chainid if provided
 const chainId = Number(process.env.CHAIN_ID ?? 4844001005)

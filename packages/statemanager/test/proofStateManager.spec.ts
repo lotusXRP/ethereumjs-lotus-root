@@ -178,7 +178,7 @@ describe('ProofStateManager', () => {
     }
     const storageRoot = ropstenContractWithStorageData.storageHash
     const storageTrie = new MerklePatriciaTrie({ useKeyHashing: true })
-    const storageKeys: Uint8Array[] = []
+    const storageKeys: readonly Uint8Array[] = []
     for (const storageProofsData of ropstenContractWithStorageData.storageProof) {
       storageKeys.push(hexToBytes(storageProofsData.key))
       for (const storageProofData of storageProofsData.proof) {
@@ -216,7 +216,7 @@ describe('ProofStateManager', () => {
     }
     const storageRoot = ropstenContractWithStorageData.storageHash
     const storageTrie = new MerklePatriciaTrie({ useKeyHashing: true })
-    const storageKeys: Uint8Array[] = []
+    const storageKeys: readonly Uint8Array[] = []
     for (const storageProofsData of ropstenContractWithStorageData.storageProof) {
       storageKeys.push(hexToBytes(storageProofsData.key))
       for (const storageProofData of storageProofsData.proof) {
@@ -288,7 +288,7 @@ describe('ProofStateManager', () => {
     trie.root(stateRoot!)
 
     // tamper with account data
-    const testdata = { ...(ropstenNonexistentAccountData as any) }
+    const testdata = { ...(ropstenNonexistentAccountData as unknown) }
     for (const tamper of ['nonce', 'balance', 'codeHash', 'storageHash']) {
       const original = testdata[tamper]
       try {

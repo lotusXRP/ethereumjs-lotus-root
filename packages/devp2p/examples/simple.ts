@@ -8,7 +8,7 @@ const PRIVATE_KEY = '0xd772e3d6a001a38064dd23964dd2836239fa0e6cec8b28972a87460a1
 
 const config = new Common({ chain: Mainnet })
 const bootstrapNodes = config.bootstrapNodes()
-const BOOTNODES = bootstrapNodes.map((node: any) => {
+const BOOTNODES = bootstrapNodes.map((node: unknown) => {
   return {
     address: node.ip,
     udpPort: node.port,

@@ -72,7 +72,7 @@ export class BlockFetcher extends BlockFetcherBase<Block[], Block> {
       this.debug(
         `Requested blocks=${blocksRange} from ${peerInfo} (received: ${headers.length} headers / ${bodies.length} bodies)`,
       )
-    const blocks: Block[] = []
+    const blocks: readonly Block[] = []
     for (const [i, [txsData, unclesData, withdrawalsData]] of bodies.entries()) {
       const header = headers[i]
       if (
@@ -144,7 +144,7 @@ export class BlockFetcher extends BlockFetcherBase<Block[], Block> {
           } last=${blocks[blocks.length - 1]?.header.number})`,
         )
       this.config.events.emit(Event.SYNC_FETCHED_BLOCKS, blocks.slice(0, num))
-    } catch (e: any) {
+    } catch (e: unknown) {
       this.DEBUG &&
         this.debug(
           `Error storing fetcher results in blockchain (blocks num=${blocks.length} first=${

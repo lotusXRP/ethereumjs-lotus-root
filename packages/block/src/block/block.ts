@@ -172,7 +172,7 @@ export class Block {
 
     if (this.executionWitness !== undefined && this.executionWitness !== null) {
       const executionWitnessBytes = RLP.encode(JSON.stringify(this.executionWitness))
-      bytesArray.push(executionWitnessBytes as any)
+      bytesArray.push(executionWitnessBytes as unknown)
     }
     return bytesArray
   }
@@ -232,7 +232,7 @@ export class Block {
    * @returns {string[]} an array of error strings
    */
   getTransactionsValidationErrors(): string[] {
-    const errors: string[] = []
+    const errors: readonly string[] = []
     let blobGasUsed = BIGINT_0
 
     // eslint-disable-next-line prefer-const
@@ -539,13 +539,13 @@ export class Block {
     let hash = ''
     try {
       hash = bytesToHex(this.hash())
-    } catch (e: any) {
+    } catch (e: unknown) {
       hash = 'error'
     }
     let hf = ''
     try {
       hf = this.common.hardfork()
-    } catch (e: any) {
+    } catch (e: unknown) {
       hf = 'error'
     }
     let errorStr = `block number=${this.header.number} hash=${hash} `

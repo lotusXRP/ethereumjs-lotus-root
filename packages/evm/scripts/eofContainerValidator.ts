@@ -28,7 +28,7 @@ function processLine(line) {
   try {
     validateEOF(bytes, evm)
     console.log('OK')
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.log('err: ' + e.message)
   }
 }

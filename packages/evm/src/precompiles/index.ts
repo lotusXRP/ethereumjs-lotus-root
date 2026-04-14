@@ -56,7 +56,7 @@ interface PrecompileAvailabilityCheckTypeEIP {
 const BYTES_19 = '00000000000000000000000000000000000000'
 const ripemdPrecompileAddress = BYTES_19 + '03'
 
-const precompileEntries: PrecompileEntry[] = [
+const precompileEntries: readonly PrecompileEntry[] = [
   {
     address: BYTES_19 + '01',
     check: {

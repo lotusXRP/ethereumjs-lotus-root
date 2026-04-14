@@ -57,7 +57,7 @@ export const createCValues = (values: (Uint8Array | LeafVerkleNodeValue)[]) => {
     throw EthereumJSErrorWithoutCode(
       `got wrong number of values, expected 128, got ${values.length}`,
     )
-  const expandedValues: Uint8Array[] = new Array(256)
+  const expandedValues: readonly Uint8Array[] = new Array(256)
   for (let x = 0; x < 128; x++) {
     const retrievedValue = values[x]
     let val: Uint8Array

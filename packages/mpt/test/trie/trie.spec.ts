@@ -151,7 +151,7 @@ for (const { constructor, defaults, title } of [
       try {
         await trie.put(BASE_DB_KEY, utf8ToBytes('bar'))
         assert.fail("Attempting to set '__root__' should fail but it did not.")
-      } catch ({ message }: any) {
+      } catch ({ message }: unknown) {
         assert.equal(message, "Attempted to set '__root__' key but it is not allowed.")
       }
     })
@@ -218,7 +218,7 @@ for (const { constructor, defaults, title } of [
       try {
         await emptyTrie.checkRoot(ROOT_DB_KEY)
         assert.fail('Should throw')
-      } catch (e: any) {
+      } catch (e: unknown) {
         assert.notEqual(
           'Missing node in DB',
           e.message,

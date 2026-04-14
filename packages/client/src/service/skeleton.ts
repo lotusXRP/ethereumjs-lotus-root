@@ -1404,7 +1404,7 @@ export class Skeleton extends MetaDBManager {
         throw Error(`SkeletonBlock rlp lookup failed for ${number} onlyCanonical=${onlyCanonical}`)
       }
       return this.skeletonBlockRlpToBlock(skeletonBlockRlp)
-    } catch (error: any) {
+    } catch (error: unknown) {
       // If skeleton is linked, it probably has deleted the block and put it into the chain
       if (onlyCanonical && !this.status.linked) return undefined
       // As a fallback, try to get the block from the canonical chain in case it is available there
@@ -1477,7 +1477,7 @@ export class Skeleton extends MetaDBManager {
       await this.delete(DBKey.SkeletonBlockHashToNumber, block.hash())
       await this.delete(DBKey.SkeletonUnfinalizedBlockByHash, block.hash())
       return true
-    } catch (error: any) {
+    } catch (error: unknown) {
       return false
     }
   }
@@ -1817,7 +1817,7 @@ export class Skeleton extends MetaDBManager {
    * Encodes a {@link SkeletonStatus} to RLP for saving to the db
    */
   private statusToRLP(): Uint8Array {
-    const subchains: SkeletonSubchainRLP[] = this.status.progress.subchains.map((subchain) => [
+    const subchains: readonly SkeletonSubchainRLP[] = this.status.progress.subchains.map((subchain) => [
       bigIntToBytes(subchain.head),
       bigIntToBytes(subchain.tail),
       subchain.next,
@@ -1853,7 +1853,7 @@ export class Skeleton extends MetaDBManager {
       Uint8Array,
       Uint8Array,
     ]
-    const subchains: SkeletonSubchain[] = rawStatus[0].map((raw) => ({
+    const subchains: readonly SkeletonSubchain[] = rawStatus[0].map((raw) => ({
       head: bytesToBigInt(raw[0]),
       tail: bytesToBigInt(raw[1]),
       next: raw[2],

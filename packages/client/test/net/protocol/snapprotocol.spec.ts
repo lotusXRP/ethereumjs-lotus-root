@@ -16,7 +16,7 @@ import { assert, describe, it } from 'vitest'
 import { Chain } from '../../../src/blockchain/index.js'
 import { Config } from '../../../src/config.js'
 import { SnapProtocol } from '../../../src/net/protocol/index.js'
-;(BigInt.prototype as any).toJSON = function () {
+;(BigInt.prototype as unknown).toJSON = function () {
   return this.toString()
 }
 
@@ -189,8 +189,8 @@ describe('[SnapProtocol]', () => {
     )
 
     try {
-      const keys = accounts.map((acc: any) => acc.hash)
-      const values = accounts.map((acc: any) => accountBodyToRLP(acc.body))
+      const keys = accounts.map((acc: unknown) => acc.hash)
+      const values = accounts.map((acc: unknown) => accountBodyToRLP(acc.body))
       await verifyMerkleRangeProof(stateRoot, keys[0], keys[keys.length - 1], keys, values, proof)
     } catch (e) {
       assert.fail(`AccountRange proof verification failed with message=${(e as Error).message}`)
@@ -318,10 +318,10 @@ describe('[SnapProtocol]', () => {
     // storageRangesRLP response is to the lastAccount's slots so slots[0] are the slots of
     // lastAccount
     const lastAccountSlots = slots[0]
-    const lastAccountStorageRoot = (lastAccount.body as any)[2]
+    const lastAccountStorageRoot = (lastAccount.body as unknown)[2]
     try {
-      const keys = lastAccountSlots.map((acc: any) => acc.hash)
-      const values = lastAccountSlots.map((acc: any) => acc.body)
+      const keys = lastAccountSlots.map((acc: unknown) => acc.hash)
+      const values = lastAccountSlots.map((acc: unknown) => acc.body)
       await verifyMerkleRangeProof(
         lastAccountStorageRoot,
         keys[0],

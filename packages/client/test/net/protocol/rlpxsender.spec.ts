@@ -7,7 +7,7 @@ import { RlpxSender } from '../../../src/net/protocol/index.js'
 import type { ETH as Devp2pETH } from '@ethereumjs/devp2p'
 
 describe('should send status', async () => {
-  const rlpxProtocol = td.object() as any
+  const rlpxProtocol = td.object() as unknown
   const status = { id: 5 }
   const sender = new RlpxSender(rlpxProtocol)
   sender.sendStatus(status)
@@ -19,7 +19,7 @@ describe('should send status', async () => {
 })
 
 describe('should send message', async () => {
-  const rlpxProtocol = td.object() as any
+  const rlpxProtocol = td.object() as unknown
   const sender = new RlpxSender(rlpxProtocol)
   sender.sendMessage(1, 5)
   td.verify(rlpxProtocol.sendMessage(1, 5))
@@ -32,7 +32,7 @@ describe('should send message', async () => {
 describe('should receive status', async () => {
   const rlpxProtocol = { events: new EventEmitter() }
   const sender = new RlpxSender(rlpxProtocol as never as Devp2pETH)
-  sender.on('status', (status: any) => {
+  sender.on('status', (status: unknown) => {
     it('status received', () => {
       assert.equal(status.id, 5, 'status received')
       assert.equal(sender.status.id, 5, 'status getter')
@@ -43,8 +43,8 @@ describe('should receive status', async () => {
 
 describe('should receive message', async () => {
   const rlpxProtocol = { events: new EventEmitter() }
-  const sender = new RlpxSender(rlpxProtocol as any)
-  sender.on('message', (message: any) => {
+  const sender = new RlpxSender(rlpxProtocol as unknown)
+  sender.on('message', (message: unknown) => {
     it('message received', () => {
       assert.equal(message.code, 1, 'message received (code)')
       assert.equal(message.payload, 5, 'message received (payload)')

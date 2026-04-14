@@ -65,7 +65,7 @@ describe('EIP-2930 Optional Access Lists tests', () => {
       createAccount({ ...account, balance: initialBalance }),
     )
 
-    let trace: any = []
+    let trace: unknown = []
 
     vm.evm.events!.on('step', (o, resolve) => {
       trace.push([o.opcode.name, o.gasLeft])

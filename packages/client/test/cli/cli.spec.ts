@@ -148,7 +148,7 @@ describe('[CLI]', () => {
           await wait(600)
           const client = Client.http({ port: 7777 })
           await client.request('engine_exchangeCapabilities', [], 2.0)
-        } catch (e: any) {
+        } catch (e: unknown) {
           assert(
             e.message.includes('Unauthorized: Error: Missing auth header'),
             'authentication failure shows that auth is defaulting to active',
@@ -276,7 +276,7 @@ describe('[CLI]', () => {
         assert.ok(message.includes('engine'), 'engine ws started')
         await wait(600)
         const client = Client.websocket({ url: 'ws://0.0.0.0:' + customPort })
-        ;(client as any).ws.on('open', async function () {
+        ;(client as unknown).ws.on('open', async function () {
           const res = await client.request('engine_exchangeCapabilities', [], 2.0)
           assert.ok(res.result.length > 0, 'read from WS RPC on custom address and port')
           child.kill()
@@ -306,7 +306,7 @@ describe('[CLI]', () => {
         // if ws endpoint startup message detected, call ws endpoint with RPC method
         await wait(600)
         const client = Client.websocket({ url: 'ws://0.0.0.0:' + customPort })
-        ;(client as any).ws.on('open', async function () {
+        ;(client as unknown).ws.on('open', async function () {
           const res = await client.request('web3_clientVersion', [], 2.0)
           assert.ok(res.result.includes('EthereumJS'), 'read from WS RPC')
           child.kill()
@@ -347,7 +347,7 @@ describe('[CLI]', () => {
         try {
           await clientNoConnection.request('web3_clientVersion', [], 2.0)
           assert.fail('should have thrown on invalid client address')
-        } catch (e: any) {
+        } catch (e: unknown) {
           assert.ok(e !== undefined, 'failed to connect to RPC on invalid address')
           child.kill()
           resolve(undefined)

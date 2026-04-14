@@ -169,7 +169,7 @@ describe('DNS: (integration)', () => {
 
       assert.equal(peers.length, 5, 'returns 5 peers')
 
-      const seen: string[] = []
+      const seen: readonly string[] = []
       for (const peer of peers) {
         assert.ok(peer!.address!.match(ipTestRegex), 'address is a valid ip')
         assert.ok(!seen.includes(peer!.address as string), 'peer is not duplicate')

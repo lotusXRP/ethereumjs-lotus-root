@@ -1,4 +1,4 @@
-const stackDelta: any = {}
+const stackDelta: unknown = {}
 
 class OpcodeInfo {
   static terminalOpcode(

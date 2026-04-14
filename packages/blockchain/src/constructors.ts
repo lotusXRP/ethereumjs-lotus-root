@@ -56,7 +56,7 @@ export async function createBlockchain(opts: BlockchainOptions = {}) {
   if (!dbGenesisBlock) {
     // If there is no genesis block put the genesis block in the DB.
     // For that TD, the BlockOrHeader, and the Lookups have to be saved.
-    const dbOps: DBOp[] = []
+    const dbOps: readonly DBOp[] = []
     dbOps.push(DBSetTD(genesisBlock.header.difficulty, BIGINT_0, genesisHash))
     DBSetBlockOrHeader(genesisBlock).map((op) => dbOps.push(op))
     DBSaveLookups(genesisHash, BIGINT_0).map((op) => dbOps.push(op))

@@ -158,7 +158,7 @@ export class Engine {
       vmexecution: { started: this.execution.started, running: this.execution.running },
       fetching: fetcher !== undefined && fetcher !== null && fetcher.syncErrored === undefined,
       snapsync: this.service.snapsync?.fetcherDoneFlags,
-      peers: (this.service.beaconSync as any)?.pool.size,
+      peers: (this.service.beaconSync as unknown)?.pool.size,
     })
   }
 
@@ -424,7 +424,7 @@ export class Engine {
       if (headBlock.common.isActivatedEIP(4844)) {
         try {
           headBlock.validateBlobTransactions(parent.header)
-        } catch (error: any) {
+        } catch (error: unknown) {
           const validationError = `Invalid 4844 transactions: ${error}`
           const latestValidHash = await validHash(
             hexToBytes(parentHash as PrefixedHexString),
@@ -449,7 +449,7 @@ export class Engine {
           `Parent block not yet executed number=${parent.header.number}`,
         )
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       // Stash the block for a potential forced forkchoice update to it later.
       this.remoteBlocks.set(bytesToUnprefixedHex(headBlock.hash()), headBlock)
 
@@ -1361,7 +1361,7 @@ export class Engine {
         BigInt(executionPayload.executionPayload.timestamp),
       )
       return executionPayload
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (validEngineCodes.includes(error.code)) throw error
       throw {
         code: INTERNAL_ERROR,

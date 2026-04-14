@@ -109,7 +109,7 @@ describe('EIP-7685 buildBlock tests', () => {
     await vm.stateManager.putCode(beaconContractAddress, depositContractByteCode)
     await vm.stateManager.putAccount(sender, createAccount({ balance: 540000000030064771065n }))
     const block = createBlock({}, { common })
-    ;(vm.blockchain as any)['dbManager']['getHeader'] = () => block.header
+    ;(vm.blockchain as unknown)['dbManager']['getHeader'] = () => block.header
     const blockBuilder = await buildBlock(vm, { parentBlock: block })
     await blockBuilder.addTransaction(depositTx)
     const res = await blockBuilder.build()

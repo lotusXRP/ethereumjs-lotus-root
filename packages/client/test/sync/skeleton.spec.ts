@@ -56,7 +56,7 @@ describe('[Skeleton]/ startup scenarios ', () => {
     try {
       await skeleton.reset()
       assert.fail('should have thrown')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(err.message.includes('skeleton reset'), 'throws when skeleton sync not started')
     }
     await skeleton.open()
@@ -77,7 +77,7 @@ describe('[Skeleton] / initSync', async () => {
     head: Block /** New head header to announce to reorg to */
     newState: Subchain[] /** Expected sync state after the reorg */
   }
-  const testCases: TestCase[] = [
+  const testCases: readonly TestCase[] = [
     // Completely empty database with only the genesis set. The sync is expected
     // to create a single subchain with the requested head.
     {
@@ -282,7 +282,7 @@ describe('[Skeleton] / setHead', async () => {
     newState: Subchain[] /** Expected sync state after the reorg */
     err?: Error /** Whether extension succeeds or not */
   }
-  const testCases: TestCase[] = [
+  const testCases: readonly TestCase[] = [
     // Initialize a sync and try to extend it with a subsequent block.
     {
       name: 'Initialize a sync and try to extend it with a subsequent block',
@@ -366,7 +366,7 @@ describe('[Skeleton] / setHead', async () => {
         } else {
           assert.ok(true, `test ${testCaseIndex}: successfully passed`)
         }
-      } catch (error: any) {
+      } catch (error: unknown) {
         if (
           typeof testCase.err?.message === 'string' &&
           (error.message as string).includes(testCase.err.message)
@@ -417,7 +417,7 @@ describe('[Skeleton] / setHead', async () => {
     const common = createCommonFromGethGenesis(genesis, { chain: 'merge-not-set' })
     const config = new Config({ common })
     const chain = await Chain.create({ config })
-    ;(chain.blockchain['_validateBlocks'] as any) = false
+    ;(chain.blockchain['_validateBlocks'] as unknown) = false
     try {
       new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     } catch (e) {
@@ -428,7 +428,7 @@ describe('[Skeleton] / setHead', async () => {
   it('should init/setHead properly from genesis', async () => {
     const config = new Config({ common })
     const chain = await Chain.create({ config })
-    ;(chain.blockchain['_validateBlocks'] as any) = false
+    ;(chain.blockchain['_validateBlocks'] as unknown) = false
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     await chain.open()
 
@@ -540,7 +540,7 @@ describe('[Skeleton] / setHead', async () => {
   it('should fill the canonical chain after being linked to genesis', async () => {
     const config = new Config({ common, logger: getLogger({ logLevel: 'debug' }) })
     const chain = await Chain.create({ config })
-    ;(chain.blockchain['_validateBlocks'] as any) = false
+    ;(chain.blockchain['_validateBlocks'] as unknown) = false
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     await chain.open()
 
@@ -616,7 +616,7 @@ describe('[Skeleton] / setHead', async () => {
   it('should fill the canonical chain after being linked to a canonical block past genesis', async () => {
     const config = new Config({ common, engineNewpayloadMaxExecute: 10 })
     const chain = await Chain.create({ config })
-    ;(chain.blockchain['_validateBlocks'] as any) = false
+    ;(chain.blockchain['_validateBlocks'] as unknown) = false
 
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     await chain.open()
@@ -819,7 +819,7 @@ describe('[Skeleton] / setHead', async () => {
       storageCache: 1000,
     })
     const chain = await Chain.create({ config })
-    ;(chain.blockchain['_validateBlocks'] as any) = false
+    ;(chain.blockchain['_validateBlocks'] as unknown) = false
     await chain.open()
     const genesisBlock = await chain.getBlock(BigInt(0))
 
@@ -867,7 +867,7 @@ describe('[Skeleton] / setHead', async () => {
     )
     try {
       await skeleton.setHead(block5, false)
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (error !== errReorgDenied) {
         assert.fail(error)
       }
@@ -882,7 +882,7 @@ describe('[Skeleton] / setHead', async () => {
     await skeleton.initSync(block4PoS)
     try {
       await skeleton.putBlocks([block3PoS])
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (error !== errSyncMerged) {
         assert.fail(error)
       }

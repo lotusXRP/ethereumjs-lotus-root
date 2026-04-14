@@ -13,12 +13,12 @@ import * as difficultyGrayGlacier from '../../ethereum-tests/DifficultyTests/dfG
 import * as difficultyHomestead from '../../ethereum-tests/DifficultyTests/dfHomestead/difficultyHomestead.json'
 import { type Block, createBlock, ethashCanonicalDifficulty } from '../src/index.js'
 
-function runDifficultyTests(test: any, parentBlock: Block, block: Block, msg: string) {
+function runDifficultyTests(test: unknown, parentBlock: Block, block: Block, msg: string) {
   const dif = ethashCanonicalDifficulty(block, parentBlock)
   assert.equal(dif, BigInt(test.currentDifficulty), `test ethashCanonicalDifficulty: ${msg}`)
 }
 
-type TestData = { [key: string]: any }
+type TestData = { [key: string]: unknown }
 
 const hardforkTestData: TestData = {
   chainstart: difficultyFrontier.default.difficultyFrontier.Frontier,

@@ -76,7 +76,7 @@ describe(method, () => {
 
     // deploy contract
     let ranBlock: Block | undefined = undefined
-    vm.events.once('afterBlock', (result: any) => (ranBlock = result.block))
+    vm.events.once('afterBlock', (result: unknown) => (ranBlock = result.block))
     const result = await runBlock(vm, { block, generate: true, skipBlockValidation: true })
     const { createdAddress } = result.results[0]
     await vm.blockchain.putBlock(ranBlock!)
@@ -144,7 +144,7 @@ describe(method, () => {
       { common: service.chain.config.chainCommon },
     )
 
-    vm.events.once('afterBlock', (result: any) => (ranBlock = result.block))
+    vm.events.once('afterBlock', (result: unknown) => (ranBlock = result.block))
     await runBlock(vm, { block: londonBlock, generate: true, skipBlockValidation: true })
     await vm.blockchain.putBlock(ranBlock!)
 

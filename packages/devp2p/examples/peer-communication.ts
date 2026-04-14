@@ -23,7 +23,7 @@ const PRIVATE_KEY = randomBytes(32)
 
 const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin })
 const bootstrapNodes = common.bootstrapNodes()
-const BOOTNODES = bootstrapNodes.map((node: any) => {
+const BOOTNODES = bootstrapNodes.map((node: unknown) => {
   return {
     address: node.ip,
     udpPort: node.port,
@@ -81,8 +81,8 @@ rlpx.events.on('peer:added', (peer) => {
   const addr = getPeerAddr(peer)
   const eth = peer.getProtocols()[0] as ETH
   const requests: {
-    headers: any[]
-    bodies: any[]
+    headers: unknown[]
+    bodies: unknown[]
     msgTypes: { [key: string]: ETH.MESSAGE_CODES }
   } = { headers: [], bodies: [], msgTypes: {} }
 
@@ -113,7 +113,7 @@ rlpx.events.on('peer:added', (peer) => {
     peer.events.once('close', () => clearTimeout(forkDrop))
   })
 
-  eth.events.on('message', async (code: any, payload: any) => {
+  eth.events.on('message', async (code: unknown, payload: unknown) => {
     // We keep track of how many of each message type are received
     if (code in requests.msgTypes) {
       requests.msgTypes[code]++

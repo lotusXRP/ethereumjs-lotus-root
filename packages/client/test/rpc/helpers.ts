@@ -42,7 +42,7 @@ import type { IncomingMessage } from 'connect'
 import type { HttpClient, HttpServer } from 'jayson/promise'
 import type { AddressInfo } from 'node:net'
 
-const config: any = {}
+const config: unknown = {}
 config.logger = getLogger(config)
 
 type StartRPCOpts = { port?: number; wsServer?: boolean }
@@ -57,14 +57,14 @@ type createClientArgs = {
   syncTargetHeight: bigint
   noPeers: boolean
   blockchain: Blockchain
-  chain: any // Could be anything that implements a portion of the Chain interface (varies by test)
+  chain: unknown // Could be anything that implements a portion of the Chain interface (varies by test)
   opened: boolean
   genesisState: GenesisState
   genesisStateRoot: Uint8Array
   savePreimages: boolean
 }
 export function startRPC(
-  methods: any,
+  methods: unknown,
   opts: StartRPCOpts = { port: 0 },
   withEngineMiddleware?: WithEngineMiddleware,
 ) {
@@ -126,8 +126,8 @@ export async function createClient(clientOpts: Partial<createClientArgs> = {}) {
   const clientConfig = { ...defaultClientConfig, ...clientOpts }
 
   chain.getTd = async (_hash: Uint8Array, _num: bigint) => BigInt(1000)
-  if ((chain as any)._headers !== undefined) {
-    ;(chain as any)._headers.latest = createBlockHeader(
+  if ((chain as unknown)._headers !== undefined) {
+    ;(chain as unknown)._headers.latest = createBlockHeader(
       { withdrawalsRoot: common.isActivatedEIP(4895) ? KECCAK256_RLP : undefined },
       { common },
     )
@@ -157,7 +157,7 @@ export async function createClient(clientOpts: Partial<createClientArgs> = {}) {
 
   let execution
   if (!(clientOpts.includeVM === false)) {
-    const metaDB: any = clientOpts.enableMetaDB === true ? new MemoryLevel() : undefined
+    const metaDB: unknown = clientOpts.enableMetaDB === true ? new MemoryLevel() : undefined
     execution = new VMExecution({ config, chain, metaDB })
     await execution.open()
   }
@@ -169,7 +169,7 @@ export async function createClient(clientOpts: Partial<createClientArgs> = {}) {
 
   const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
 
-  const client: any = {
+  const client: unknown = {
     synchronized: false,
     config,
     chain,
@@ -206,7 +206,7 @@ export async function createClient(clientOpts: Partial<createClientArgs> = {}) {
   return client as EthereumClient
 }
 
-export async function baseSetup(clientOpts: any = {}) {
+export async function baseSetup(clientOpts: unknown = {}) {
   const client = await createClient(clientOpts)
   const manager = createManager(client)
   const engineMethods = clientOpts.engine === true ? manager.getMethods(true, true) : {}
@@ -226,7 +226,7 @@ export async function baseSetup(clientOpts: any = {}) {
  * Sets up a custom chain with metaDB enabled (saving receipts, logs, indexes)
  */
 // TODO: Improve the params typing
-export async function setupChain(genesisFile: any, chainName = 'dev', clientOpts: any = {}) {
+export async function setupChain(genesisFile: unknown, chainName = 'dev', clientOpts: unknown = {}) {
   const genesisParams = parseGethGenesis(genesisFile, chainName)
   const genesisState = parseGethGenesisState(genesisFile)
   const genesisStateRoot = clientOpts.genesisStateRoot
@@ -317,7 +317,7 @@ export async function runBlockWithTxs(
 /**
  * Formats a geth genesis file and sets all hardforks to block number zero
  */
-export function gethGenesisStartLondon(gethGenesis: any) {
+export function gethGenesisStartLondon(gethGenesis: unknown) {
   const londonConfig = Object.entries(gethGenesis.config).map((p) => {
     if (p[0].endsWith('Block')) {
       p[1] = 0
@@ -342,7 +342,7 @@ export const dummy = {
  * @param server HttpServer
  * @param inputBlocks Array of valid ExecutionPayloadV1 data
  */
-export const batchBlocks = async (rpc: HttpClient, inputBlocks: any[]) => {
+export const batchBlocks = async (rpc: HttpClient, inputBlocks: unknown[]) => {
   for (let i = 0; i < inputBlocks.length; i++) {
     const res = await rpc.request('engine_newPayloadV1', [inputBlocks[i]])
     assert.equal(res.result.status, 'VALID')

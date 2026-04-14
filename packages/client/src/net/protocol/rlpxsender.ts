@@ -19,10 +19,10 @@ export class RlpxSender extends Sender {
     super()
 
     this.sender = rlpxProtocol
-    this.sender.events.on('status', (status: any) => {
+    this.sender.events.on('status', (status: unknown) => {
       this.status = status
     })
-    this.sender.events.on('message', (code: number, payload: any) => {
+    this.sender.events.on('message', (code: number, payload: unknown) => {
       this.emit('message', { code, payload })
     })
   }
@@ -31,10 +31,10 @@ export class RlpxSender extends Sender {
    * Send a status to peer
    * @param status
    */
-  sendStatus(status: any) {
+  sendStatus(status: unknown) {
     try {
       this.sender.sendStatus(status)
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.emit('error', err)
     }
   }
@@ -44,11 +44,11 @@ export class RlpxSender extends Sender {
    * @param code message code
    * @param data message payload
    */
-  sendMessage(code: number, data: any) {
+  sendMessage(code: number, data: unknown) {
     try {
       //@ts-ignore "type number is not assignable to type never"
       this.sender.sendMessage(code, data)
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.emit('error', err)
     }
   }

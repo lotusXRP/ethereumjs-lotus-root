@@ -367,11 +367,11 @@ export class Peer {
   /**
    * HELLO message received
    */
-  _handleHello(payload: any) {
+  _handleHello(payload: unknown) {
     this._hello = {
       protocolVersion: bytesToInt(payload[0]),
       clientId: bytesToUtf8(payload[1]),
-      capabilities: payload[2].map((item: any) => {
+      capabilities: payload[2].map((item: unknown) => {
         return { name: bytesToUtf8(item[0]), version: bytesToInt(item[1]) }
       }),
       port: bytesToInt(payload[3]),
@@ -450,7 +450,7 @@ export class Peer {
    * DISCONNECT message received
    * @param payload
    */
-  _handleDisconnect(payload: any) {
+  _handleDisconnect(payload: unknown) {
     this._closed = true
     // When `payload` is from rlpx it is `Uint8Array` and when from subprotocol it is `[Uint8Array]`
     this._disconnectReason =
@@ -573,7 +573,7 @@ export class Peer {
     }
 
     try {
-      let payload: any = body.subarray(1)
+      let payload: unknown = body.subarray(1)
 
       // Use snappy uncompression if peer supports DevP2P >=v5
       let compressed = false
@@ -599,7 +599,7 @@ export class Peer {
       if (protocolName === 'Peer') {
         try {
           payload = RLP.decode(payload)
-        } catch (e: any) {
+        } catch (e: unknown) {
           if (msgCode === PREFIXES.DISCONNECT) {
             if (compressed) {
               payload = RLP.decode(origPayload)
@@ -612,7 +612,7 @@ export class Peer {
         }
       }
       protocolObj.protocol._handleMessage?.(msgCode, payload)
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.disconnect(DISCONNECT_REASON.SUBPROTOCOL_ERROR)
       this.DEBUG && this._logger(`Error on peer subprotocol message handling: ${err}`)
       this.events.emit('error', err)
@@ -644,7 +644,7 @@ export class Peer {
             break
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.disconnect(DISCONNECT_REASON.SUBPROTOCOL_ERROR)
       this.DEBUG && this._logger(`Error on peer socket data handling: ${err}`)
       this.events.emit('error', err)

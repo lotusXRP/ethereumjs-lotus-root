@@ -58,7 +58,7 @@ const argv = minimist.default(process.argv.slice(2))
 
 async function runTests() {
   let name: 'GeneralStateTests' | 'BlockchainTests'
-  let runner: any
+  let runner: unknown
   if ((argv.state as boolean) === true) {
     name = 'GeneralStateTests'
     runner = runStateTest
@@ -192,7 +192,7 @@ async function runTests() {
   const fillWidth = width
   const fillParam = 20
   const delimiter = `| `.padEnd(fillWidth) + ' |'
-  const formatArgs = (args: any) => {
+  const formatArgs = (args: unknown) => {
     return Object.assign(
       {},
       ...Object.entries(args)
@@ -229,7 +229,7 @@ async function runTests() {
     const fileName: string = argv.customStateTest
     //@ts-ignore tsx/esbuild can't figure out this namespace import thing but it works fine :shrug:
     tape(name, (t) => {
-      getTestFromSource(fileName, async (err: string | null, test: any) => {
+      getTestFromSource(fileName, async (err: string | null, test: unknown) => {
         if (err !== null) {
           return t.fail(err)
         }
@@ -243,7 +243,7 @@ async function runTests() {
     tape.default(name, async (t) => {
       let testIdentifier: string
       const failingTests: Record<string, string[] | undefined> = {}
-      ;(t as any).on('result', (o: any) => {
+      ;(t as unknown).on('result', (o: unknown) => {
         if (
           typeof o.ok !== 'undefined' &&
           o.ok !== null &&
@@ -272,7 +272,7 @@ async function runTests() {
           }
           getTestsFromArgs(
             dir,
-            async (fileName: string, subDir: string, testName: string, test: any) => {
+            async (fileName: string, subDir: string, testName: string, test: unknown) => {
               const runSkipped = testGetterArgs.runSkipped
               const inRunSkipped = runSkipped.includes(fileName)
               if (runSkipped.length === 0 || inRunSkipped === true) {
@@ -302,7 +302,7 @@ async function runTests() {
       }
 
       if (expectedTests !== undefined) {
-        const { assertCount } = t as any
+        const { assertCount } = t as unknown
         t.ok(assertCount >= expectedTests, `expected ${expectedTests} checks, got ${assertCount}`)
       }
 

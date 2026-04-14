@@ -71,7 +71,7 @@ export class Libp2pPeer extends Peer {
     const node = new Libp2pNode({ peerId, addresses })
     await node.start()
     for (const ma of this.multiaddrs) {
-      await node.dial(ma as any)
+      await node.dial(ma as unknown)
       await this.bindProtocols(node, ma)
     }
     this.config.events.emit(Event.PEER_CONNECTED, this)
@@ -102,9 +102,9 @@ export class Libp2pPeer extends Peer {
         await p.open()
         const protocol = `/${p.name}/${p.versions[0]}`
         try {
-          const { stream } = await node.dialProtocol(peer as any, protocol)
+          const { stream } = await node.dialProtocol(peer as unknown, protocol)
           await this.bindProtocol(p, new Libp2pSender(stream))
-        } catch (err: any) {
+        } catch (err: unknown) {
           const peerInfo = isPeerId(peer) ? `id=${peer.toB58String()}` : `multiaddr=${peer}`
           this.config.logger.debug(
             `Peer doesn't support protocol=${protocol} ${peerInfo} ${err.stack}`,

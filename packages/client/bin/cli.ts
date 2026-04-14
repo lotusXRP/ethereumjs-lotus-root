@@ -86,7 +86,7 @@ async function executeBlocks(client: EthereumClient) {
     if ((blockRange[0][1] as string[]).length > 0 && blockRange.length === 2) {
       throw EthereumJSErrorWithoutCode('wrong input')
     }
-  } catch (e: any) {
+  } catch (e: unknown) {
     throw EthereumJSErrorWithoutCode(
       'Wrong input format for block execution, allowed format types: 5, 5-10, 5[0xba4b5fd92a26badad3cad22eb6f7c7e745053739b5f5d1e8a3afb00f8fb2a280,[TX_HASH_2],...], 5[*] (all txs in verbose mode)',
     )
@@ -110,7 +110,7 @@ async function startBlock(client: EthereumClient) {
   try {
     await client.chain.resetCanonicalHead(startBlock)
     client.config.logger.info(`Chain height reset to ${client.chain.headers.height}`)
-  } catch (err: any) {
+  } catch (err: unknown) {
     throw EthereumJSErrorWithoutCode(`Error setting back chain in startBlock: ${err}`)
   }
 }
@@ -144,7 +144,7 @@ async function startExecutionFrom(client: EthereumClient) {
         client.config.logger.info(
           `vmHead set to ${client.chain.headers.height} for starting stateless execution at hardfork=${startExecutionHardfork}`,
         )
-      } catch (err: any) {
+      } catch (err: unknown) {
         throw EthereumJSErrorWithoutCode(
           `Error setting vmHead for starting stateless execution: ${err}`,
         )
@@ -156,7 +156,7 @@ async function startExecutionFrom(client: EthereumClient) {
         client.config.logger.info(
           `vmHead set to ${client.chain.headers.height} for starting stateful execution at hardfork=${startExecutionHardfork}`,
         )
-      } catch (err: any) {
+      } catch (err: unknown) {
         throw EthereumJSErrorWithoutCode(
           `Error setting vmHead for starting stateful execution: ${err}`,
         )
@@ -222,7 +222,7 @@ async function startClient(
 
   if (args.loadBlocksFromRlp !== undefined) {
     // Specifically for Hive simulator, preload blocks provided in RLP format
-    const blocks: Block[] = []
+    const blocks: readonly Block[] = []
     for (const rlpBlock of args.loadBlocksFromRlp) {
       const blockRlp = readFileSync(rlpBlock)
       let buf = RLP.decode(blockRlp, true)
@@ -239,7 +239,7 @@ async function startClient(
               block.header.number
             }`,
           )
-        } catch (err: any) {
+        } catch (err: unknown) {
           config.logger.info(
             `Encountered error while while preloading chain data  error=${err.message}`,
           )

@@ -22,7 +22,7 @@ describe('EIP-4399 -> 0x44 (DIFFICULTY) should return PREVRANDAO', () => {
     let block = createBlock({ header }, { common, calcDifficultyFromHeader: genesis.header })
 
     // Track stack
-    let stack: any = []
+    let stack: unknown = []
     vm.evm.events!.on('step', (iStep, resolve) => {
       if (iStep.opcode.name === 'STOP') {
         stack = iStep.stack

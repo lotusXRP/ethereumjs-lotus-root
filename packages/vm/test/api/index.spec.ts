@@ -57,7 +57,7 @@ describe('VM -> Default EVM / Custom EVM Opts', () => {
     try {
       await createVM({ evmOpts: {}, evm: await createEVM() })
       assert.fail('should throw')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.ok('correctly thrown')
     }
   })
@@ -124,7 +124,7 @@ describe('VM -> supportedHardforks', () => {
     try {
       await createVM({ common })
       assert.fail('should have failed for unsupported hardfork')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.ok(e.message.includes('supportedHardforks'))
     }
     // restore supported hardforks
@@ -188,7 +188,7 @@ describe('VM -> common (chain, HFs, EIPs)', () => {
       common = new Common({ chain: Mainnet, hardfork: 'extraCheese' })
       vm = await createVM({ common })
       assert.fail('should have failed for invalid chain')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.ok(e.message.includes('not supported'))
     }
   })
@@ -221,10 +221,10 @@ describe('VM -> setHardfork, blockchain', () => {
     })
 
     let vm = await createVM({ common, setHardfork: true })
-    assert.equal((vm as any)._setHardfork, true, 'should set setHardfork option')
+    assert.equal((vm as unknown)._setHardfork, true, 'should set setHardfork option')
 
     vm = await createVM({ common, setHardfork: 5001 })
-    assert.equal((vm as any)._setHardfork, BigInt(5001), 'should set setHardfork option')
+    assert.equal((vm as unknown)._setHardfork, BigInt(5001), 'should set setHardfork option')
   })
 
   it('should instantiate', async () => {
@@ -257,13 +257,13 @@ describe('VM -> setHardfork, blockchain', () => {
     let vm = await createVM(opts)
     let vmCopy = await vm.shallowCopy()
     assert.deepEqual(
-      (vmCopy as any)._setHardfork,
+      (vmCopy as unknown)._setHardfork,
       true,
       'copy() correctly passes setHardfork option',
     )
     assert.deepEqual(
-      (vm as any)._setHardfork,
-      (vmCopy as any)._setHardfork,
+      (vm as unknown)._setHardfork,
+      (vmCopy as unknown)._setHardfork,
       'setHardfork options match',
     )
 
@@ -275,13 +275,13 @@ describe('VM -> setHardfork, blockchain', () => {
     vm = await createVM(opts)
     vmCopy = await vm.shallowCopy()
     assert.deepEqual(
-      (vmCopy as any)._setHardfork,
+      (vmCopy as unknown)._setHardfork,
       BigInt(5001),
       'copy() correctly passes setHardfork option',
     )
     assert.deepEqual(
-      (vm as any)._setHardfork,
-      (vmCopy as any)._setHardfork,
+      (vm as unknown)._setHardfork,
+      (vmCopy as unknown)._setHardfork,
       'setHardfork options match',
     )
   })

@@ -138,10 +138,10 @@ interface NewContractEvent {
 }
 
 export type EVMEvent = {
-  newContract: (data: NewContractEvent, resolve?: (result?: any) => void) => void
-  beforeMessage: (data: Message, resolve?: (result?: any) => void) => void
-  afterMessage: (data: EVMResult, resolve?: (result?: any) => void) => void
-  step: (data: InterpreterStep, resolve?: (result?: any) => void) => void
+  newContract: (data: NewContractEvent, resolve?: (result?: unknown) => void) => void
+  beforeMessage: (data: Message, resolve?: (result?: unknown) => void) => void
+  afterMessage: (data: EVMResult, resolve?: (result?: unknown) => void) => void
+  step: (data: InterpreterStep, resolve?: (result?: unknown) => void) => void
 }
 
 export interface EVMInterface {

@@ -41,7 +41,7 @@ export interface EventParams {
   [Event.SYNC_SYNCHRONIZED]: [chainHeight: bigint]
   [Event.SYNC_SNAPSYNC_COMPLETE]: [stateRoot: Uint8Array, stateManager: MerkleStateManager]
   [Event.SYNC_ERROR]: [syncError: Error]
-  [Event.SYNC_FETCHER_ERROR]: [fetchError: Error, task: any, peer: Peer | null | undefined]
+  [Event.SYNC_FETCHER_ERROR]: [fetchError: Error, task: unknown, peer: Peer | null | undefined]
   [Event.PEER_CONNECTED]: [connectedPeer: Peer]
   [Event.PEER_DISCONNECTED]: [disconnectedPeer: Peer]
   [Event.PEER_ERROR]: [error: Error, peerCausingError: Peer]
@@ -51,7 +51,7 @@ export interface EventParams {
   [Event.POOL_PEER_REMOVED]: [removedPeer: Peer]
   [Event.POOL_PEER_BANNED]: [bannedPeer: Peer]
   [Event.PROTOCOL_ERROR]: [boundProtocolError: Error, peerCausingError: Peer]
-  [Event.PROTOCOL_MESSAGE]: [messageDetails: any, protocolName: string, sendingPeer: Peer]
+  [Event.PROTOCOL_MESSAGE]: [messageDetails: unknown, protocolName: string, sendingPeer: Peer]
 }
 
 /**

@@ -137,7 +137,7 @@ describe('call with block with blob txs', () => {
       },
       { common },
     )
-    const manager = createManager(await createClient({ chain: createChain(block1 as any) }))
+    const manager = createManager(await createClient({ chain: createChain(block1 as unknown) }))
     const rpc = getRPCClient(startRPC(manager.getMethods()))
     const res = await rpc.request(method, ['latest'])
 

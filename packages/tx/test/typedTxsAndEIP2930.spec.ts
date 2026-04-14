@@ -143,7 +143,7 @@ describe('[AccessList2930Tx / FeeMarket1559Tx] -> EIP-2930 Compatibility', () =>
       Number.MAX_SAFE_INTEGER + 1,
     ]
     for (const value of values) {
-      const txData: any = {}
+      const txData: unknown = {}
       for (const testCase of cases) {
         if (
           !(
@@ -164,7 +164,7 @@ describe('[AccessList2930Tx / FeeMarket1559Tx] -> EIP-2930 Compatibility', () =>
     for (const txType of txTypes) {
       try {
         txType.create.rlp(new Uint8Array([99]), {})
-      } catch (e: any) {
+      } catch (e: unknown) {
         assert.ok(
           e.message.includes('wrong tx type'),
           `should throw on wrong tx type (${txType.name})`,
@@ -175,7 +175,7 @@ describe('[AccessList2930Tx / FeeMarket1559Tx] -> EIP-2930 Compatibility', () =>
         // Correct tx type + RLP-encoded 5
         const serialized = concatBytes(new Uint8Array([txType.type]), new Uint8Array([5]))
         txType.create.rlp(serialized, {})
-      } catch (e: any) {
+      } catch (e: unknown) {
         assert.ok(
           e.message.includes('must be array'),
           `should throw when RLP payload not an array (${txType.name})`,
@@ -186,7 +186,7 @@ describe('[AccessList2930Tx / FeeMarket1559Tx] -> EIP-2930 Compatibility', () =>
         // Correct tx type + RLP-encoded empty list
         const serialized = concatBytes(new Uint8Array([txType.type]), hexToBytes('0xc0'))
         txType.create.rlp(serialized, {})
-      } catch (e: any) {
+      } catch (e: unknown) {
         assert.ok(
           e.message.includes('values (for unsigned tx)'),
           `should throw with invalid number of values (${txType.name})`,
@@ -239,7 +239,7 @@ describe('[AccessList2930Tx / FeeMarket1559Tx] -> EIP-2930 Compatibility', () =>
 
   it('Access Lists -> error cases', () => {
     for (const txType of txTypes) {
-      let accessList: any[] = [
+      let accessList: unknown[] = [
         [
           hexToBytes(`0x${'01'.repeat(21)}`), // Address of 21 bytes instead of 20
           [],
@@ -461,7 +461,7 @@ describe('[AccessList2930Tx] -> Class Specific Tests', () => {
         },
         { common },
       )
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('gasLimit * gasPrice cannot exceed MAX_INTEGER'),
         'throws when gasLimit * gasPrice exceeds MAX_INTEGER',

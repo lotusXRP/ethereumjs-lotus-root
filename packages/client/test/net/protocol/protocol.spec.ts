@@ -9,8 +9,8 @@ describe('[Protocol]', () => {
   const testMessage = {
     name: 'TestMessage',
     code: 0x01,
-    encode: (value: any) => value.toString(),
-    decode: (value: any) => parseInt(value),
+    encode: (value: unknown) => value.toString(),
+    decode: (value: unknown) => parseInt(value),
   }
   class TestProtocol extends Protocol {
     constructor() {
@@ -24,13 +24,13 @@ describe('[Protocol]', () => {
     get versions(): number[] {
       return [1]
     }
-    get messages(): any[] {
+    get messages(): unknown[] {
       return [testMessage]
     }
     encodeStatus(): number[] {
       return [1]
     }
-    decodeStatus(status: any): any {
+    decodeStatus(status: unknown): unknown {
       return { id: status[0] }
     }
   }
@@ -81,7 +81,7 @@ describe('[Protocol]', () => {
     }, 101)
     try {
       await p.handshake(sender)
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.ok(/timed out/.test(e.message), 'got timeout error')
     }
   })
@@ -89,13 +89,13 @@ describe('[Protocol]', () => {
   it('should encode message', () => {
     const p = new TestProtocol()
     assert.equal(p.encode(testMessage, 1234), '1234', 'encoded')
-    assert.equal(p.encode({} as any, 1234), 1234, 'encode not defined')
+    assert.equal(p.encode({} as unknown, 1234), 1234, 'encode not defined')
   })
 
   it('should decode message', () => {
     const p = new TestProtocol()
     assert.equal(p.decode(testMessage, '1234'), 1234, 'decoded')
-    assert.equal(p.decode({} as any, 1234), 1234, 'decode not defined')
+    assert.equal(p.decode({} as unknown, 1234), 1234, 'decode not defined')
   })
 
   it('should bind to peer', async () => {

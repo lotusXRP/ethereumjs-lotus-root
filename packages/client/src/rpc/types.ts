@@ -46,4 +46,4 @@ export function toRPCTx(t: TxResult): RPCTx {
   return rpcTx
 }
 
-export type RPCMethod = (...params: any) => any
+export type RPCMethod = (...params: unknown) => any

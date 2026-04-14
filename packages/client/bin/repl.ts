@@ -48,7 +48,7 @@ const setupClient = async (
   return { client, executionRPC: servers[0], engineRPC: servers[1] }
 }
 
-const activateRPCMethods = async (replServer: repl.REPLServer, allRPCMethods: any) => {
+const activateRPCMethods = async (replServer: repl.REPLServer, allRPCMethods: unknown) => {
   function defineRPCAction(context: repl.REPLServer, methodName: string, params: string) {
     let parsedParams
     if (params !== undefined && params.length > 0) {
@@ -63,8 +63,8 @@ const activateRPCMethods = async (replServer: repl.REPLServer, allRPCMethods: an
     allRPCMethods[methodName]
       .handler(params === '' ? '[]' : parsedParams)
       /* eslint-disable no-console */
-      .then((result: any) => console.log(result))
-      .catch((err: any) => console.error(err))
+      .then((result: unknown) => console.log(result))
+      .catch((err: unknown) => console.error(err))
     /* eslint-enable no-console */
     context.displayPrompt()
   }

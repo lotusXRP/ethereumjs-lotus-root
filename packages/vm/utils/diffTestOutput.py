@@ -3,7 +3,7 @@ import sys, re
 '''
 given the name (or path) of a file, returns a 'summary' object containing which tests pass/fail
 '''
-def getTestSummary(f):
+def getTestSummary(f) -> None:
   summary = {
     'success': set(),
     'fail': set()
@@ -29,7 +29,7 @@ def getTestSummary(f):
 
   return summary
 
-def getDiff(summary1, summary2):
+def getDiff(summary1, summary2) -> None:
   all_failed = summary1['fail'] | summary2['fail'] # set union
   all_successful = summary1['success'] | summary2['success']
 
@@ -48,7 +48,7 @@ def getDiff(summary1, summary2):
       print("> "+successful_test)
 
 
-def getTestName(line):
+def getTestName(line) -> None:
   r = re.compile("^.*test: (.*)$")
   x = r.search(line)
 

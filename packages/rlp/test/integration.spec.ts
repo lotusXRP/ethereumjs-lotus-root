@@ -16,7 +16,7 @@ describe('Distribution', () => {
 })
 
 describe.skipIf(isBrowser)('CLI command', () => {
-  let exec: any
+  let exec: unknown
   beforeAll(async () => {
     const child_process = await import('child_process')
     exec = child_process.exec
@@ -34,7 +34,7 @@ describe.skipIf(isBrowser)('CLI command', () => {
         const { in: incoming, out } = test
 
         // skip if testing a big number
-        if ((incoming as any)[0] === '#') {
+        if ((incoming as unknown)[0] === '#') {
           continue
         }
 

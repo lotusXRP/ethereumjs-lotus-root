@@ -112,7 +112,7 @@ describe(method, async () => {
     res = await rpc.request(method, [{ address: contractAddr1.toString() }])
     if (
       res.result.length === 10 &&
-      res.result.every((r: any) => r.address === contractAddr1.toString()) === true
+      res.result.every((r: unknown) => r.address === contractAddr1.toString()) === true
     ) {
       assert.ok(true, 'should return the correct logs (filter by single address)')
     } else {
@@ -125,7 +125,7 @@ describe(method, async () => {
 
     if (
       res.result.length === 20 &&
-      res.result.every((r: any) => addresses.includes(r.address)) === true
+      res.result.every((r: unknown) => addresses.includes(r.address)) === true
     ) {
       assert.ok(true, 'should return the correct logs (filter by multiple addresses)')
     } else {

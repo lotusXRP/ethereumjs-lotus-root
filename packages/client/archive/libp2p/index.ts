@@ -50,7 +50,7 @@ export * from '../src/util/parse'
 // Logging
 export * from './logging'
 
-export async function createClient(args: any) {
+export async function createClient(args: unknown) {
   // Turn on `debug` logs, defaults to all client logging
   debug.enable(args.debugLogs ?? '')
   const logger = getLogger({ loglevel: args.loglevel })
@@ -86,7 +86,7 @@ export async function createClient(args: any) {
   return EthereumClient.create({ config, blockchain, chainDB })
 }
 
-export async function run(args: any) {
+export async function run(args: unknown) {
   const client = await createClient(args)
   await client.open()
   await client.start()

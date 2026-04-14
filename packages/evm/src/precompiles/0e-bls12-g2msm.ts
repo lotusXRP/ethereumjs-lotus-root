@@ -57,7 +57,7 @@ export async function precompile0e(opts: PrecompileInput): Promise<ExecResult> {
   let returnValue
   try {
     returnValue = bls.msmG2(opts.data)
-  } catch (e: any) {
+  } catch (e: unknown) {
     if (opts._debug !== undefined) {
       opts._debug(`${pName} failed: ${e.message}`)
     }

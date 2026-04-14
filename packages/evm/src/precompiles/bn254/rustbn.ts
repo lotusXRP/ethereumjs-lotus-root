@@ -10,9 +10,9 @@ import type { EVMBN254Interface } from '../../types.js'
  * a more performant WASM variant. See EVM `bls` constructor option on how to use.
  */
 export class RustBN254 implements EVMBN254Interface {
-  protected readonly _rustbn: any
+  protected readonly _rustbn: unknown
 
-  constructor(rustbn: any) {
+  constructor(rustbn: unknown) {
     this._rustbn = rustbn
   }
 

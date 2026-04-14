@@ -9,20 +9,20 @@ import { Sender } from '../../../src/net/protocol/sender.js'
 import { Event } from '../../../src/types.js'
 
 describe('[BoundProtocol]', () => {
-  const peer = td.object('Peer') as any
-  const protocol = td.object('Protocol') as any
+  const peer = td.object('Peer') as unknown
+  const protocol = td.object('Protocol') as unknown
   const testMessage = {
     name: 'TestMessage',
     code: 0x01,
     response: 0x02,
-    encode: (value: any) => value.toString(),
-    decode: (value: any) => parseInt(value),
+    encode: (value: unknown) => value.toString(),
+    decode: (value: unknown) => parseInt(value),
   }
   const testResponse = {
     name: 'TestResponse',
     code: 0x02,
-    encode: (value: any) => value.toString(),
-    decode: (value: any) => parseInt(value),
+    encode: (value: unknown) => value.toString(),
+    decode: (value: unknown) => parseInt(value),
   }
   protocol.timeout = 100
   protocol.messages = [testMessage, testResponse]
@@ -81,12 +81,12 @@ describe('[BoundProtocol]', () => {
       assert.ok(/error0/.test(err.message), 'decode error')
     })
     td.when(protocol.decode(testMessage, '1')).thenThrow(new Error('error0'))
-    ;(bound as any).handle({ name: 'TestMessage', code: 0x01, payload: '1' })
+    ;(bound as unknown).handle({ name: 'TestMessage', code: 0x01, payload: '1' })
     bound.config.events.once(Event.PROTOCOL_MESSAGE, (message) => {
       assert.deepEqual(message, { name: 'TestMessage', data: 2 }, 'correct message')
     })
     td.when(protocol.decode(testMessage, '2')).thenReturn(2)
-    ;(bound as any).handle({ name: 'TestMessage', code: 0x01, payload: '2' })
+    ;(bound as unknown).handle({ name: 'TestMessage', code: 0x01, payload: '2' })
   })
 
   it('should perform send', () => {
@@ -101,7 +101,7 @@ describe('[BoundProtocol]', () => {
     })
     td.when(protocol.encode(testMessage, 3)).thenReturn('3')
     assert.deepEqual(bound.send('TestMessage', 3), testMessage, 'message returned')
-    td.verify(sender.sendMessage(0x01, '3' as any))
+    td.verify(sender.sendMessage(0x01, '3' as unknown))
     assert.throws(() => bound.send('UnknownMessage'), /Unknown message/, 'unknown message')
   })
 
@@ -117,7 +117,7 @@ describe('[BoundProtocol]', () => {
     sender.sendMessage = td.func<Sender['sendMessage']>()
     td.when(protocol.encode(testMessage, 1)).thenReturn('1')
     td.when(protocol.decode(testResponse, '2')).thenReturn(2)
-    td.when(sender.sendMessage(0x01, '1' as any)).thenDo(() => {
+    td.when(sender.sendMessage(0x01, '1' as unknown)).thenDo(() => {
       setTimeout(() => {
         sender.emit('message', { code: 0x02, payload: '2' })
       }, 100)
@@ -127,7 +127,7 @@ describe('[BoundProtocol]', () => {
     td.when(protocol.decode(testResponse, '2')).thenThrow(new Error('error1'))
     try {
       await bound.request('TestMessage', 1)
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(/error1/.test(err.message), 'got error')
     }
   })
@@ -143,7 +143,7 @@ describe('[BoundProtocol]', () => {
     })
     try {
       await bound.request('TestMessage', {})
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(/timed out/.test(err.message), 'got error')
     }
   })

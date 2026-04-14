@@ -22,7 +22,7 @@ const method = 'engine_getPayloadBodiesByHashV1'
 describe(method, () => {
   it('call with too many hashes', async () => {
     const { rpc } = await baseSetup({ engine: true, includeVM: true })
-    const tooManyHashes: string[] = []
+    const tooManyHashes: readonly string[] = []
     for (let x = 0; x < 35; x++) {
       tooManyHashes.push(bytesToHex(randomBytes(32)))
     }
@@ -35,7 +35,7 @@ describe(method, () => {
     // Disable stateroot validation in TxPool since valid state root isn't available
     const originalSetStateRoot = MerkleStateManager.prototype.setStateRoot
     const originalStateManagerCopy = MerkleStateManager.prototype.shallowCopy
-    MerkleStateManager.prototype.setStateRoot = function (): any {}
+    MerkleStateManager.prototype.setStateRoot = function (): unknown {}
     MerkleStateManager.prototype.shallowCopy = function () {
       return this
     }
@@ -117,7 +117,7 @@ describe(method, () => {
     // Disable stateroot validation in TxPool since valid state root isn't available
     const originalSetStateRoot = MerkleStateManager.prototype.setStateRoot
     const originalStateManagerCopy = MerkleStateManager.prototype.shallowCopy
-    MerkleStateManager.prototype.setStateRoot = function (): any {}
+    MerkleStateManager.prototype.setStateRoot = function (): unknown {}
     MerkleStateManager.prototype.shallowCopy = function () {
       return this
     }

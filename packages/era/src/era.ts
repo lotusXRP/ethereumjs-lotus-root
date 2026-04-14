@@ -137,7 +137,7 @@ export async function* readBlocksFromEra(eraFile: Uint8Array) {
     try {
       const block = await readBeaconBlock(eraFile, x)
       yield block
-    } catch (err: any) {
+    } catch (err: unknown) {
       // Nimbus ERA files appear to have a block entry where the entry type is 0x6532 (i.e. the version type) for empty slots
       if (err?.message?.includes('0x6532') === true) {
         // Skip empty slots

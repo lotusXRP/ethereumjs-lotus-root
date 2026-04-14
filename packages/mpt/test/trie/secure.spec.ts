@@ -121,7 +121,7 @@ describe('secure tests', () => {
       await trie.put(ROOT_DB_KEY, utf8ToBytes('bar'))
 
       assert.fail("Attempting to set '__root__' should fail but it did not.")
-    } catch ({ message }: any) {
+    } catch ({ message }: unknown) {
       assert.equal(message, "Attempted to set '__root__' key but it is not allowed.")
     }
   })

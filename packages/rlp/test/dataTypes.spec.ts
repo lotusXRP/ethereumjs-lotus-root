@@ -53,7 +53,7 @@ describe('invalid RLPs', () => {
       try {
         RLP.decode(input)
         assert.fail()
-      } catch (e: any) {
+      } catch (e: unknown) {
         if (typeof msg !== 'undefined') {
           assert.deepEqual(e.message, msg)
         } else {
@@ -278,7 +278,7 @@ describe('list over 55 bytes long', () => {
 
   it('should decode', () => {
     const decodedArr = RLP.decode(encoded) as Uint8Array[]
-    const decoded: string[] = decodedArr.map((a) => bytesToUtf8(a))
+    const decoded: readonly string[] = decodedArr.map((a) => bytesToUtf8(a))
     assert.deepEqual(decoded, testString)
   })
 })

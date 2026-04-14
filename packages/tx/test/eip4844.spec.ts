@@ -237,7 +237,7 @@ describe('EIP4844 constructor tests - invalid scenarios', () => {
     }
     try {
       createBlob4844Tx({ ...baseTxData, ...shortVersionHash }, { common })
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('versioned hash is invalid length'),
         'throws on invalid versioned hash length',
@@ -245,7 +245,7 @@ describe('EIP4844 constructor tests - invalid scenarios', () => {
     }
     try {
       createBlob4844Tx({ ...baseTxData, ...invalidVersionHash }, { common })
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('does not start with KZG commitment'),
         'throws on invalid commitment version',
@@ -253,7 +253,7 @@ describe('EIP4844 constructor tests - invalid scenarios', () => {
     }
     try {
       createBlob4844Tx({ ...baseTxData, ...tooManyBlobs }, { common })
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('tx can contain at most'),
         'throws on too many versioned hashes',
@@ -363,7 +363,7 @@ describe('Network wrapper tests', () => {
         createBlob4844Tx(
           {
             blobsData: ['hello world'],
-            blobs: ['hello world' as any],
+            blobs: ['hello world' as unknown],
             maxFeePerBlobGas: 100000000n,
             gasLimit: 0xffffffn,
             to: randomBytes(20),
@@ -649,7 +649,7 @@ describe('Network wrapper deserialization test', () => {
       common,
     })
     const jsonData = deserializedTx.toJSON()
-    assert.deepEqual(txData, jsonData as any, 'toJSON should give correct json')
+    assert.deepEqual(txData, jsonData as unknown, 'toJSON should give correct json')
 
     assert.equal(deserializedTx.blobs?.length, 1, 'contains the correct number of blobs')
     assert.equal(deserializedTx.blobs![0], blobs[0], 'blobs should match')

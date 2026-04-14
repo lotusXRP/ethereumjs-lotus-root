@@ -14,8 +14,8 @@
  * https://www.npmjs.com/package/qheap
  */
 export type QHeapOptions = {
-  comparBefore?(a: any, b: any): boolean
-  compar?(a: any, b: any): number
+  comparBefore?(a: unknown, b: unknown): boolean
+  compar?(a: unknown, b: unknown): number
   freeSpace?: number
   size?: number
 }
@@ -33,17 +33,17 @@ export type QHeap<T> = {
 }
 
 export class Heap {
-  private _list!: any[]
-  private _isBefore!: (a: any, b: any) => boolean
-  private _sortBefore!: (a: any, b: any) => number
-  private _freeSpace!: ((list: any[], len: number) => void) | false
+  private _list!: unknown[]
+  private _isBefore!: (a: unknown, b: unknown) => boolean
+  private _sortBefore!: (a: unknown, b: unknown) => number
+  private _freeSpace!: ((list: unknown[], len: number) => void) | false
   public options!: QHeapOptions
   public length!: number
 
   constructor(opts?: QHeapOptions | Function) {
     if (!(this instanceof Heap)) return new Heap(opts as QHeapOptions)
 
-    if (typeof opts === 'function') opts = { compar: opts as any }
+    if (typeof opts === 'function') opts = { compar: opts as unknown }
 
     // copy out known options to not bind to caller object
     this.options = !opts
@@ -59,18 +59,18 @@ export class Heap {
     const self = this
 
     this._isBefore = opts.compar
-      ? function (a: any, b: any) {
+      ? function (a: unknown, b: unknown) {
           // @ts-ignore
           return opts!.compar!(a, b) < 0
         }
       : (opts.comparBefore ??
-        function (a: any, b: any): boolean {
+        function (a: unknown, b: unknown): boolean {
           return a < b
         })
 
     this._sortBefore =
       opts.compar ??
-      function (a: any, b: any) {
+      function (a: unknown, b: unknown) {
         return self._isBefore(a, b) ? -1 : 1
       }
     this._freeSpace = opts.freeSpace === undefined ? this._trimArraySize : false
@@ -82,11 +82,11 @@ export class Heap {
   /*
    * insert new item at end, and bubble up
    */
-  public insert(item: any): any {
+  public insert(item: unknown): unknown {
     const idx = ++this.length
     return this._bubbleup(idx, item)
   }
-  public _bubbleup(idx: number, item: any): void {
+  public _bubbleup(idx: number, item: unknown): void {
     const list = this._list
     list[idx] = item
     if (idx <= 1) return
@@ -103,7 +103,7 @@ export class Heap {
   public unshift = this.insert
   public enqueue = this.insert
 
-  public peek(): any {
+  public peek(): unknown {
     return this.length > 0 ? this._list[1] : undefined
   }
 
@@ -117,12 +117,12 @@ export class Heap {
    * Note that the child at (c == this.length) does not have to be tested in the loop,
    * since its value is the one being bubbled down, so can loop `while (c < len)`.
    */
-  public remove(): any {
+  public remove(): unknown {
     const len = this.length
     if (len < 1) return undefined
     return this._bubbledown(1, len)
   }
-  public _bubbledown(r: number, len: number): any {
+  public _bubbledown(r: number, len: number): unknown {
     const list = this._list,
       ret = list[r],
       itm = list[len]
@@ -155,14 +155,14 @@ export class Heap {
 
   // builder, not initializer: appends items, not replaces
   // FIXME: more useful to re-initialize from array
-  public fromArray(array: any[], base?: number, bound?: number): void {
+  public fromArray(array: unknown[], base?: number, bound?: number): void {
     base = (base ?? 0) || 0
     bound = (bound ?? 0) || array.length
     for (let i = base; i < bound; i++) this.insert(array[i])
   }
 
   // FIXME: more useful to return sorted values
-  public toArray(limit?: number): any[] {
+  public toArray(limit?: number): unknown[] {
     limit = typeof limit === 'number' ? limit + 1 : this.length + 1
     return this._list.slice(1, limit)
   }
@@ -188,7 +188,7 @@ export class Heap {
     }
   }
 
-  public _trimArraySize(list: any[], len: number): void {
+  public _trimArraySize(list: unknown[], len: number): void {
     if (len > 10000 && list.length > 4 * len) {
       list.splice(len + 1, list.length)
     }

@@ -48,7 +48,7 @@ export class DNS {
    */
   async getPeers(maxQuantity: number, dnsNetworks: string[]): Promise<PeerInfo[]> {
     let totalSearches: number = 0
-    const peers: PeerInfo[] = []
+    const peers: readonly PeerInfo[] = []
 
     const networkIndex = Math.floor(Math.random() * dnsNetworks.length)
     const { publicKey, domain } = ENR.parseTree(dnsNetworks[networkIndex])
@@ -103,7 +103,7 @@ export class DNS {
         default:
           return null
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (this.DEBUG) {
         debug(`Errored searching DNS tree at subdomain ${subdomain}: ${error}`)
       }
@@ -213,7 +213,7 @@ export class DNS {
    * TestDouble mocking of the native `dns` module.
    * @param {any} mock TestDouble fn
    */
-  __setNativeDNSModuleResolve(mock: any) {
+  __setNativeDNSModuleResolve(mock: unknown) {
     dns.promises.resolve = mock.resolve
   }
 }

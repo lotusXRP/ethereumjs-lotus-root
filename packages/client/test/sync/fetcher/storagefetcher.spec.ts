@@ -19,7 +19,7 @@ import type { StorageFetcherOptions } from '../../../src/sync/fetcher/storagefet
 
 const _storageRangesRLP =
   '0xf83e0bf83af838f7a0290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5639594053cd080a26cb03d5e6d2956cebb31c56e7660cac0'
-;(BigInt.prototype as any).toJSON = function () {
+;(BigInt.prototype as unknown).toJSON = function () {
   return this.toString()
 }
 
@@ -35,7 +35,7 @@ describe('[StorageFetcher]', async () => {
 
   it('should start/stop', async () => {
     const config = new Config({ maxPerRequest: 5 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new StorageFetcher({
       config,
       pool,
@@ -54,9 +54,9 @@ describe('[StorageFetcher]', async () => {
       ],
     } as StorageFetcherOptions)
     fetcher.next = () => false
-    assert.notOk((fetcher as any).running, 'not started')
-    assert.equal((fetcher as any).in.length, 0, 'No jobs have yet been added')
-    assert.equal((fetcher as any).storageRequests.length, 1, 'one storageRequests have been added')
+    assert.notOk((fetcher as unknown).running, 'not started')
+    assert.equal((fetcher as unknown).in.length, 0, 'No jobs have yet been added')
+    assert.equal((fetcher as unknown).storageRequests.length, 1, 'one storageRequests have been added')
     fetcher.enqueueByStorageRequestList([
       {
         accountHash: hexToBytes(
@@ -69,22 +69,22 @@ describe('[StorageFetcher]', async () => {
         count: BigInt(2) ** BigInt(256) - BigInt(1),
       },
     ])
-    assert.equal((fetcher as any).in.length, 1, 'A new task has been queued')
-    const job = (fetcher as any).in.peek()
+    assert.equal((fetcher as unknown).in.length, 1, 'A new task has been queued')
+    const job = (fetcher as unknown).in.peek()
     assert.equal(job!.task.storageRequests.length, 2, 'two storageRequests are added to job')
 
     void fetcher.fetch()
     await wait(100)
-    assert.ok((fetcher as any).running, 'started')
+    assert.ok((fetcher as unknown).running, 'started')
     assert.ok(fetcher.write() === false, 'fetcher should not setup a new write pipe')
     fetcher.destroy()
     await wait(100)
-    assert.notOk((fetcher as any).running, 'stopped')
+    assert.notOk((fetcher as unknown).running, 'stopped')
   })
 
   it('should process', () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new StorageFetcher({
       config,
       pool,
@@ -92,13 +92,13 @@ describe('[StorageFetcher]', async () => {
       first: BigInt(1),
       count: BigInt(10),
     } as StorageFetcherOptions)
-    const fullResult: any = [
+    const fullResult: unknown = [
       [
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
       ],
     ]
-    const StorageDataResponse: any = [
+    const StorageDataResponse: unknown = [
       [
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
@@ -119,20 +119,20 @@ describe('[StorageFetcher]', async () => {
         },
       ],
     }
-    ;(fetcher as any).running = true
-    fetcher.enqueueTask(task as any)
-    const job = (fetcher as any).in.peek()
+    ;(fetcher as unknown).running = true
+    fetcher.enqueueTask(task as unknown)
+    const job = (fetcher as unknown).in.peek()
     assert.deepEqual(
-      (fetcher.process(job, StorageDataResponse) as any)[0],
+      (fetcher.process(job, StorageDataResponse) as unknown)[0],
       fullResult[0],
       'got results',
     )
-    assert.throws(() => fetcher.process({} as any, { StorageDataResponse: [] } as any))
+    assert.throws(() => fetcher.process({} as unknown, { StorageDataResponse: [] } as unknown))
   })
 
   it('should update account highest known slot hash correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new StorageFetcher({
       config,
       pool,
@@ -144,7 +144,7 @@ describe('[StorageFetcher]', async () => {
     const accountHashString = '0xe9a5016cb1a53dbc750d06e725514ac164231d71853cafdcbff42f5adb6ca6f1'
     const highestReceivedhash = '10'
 
-    const StorageDataResponse: any = [
+    const StorageDataResponse: unknown = [
       [
         [
           { hash: utf8ToBytes('1'), body: utf8ToBytes('') },
@@ -167,9 +167,9 @@ describe('[StorageFetcher]', async () => {
       ],
       multi: false,
     }
-    ;(fetcher as any).running = true
+    ;(fetcher as unknown).running = true
     fetcher.enqueueTask(task)
-    const job = (fetcher as any).in.peek()
+    const job = (fetcher as unknown).in.peek()
 
     fetcher.process(job, StorageDataResponse)
     assert.equal(
@@ -177,9 +177,9 @@ describe('[StorageFetcher]', async () => {
       JSON.stringify(utf8ToBytes(highestReceivedhash)),
       'should set new highest known hash',
     )
-    ;(job.task.storageRequests[0] as any).first = BigInt(3)
-    ;(job.task.storageRequests[0] as any).count = BigInt(4)
-    const result = (await fetcher.request(job as any)) as any
+    ;(job.task.storageRequests[0] as unknown).first = BigInt(3)
+    ;(job.task.storageRequests[0] as unknown).count = BigInt(4)
+    const result = (await fetcher.request(job as unknown)) as unknown
     assert.ok(
       JSON.stringify(result[0]) === JSON.stringify({ skipped: true }),
       'should skip fetching task with limit lower than highest known key hash',
@@ -196,13 +196,13 @@ describe('[StorageFetcher]', async () => {
 
   it('should adopt correctly', () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new StorageFetcher({
       config,
       pool,
       root: utf8ToBytes(''),
     } as StorageFetcherOptions)
-    const StorageDataResponse: any = [
+    const StorageDataResponse: unknown = [
       [
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
@@ -223,14 +223,14 @@ describe('[StorageFetcher]', async () => {
         },
       ],
     }
-    ;(fetcher as any).running = true
-    fetcher.enqueueTask(task as any)
-    const job = (fetcher as any).in.peek()
-    let results = fetcher.process(job as any, StorageDataResponse)
-    assert.equal((fetcher as any).in.length, 1, 'Fetcher should still have same job')
+    ;(fetcher as unknown).running = true
+    fetcher.enqueueTask(task as unknown)
+    const job = (fetcher as unknown).in.peek()
+    let results = fetcher.process(job as unknown, StorageDataResponse)
+    assert.equal((fetcher as unknown).in.length, 1, 'Fetcher should still have same job')
     assert.equal(job?.partialResult[0].length, 2, 'Should have two partial results')
     assert.equal(results, undefined, 'Process should not return full results yet')
-    const remainingStorageData: any = [
+    const remainingStorageData: unknown = [
       [
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
@@ -238,21 +238,21 @@ describe('[StorageFetcher]', async () => {
       ],
     ]
     remainingStorageData.completed = true
-    results = fetcher.process(job as any, remainingStorageData)
-    assert.equal((results as any)[0].length, 5, 'Should return full results')
+    results = fetcher.process(job as unknown, remainingStorageData)
+    assert.equal((results as unknown)[0].length, 5, 'Should return full results')
   })
 
   it('should request correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
     const chain = await Chain.create({ config })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const p = new SnapProtocol({ config, chain })
     const fetcher = new StorageFetcher({
       config,
       pool,
       root: utf8ToBytes(''),
     } as StorageFetcherOptions)
-    const partialResult: any = [
+    const partialResult: unknown = [
       [
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
@@ -298,14 +298,14 @@ describe('[StorageFetcher]', async () => {
       latest: vi.fn(),
     }
     const job = { peer, partialResult, task }
-    await fetcher.request(job as any)
+    await fetcher.request(job as unknown)
 
     peer.snap.getStorageRanges = vi.fn().mockReturnValueOnce({
       reqId,
       slots: slots + [new Uint8Array()],
       proof,
     })
-    let ret = await fetcher.request(job as any)
+    let ret = await fetcher.request(job as unknown)
     assert.notOk(ret, "Reject the response if the hash sets and slot sets don't match")
 
     peer.snap.getStorageRanges = vi.fn().mockReturnValueOnce({
@@ -313,13 +313,13 @@ describe('[StorageFetcher]', async () => {
       slots: [],
       proof: [],
     })
-    ret = await fetcher.request(job as any)
+    ret = await fetcher.request(job as unknown)
     assert.notOk(ret, 'Should stop requesting from peer that rejected storage request')
   })
 
   it('should verify zero-element proof correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new StorageFetcher({
       config,
       pool,
@@ -348,7 +348,7 @@ describe('[StorageFetcher]', async () => {
     }
     const job = { peer, task }
 
-    const ret = await fetcher.request(job as any)
+    const ret = await fetcher.request(job as unknown)
     assert.ok(
       ret?.completed === true,
       'should handle peer that is signaling that an empty range has been requested with no elements remaining to the right',
@@ -357,7 +357,7 @@ describe('[StorageFetcher]', async () => {
 
   it('should reject zero-element proof if elements still remain to right of requested range', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
 
     // calculate new root with a key all the way to the right of the trie
     const trie = await createMPTFromProof(_zeroElementProof)
@@ -392,7 +392,7 @@ describe('[StorageFetcher]', async () => {
     }
     const job = { peer, task }
 
-    const ret = await fetcher.request(job as any)
+    const ret = await fetcher.request(job as unknown)
     assert.ok(
       ret?.completed === undefined,
       'proof verification should fail if elements still remain to the right of the proof',
@@ -402,14 +402,14 @@ describe('[StorageFetcher]', async () => {
   it('should verify proof correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
     const chain = await Chain.create({ config })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const p = new SnapProtocol({ config, chain })
     const fetcher = new StorageFetcher({
       config,
       pool,
       root: utf8ToBytes(''),
     } as StorageFetcherOptions)
-    const partialResult: any = [
+    const partialResult: unknown = [
       [
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
         [{ hash: utf8ToBytes(''), body: utf8ToBytes('') }],
@@ -448,11 +448,11 @@ describe('[StorageFetcher]', async () => {
       latest: vi.fn(),
     }
     const job = { peer, partialResult, task }
-    let results = await fetcher.request(job as any)
+    let results = await fetcher.request(job as unknown)
     assert.ok(results !== undefined, 'Proof verification is completed without errors')
 
     results!.completed = true
-    results = fetcher.process(job as any, results!)
+    results = fetcher.process(job as unknown, results!)
     assert.ok(results !== undefined, 'Response should be processed correctly')
     assert.equal(results![0].length, 3, '3 results should be there with dummy partials')
     // remove out the dummy partials
@@ -460,7 +460,7 @@ describe('[StorageFetcher]', async () => {
     assert.equal(results![0].length, 1, 'valid slot in results')
 
     try {
-      await fetcher.store(results! as any)
+      await fetcher.store(results! as unknown)
       assert.ok(true, 'fetcher stored results successfully')
     } catch (e) {
       assert.fail(`fetcher failed to store results, Error: ${(e as Error).message}`)
@@ -490,8 +490,8 @@ describe('[StorageFetcher]', async () => {
       )
     }
     // send end of range input to store
-    ;(fetcher as any)['destroyWhenDone'] = false
-    await fetcher.store([Object.create(null)] as any)
+    ;(fetcher as unknown)['destroyWhenDone'] = false
+    await fetcher.store([Object.create(null)] as unknown)
     assert.ok(
       fetcher['destroyWhenDone'] === false,
       'should still be open to enqueue and process new requests',
@@ -502,7 +502,7 @@ describe('[StorageFetcher]', async () => {
 
   it('should find a fetchable peer', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new StorageFetcher({
       config,
       pool,
@@ -510,7 +510,7 @@ describe('[StorageFetcher]', async () => {
       first: BigInt(1),
       count: BigInt(10),
     } as StorageFetcherOptions)
-    ;(fetcher as any).pool.idle = vi.fn(() => 'peer0')
-    assert.equal(fetcher.peer(), 'peer0' as any, 'found peer')
+    ;(fetcher as unknown).pool.idle = vi.fn(() => 'peer0')
+    assert.equal(fetcher.peer(), 'peer0' as unknown, 'found peer')
   })
 })

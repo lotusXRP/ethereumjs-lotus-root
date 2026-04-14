@@ -66,7 +66,7 @@ export function parseMultiaddrs(input: MultiaddrLike): Multiaddr[] {
       }
       throw EthereumJSErrorWithoutCode(`Unable to parse bootnode URL: ${s}`)
     })
-  } catch (e: any) {
+  } catch (e: unknown) {
     throw EthereumJSErrorWithoutCode(`Invalid bootnode URLs: ${e.message}`)
   }
 }

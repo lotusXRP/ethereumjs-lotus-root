@@ -320,8 +320,8 @@ export class AccountFetcher extends Fetcher<JobTask, AccountData[], AccountData>
       }
     }
 
-    const keys = accounts.map((acc: any) => acc.hash)
-    const values = accounts.map((acc: any) => accountBodyToRLP(acc.body))
+    const keys = accounts.map((acc: unknown) => acc.hash)
+    const values = accounts.map((acc: unknown) => accountBodyToRLP(acc.body))
     // convert the request to the right values
     return verifyMerkleRangeProof(
       stateRoot,
@@ -557,7 +557,7 @@ export class AccountFetcher extends Fetcher<JobTask, AccountData[], AccountData>
 
   tasks(first = this.first, count = this.count, maxTasks = this.config.maxFetcherJobs): JobTask[] {
     const max = this.config.maxAccountRange
-    const tasks: JobTask[] = []
+    const tasks: readonly JobTask[] = []
     let debugStr = `origin=${short(setLengthLeft(bigIntToBytes(first), 32))}`
     let pushedCount = BIGINT_0
     const startedWith = first

@@ -71,7 +71,7 @@ export abstract class BlockFetcherBase<JobResult, StorageItem> extends Fetcher<
    */
   tasks(first = this.first, count = this.count, maxTasks = this.config.maxFetcherJobs): JobTask[] {
     const max = this.config.maxPerRequest
-    const tasks: JobTask[] = []
+    const tasks: readonly JobTask[] = []
     let debugStr = `first=${first}`
     let pushedCount = BIGINT_0
     const startedWith = first

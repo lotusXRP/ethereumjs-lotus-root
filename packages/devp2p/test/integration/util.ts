@@ -106,8 +106,8 @@ type TestRLPXs = {
   }
 }
 export function initTwoPeerRLPXSetup(
-  maxPeers?: any,
-  capabilities?: any,
+  maxPeers?: unknown,
+  capabilities?: unknown,
   common?: Object | Common,
   basePort = 30306,
 ): TestRLPXs {
@@ -116,7 +116,7 @@ export function initTwoPeerRLPXSetup(
   return { rlpxs, peer }
 }
 
-export function destroyRLPXs(rlpxs: any) {
+export function destroyRLPXs(rlpxs: unknown) {
   for (const rlpx of rlpxs) {
     // FIXME: Call destroy() on dpt instance from the rlpx.destroy() method
     rlpx._dpt.destroy()
@@ -135,8 +135,8 @@ export function destroyRLPXs(rlpxs: any) {
  */
 export function twoPeerMsgExchange3(
   t: typeof it,
-  opts: any,
-  capabilities?: any,
+  opts: unknown,
+  capabilities?: unknown,
   common?: Object | Common,
   basePort = 30306,
 ) {
@@ -144,17 +144,17 @@ export function twoPeerMsgExchange3(
   rlpxs[0]['_dpt']!.addPeer(peer).catch(() => {
     throw new Error('Peering failed')
   })
-  rlpxs[0].events.on('peer:added', function (peer: any) {
+  rlpxs[0].events.on('peer:added', function (peer: unknown) {
     const protocol = peer.getProtocols()[0]
     opts.sendMessage(rlpxs, protocol)
   })
 
-  rlpxs[1].events.on('peer:added', function (peer: any) {
+  rlpxs[1].events.on('peer:added', function (peer: unknown) {
     const protocol = peer.getProtocols()[0]
-    protocol.events.on('message', async (code: any, payload: any) => {
+    protocol.events.on('message', async (code: unknown, payload: unknown) => {
       opts.receiveMessage(rlpxs, protocol, code, payload)
     })
-    peer.events.on('error', (err: any) => {
+    peer.events.on('error', (err: unknown) => {
       if (opts.onPeerError1 !== false) {
         opts.onPeerError1(err, rlpxs)
       } else {

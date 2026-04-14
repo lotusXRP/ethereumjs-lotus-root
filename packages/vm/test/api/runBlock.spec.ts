@@ -276,10 +276,10 @@ describe('runBlock() -> API parameter usage/data errors', async () => {
     const vm = await createVM({ common })
     const blockRlp = hexToBytes(blockchainData.blocks[0].rlp as PrefixedHexString)
     const block = Object.create(createBlockFromRLP(blockRlp, { common }))
-    ;(vm.blockchain as any).validateHeader = undefined
+    ;(vm.blockchain as unknown).validateHeader = undefined
     try {
       await runBlock(vm, { block })
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.equal(
         err.message,
         'cannot validate header: blockchain has no `validateHeader` method',

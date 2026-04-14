@@ -115,8 +115,8 @@ describe('VM: custom opcodes', () => {
     const evmCopy = evm.shallowCopy()
 
     assert.deepEqual(
-      (evmCopy as any)._customOpcodes,
-      (evmCopy as any)._customOpcodes,
+      (evmCopy as unknown)._customOpcodes,
+      (evmCopy as unknown)._customOpcodes,
       'evm.shallowCopy() successfully copied customOpcodes option',
     )
 

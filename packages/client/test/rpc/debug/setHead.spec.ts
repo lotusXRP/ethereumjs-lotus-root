@@ -22,7 +22,7 @@ describe(method, async () => {
 
     const client = await createClient({ blockchain })
     await client.service.skeleton?.open()
-    ;(client.service.execution as any) = exec
+    ;(client.service.execution as unknown) = exec
 
     const manager = createManager(client)
     const rpc = getRPCClient(startRPC(manager.getMethods()))
@@ -72,7 +72,7 @@ describe(method, async () => {
     assert.equal(newHead.header.number, BigInt(mainnetData.length), 'should run all blocks')
 
     const client = await createClient({ blockchain })
-    ;(client.service.skeleton as any) = {
+    ;(client.service.skeleton as unknown) = {
       open: async () => {
         throw new Error('open failed')
       },

@@ -51,7 +51,7 @@ describe('invalid tests', () => {
 // see if there is a decode error or not. In both cases, the test is converted to either reflect the
 // expected value, or if the test is invalid, it is added as error test case
 
-const invalidGethCases: string[] = [
+const invalidGethCases: readonly string[] = [
   'F800',
   'BA0002FFFF',
   'B90000',

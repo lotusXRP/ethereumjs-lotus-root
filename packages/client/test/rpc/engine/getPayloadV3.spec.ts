@@ -65,7 +65,7 @@ describe(method, () => {
     // Disable stateroot validation in TxPool since valid state root isn't available
     const originalSetStateRoot = MerkleStateManager.prototype.setStateRoot
     const originalStateManagerCopy = MerkleStateManager.prototype.shallowCopy
-    MerkleStateManager.prototype.setStateRoot = function (): any {}
+    MerkleStateManager.prototype.setStateRoot = function (): unknown {}
     MerkleStateManager.prototype.shallowCopy = function () {
       return this
     }

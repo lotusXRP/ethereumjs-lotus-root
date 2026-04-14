@@ -222,7 +222,7 @@ export class DBManager {
    * Performs a batch operation on db.
    */
   async batch(ops: DBOp[]) {
-    const convertedOps: BatchDBOp[] = ops.map((op) => {
+    const convertedOps: readonly BatchDBOp[] = ops.map((op) => {
       const type =
         op.baseDBOp.type !== undefined
           ? op.baseDBOp.type

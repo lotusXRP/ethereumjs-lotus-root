@@ -47,7 +47,7 @@ export const getBlobs = (input: string) => {
 
   const pData = get_padded(data, blobs_len)
 
-  const blobs: PrefixedHexString[] = []
+  const blobs: readonly PrefixedHexString[] = []
   for (let i = 0; i < blobs_len; i++) {
     const chunk = pData.subarray(i * USEFUL_BYTES_PER_BLOB, (i + 1) * USEFUL_BYTES_PER_BLOB)
     const blob = get_blob(chunk)
@@ -58,7 +58,7 @@ export const getBlobs = (input: string) => {
 }
 
 export const blobsToCommitments = (kzg: KZG, blobs: PrefixedHexString[]) => {
-  const commitments: PrefixedHexString[] = []
+  const commitments: readonly PrefixedHexString[] = []
   for (const blob of blobs) {
     commitments.push(kzg.blobToKzgCommitment(blob).toLowerCase() as PrefixedHexString)
   }
@@ -102,7 +102,7 @@ export const computeVersionedHash = (
  * Note: assumes KZG commitments (version 1 version hashes)
  */
 export const commitmentsToVersionedHashes = (commitments: PrefixedHexString[]) => {
-  const hashes: PrefixedHexString[] = []
+  const hashes: readonly PrefixedHexString[] = []
   for (const commitment of commitments) {
     hashes.push(computeVersionedHash(commitment, 0x01))
   }

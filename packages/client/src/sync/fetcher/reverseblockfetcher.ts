@@ -43,7 +43,7 @@ export class ReverseBlockFetcher extends BlockFetcher {
           } last=${blocks[blocks.length - 1]?.header.number})`,
         )
       this.config.events.emit(Event.SYNC_FETCHED_BLOCKS, blocks.slice(0, num))
-    } catch (e: any) {
+    } catch (e: unknown) {
       if (e === errSyncMerged) {
         // Tear down the syncer to restart from new subchain segments
         this.DEBUG && this.debug('Skeleton subchains merged, restarting sync')

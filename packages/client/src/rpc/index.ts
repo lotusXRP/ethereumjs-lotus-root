@@ -35,18 +35,18 @@ export class RPCManager {
       engine ? name === 'Engine' : name !== 'Engine',
     )
     for (const modName of mods) {
-      const mod = new (modules as any)[modName](this._client, rpcDebug)
+      const mod = new (modules as unknown)[modName](this._client, rpcDebug)
       this._modules[modName] = mod
-      const rpcMethods = RPCManager.getMethodNames((modules as any)[modName])
+      const rpcMethods = RPCManager.getMethodNames((modules as unknown)[modName])
       for (const methodName of rpcMethods) {
         if (!this._config.saveReceipts && saveReceiptsMethods.includes(methodName)) {
           continue
         }
         const concatenatedMethodName = `${modName.toLowerCase()}_${methodName}`
-        methods[concatenatedMethodName] = mod[methodName].bind((...params: any[]) => {
+        methods[concatenatedMethodName] = mod[methodName].bind((...params: unknown[]) => {
           try {
             mod(...params)
-          } catch (error: any) {
+          } catch (error: unknown) {
             throw {
               code: INTERNAL_ERROR,
               message: error.message ?? error,
@@ -63,7 +63,7 @@ export class RPCManager {
    * Returns all methods in a module
    */
   static getMethodNames(mod: Object): string[] {
-    const methodNames = Object.getOwnPropertyNames((mod as any).prototype).filter(
+    const methodNames = Object.getOwnPropertyNames((mod as unknown).prototype).filter(
       (methodName: string) => methodName !== 'constructor',
     )
     return methodNames

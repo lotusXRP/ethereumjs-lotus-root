@@ -128,7 +128,7 @@ export function getArgs(): ClientOpts {
         describe:
           'Comma-separated list of network bootnodes (format: "enode://<id>@<host:port>,enode://..." ("[?discport=<port>]" not supported) or path to a bootnode.txt file',
         array: true,
-        coerce: (arr) => arr.filter((el: any) => el !== undefined).map((el: any) => el.toString()),
+        coerce: (arr) => arr.filter((el: unknown) => el !== undefined).map((el: unknown) => el.toString()),
       })
       .option('port', {
         describe: 'RLPx listening port',
@@ -141,7 +141,7 @@ export function getArgs(): ClientOpts {
       .option('multiaddrs', {
         describe: 'Network multiaddrs',
         array: true,
-        coerce: (arr) => arr.filter((el: any) => el !== undefined).map((el: any) => el.toString()),
+        coerce: (arr) => arr.filter((el: unknown) => el !== undefined).map((el: unknown) => el.toString()),
       })
       .option('rpc', {
         describe: 'Enable the JSON-RPC server with HTTP endpoint',
@@ -284,7 +284,7 @@ export function getArgs(): ClientOpts {
       .option('dnsNetworks', {
         describe: 'EIP-1459 ENR tree urls to query for peer discovery targets',
         array: true,
-        coerce: (arr) => arr.filter((el: any) => el !== undefined).map((el: any) => el.toString()),
+        coerce: (arr) => arr.filter((el: unknown) => el !== undefined).map((el: unknown) => el.toString()),
       })
       .option('execution', {
         describe: 'Start continuous VM execution (pre-Merge setting)',
@@ -541,7 +541,7 @@ async function setupDevnet(prefundAddress: Address, args: ClientOpts) {
  * Accept account input from command line
  */
 async function inputAccounts(args: ClientOpts) {
-  const accounts: Account[] = []
+  const accounts: readonly Account[] = []
 
   const rl = readline.createInterface({
     // @ts-ignore Looks like there is a type incompatibility in NodeJS ReadStream vs what this package expects
@@ -552,16 +552,16 @@ async function inputAccounts(args: ClientOpts) {
   })
 
   // Hide key input
-  ;(rl as any).input.on('keypress', function () {
+  ;(rl as unknown).input.on('keypress', function () {
     // get the number of characters entered so far:
-    const len = (rl as any).line.length
+    const len = (rl as unknown).line.length
     // move cursor back to the beginning of the input:
-    readline.moveCursor((rl as any).output, -len, 0)
+    readline.moveCursor((rl as unknown).output, -len, 0)
     // clear everything to the right of the cursor:
-    readline.clearLine((rl as any).output, 1)
+    readline.clearLine((rl as unknown).output, 1)
     // replace the original input with asterisks:
     for (let i = 0; i < len; i++) {
-      ;(rl as any).output.write('*')
+      ;(rl as unknown).output.write('*')
     }
   })
 
@@ -580,7 +580,7 @@ async function inputAccounts(args: ClientOpts) {
         const inputKey = (await question(
           `Please enter the 0x-prefixed private key to unlock ${address}:\n`,
         )) as PrefixedHexString
-        ;(rl as any).history = (rl as any).history.slice(1)
+        ;(rl as unknown).history = (rl as unknown).history.slice(1)
         const privKey = hexToBytes(inputKey)
         const derivedAddress = createAddressFromPrivateKey(privKey)
         if (address.equals(derivedAddress) === true) {
@@ -597,7 +597,7 @@ async function inputAccounts(args: ClientOpts) {
       const derivedAddress = createAddressFromPrivateKey(privKey)
       accounts.push([derivedAddress, privKey])
     }
-  } catch (e: any) {
+  } catch (e: unknown) {
     throw EthereumJSErrorWithoutCode(`Encountered error unlocking account:\n${e.message}`)
   }
   rl.close()
@@ -689,7 +689,7 @@ export async function generateClientConfig(args: ClientOpts) {
   cryptoFunctions.kzg = kzg
   cryptoFunctions.verkle = verkle
   // Configure accounts for mining and prefunding in a local devnet
-  const accounts: Account[] = []
+  const accounts: readonly Account[] = []
   if (typeof args.unlock === 'string') {
     accounts.push(...(await inputAccounts(args)))
   }
@@ -719,7 +719,7 @@ export async function generateClientConfig(args: ClientOpts) {
       common = createCustomCommon(customChainParams, Mainnet, {
         customCrypto: cryptoFunctions,
       })
-    } catch (err: any) {
+    } catch (err: unknown) {
       throw EthereumJSErrorWithoutCode(`invalid chain parameters: ${err.message}`)
     }
   } else if (typeof args.gethGenesis === 'string') {
@@ -729,7 +729,7 @@ export async function generateClientConfig(args: ClientOpts) {
     common = createCommonFromGethGenesis(genesisFile, {
       chain: chainName,
     })
-    ;(common.customCrypto as any) = cryptoFunctions
+    ;(common.customCrypto as unknown) = cryptoFunctions
     customGenesisState = parseGethGenesisState(genesisFile)
   }
 

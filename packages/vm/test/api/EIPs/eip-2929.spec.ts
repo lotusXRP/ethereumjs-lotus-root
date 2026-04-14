@@ -14,7 +14,7 @@ describe('EIP 2929: gas cost tests', () => {
   const senderKey = hexToBytes('0xe331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109')
   const common = new Common({ chain: Mainnet, hardfork: Hardfork.Berlin, eips: [2929] })
 
-  const runTest = async function (test: any) {
+  const runTest = async function (test: unknown) {
     let i = 0
     let currentGas = initialGas
     const vm = await createVM({ common })

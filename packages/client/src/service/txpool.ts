@@ -445,7 +445,7 @@ export class TxPool {
    * @param txHash Hash of the transaction
    * @param tx Optional, the transaction object itself can be included for collecting metrics
    */
-  removeByHash(txHash: UnprefixedHash, tx?: any) {
+  removeByHash(txHash: UnprefixedHash, tx?: unknown) {
     const handled = this.handled.get(txHash)
     if (!handled) return
     const { address } = handled
@@ -489,7 +489,7 @@ export class TxPool {
       this.knownByPeer.set(peer.id, [])
     }
 
-    const newHashes: Uint8Array[] = []
+    const newHashes: readonly Uint8Array[] = []
     for (const hash of txHashes) {
       const inSent = this.knownByPeer
         .get(peer.id)!
@@ -612,14 +612,14 @@ export class TxPool {
       peer,
     )
 
-    const newTxHashes: [number[], number[], Uint8Array[]] = [] as any
+    const newTxHashes: [number[], number[], Uint8Array[]] = [] as unknown
     for (const tx of txs) {
       try {
         await this.add(tx)
         newTxHashes[0].push(tx.type)
         newTxHashes[1].push(tx.serialize().byteLength)
         newTxHashes[2].push(tx.hash())
-      } catch (error: any) {
+      } catch (error: unknown) {
         this.config.logger.debug(
           `Error adding tx to TxPool: ${error.message} (tx hash: ${bytesToHex(tx.hash())})`,
         )
@@ -656,7 +656,7 @@ export class TxPool {
 
     this.config.logger.debug(`TxPool: received new tx hashes number=${reqHashes.length}`)
 
-    const reqHashesStr: UnprefixedHash[] = reqHashes.map(bytesToUnprefixedHex)
+    const reqHashesStr: readonly UnprefixedHash[] = reqHashes.map(bytesToUnprefixedHex)
     this.pending = this.pending.concat(reqHashesStr)
     this.config.logger.debug(
       `TxPool: requesting txs number=${reqHashes.length} pending=${this.pending.length}`,
@@ -674,11 +674,11 @@ export class TxPool {
     const [_, txs] = getPooledTxs
     this.config.logger.debug(`TxPool: received requested txs number=${txs.length}`)
 
-    const newTxHashes: [number[], number[], Uint8Array[]] = [[], [], []] as any
+    const newTxHashes: [number[], number[], Uint8Array[]] = [[], [], []] as unknown
     for (const tx of txs) {
       try {
         await this.add(tx)
-      } catch (error: any) {
+      } catch (error: unknown) {
         this.config.logger.debug(
           `Error adding tx to TxPool: ${error.message} (tx hash: ${bytesToHex(tx.hash())})`,
         )
@@ -807,7 +807,7 @@ export class TxPool {
     vm: VM,
     { baseFee, allowedBlobs }: { baseFee?: bigint; allowedBlobs?: number } = {},
   ) {
-    const txs: TypedTransaction[] = []
+    const txs: readonly TypedTransaction[] = []
     // Separate the transactions by account and sort by nonce
     const byNonce = new Map<string, TypedTransaction[]>()
     const skippedStats = { byNonce: 0, byPrice: 0, byBlobsLimit: 0 }

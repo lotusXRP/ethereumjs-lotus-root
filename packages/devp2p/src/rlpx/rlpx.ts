@@ -123,7 +123,7 @@ export class RLPx {
       typeof window === 'undefined' ? (process?.env?.DEBUG?.includes('ethjs') ?? false) : false
   }
 
-  listen(...args: any[]) {
+  listen(...args: unknown[]) {
     this._isAliveCheck()
     if (this.DEBUG) {
       this._debug('call .listen')
@@ -132,7 +132,7 @@ export class RLPx {
     if (this._server) this._server.listen(...args)
   }
 
-  destroy(...args: any[]) {
+  destroy(...args: unknown[]) {
     this._isAliveCheck()
     if (this.DEBUG) {
       this._debug('call .destroy')

@@ -227,7 +227,7 @@ export class RPCStateManager implements StateManagerInterface {
     if (this.DEBUG) this._debug(`retrieving account data from ${address.toString()} from provider`)
     const accountData = await fetchFromProvider(this._provider, {
       method: 'eth_getProof',
-      params: [address.toString(), [] as any, this._blockTag],
+      params: [address.toString(), [] as unknown, this._blockTag],
     })
     const account = createAccount({
       balance: BigInt(accountData.balance),

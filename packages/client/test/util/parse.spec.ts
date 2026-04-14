@@ -35,7 +35,7 @@ describe('[Util/Parse]', () => {
       [multiaddr('/ip4/10.0.0.1/tcp/1234'), multiaddr('/ip4/127.0.0.1/tcp/2345')],
       'parse multiple',
     )
-    assert.throws(() => parseMultiaddrs(10 as any), /not a function/, 'throws error')
+    assert.throws(() => parseMultiaddrs(10 as unknown), /not a function/, 'throws error')
     assert.deepEqual(
       parseMultiaddrs('[2607:f8b0:4003:c00::6a]:5678'),
       [multiaddr('/ip6/2607:f8b0:4003:c00::6a/tcp/5678')],

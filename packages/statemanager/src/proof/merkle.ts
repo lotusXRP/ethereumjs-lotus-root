@@ -51,10 +51,10 @@ export async function getMerkleStateProof(
     }
     return returnValue
   }
-  const accountProof: PrefixedHexString[] = (
+  const accountProof: readonly PrefixedHexString[] = (
     await createMerkleProof(sm['_trie'], address.bytes)
   ).map((p) => bytesToHex(p))
-  const storageProof: StorageProof[] = []
+  const storageProof: readonly StorageProof[] = []
   const storageTrie = sm['_getStorageTrie'](address, account)
 
   for (const storageKey of storageSlots) {

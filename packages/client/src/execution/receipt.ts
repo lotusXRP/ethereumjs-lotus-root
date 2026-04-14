@@ -248,7 +248,7 @@ export class ReceiptsManager extends MetaDBManager {
     type: IndexType.TxHash,
     value: Block,
   ): Promise<void>
-  private async updateIndex(operation: IndexOperation, type: IndexType, value: any): Promise<void> {
+  private async updateIndex(operation: IndexOperation, type: IndexType, value: unknown): Promise<void> {
     switch (type) {
       case IndexType.TxHash: {
         const block = value

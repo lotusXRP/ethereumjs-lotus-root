@@ -232,8 +232,8 @@ const calculateRewards = async (
     return Array.from({ length: priorityFeePercentiles.length }, () => BIGINT_0)
   }
 
-  const blockRewards: bigint[] = []
-  const txGasUsed: bigint[] = []
+  const blockRewards: readonly bigint[] = []
+  const txGasUsed: readonly bigint[] = []
   const baseFee = block.header.baseFeePerGas
   const receipts = await receiptsManager.getReceipts(block.hash())
 
@@ -565,7 +565,7 @@ export class Eth {
     if (transaction.gas === undefined) {
       // If no gas limit is specified use the last block gas limit as an upper bound.
       const latest = await this._chain.getCanonicalHeadHeader()
-      transaction.gas = latest.gasLimit as any
+      transaction.gas = latest.gasLimit as unknown
     }
 
     if (transaction.gasPrice === undefined && transaction.maxFeePerGas === undefined) {
@@ -805,7 +805,7 @@ export class Eth {
 
       const tx = block.transactions[txIndex]
       return toJSONRPCTx(tx, block, txIndex)
-    } catch (error: any) {
+    } catch (error: unknown) {
       throw {
         code: INVALID_PARAMS,
         message: error.message.toString(),
@@ -830,7 +830,7 @@ export class Eth {
 
       const tx = block.transactions[txIndex]
       return toJSONRPCTx(tx, block, txIndex)
-    } catch (error: any) {
+    } catch (error: unknown) {
       throw {
         code: INVALID_PARAMS,
         message: error.message.toString(),
@@ -1055,7 +1055,7 @@ export class Eth {
     if (blockHash !== undefined) {
       try {
         from = to = await this._chain.getBlock(hexToBytes(blockHash))
-      } catch (error: any) {
+      } catch (error: unknown) {
         throw {
           code: INVALID_PARAMS,
           message: 'unknown blockHash',
@@ -1174,7 +1174,7 @@ export class Eth {
       } else {
         tx = createTxFromRLP(txBuf, { common })
       }
-    } catch (e: any) {
+    } catch (e: unknown) {
       throw {
         code: PARSE_ERROR,
         message: `serialized tx data could not be parsed (${e.message})`,
@@ -1194,7 +1194,7 @@ export class Eth {
     try {
       await txPool.add(tx, true)
       txPool.sendNewTxHashes([[tx.type], [tx.serialize().byteLength], [tx.hash()]], pool.peers)
-    } catch (error: any) {
+    } catch (error: unknown) {
       throw {
         code: INVALID_PARAMS,
         message: error.message ?? error.toString(),

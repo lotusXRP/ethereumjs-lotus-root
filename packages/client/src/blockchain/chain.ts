@@ -278,7 +278,7 @@ export class Chain {
   async close(): Promise<boolean | void> {
     if (!this.opened) return false
     this.reset()
-    await (this.blockchain.db as any)?.close?.()
+    await (this.blockchain.db as unknown)?.close?.()
     this.opened = false
   }
 

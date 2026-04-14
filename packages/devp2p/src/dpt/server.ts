@@ -54,7 +54,7 @@ export class Server {
       this._socket.on('message', (msg: Uint8Array, rinfo: RemoteInfo) => {
         try {
           this._handler(msg, rinfo)
-        } catch (err: any) {
+        } catch (err: unknown) {
           this.events.emit('error', err)
         }
       })
@@ -66,7 +66,7 @@ export class Server {
       typeof window === 'undefined' ? (process?.env?.DEBUG?.includes('ethjs') ?? false) : false
   }
 
-  bind(...args: any[]) {
+  bind(...args: unknown[]) {
     this._isAliveCheck()
     if (this.DEBUG) {
       this._debug('call .bind')
@@ -75,7 +75,7 @@ export class Server {
     if (this._socket) this._socket.bind(...args)
   }
 
-  destroy(...args: any[]) {
+  destroy(...args: unknown[]) {
     this._isAliveCheck()
     if (this.DEBUG) {
       this._debug('call .destroy')
@@ -136,7 +136,7 @@ export class Server {
     if (this._socket === null) throw EthereumJSErrorWithoutCode('Server already destroyed')
   }
 
-  _send(peer: PeerInfo, typename: string, data: any) {
+  _send(peer: PeerInfo, typename: string, data: unknown) {
     if (this.DEBUG) {
       this.debug(
         typename,
@@ -219,7 +219,7 @@ export class Server {
       case 'neighbours': {
         this.events.emit(
           'peers',
-          info.data.peers.map((peer: any) => peer.endpoint),
+          info.data.peers.map((peer: unknown) => peer.endpoint),
         )
         break
       }

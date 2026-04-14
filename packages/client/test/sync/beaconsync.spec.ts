@@ -9,13 +9,13 @@ import { ReverseBlockFetcher } from '../../src/sync/fetcher/reverseblockfetcher.
 import { Skeleton } from '../../src/sync/index.js'
 
 describe('[BeaconSynchronizer]', async () => {
-  const execution: any = { run: () => {} }
+  const execution: unknown = { run: () => {} }
   class PeerPool {
     open() {}
     close() {}
     idle() {}
-    ban(_peer: any) {}
-    peers: any[]
+    ban(_peer: unknown) {}
+    peers: unknown[]
 
     constructor(_opts = undefined) {
       this.peers = []
@@ -36,7 +36,7 @@ describe('[BeaconSynchronizer]', async () => {
 
   it('should initialize correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     const sync = new BeaconSynchronizer({ config, pool, chain, execution, skeleton })
@@ -45,13 +45,13 @@ describe('[BeaconSynchronizer]', async () => {
 
   it('should open', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     const sync = new BeaconSynchronizer({ config, pool, chain, execution, skeleton })
-    ;(sync as any).pool.open = td.func<PeerPool['open']>()
-    ;(sync as any).pool.peers = []
-    td.when((sync as any).pool.open()).thenResolve(null)
+    ;(sync as unknown).pool.open = td.func<PeerPool['open']>()
+    ;(sync as unknown).pool.peers = []
+    td.when((sync as unknown).pool.open()).thenResolve(null)
     await sync.open()
     assert.ok(true, 'opened')
     await sync.close()
@@ -59,7 +59,7 @@ describe('[BeaconSynchronizer]', async () => {
 
   it('should get height', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     const sync = new BeaconSynchronizer({ config, pool, chain, execution, skeleton })
@@ -82,11 +82,11 @@ describe('[BeaconSynchronizer]', async () => {
 
   it('should find best', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     const sync = new BeaconSynchronizer({ config, pool, chain, execution, skeleton })
-    ;(sync as any).running = true
+    ;(sync as unknown).running = true
     const peers = [
       {
         eth: { getBlockHeaders: td.func(), status: { bestHash: 'hash1' }, inbound: false },
@@ -115,8 +115,8 @@ describe('[BeaconSynchronizer]', async () => {
       BigInt(1),
       [{ number: BigInt(10) }],
     ])
-    ;(sync as any).pool = { peers }
-    ;(sync as any).forceSync = true
+    ;(sync as unknown).pool = { peers }
+    ;(sync as unknown).forceSync = true
     assert.equal(await sync.best(), <any>peers[1], 'found best')
     await sync.stop()
     await sync.close()
@@ -129,7 +129,7 @@ describe('[BeaconSynchronizer]', async () => {
       accountCache: 10000,
       storageCache: 1000,
     })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     skeleton['getSyncStatus'] = td.func<(typeof skeleton)['getSyncStatus']>()
@@ -144,31 +144,31 @@ describe('[BeaconSynchronizer]', async () => {
           hash: () => new Uint8Array(0),
         }
       },
-    } as any)
+    } as unknown)
     td.when(ReverseBlockFetcher.prototype.fetch(), { delay: 100, times: 3 }).thenResolve(false)
-    ;(skeleton as any).status.progress.subchains = [
+    ;(skeleton as unknown).status.progress.subchains = [
       { head: BigInt(10), tail: BigInt(6) },
       { head: BigInt(4), tail: BigInt(2) },
     ]
-    ;(sync as any).chain = {
+    ;(sync as unknown).chain = {
       blocks: { height: BigInt(0) },
     }
-    sync.config.logger.addListener('data', (data: any) => {
+    sync.config.logger.addListener('data', (data: unknown) => {
       if ((data.message as string).includes('first=5 count=5'))
         assert.ok(true, 'should sync block 5 and target chain start')
     })
     await sync.sync()
     sync.config.logger.removeAllListeners()
-    sync.config.logger.addListener('data', (data: any) => {
+    sync.config.logger.addListener('data', (data: unknown) => {
       if ((data.message as string).includes('first=1 count=1'))
         assert.ok(true, 'should sync block 1 and target chain start')
     })
-    ;(skeleton as any).status.progress.subchains = [{ head: BigInt(10), tail: BigInt(2) }]
+    ;(skeleton as unknown).status.progress.subchains = [{ head: BigInt(10), tail: BigInt(2) }]
     await sync.sync()
     sync.config.logger.removeAllListeners()
-    ;(skeleton as any).status.progress.subchains = [{ head: BigInt(10), tail: BigInt(6) }]
-    ;(sync as any).chain = { blocks: { height: BigInt(4) } }
-    sync.config.logger.addListener('data', (data: any) => {
+    ;(skeleton as unknown).status.progress.subchains = [{ head: BigInt(10), tail: BigInt(6) }]
+    ;(sync as unknown).chain = { blocks: { height: BigInt(4) } }
+    sync.config.logger.addListener('data', (data: unknown) => {
       if ((data.message as string).includes('first=5 count=1'))
         assert.ok(true, 'should sync block 5 with count 1')
     })
@@ -183,7 +183,7 @@ describe('[BeaconSynchronizer]', async () => {
       accountCache: 10000,
       storageCache: 1000,
     })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     skeleton['getSyncStatus'] = td.func<(typeof skeleton)['getSyncStatus']>()
@@ -197,14 +197,14 @@ describe('[BeaconSynchronizer]', async () => {
           hash: () => new Uint8Array(0),
         }
       },
-    } as any)
+    } as unknown)
     td.when(ReverseBlockFetcher.prototype.fetch(), { delay: 100, times: 1 }).thenResolve(false)
-    ;(skeleton as any).status.progress.subchains = [{ head: BigInt(10), tail: BigInt(6) }]
-    ;(sync as any).chain = {
+    ;(skeleton as unknown).status.progress.subchains = [{ head: BigInt(10), tail: BigInt(6) }]
+    ;(sync as unknown).chain = {
       // Make height > tail so that skeletonSubchainMergeMinimum is triggered
       blocks: { height: BigInt(100) },
     }
-    sync.config.logger.addListener('data', (data: any) => {
+    sync.config.logger.addListener('data', (data: unknown) => {
       if ((data.message as string).includes('first=5 count=5'))
         assert.ok(true, 'should sync block 5 and target chain start')
     })
@@ -214,13 +214,13 @@ describe('[BeaconSynchronizer]', async () => {
 
   it('should extend and set with a valid head', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     const sync = new BeaconSynchronizer({ config, pool, chain, execution, skeleton })
     const head = createBlock({ header: { number: BigInt(15) } })
     await skeleton['putBlock'](head)
-    ;(skeleton as any).status.progress.subchains = [
+    ;(skeleton as unknown).status.progress.subchains = [
       {
         head: BigInt(15),
         tail: BigInt(11),
@@ -247,14 +247,14 @@ describe('[BeaconSynchronizer]', async () => {
 
   it('syncWithPeer should return early if skeleton is already linked', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const skeleton = new Skeleton({ chain, config, metaDB: new MemoryLevel() })
     skeleton.isLinked = () => true // stub
     const sync = new BeaconSynchronizer({ config, pool, chain, execution, skeleton })
     await sync.open()
     assert.equal(
-      await sync.syncWithPeer({} as any),
+      await sync.syncWithPeer({} as unknown),
       false,
       `syncWithPeer should return false as nothing to sync`,
     )

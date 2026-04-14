@@ -432,10 +432,10 @@ export class CLConnectionManager {
  * specifying an appropriate handler
  */
 export function middleware(
-  methodFn: (params: any[]) => Promise<any>,
-  handler: (params: any[], response: any, errormsg: any) => void,
-): any {
-  return function (params: any[] = []) {
+  methodFn: (params: unknown[]) => Promise<any>,
+  handler: (params: unknown[], response: unknown, errormsg: unknown) => void,
+): unknown {
+  return function (params: unknown[] = []) {
     return methodFn(params)
       .then((response) => {
         handler(params, response, undefined)

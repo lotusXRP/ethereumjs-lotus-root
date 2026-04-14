@@ -7,8 +7,8 @@ const taskExecutor = new PrioritizedTaskExecutor(2)
 describe('prioritized task executor test', () => {
   it('should work', () => {
     const tasks = [1, 2, 3, 4]
-    const callbacks = [] as any
-    const executionOrder = [] as any
+    const callbacks = [] as unknown
+    const executionOrder = [] as unknown
     for (const task of tasks) {
       taskExecutor.executeOrQueue(task, function (cb: Function) {
         executionOrder.push(task)

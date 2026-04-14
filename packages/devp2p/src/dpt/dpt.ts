@@ -94,11 +94,11 @@ export class DPT {
       typeof window === 'undefined' ? (process?.env?.DEBUG?.includes('ethjs') ?? false) : false
   }
 
-  bind(...args: any[]): void {
+  bind(...args: unknown[]): void {
     this._server.bind(...args)
   }
 
-  destroy(...args: any[]): void {
+  destroy(...args: unknown[]): void {
     clearInterval(this._refreshIntervalId)
     this._server.destroy(...args)
   }
@@ -144,7 +144,7 @@ export class DPT {
       if (peer.id !== undefined) {
         this._confirmedPeers.add(bytesToUnprefixedHex(peer.id))
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.events.emit('error', error)
       return
     }
@@ -170,7 +170,7 @@ export class DPT {
       this.events.emit('peer:new', peer)
       this._kbucket.add(peer)
       return peer
-    } catch (err: any) {
+    } catch (err: unknown) {
       this._banlist.add(obj, 300000) // 5 min * 60 * 1000
       throw err
     }

@@ -8,7 +8,7 @@ import type { Block, BlockHeader } from '@ethereumjs/block'
 import type { Debugger } from 'debug'
 
 export type MinimalEthashInterface = {
-  cacheDB?: any
+  cacheDB?: unknown
   verifyPOW(block: Block): Promise<boolean>
 }
 

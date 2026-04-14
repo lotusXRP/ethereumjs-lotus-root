@@ -99,7 +99,7 @@ export class CheckpointDB implements DB {
     const { keyValueMap } = this.checkpoints.pop()!
     if (!this.hasCheckpoints()) {
       // This was the final checkpoint, we should now commit and flush everything to disk
-      const batchOp: BatchDBOp[] = []
+      const batchOp: readonly BatchDBOp[] = []
       for (const [key, value] of keyValueMap.entries()) {
         if (value === undefined) {
           batchOp.push({

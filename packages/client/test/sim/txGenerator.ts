@@ -29,7 +29,7 @@ const BLOB_SIZE = BYTES_PER_FIELD_ELEMENT * FIELD_ELEMENTS_PER_BLOB
 const pkey = hexToBytes('0x45a915e4d060149eb4365960e6a7a45f334393093061116b197e3240065ff2d8')
 const sender = createAddressFromPrivateKey(pkey)
 const kzg = new microEthKZG(trustedSetup)
-function get_padded(data: any, blobs_len: number) {
+function get_padded(data: unknown, blobs_len: number) {
   const pData = new Uint8Array(blobs_len * USEFUL_BYTES_PER_BLOB)
   const dataLen = (data as Uint8Array).byteLength
   pData.fill(data, 0, dataLen)
@@ -38,19 +38,19 @@ function get_padded(data: any, blobs_len: number) {
   return pData
 }
 
-function get_blob(data: any) {
+function get_blob(data: unknown) {
   const blob = new Uint8Array(BLOB_SIZE)
   for (let i = 0; i < FIELD_ELEMENTS_PER_BLOB; i++) {
     const chunk = new Uint8Array(32)
     chunk.fill(data.subarray(i * 31, (i + 1) * 31), 0, 31)
-    blob.fill(chunk as any, i * 32, (i + 1) * 32)
+    blob.fill(chunk as unknown, i * 32, (i + 1) * 32)
   }
 
   return blob
 }
 
 // ref: https://github.com/asn-d6/blobbers/blob/packing_benchmarks/src/packer_naive.rs
-function get_blobs(data: any) {
+function get_blobs(data: unknown) {
   data = hexToBytes(data)
   const len = (data as Uint8Array).byteLength
   if (len === 0) {
@@ -64,7 +64,7 @@ function get_blobs(data: any) {
 
   const pData = get_padded(data, blobs_len)
 
-  const blobs: Uint8Array[] = []
+  const blobs: readonly Uint8Array[] = []
   for (let i = 0; i < blobs_len; i++) {
     const chunk = pData.subarray(i * USEFUL_BYTES_PER_BLOB, (i + 1) * USEFUL_BYTES_PER_BLOB)
     const blob = get_blob(chunk)
@@ -84,7 +84,7 @@ async function getNonce(client: Client, account: string) {
   const nonce = await client.request('eth_getTransactionCount', [account, 'latest'], 2.0)
   return nonce.result
 }
-async function run(data: any) {
+async function run(data: unknown) {
   const client = Client.http({ port: parseInt(clientPort) })
   let done = false
   while (!done) {
@@ -160,7 +160,7 @@ async function run(data: any) {
         await sleep(1000)
       }
     }
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.log(error)
     console.log(`Error retrieving blocks from ${error.config.url}: ${error.response.data}`)
     return false

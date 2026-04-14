@@ -26,11 +26,11 @@ import type { Block } from '@ethereumjs/block'
 import type { Blockchain, ConsensusDict } from '@ethereumjs/blockchain'
 import type { VM } from '@ethereumjs/vm'
 
-async function setupPreConditions(vm: VM, data: any) {
+async function setupPreConditions(vm: VM, data: unknown) {
   await vm.stateManager.checkpoint()
 
   for (const [addr, acct] of Object.entries(data.pre)) {
-    const { nonce, balance, storage, code } = acct as any
+    const { nonce, balance, storage, code } = acct as unknown
 
     const address = new Address(hexToBytes(addr))
     const account = createAccount({ nonce, balance })

@@ -65,7 +65,7 @@ describe('[Block]: block functions', () => {
     )
 
     const zero = new Uint8Array(0)
-    const headerArray: Uint8Array[] = []
+    const headerArray: readonly Uint8Array[] = []
     for (let item = 0; item < 15; item++) {
       headerArray.push(zero)
     }
@@ -148,7 +148,7 @@ describe('[Block]: block functions', () => {
     try {
       createBlockFromRLP(blockRlp, { common })
       assert.ok(true, 'should pass')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.fail('should not throw')
     }
   })
@@ -159,7 +159,7 @@ describe('[Block]: block functions', () => {
     try {
       createBlockFromRPC(testdataFromRPCGoerliData, [], { common })
       assert.ok(true, 'does not throw')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.fail('error thrown')
     }
   })
@@ -174,11 +174,11 @@ describe('[Block]: block functions', () => {
     const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
     const block = createBlockFromRLP(blockRlp, { common, freeze: false })
     await testTransactionValidation(block)
-    ;(block.header as any).transactionsTrie = new Uint8Array(32)
+    ;(block.header as unknown).transactionsTrie = new Uint8Array(32)
     try {
       await block.validateData()
       assert.fail('should throw')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok((error.message as string).includes('invalid transaction trie'))
     }
   })
@@ -199,7 +199,7 @@ describe('[Block]: block functions', () => {
     try {
       await block.validateData()
       assert.fail('should throw')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok((error.message as string).includes('unsigned'))
     }
   })
@@ -214,7 +214,7 @@ describe('[Block]: block functions', () => {
     const blockRlp = hexToBytes(testdataPreLondonData.blocks[0].rlp as PrefixedHexString)
     const block = createBlockFromRLP(blockRlp, { common, freeze: false })
     await testTransactionValidation(block)
-    ;(block.transactions[0] as any).gasPrice = BigInt(0)
+    ;(block.transactions[0] as unknown).gasPrice = BigInt(0)
     const result = block.getTransactionsValidationErrors()
     assert.ok(
       result[0].includes('tx unable to pay base fee (non EIP-1559 tx)'),
@@ -227,11 +227,11 @@ describe('[Block]: block functions', () => {
     const blockRlp = hexToBytes(testdataPreLondon2Data.blocks[2].rlp as PrefixedHexString)
     const block = createBlockFromRLP(blockRlp, { common, freeze: false })
     assert.equal(block.uncleHashIsValid(), true)
-    ;(block.header as any).uncleHash = new Uint8Array(32)
+    ;(block.header as unknown).uncleHash = new Uint8Array(32)
     try {
       await block.validateData()
       assert.fail('should throw')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok((error.message as string).includes('invalid uncle hash'))
     }
   })
@@ -254,7 +254,7 @@ describe('[Block]: block functions', () => {
       try {
         await fn
         assert.fail('should throw')
-      } catch (e: any) {
+      } catch (e: unknown) {
         assert.ok((e.message as string).includes(errorMsg))
       }
     }
@@ -342,7 +342,7 @@ describe('[Block]: block functions', () => {
   it('should error on invalid params', () => {
     assert.throws(
       () => {
-        createBlockFromRLP('1' as any)
+        createBlockFromRLP('1' as unknown)
       },
       undefined,
       undefined,
@@ -350,7 +350,7 @@ describe('[Block]: block functions', () => {
     )
     assert.throws(
       () => {
-        createBlockFromBytesArray([1, 2, 3, 4] as any)
+        createBlockFromBytesArray([1, 2, 3, 4] as unknown)
       },
       undefined,
       undefined,

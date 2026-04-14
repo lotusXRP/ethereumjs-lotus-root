@@ -6,7 +6,7 @@ import { dummy } from './helpers.js'
 
 import type { LegacyTx } from '@ethereumjs/tx'
 
-export function mockBlockchain(options: any = {}) {
+export function mockBlockchain(options: unknown = {}) {
   const number = options.number ?? '0x444444'
   const blockHash =
     options.hash ?? '0x910abca1728c53e8d6df870dd7af5352e974357dc58205dea1676be17ba6becf'
@@ -28,7 +28,7 @@ export function mockBlockchain(options: any = {}) {
   }
   return {
     blocks: { latest: block },
-    getBlock: async (val: any) => {
+    getBlock: async (val: unknown) => {
       if (val instanceof Uint8Array && equalsBytes(val, new Uint8Array(32))) {
         throw Error
       }

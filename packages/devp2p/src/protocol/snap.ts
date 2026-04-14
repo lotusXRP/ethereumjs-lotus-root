@@ -60,7 +60,7 @@ export class SNAP extends Protocol {
    * @param code Message code
    * @param payload Payload (including reqId, e.g. `[1, [437000, 1, 0, 0]]`)
    */
-  sendMessage(code: SNAP.MESSAGE_CODES, payload: any) {
+  sendMessage(code: SNAP.MESSAGE_CODES, payload: unknown) {
     if (this.DEBUG) {
       this.debug(
         this.getMsgPrefix(code),

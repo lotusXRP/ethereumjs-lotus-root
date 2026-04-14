@@ -38,7 +38,7 @@ describe('RPC State Manager initialization tests', async () => {
     const util = await vi.importActual('@ethereumjs/util')
     return {
       ...util,
-      fetchFromProvider: vi.fn().mockImplementation(async (url, { method, params }: any) => {
+      fetchFromProvider: vi.fn().mockImplementation(async (url, { method, params }: unknown) => {
         const res = await getValues(method, 1, params)
         return res.result
       }),
@@ -62,7 +62,7 @@ describe('RPC State Manager initialization tests', async () => {
 
     const invalidProvider = 'google.com'
     assert.throws(
-      () => new RPCStateManager({ provider: invalidProvider as any, blockTag: 1n }),
+      () => new RPCStateManager({ provider: invalidProvider as unknown, blockTag: 1n }),
       undefined,
       undefined,
       'cannot instantiate state manager with invalid provider',
@@ -206,9 +206,9 @@ describe('RPC State Manager API tests', () => {
     assert.deepEqual({}, clearedStorage, 'storage cache should be empty after clear')
 
     try {
-      await createBlockFromJSONRPCProvider(provider, 'fakeBlockTag', {} as any)
+      await createBlockFromJSONRPCProvider(provider, 'fakeBlockTag', {} as unknown)
       assert.fail('should have thrown')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('expected blockTag to be block hash, bigint, hex prefixed string'),
         'threw with correct error when invalid blockTag provided',
@@ -263,7 +263,7 @@ describe('runTx test: replay mainnet transactions', () => {
 
     const blockTag = 15496077n
     common.setHardforkBy({ blockNumber: blockTag })
-    const tx = await createTxFromRPC(txData as any, { common })
+    const tx = await createTxFromRPC(txData as unknown, { common })
     const state = new RPCStateManager({
       provider,
       // Set the state manager to look at the state of the chain before the block has been executed
@@ -307,7 +307,7 @@ describe('runBlock test', () => {
         block.header.gasUsed,
         'should compute correct cumulative gas for block',
       )
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.fail(`should have successfully ran block; got error ${err.message}`)
     }
   })

@@ -94,7 +94,7 @@ export class Blockchain implements BlockchainInterface {
 
   /**
    * This is used to track which canonical blocks are deleted. After a method calls
-   * `_deleteCanonicalChainReferences`, if this array has any items, the
+   * `_deleteCanonicalChainReferences`, if this array has unknown items, the
    * `deletedCanonicalBlocks` event is emitted with the array as argument.
    */
   private _deletedBlocks: Block[] = []
@@ -346,7 +346,7 @@ export class Blockchain implements BlockchainInterface {
       }
       const header = await this._getHeader(hash, canonicalHead)
 
-      const dbOps: DBOp[] = []
+      const dbOps: readonly DBOp[] = []
       await this._deleteCanonicalChainReferences(canonicalHead + BIGINT_1, hash, dbOps)
       const ops = dbOps.concat(this._saveHeadOps())
 
@@ -632,7 +632,7 @@ export class Blockchain implements BlockchainInterface {
 
     // Check how many blocks we should get in order to validate the uncle.
     // In the worst case, we get 8 blocks, in the best case, we only get 1 block.
-    const canonicalBlockMap: Block[] = []
+    const canonicalBlockMap: readonly Block[] = []
     let lowestUncleNumber = block.header.number
 
     uncleHeaders.map((header) => {
@@ -759,14 +759,14 @@ export class Blockchain implements BlockchainInterface {
     reverse: boolean,
   ): Promise<Block[]> {
     return this.runWithLock<Block[]>(async () => {
-      const blocks: Block[] = []
+      const blocks: readonly Block[] = []
       let i = -1
 
       const nextBlock = async (blockId: Uint8Array | bigint | number): Promise<any> => {
         let block
         try {
           block = await this.getBlock(blockId)
-        } catch (err: any) {
+        } catch (err: unknown) {
           if (err.message.includes('not found in DB') === true) {
             return
           } else throw err
@@ -807,7 +807,7 @@ export class Blockchain implements BlockchainInterface {
         let number
         try {
           number = await this.dbManager.hashToNumber(hashes[mid])
-        } catch (err: any) {
+        } catch (err: unknown) {
           if (err.message.includes('not found in DB') === true) {
             number = undefined
           } else throw err
@@ -848,7 +848,7 @@ export class Blockchain implements BlockchainInterface {
    * @hidden
    */
   private async _delBlock(blockHash: Uint8Array) {
-    const dbOps: DBOp[] = []
+    const dbOps: readonly DBOp[] = []
 
     // get header
     const header = await this._getHeader(blockHash)
@@ -928,7 +928,7 @@ export class Blockchain implements BlockchainInterface {
     try {
       const childHeader = await this.getCanonicalHeader(blockNumber + BIGINT_1)
       await this._delChild(childHeader.hash(), childHeader.number, headHash, ops)
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (err.message.includes('not found in canonical chain') !== true) {
         throw err
       }
@@ -1008,7 +1008,7 @@ export class Blockchain implements BlockchainInterface {
             }
             // Successful execution of onBlock, move the head pointer
             blocksRanCounter++
-          } catch (error: any) {
+          } catch (error: unknown) {
             if ((error.message as string).includes('not found in DB')) {
               break
             } else {

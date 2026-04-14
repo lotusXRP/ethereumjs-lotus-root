@@ -10,18 +10,18 @@ import { EventEmitter } from 'eventemitter3'
  * @memberof module:net/protocol
  */
 export class Sender extends EventEmitter {
-  private _status: any
+  private _status: unknown
 
   constructor() {
     super()
     this._status = null
   }
 
-  get status(): any {
+  get status(): unknown {
     return this._status
   }
 
-  set status(status: any) {
+  set status(status: unknown) {
     this._status = status
     this.emit('status', status)
   }
@@ -30,7 +30,7 @@ export class Sender extends EventEmitter {
    * Send a status to peer
    * @param status
    */
-  sendStatus(_status: any) {
+  sendStatus(_status: unknown) {
     throw EthereumJSErrorWithoutCode('Unimplemented')
   }
 
@@ -39,7 +39,7 @@ export class Sender extends EventEmitter {
    * @param code message code
    * @param rlpEncodedData rlp encoded message payload
    */
-  sendMessage(_code: number, _rlpEncodedData: any[] | Uint8Array) {
+  sendMessage(_code: number, _rlpEncodedData: unknown[] | Uint8Array) {
     throw EthereumJSErrorWithoutCode('Unimplemented')
   }
 }

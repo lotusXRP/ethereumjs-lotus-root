@@ -7,14 +7,14 @@ import { Config } from '../../../src/config.js'
 import { Event } from '../../../src/types.js'
 
 class RlpxPeer extends EventEmitter {
-  accept(_: any, _2: any) {}
+  accept(_: unknown, _2: unknown) {}
   getId() {
     return new Uint8Array([1])
   }
-  getDisconnectPrefix(_: any) {
+  getDisconnectPrefix(_: unknown) {
     return 'MockedReason'
   }
-  static capabilities(_: any) {
+  static capabilities(_: unknown) {
     return []
   }
   _socket = { remoteAddress: 'mock', remotePort: 101 }
@@ -30,11 +30,11 @@ vi.doMock('../../../src/net/peer/rlpxpeer', () => {
 })
 
 class RLPx extends EventEmitter {
-  listen(_: any, _2: any) {}
+  listen(_: unknown, _2: unknown) {}
 }
 RLPx.prototype.listen = vi.fn()
 class DPT extends EventEmitter {
-  bind(_: any, _2: any) {}
+  bind(_: unknown, _2: unknown) {}
   getDnsPeers() {}
 }
 DPT.prototype.bind = vi.fn()
@@ -69,9 +69,9 @@ describe('[RlpxServer]', async () => {
     const server = new RlpxServer({
       config,
       bootnodes: '10.0.0.1:1234,10.0.0.2:1234',
-    }) as any
-    ;(server as any).initDpt = vi.fn()
-    ;(server as any).initRlpx = vi.fn()
+    }) as unknown
+    ;(server as unknown).initDpt = vi.fn()
+    ;(server as unknown).initRlpx = vi.fn()
     server.dpt = {
       destroy: vi.fn(),
       bootstrap: vi.fn((input) => {
@@ -88,12 +88,12 @@ describe('[RlpxServer]', async () => {
       }),
     }
     server.rlpx = { destroy: vi.fn() }
-    server.config.events.on(Event.PEER_ERROR, (err: any) =>
+    server.config.events.on(Event.PEER_ERROR, (err: unknown) =>
       assert.equal(err.message, 'err0', 'got error'),
     )
     await server.start()
-    expect((server as any).initDpt).toHaveBeenCalled()
-    expect((server as any).initRlpx).toHaveBeenCalled()
+    expect((server as unknown).initDpt).toHaveBeenCalled()
+    expect((server as unknown).initRlpx).toHaveBeenCalled()
     assert.ok(server.running, 'started')
     assert.notOk(await server.start(), 'already started')
     await server.stop()
@@ -113,9 +113,9 @@ describe('[RlpxServer]', async () => {
     const server = new RlpxServer({
       config,
       dnsNetworks: ['enrtree:A'],
-    }) as any
-    ;(server as any).initDpt = vi.fn()
-    ;(server as any).initRlpx = vi.fn()
+    }) as unknown
+    ;(server as unknown).initDpt = vi.fn()
+    ;(server as unknown).initRlpx = vi.fn()
     server.rlpx = { destroy: vi.fn() }
     server.dpt = {
       destroy: vi.fn(),
@@ -136,10 +136,10 @@ describe('should return rlpx server info with ip4 as default', async () => {
   const server = new RlpxServer({
     config,
     bootnodes: '10.0.0.1:1234,10.0.0.2:1234',
-  }) as any
+  }) as unknown
   const _nodeInfo = server.getRlpxInfo()
-  ;(server as any).initDpt = vi.fn()
-  ;(server as any).initRlpx = vi.fn()
+  ;(server as unknown).initDpt = vi.fn()
+  ;(server as unknown).initRlpx = vi.fn()
   server.dpt = {
     destroy: vi.fn(),
     getDnsPeers: vi.fn(),
@@ -156,7 +156,7 @@ describe('should return rlpx server info with ip4 as default', async () => {
         throw new Error('err0')
     }),
   }
-  ;(server as any).rlpx = { destroy: vi.fn() }
+  ;(server as unknown).rlpx = { destroy: vi.fn() }
 
   server.rlpx!.id = hexToBytes(`0x${mockId}`)
   await server.start()
@@ -204,8 +204,8 @@ describe('should return rlpx server info with ip6', async () => {
       )
         throw new Error('err0')
     }),
-  } as any
-  ;(server as any).rlpx = { destroy: vi.fn() }
+  } as unknown
+  ;(server as unknown).rlpx = { destroy: vi.fn() }
 
   //@ts-expect-error
   server.rlpx!.id = hexToBytes(`0x${mockId}`)
@@ -265,14 +265,14 @@ describe('should ban peer', async () => {
         assert.equal(maxAge, 1234, 'got correct maxAge')
       })
     }),
-  } as any
-  ;(server as any).rlpx = { destroy: vi.fn(), disconnect: vi.fn() }
+  } as unknown
+  ;(server as unknown).rlpx = { destroy: vi.fn(), disconnect: vi.fn() }
   server.ban('112233', 1234)
 })
 describe('should init dpt', async () => {
   const config = new Config({ accountCache: 10000, storageCache: 1000 })
   const server = new RlpxServer({ config })
-  ;(server as any).initDpt().catch((error: Error) => {
+  ;(server as unknown).initDpt().catch((error: Error) => {
     throw error
   })
   config.events.on(Event.SERVER_ERROR, (err) =>
@@ -302,12 +302,12 @@ describe('should handles errors from id-less peers', async () => {
       assert.equal(err.message, 'err0', 'got error')
     })
   })
-  server.rlpx!.events.emit('peer:error', rlpxPeer as any, new Error('err0'))
+  server.rlpx!.events.emit('peer:error', rlpxPeer as unknown, new Error('err0'))
 })
 describe('should init rlpx', async () => {
   const config = new Config({ accountCache: 10000, storageCache: 1000 })
   const server = new RlpxServer({ config })
-  const rlpxPeer = new RlpxPeer() as any
+  const rlpxPeer = new RlpxPeer() as unknown
 
   rlpxPeer.getId = vi.fn().mockReturnValue(new Uint8Array([1]))
   RlpxPeer.prototype.accept = vi.fn((input) => {
@@ -317,7 +317,7 @@ describe('should init rlpx', async () => {
       throw new Error('expected input check has failed')
     }
   })
-  ;(server as any).initRlpx().catch((error: Error) => {
+  ;(server as unknown).initRlpx().catch((error: Error) => {
     throw error
   })
   config.events.on(Event.PEER_CONNECTED, (peer) =>
@@ -341,9 +341,9 @@ describe('should init rlpx', async () => {
     }),
   )
   server.rlpx!.events.emit('peer:added', rlpxPeer)
-  server['peers'].set('01', { id: '01' } as any)
+  server['peers'].set('01', { id: '01' } as unknown)
   server.rlpx!.events.emit('peer:removed', rlpxPeer, '', true)
   server.rlpx!.events.emit('peer:error', rlpxPeer, new Error('err0'))
-  ;(server.rlpx!.id as any) = hexToBytes('0xff')
+  ;(server.rlpx!.id as unknown) = hexToBytes('0xff')
   server.rlpx!.events.emit('listening')
 })

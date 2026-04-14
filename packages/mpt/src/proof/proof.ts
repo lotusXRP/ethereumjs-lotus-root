@@ -25,7 +25,7 @@ export async function verifyMerkleProof(
     const proofTrie = await createMPTFromProof(proof, opts)
     const value = await proofTrie.get(key, true)
     return value
-  } catch (err: any) {
+  } catch (err: unknown) {
     throw EthereumJSErrorWithoutCode('Invalid proof provided')
   }
 }
@@ -116,7 +116,7 @@ export async function verifyMPTWithMerkleProof(
   })
   try {
     await updateMPTFromMerkleProof(proofTrie, proof, true)
-  } catch (e: any) {
+  } catch (e: unknown) {
     throw EthereumJSErrorWithoutCode('Invalid proof nodes given')
   }
   try {
@@ -127,7 +127,7 @@ export async function verifyMPTWithMerkleProof(
     const value = await proofTrie.get(trie['appliedKey'](key), true)
     trie['DEBUG'] && trie['debug'](`PROOF VERIFIED`, ['VERIFY_PROOF'])
     return value
-  } catch (err: any) {
+  } catch (err: unknown) {
     if (err.message === 'Missing node in DB') {
       throw EthereumJSErrorWithoutCode('Invalid proof provided')
     } else {

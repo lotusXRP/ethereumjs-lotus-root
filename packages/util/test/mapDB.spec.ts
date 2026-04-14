@@ -56,7 +56,7 @@ describe('MapDB: batch', () => {
       { type: 'del', key: 'key1' },
     ]
 
-    await mapDB.batch(opStack as any)
+    await mapDB.batch(opStack as unknown)
 
     const result1 = await mapDB.get('key1')
     const result2 = await mapDB.get('key2')

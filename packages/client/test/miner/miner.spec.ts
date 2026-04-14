@@ -69,7 +69,7 @@ class FakeChain {
   getCanonicalHeadHeader() {
     return createBlockHeader()
   }
-  blockchain: any = {
+  blockchain: unknown = {
     putBlock: async () => {},
     consensus: {
       cliqueActiveSigners: () => [A.address],
@@ -197,7 +197,7 @@ const txA03 = createTx(A, B, 2, 1, 3000000000) // A -> B, nonce: 2, value: 1, 3x
 const txB01 = createTx(B, A, 0, 1, 2500000000) // B -> A, nonce: 0, value: 1, 2.5x gasPrice
 
 describe('should initialize correctly', () => {
-  const chain = new FakeChain() as any
+  const chain = new FakeChain() as unknown
   const service = new FullEthereumService({
     config: customConfig,
     chain,
@@ -221,7 +221,7 @@ describe('should initialize correctly', () => {
 })
 
 describe('assembleBlocks() -> with a single tx', async () => {
-  const chain = new FakeChain() as any
+  const chain = new FakeChain() as unknown
   const service = new FullEthereumService({
     config: customConfig,
     chain,
@@ -251,12 +251,12 @@ describe('assembleBlocks() -> with a single tx', async () => {
     miner.stop()
     txPool.stop()
   }
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   await wait(500)
 })
 
 describe('assembleBlocks() -> with a hardfork mismatching tx', async () => {
-  const chain = new FakeChain() as any
+  const chain = new FakeChain() as unknown
   const service = new FullEthereumService({
     config: goerliConfig,
     chain,
@@ -296,12 +296,12 @@ describe('assembleBlocks() -> with a hardfork mismatching tx', async () => {
     miner.stop()
     txPool.stop()
   }
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   await wait(500)
 })
 
 describe('assembleBlocks() -> with multiple txs, properly ordered by gasPrice and nonce', async () => {
-  const chain = new FakeChain() as any
+  const chain = new FakeChain() as unknown
   const _config = {
     ...customConfig,
   }
@@ -326,7 +326,7 @@ describe('assembleBlocks() -> with multiple txs, properly ordered by gasPrice an
   await txPool.add(txB01)
 
   // disable consensus to skip PoA block signer validation
-  ;(vm.blockchain as any)._validateConsensus = false
+  ;(vm.blockchain as unknown)._validateConsensus = false
 
   chain.putBlocks = (blocks: Block[]) => {
     it('should be properly ordered by gasPrice and nonce', () => {
@@ -340,12 +340,12 @@ describe('assembleBlocks() -> with multiple txs, properly ordered by gasPrice an
     miner.stop()
     txPool.stop()
   }
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   await wait(500)
 })
 
 describe('assembleBlocks() -> with saveReceipts', async () => {
-  const chain = new FakeChain() as any
+  const chain = new FakeChain() as unknown
   const config = new Config({
     accountCache: 10000,
     storageCache: 1000,
@@ -381,7 +381,7 @@ describe('assembleBlocks() -> with saveReceipts', async () => {
   await txPool.add(txB01)
 
   // disable consensus to skip PoA block signer validation
-  ;(vm.blockchain as any)._validateConsensus = false
+  ;(vm.blockchain as unknown)._validateConsensus = false
 
   chain.putBlocks = async (blocks: Block[]) => {
     it('should be properly ordered by gasPrice and nonce', async () => {
@@ -395,7 +395,7 @@ describe('assembleBlocks() -> with saveReceipts', async () => {
     miner.stop()
     txPool.stop()
   }
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   it('should save receipt', async () => {
     const receipt = await receiptsManager!.getReceipts(txB01.hash())
     assert.ok(receipt, 'receipt should be saved')
@@ -430,7 +430,7 @@ describe('assembleBlocks() -> should not include tx under the baseFee', async ()
     mine: true,
     common,
   })
-  const chain = new FakeChain() as any
+  const chain = new FakeChain() as unknown
   const block = createBlock({}, { common })
   Object.defineProperty(chain, 'headers', {
     get() {
@@ -464,19 +464,19 @@ describe('assembleBlocks() -> should not include tx under the baseFee', async ()
     assert.fail('txPool should throw trying to add a tx with an invalid maxFeePerGas')
   }
   // disable consensus to skip PoA block signer validation
-  ;(vm.blockchain as any)._validateConsensus = false
+  ;(vm.blockchain as unknown)._validateConsensus = false
   ;(service.synchronizer as FullSynchronizer).handleNewBlock = async (block: Block) => {
     assert.equal(block.transactions.length, 0, 'should not include tx')
     miner.stop()
     txPool.stop()
   }
   await wait(500)
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   await wait(500)
 })
 
 describe("assembleBlocks() -> should stop assembling a block after it's full", async () => {
-  const chain = new FakeChain() as any
+  const chain = new FakeChain() as unknown
   const gasLimit = 100000
   const block = createBlock({ header: { gasLimit } }, { common: customCommon, setHardfork: true })
   Object.defineProperty(chain, 'headers', {
@@ -516,7 +516,7 @@ describe("assembleBlocks() -> should stop assembling a block after it's full", a
   await txPool.add(tx2ExceedsBlockGasLimit)
 
   // disable consensus to skip PoA block signer validation
-  ;(vm.blockchain as any)._validateConsensus = false
+  ;(vm.blockchain as unknown)._validateConsensus = false
 
   chain.putBlocks = (blocks: Block[]) => {
     it('should include tx', () => {
@@ -537,7 +537,7 @@ describe("assembleBlocks() -> should stop assembling a block after it's full", a
 /**
 
 describe.skip('assembleBlocks() -> should stop assembling when a new block is received', async () => {
-  const chain = new FakeChain() as any
+  const chain = new FakeChain() as unknown
   const config = new Config({
     accountCache: 10000,
     storageCache: 1000,
@@ -553,7 +553,7 @@ describe.skip('assembleBlocks() -> should stop assembling when a new block is re
 
   // stub chainUpdated so assemble isn't called again
   // when emitting Event.CHAIN_UPDATED in this test
-  ;(miner as any).chainUpdated = async () => {}
+  ;(miner as unknown).chainUpdated = async () => {}
 
   const { txPool } = service
   const { vm } = service.execution
@@ -577,12 +577,12 @@ describe.skip('assembleBlocks() -> should stop assembling when a new block is re
   chain.putBlocks = () => {
     assert.fail('should have stopped assembling when a new block was received')
   }
-  await (miner as any).queueNextAssembly(5)
+  await (miner as unknown).queueNextAssembly(5)
   await wait(5)
-  assert.ok((miner as any).assembling, 'miner should be assembling')
+  assert.ok((miner as unknown).assembling, 'miner should be assembling')
   config.events.emit(Event.CHAIN_UPDATED)
   await wait(25)
-  assert.notOk((miner as any).assembling, 'miner should have stopped assembling')
+  assert.notOk((miner as unknown).assembling, 'miner should have stopped assembling')
   miner.stop()
   txPool.stop()
 })
@@ -615,7 +615,7 @@ describe.skip('should handle mining over the london hardfork block', async () =>
   const { vm } = service.execution
   ;(vm.blockchain.consensus as CliqueConsensus).cliqueActiveSigners = () => [A.address] // stub
   vm.blockchain.validateHeader = vi.fn() // stub
-  ;(miner as any).chainUpdated = async () => {} // stub
+  ;(miner as unknown).chainUpdated = async () => {} // stub
   miner.start()
   await wait(100)
 
@@ -625,20 +625,20 @@ describe.skip('should handle mining over the london hardfork block', async () =>
   // stubbed configuration.
 
   // block 1: chainstart
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   await wait(100)
   config.execCommon.setHardforkBy({ blockNumber: 1 })
   assert.equal(config.execCommon.hardfork(), Hardfork.Chainstart)
 
   // block 2: berlin
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   await wait(100)
   config.execCommon.setHardforkBy({ blockNumber: 2 })
   assert.equal(config.execCommon.hardfork(), Hardfork.Berlin)
   const blockHeader2 = await chain.getCanonicalHeadHeader()
 
   // block 3: london
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   await wait(100)
   const blockHeader3 = await chain.getCanonicalHeadHeader()
   config.execCommon.setHardforkBy({ blockNumber: 3 })
@@ -652,7 +652,7 @@ describe.skip('should handle mining over the london hardfork block', async () =>
   assert.equal(blockHeader3.baseFeePerGas!, initialBaseFee, 'baseFee should be initial value')
 
   // block 4
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   await wait(100)
   const blockHeader4 = await chain.getCanonicalHeadHeader()
   config.execCommon.setHardforkBy({ blockNumber: 4 })
@@ -707,8 +707,8 @@ describe.skip('should handle mining ethash PoW', async () => {
     chain: 'devnet',
     hardfork: Hardfork.London,
   })
-  ;(common as any)._chainParams['genesis'].difficulty = 1
-  ;(common as any)._chainParams['genesis'].difficulty = 1
+  ;(common as unknown)._chainParams['genesis'].difficulty = 1
+  ;(common as unknown)._chainParams['genesis'].difficulty = 1
   const config = new Config({
     accountCache: 10000,
     storageCache: 1000,
@@ -723,8 +723,8 @@ describe.skip('should handle mining ethash PoW', async () => {
     chain,
   })
   const miner = new Miner({ config, service, skipHardForkValidation: true })
-  ;(chain.blockchain as any)._validateConsensus = false
-  ;(miner as any).chainUpdated = async () => {} // stub
+  ;(chain.blockchain as unknown)._validateConsensus = false
+  ;(miner as unknown).chainUpdated = async () => {} // stub
   miner.start()
   await wait(1000)
   config.events.on(Event.CHAIN_UPDATED, async () => {
@@ -732,7 +732,7 @@ describe.skip('should handle mining ethash PoW', async () => {
     miner.stop()
     await chain.close()
   })
-  await (miner as any).queueNextAssembly(0)
+  await (miner as unknown).queueNextAssembly(0)
   await wait(10000)
 }, 200000)
  */

@@ -110,7 +110,7 @@ export class VMExecution extends Execution {
 
     if (this.config.vm !== undefined) {
       this.vm = this.config.vm
-      ;(this.vm as any).blockchain = this.chain.blockchain
+      ;(this.vm as unknown).blockchain = this.chain.blockchain
     }
 
     if (this.metaDB) {
@@ -248,7 +248,7 @@ export class VMExecution extends Execution {
       // *inside* one state manager which takes another state manager?
       // That bloats the interface too much, this should be minimally a separate util method
       // or fully move to client
-      const verkleStateRoot = await (verkleStateManager as any).getTransitionStateRoot(
+      const verkleStateRoot = await (verkleStateManager as unknown).getTransitionStateRoot(
         merkleStateManager,
         merkleStateRoot,
       )
@@ -745,7 +745,7 @@ export class VMExecution extends Execution {
                   // set as new head block
                   headBlock = block
                   parentState = block.header.stateRoot
-                } catch (error: any) {
+                } catch (error: unknown) {
                   // only marked the block as invalid if it was an actual execution error
                   // for e.g. absence of executionWitness doesn't make a block invalid
                   if (!`${error.message}`.includes('Invalid executionWitness=null')) {

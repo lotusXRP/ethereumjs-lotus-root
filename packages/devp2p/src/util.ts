@@ -37,7 +37,7 @@ export function zfill(bytes: Uint8Array, size: number, leftpad: boolean = true):
   return leftpad ? concatBytes(pad, bytes) : concatBytes(bytes, pad)
 }
 
-export function xor(a: Uint8Array, b: any): Uint8Array {
+export function xor(a: Uint8Array, b: unknown): Uint8Array {
   const length = Math.min(a.length, b.length)
   const bytes = new Uint8Array(length)
   for (let i = 0; i < length; ++i) bytes[i] = a[i] ^ b[i]
@@ -97,8 +97,8 @@ export function formatLogData(data: string, verbose: boolean): string {
 
 export class Deferred<T> {
   promise: Promise<T>
-  resolve: (...args: any[]) => any = () => {}
-  reject: (...args: any[]) => any = () => {}
+  resolve: (...args: unknown[]) => any = () => {}
+  reject: (...args: unknown[]) => any = () => {}
   constructor() {
     this.promise = new Promise((resolve, reject) => {
       this.resolve = resolve
@@ -190,7 +190,7 @@ export const ipToBytes = (ip: string, bytes?: Uint8Array, offset: number = 0): U
       while (sections.length < 8) sections.push('0')
     } else if (sections.length < 8) {
       for (i = 0; i < sections.length && sections[i] !== ''; i++);
-      const argv: any = [i, 1]
+      const argv: unknown = [i, 1]
       for (i = 9 - sections.length; i > 0; i--) {
         argv.push('0')
       }

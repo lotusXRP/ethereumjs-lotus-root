@@ -21,7 +21,7 @@ export const DEFAULT_TESTS_PATH = path.resolve('../ethereum-tests')
 export async function getTests(
   onFile: Function,
   fileFilter: RegExp | string[] = /.json$/,
-  skipPredicate: (...args: any[]) => boolean = falsePredicate,
+  skipPredicate: (...args: unknown[]) => boolean = falsePredicate,
   directory: string,
   excludeDir: RegExp | string[] = [],
 ): Promise<string[]> {

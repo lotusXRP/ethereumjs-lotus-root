@@ -4,7 +4,7 @@ import { baseSetup } from '../helpers.js'
 
 const method = 'web3_sha3'
 
-function compareErrorCode(error: any, errorCode: any) {
+function compareErrorCode(error: unknown, errorCode: unknown) {
   assert.equal(
     error.code,
     errorCode,
@@ -12,7 +12,7 @@ function compareErrorCode(error: any, errorCode: any) {
   )
 }
 
-function compareErrorMsg(error: any, errorMsg: any) {
+function compareErrorMsg(error: unknown, errorMsg: unknown) {
   assert.equal(error.message, errorMsg, `should return "${errorMsg}" error message`)
 }
 

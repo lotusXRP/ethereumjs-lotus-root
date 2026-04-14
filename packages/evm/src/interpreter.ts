@@ -138,7 +138,7 @@ export interface InterpreterStep {
  * Parses and executes EVM bytecode.
  */
 export class Interpreter {
-  protected _vm: any
+  protected _vm: unknown
   protected _runState: RunState
   protected _stateManager: StateManagerInterface
   protected common: Common
@@ -328,7 +328,7 @@ export class Interpreter {
         if (overheadTimer !== undefined) {
           this.performanceLogger.unpauseTimer(overheadTimer)
         }
-      } catch (e: any) {
+      } catch (e: unknown) {
         // Revert access witness changes if we revert - per EIP-4762
         this._runState.env.accessWitness?.revert()
         if (overheadTimer !== undefined) {
@@ -463,7 +463,7 @@ export class Interpreter {
     if (this._evm.DEBUG) {
       // Create opTrace for debug functionality
       let hexStack = []
-      hexStack = eventObj.stack.map((item: any) => {
+      hexStack = eventObj.stack.map((item: unknown) => {
         return bigIntToHex(BigInt(item))
       })
 
@@ -507,7 +507,7 @@ export class Interpreter {
      * @property {BigInt} memoryWordCount current size of memory in words
      * @property {Address} codeAddress the address of the code which is currently being ran (this differs from `address` in a `DELEGATECALL` and `CALLCODE` call)
      */
-    await (this._evm as any)._emit('step', eventObj)
+    await (this._evm as unknown)._emit('step', eventObj)
   }
 
   // Returns all valid jump and jumpsub destinations.

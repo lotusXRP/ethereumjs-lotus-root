@@ -72,7 +72,7 @@ export class EVMPerformanceLogger {
   getLogs() {
     // Return nicely formatted logs
     function getLogsFor(obj: EVMPerformanceLogs) {
-      const output: EVMPerformanceLogOutput[] = []
+      const output: readonly EVMPerformanceLogOutput[] = []
       for (const key in obj) {
         const field = obj[key]
         const gasPerSecond = field.gasUsed / field.time

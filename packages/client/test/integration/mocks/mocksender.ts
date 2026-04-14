@@ -18,7 +18,7 @@ export class MockSender extends Sender {
   }
 
   init() {
-    this.receiver.on('data', ([protocol, code, payload]: any[]) => {
+    this.receiver.on('data', ([protocol, code, payload]: unknown[]) => {
       if (protocol !== this.protocol) return
       if (code === 0) {
         this.status = payload
@@ -28,11 +28,11 @@ export class MockSender extends Sender {
     })
   }
 
-  sendStatus(status: any) {
-    this.pushable.push([this.protocol, 0, status] as any)
+  sendStatus(status: unknown) {
+    this.pushable.push([this.protocol, 0, status] as unknown)
   }
 
-  sendMessage(code: any, data: any) {
-    this.pushable.push([this.protocol, code, data] as any)
+  sendMessage(code: unknown, data: unknown) {
+    this.pushable.push([this.protocol, code, data] as unknown)
   }
 }

@@ -196,7 +196,7 @@ function concatBytes(...arrays: Uint8Array[]): Uint8Array {
 
 // Global symbols in both browsers and Node.js since v11
 // See https://github.com/microsoft/TypeScript/issues/31535
-declare const TextEncoder: any
+declare const TextEncoder: unknown
 
 function utf8ToBytes(utf: string): Uint8Array {
   return new TextEncoder().encode(utf)
@@ -261,7 +261,7 @@ function toBytes(v: Input): Uint8Array {
  **/
 export function encode(input: Input): Uint8Array {
   if (Array.isArray(input)) {
-    const output: Uint8Array[] = []
+    const output: readonly Uint8Array[] = []
     let outputLength = 0
     for (let i = 0; i < input.length; i++) {
       const encoded = encode(input[i])
@@ -286,7 +286,7 @@ export function encode(input: Input): Uint8Array {
 export function decode(input: Input, stream?: false): Uint8Array | NestedUint8Array
 export function decode(input: Input, stream?: true): Decoded
 export function decode(input: Input, stream = false): Uint8Array | NestedUint8Array | Decoded {
-  if (typeof input === 'undefined' || input === null || (input as any).length === 0) {
+  if (typeof input === 'undefined' || input === null || (input as unknown).length === 0) {
     return Uint8Array.from([])
   }
 

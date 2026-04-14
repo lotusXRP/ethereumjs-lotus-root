@@ -27,15 +27,15 @@ import type { PrefixedHexString } from '@ethereumjs/util'
 import type { VerkleTree } from '@ethereumjs/verkle'
 import type * as tape from 'tape'
 
-function formatBlockHeader(data: any) {
-  const formatted: any = {}
+function formatBlockHeader(data: unknown) {
+  const formatted: unknown = {}
   for (const [key, value] of Object.entries(data) as [string, string][]) {
     formatted[key] = isHexString(value) ? value : BigInt(value)
   }
   return formatted
 }
 
-export async function runBlockchainTest(options: any, testData: any, t: tape.Test) {
+export async function runBlockchainTest(options: unknown, testData: unknown, t: tape.Test) {
   // ensure that the test data is the right fork data
   if (testData.network !== options.forkConfigTestSuite) {
     t.comment(`skipping test: no data available for ${options.forkConfigTestSuite}`)
@@ -152,9 +152,9 @@ export async function runBlockchainTest(options: any, testData: any, t: tape.Tes
     // The block library cannot be used, as this throws on certain EIP1559 blocks when trying to convert
     try {
       const blockRlp = hexToBytes(raw.rlp as PrefixedHexString)
-      const decodedRLP: any = RLP.decode(Uint8Array.from(blockRlp))
+      const decodedRLP: unknown = RLP.decode(Uint8Array.from(blockRlp))
       currentBlock = bytesToBigInt(decodedRLP[0][8])
-    } catch (e: any) {
+    } catch (e: unknown) {
       await handleError(e, expectException)
       continue
     }
@@ -164,7 +164,7 @@ export async function runBlockchainTest(options: any, testData: any, t: tape.Tes
       // Update common HF
       let timestamp: bigint | undefined = undefined
       try {
-        const decoded: any = RLP.decode(blockRlp)
+        const decoded: unknown = RLP.decode(blockRlp)
         timestamp = bytesToBigInt(decoded[0][11])
         // eslint-disable-next-line no-empty
       } catch (e) {}
@@ -192,7 +192,7 @@ export async function runBlockchainTest(options: any, testData: any, t: tape.Tes
             if (shouldFail) {
               t.fail('tx should fail, but did not fail')
             }
-          } catch (e: any) {
+          } catch (e: unknown) {
             if (!shouldFail) {
               t.fail(`tx should not fail, but failed: ${e.message}`)
             } else {
@@ -245,13 +245,13 @@ export async function runBlockchainTest(options: any, testData: any, t: tape.Tes
           try {
             await runBlock(vm, { block, root: parentState, setHardfork: true })
             // set as new head block
-          } catch (error: any) {
+          } catch (error: unknown) {
             // remove invalid block
             await blockchain!.delBlock(block.header.hash())
             throw error
           }
         })
-      } catch (e: any) {
+      } catch (e: unknown) {
         // if the test fails, then block.header is the prev because
         // vm.runBlock has a check that prevents the actual postState from being
         // imported if it is not equal to the expected postState. it is useful
@@ -272,7 +272,7 @@ export async function runBlockchainTest(options: any, testData: any, t: tape.Tes
         t.fail(`expected exception but test did not throw an exception: ${expectException}`)
         return
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       // caught an error, reduce block number
       currentBlock--
       await handleError(error, expectException)
@@ -290,5 +290,5 @@ export async function runBlockchainTest(options: any, testData: any, t: tape.Tes
   t.comment(`Time: ${timeSpent}`)
 
   // Explicitly delete objects for memory optimization (early GC)
-  common = blockchain = stateTree = stateManager = vm = cacheDB = null as any
+  common = blockchain = stateTree = stateManager = vm = cacheDB = null as unknown
 }

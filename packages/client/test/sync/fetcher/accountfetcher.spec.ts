@@ -42,7 +42,7 @@ describe('[AccountFetcher]', async () => {
 
   it('should start/stop', async () => {
     const config = new Config({ maxPerRequest: 5 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new AccountFetcher({
       config,
       pool,
@@ -51,19 +51,19 @@ describe('[AccountFetcher]', async () => {
       count: BigInt(10),
     })
     fetcher.next = () => false
-    assert.notOk((fetcher as any).running, 'not started')
+    assert.notOk((fetcher as unknown).running, 'not started')
     void fetcher.fetch()
-    assert.equal((fetcher as any).in.length, 1, 'added 1 tasks')
+    assert.equal((fetcher as unknown).in.length, 1, 'added 1 tasks')
     await wait(100)
-    assert.ok((fetcher as any).running, 'started')
+    assert.ok((fetcher as unknown).running, 'started')
     fetcher.destroy()
     await wait(100)
-    assert.notOk((fetcher as any).running, 'stopped')
+    assert.notOk((fetcher as unknown).running, 'stopped')
   })
 
   it('should update highest known hash', () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new AccountFetcher({
       config,
       pool,
@@ -73,7 +73,7 @@ describe('[AccountFetcher]', async () => {
     })
 
     const highestReceivedHash = Uint8Array.from([6])
-    const accountDataResponse: any = [
+    const accountDataResponse: unknown = [
       {
         hash: Uint8Array.from([4]),
         body: [new Uint8Array(0), new Uint8Array(0), new Uint8Array(0), new Uint8Array(0)],
@@ -84,7 +84,7 @@ describe('[AccountFetcher]', async () => {
       },
     ]
     fetcher.highestKnownHash = Uint8Array.from([4])
-    fetcher.process({} as any, accountDataResponse)
+    fetcher.process({} as unknown, accountDataResponse)
 
     assert.deepEqual(
       fetcher.highestKnownHash,
@@ -95,7 +95,7 @@ describe('[AccountFetcher]', async () => {
 
   it('should process', () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new AccountFetcher({
       config,
       pool,
@@ -103,7 +103,7 @@ describe('[AccountFetcher]', async () => {
       first: BigInt(1),
       count: BigInt(10),
     })
-    const fullResult: any = [
+    const fullResult: unknown = [
       {
         hash: new Uint8Array(0),
         body: [new Uint8Array(0), new Uint8Array(0), new Uint8Array(0), new Uint8Array(0)],
@@ -113,7 +113,7 @@ describe('[AccountFetcher]', async () => {
         body: [new Uint8Array(0), new Uint8Array(0), new Uint8Array(0), new Uint8Array(0)],
       },
     ]
-    const accountDataResponse: any = [
+    const accountDataResponse: unknown = [
       {
         hash: new Uint8Array(0),
         body: [new Uint8Array(0), new Uint8Array(0), new Uint8Array(0), new Uint8Array(0)],
@@ -125,13 +125,13 @@ describe('[AccountFetcher]', async () => {
     ]
     accountDataResponse.completed = true
 
-    assert.deepEqual(fetcher.process({} as any, accountDataResponse), fullResult, 'got results')
-    assert.notOk(fetcher.process({} as any, []), 'bad results')
+    assert.deepEqual(fetcher.process({} as unknown, accountDataResponse), fullResult, 'got results')
+    assert.notOk(fetcher.process({} as unknown, []), 'bad results')
   })
 
   it('should adopt correctly', () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new AccountFetcher({
       config,
       pool,
@@ -139,7 +139,7 @@ describe('[AccountFetcher]', async () => {
       first: BigInt(1),
       count: BigInt(10),
     })
-    const accountDataResponse: any = [
+    const accountDataResponse: unknown = [
       {
         hash: new Uint8Array(0),
         body: [new Uint8Array(0), new Uint8Array(0), new Uint8Array(0), new Uint8Array(0)],
@@ -151,28 +151,28 @@ describe('[AccountFetcher]', async () => {
     ]
     accountDataResponse.completed = false
     const task = { count: BigInt(3), first: BigInt(1) }
-    ;(fetcher as any).running = true
+    ;(fetcher as unknown).running = true
     fetcher.enqueueTask(task)
-    const job = (fetcher as any).in.peek()
-    let results = fetcher.process(job as any, accountDataResponse)
-    assert.equal((fetcher as any).in.length, 1, 'Fetcher should still have same job')
+    const job = (fetcher as unknown).in.peek()
+    let results = fetcher.process(job as unknown, accountDataResponse)
+    assert.equal((fetcher as unknown).in.length, 1, 'Fetcher should still have same job')
     assert.equal(job?.partialResult?.length, 2, 'Should have two partial results')
     assert.equal(results, undefined, 'Process should not return full results yet')
 
-    const remainingAccountData: any = [
+    const remainingAccountData: unknown = [
       {
         hash: new Uint8Array(0),
         body: [new Uint8Array(0), new Uint8Array(0), new Uint8Array(0), new Uint8Array(0)],
       },
     ]
     remainingAccountData.completed = true
-    results = fetcher.process(job as any, remainingAccountData)
+    results = fetcher.process(job as unknown, remainingAccountData)
     assert.equal(results?.length, 3, 'Should return full results')
   })
 
   it('should skip job with limit lower than highest known hash', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new AccountFetcher({
       config,
       pool,
@@ -188,7 +188,7 @@ describe('[AccountFetcher]', async () => {
       address: 'random',
       latest: vi.fn(),
     }
-    const partialResult: any = [
+    const partialResult: unknown = [
       [
         {
           hash: new Uint8Array(0),
@@ -201,7 +201,7 @@ describe('[AccountFetcher]', async () => {
       ],
     ]
     const job = { peer, partialResult, task }
-    const result = (await fetcher.request(job as any)) as any
+    const result = (await fetcher.request(job as unknown)) as unknown
     assert.ok(
       JSON.stringify(result[0]) === JSON.stringify({ skipped: true }),
       'skipped fetching task with limit lower than highest known key hash',
@@ -210,7 +210,7 @@ describe('[AccountFetcher]', async () => {
 
   it('should request correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new AccountFetcher({
       config,
       pool,
@@ -218,7 +218,7 @@ describe('[AccountFetcher]', async () => {
       first: BigInt(1),
       count: BigInt(3),
     })
-    const partialResult: any = [
+    const partialResult: unknown = [
       [
         {
           hash: new Uint8Array(0),
@@ -249,12 +249,12 @@ describe('[AccountFetcher]', async () => {
       latest: vi.fn(),
     }
     const job = { peer, partialResult, task }
-    await fetcher.request(job as any)
+    await fetcher.request(job as unknown)
   })
 
   it('should verify zero-element proof correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new AccountFetcher({
       config,
       pool,
@@ -277,7 +277,7 @@ describe('[AccountFetcher]', async () => {
     }
     const job = { peer, task }
 
-    const ret = await fetcher.request(job as any)
+    const ret = await fetcher.request(job as unknown)
     assert.ok(
       ret?.completed === true,
       'should handle peer that is signaling that an empty range has been requested with no elements remaining to the right',
@@ -286,7 +286,7 @@ describe('[AccountFetcher]', async () => {
 
   it('should reject zero-element proof if elements still remain to right of requested range', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
 
     // calculate new root with a key all the way to the right of the trie
     const trie = await createMPTFromProof(_zeroElementProof)
@@ -316,7 +316,7 @@ describe('[AccountFetcher]', async () => {
     }
     const job = { peer, task }
 
-    const ret = await fetcher.request(job as any)
+    const ret = await fetcher.request(job as unknown)
     assert.ok(
       ret?.completed === undefined,
       'proof verification should fail if elements still remain to the right of the proof',
@@ -327,7 +327,7 @@ describe('[AccountFetcher]', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
     const chain = await Chain.create({ config })
     const p = new SnapProtocol({ config, chain })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new AccountFetcher({
       config,
       pool,
@@ -361,10 +361,10 @@ describe('[AccountFetcher]', async () => {
       latest: vi.fn(),
     }
     const job = { peer, task }
-    const results = await fetcher.request(job as any)
+    const results = await fetcher.request(job as unknown)
     assert.ok(results !== undefined, 'Proof verification is completed without errors')
     assert.ok(
-      fetcher.process(job as any, results!) !== undefined,
+      fetcher.process(job as unknown, results!) !== undefined,
       'Response should be processed properly',
     )
 
@@ -379,7 +379,7 @@ describe('[AccountFetcher]', async () => {
     }
 
     const snapCompleted = new Promise((resolve) => {
-      config.events.once(Event.SYNC_SNAPSYNC_COMPLETE, (stateRoot: any) => resolve(stateRoot))
+      config.events.once(Event.SYNC_SNAPSYNC_COMPLETE, (stateRoot: unknown) => resolve(stateRoot))
     })
     // test snapfetcher complete, since the storage fetcher is already empty it should anyway lead
     // call to snapFetchersCompleted with storageFetcher
@@ -396,12 +396,12 @@ describe('[AccountFetcher]', async () => {
     }
 
     // send end of range input to store
-    await fetcher.store([Object.create(null)] as any)
+    await fetcher.store([Object.create(null)] as unknown)
   })
 
   it('should find a fetchable peer', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     pool.idle = vi.fn(() => 'peer0')
     const fetcher = new AccountFetcher({
       config,
@@ -410,6 +410,6 @@ describe('[AccountFetcher]', async () => {
       first: BigInt(1),
       count: BigInt(10),
     })
-    assert.equal(fetcher.peer(), 'peer0' as any, 'found peer')
+    assert.equal(fetcher.peer(), 'peer0' as unknown, 'found peer')
   })
 })

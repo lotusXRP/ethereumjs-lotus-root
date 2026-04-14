@@ -232,7 +232,7 @@ function setupCommonWithNetworks(network: string, ttd?: number, timestamp?: numb
   )
   const mainnetCommon = new Common({ chain: Mainnet, hardfork: hfName })
   const hardforks = mainnetCommon.hardforks()
-  const testHardforks: HardforkTransitionConfig[] = []
+  const testHardforks: readonly HardforkTransitionConfig[] = []
   for (const hf of hardforks) {
     // check if we enable this hf
     // disable dao hf by default (if enabled at block 0 forces the first 10 blocks to have dao-hard-fork in extraData of block header)
@@ -292,7 +292,7 @@ function setupCommonForVerkle(network: string, timestamp?: number, kzg?: KZG) {
   const hfName = 'shanghai'
   const mainnetCommon = new Common({ chain: Mainnet, hardfork: hfName })
   const hardforks = mainnetCommon.hardforks().slice(0, 17) // skip hardforks after Shanghai
-  const testHardforks: HardforkTransitionConfig[] = []
+  const testHardforks: readonly HardforkTransitionConfig[] = []
   for (const hf of hardforks) {
     // check if we enable this hf
     // disable dao hf by default (if enabled at block 0 forces the first 10 blocks to have dao-hard-fork in extraData of block header)

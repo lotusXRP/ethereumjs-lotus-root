@@ -253,8 +253,8 @@ describe('EIP 2935: historical block hashes', () => {
         validateBlocks: false,
         validateConsensus: false,
       })
-      ;(vm as any).blockchain = blockchainEmpty
-      ;(vm.evm as any).blockchain = blockchainEmpty
+      ;(vm as unknown).blockchain = blockchainEmpty
+      ;(vm.evm as unknown).blockchain = blockchainEmpty
 
       for (let i = 1; i <= blocksToBuild; i++) {
         const block = await blockchain.getBlock(i)

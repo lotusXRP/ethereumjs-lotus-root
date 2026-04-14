@@ -49,7 +49,7 @@ export class AccessLists {
       for (let i = 0; i < accessList.length; i++) {
         const item: AccessListItem = accessList[i]
         const addressBytes = hexToBytes(item.address)
-        const storageItems: Uint8Array[] = []
+        const storageItems: readonly Uint8Array[] = []
         for (let index = 0; index < item.storageKeys.length; index++) {
           storageItems.push(hexToBytes(item.storageKeys[index]))
         }
@@ -63,7 +63,7 @@ export class AccessLists {
       for (let i = 0; i < bufferAccessList.length; i++) {
         const data = bufferAccessList[i]
         const address = bytesToHex(data[0])
-        const storageKeys: PrefixedHexString[] = []
+        const storageKeys: readonly PrefixedHexString[] = []
         for (let item = 0; item < data[1].length; item++) {
           storageKeys.push(bytesToHex(data[1][item]))
         }
@@ -110,12 +110,12 @@ export class AccessLists {
   public static getAccessListJSON(accessList: AccessListBytes) {
     const accessListJSON = []
     for (let index = 0; index < accessList.length; index++) {
-      const item: any = accessList[index]
-      const JSONItem: any = {
+      const item: unknown = accessList[index]
+      const JSONItem: unknown = {
         address: bytesToHex(setLengthLeft(item[0], 20)),
         storageKeys: [],
       }
-      const storageSlots: Uint8Array[] = item[1]
+      const storageSlots: readonly Uint8Array[] = item[1]
       for (let slot = 0; slot < storageSlots.length; slot++) {
         const storageSlot = storageSlots[slot]
         JSONItem.storageKeys.push(bytesToHex(setLengthLeft(storageSlot, 32)))
@@ -250,7 +250,7 @@ export function txTypeBytes(txType: TransactionType): Uint8Array {
   return hexToBytes(`0x${txType.toString(16).padStart(2, '0')}`)
 }
 
-export function validateNotArray(values: { [key: string]: any }) {
+export function validateNotArray(values: { [key: string]: unknown }) {
   const txDataKeys = [
     'nonce',
     'gasPrice',
@@ -281,7 +281,7 @@ export function validateNotArray(values: { [key: string]: any }) {
  * @param txParamsFromRPC a transaction in the standard JSON-RPC format
  * @returns a normalized {@link TypedTxData} object with valid values
  */
-export const normalizeTxParams = (txParamsFromRPC: any): TypedTxData => {
+export const normalizeTxParams = (txParamsFromRPC: unknown): TypedTxData => {
   const txParams = Object.assign({}, txParamsFromRPC)
 
   txParams.gasLimit = toType(txParams.gasLimit ?? txParams.gas, TypeOutput.BigInt)

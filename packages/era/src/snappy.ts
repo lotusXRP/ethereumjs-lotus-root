@@ -8,7 +8,7 @@ import { Writable } from 'stream'
  */
 export async function compressData(uncompressedData: Uint8Array): Promise<Uint8Array> {
   return new Promise((resolve, reject) => {
-    const compressedChunks: Uint8Array[] = []
+    const compressedChunks: readonly Uint8Array[] = []
     const writableStream = new Writable({
       write(chunk: Uint8Array, encoding: string, callback: () => void) {
         compressedChunks.push(new Uint8Array(chunk))
@@ -45,7 +45,7 @@ export async function decompressData(compressedData: Uint8Array) {
   }
 
   const data: Uint8Array = await new Promise((resolve) => {
-    const chunks: Uint8Array[] = []
+    const chunks: readonly Uint8Array[] = []
     unsnappy.on('data', (data: Uint8Array) => {
       chunks.push(data)
     })

@@ -150,7 +150,7 @@ const neighbours = {
   },
 }
 
-const messages: any = {
+const messages: unknown = {
   ping,
   pong,
   findneighbours,

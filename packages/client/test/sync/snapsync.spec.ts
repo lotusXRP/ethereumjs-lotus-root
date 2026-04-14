@@ -9,8 +9,8 @@ describe('[SnapSynchronizer]', async () => {
     open() {}
     close() {}
     idle() {}
-    ban(_peer: any) {}
-    peers: any[]
+    ban(_peer: unknown) {}
+    peers: unknown[]
 
     constructor(_opts = undefined) {
       this.peers = []
@@ -22,7 +22,7 @@ describe('[SnapSynchronizer]', async () => {
   class AccountFetcher {
     first: bigint
     count: bigint
-    constructor(opts: any) {
+    constructor(opts: unknown) {
       this.first = opts.first
       this.count = opts.count
     }
@@ -43,19 +43,19 @@ describe('[SnapSynchronizer]', async () => {
 
   it('should initialize correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
-    const sync = new SnapSynchronizer({ config, pool, chain } as any)
+    const sync = new SnapSynchronizer({ config, pool, chain } as unknown)
     assert.equal(sync.type, 'snap', 'snap type')
   })
 
   it('should open', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
-    const sync = new SnapSynchronizer({ config, pool, chain } as any)
-    ;(sync as any).pool.open = vi.fn().mockResolvedValue(null)
-    ;(sync as any).pool.peers = []
+    const sync = new SnapSynchronizer({ config, pool, chain } as unknown)
+    ;(sync as unknown).pool.open = vi.fn().mockResolvedValue(null)
+    ;(sync as unknown).pool.peers = []
     await sync.open()
     assert.ok(true, 'opened')
     await sync.close()
@@ -63,15 +63,15 @@ describe('[SnapSynchronizer]', async () => {
 
   it('should find best', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const sync = new SnapSynchronizer({
       config,
       interval: 1,
       pool,
       chain,
-    } as any)
-    ;(sync as any).chain = { blocks: { height: 1 } }
+    } as unknown)
+    ;(sync as unknown).chain = { blocks: { height: 1 } }
     const getBlockHeaders1 = vi
       .fn()
       .mockReturnValue([BigInt(1), [createBlockHeader({ number: 1 })]])
@@ -102,8 +102,8 @@ describe('[SnapSynchronizer]', async () => {
         },
       },
     ]
-    ;(sync as any).pool = { peers }
-    ;(sync as any).forceSync = true
-    assert.equal(await sync.best(), peers[1] as any, 'found best')
+    ;(sync as unknown).pool = { peers }
+    ;(sync as unknown).forceSync = true
+    assert.equal(await sync.best(), peers[1] as unknown, 'found best')
   })
 })

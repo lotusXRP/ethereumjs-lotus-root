@@ -1,3 +1,3 @@
 declare module 'testdouble-timers' {
-  export function use(td: any): void
+  export function use(td: unknown): void
 }

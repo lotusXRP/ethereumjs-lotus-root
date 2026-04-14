@@ -81,7 +81,7 @@ describe('BlockBuilder', () => {
     try {
       await blockBuilder.addTransaction(tx)
       assert.fail('should throw error')
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (
         (error.message as string).includes(
           'tx has a higher gas limit than the remaining gas in the block',
@@ -268,7 +268,7 @@ describe('BlockBuilder', () => {
         'reverted',
         'block should be in reverted status',
       )
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.fail('should not throw')
     }
 
@@ -289,7 +289,7 @@ describe('BlockBuilder', () => {
         'reverted',
         'block should be in reverted status',
       )
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.fail('should not throw')
     }
   })
@@ -350,7 +350,7 @@ describe('BlockBuilder', () => {
       try {
         await blockBuilder.addTransaction(tx)
         assert.fail('should throw error')
-      } catch (error: any) {
+      } catch (error: unknown) {
         assert.ok(
           (error.message as string).includes("is less than the block's baseFeePerGas"),
           'should fail with appropriate error',

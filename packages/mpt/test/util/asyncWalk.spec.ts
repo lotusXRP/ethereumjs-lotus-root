@@ -39,7 +39,7 @@ describe('walk the tries from official tests', async () => {
             await trie.put(processedInput[0], processedInput[1])
             assert(true)
           } catch (e) {
-            assert(false, (e as any).message)
+            assert(false, (e as unknown).message)
           }
           trie.checkpoint()
           await trie.commit()
@@ -97,7 +97,7 @@ describe('walk a sparse trie', async () => {
   const walker = fromProof.walkTrieIterable(fromProof.root())
   let found = 0
   for await (const { currentKey, node } of walker) {
-    if (equalsBytes((fromProof as any).hash(node.serialize()), fromProof.root())) {
+    if (equalsBytes((fromProof as unknown).hash(node.serialize()), fromProof.root())) {
       // The root of proof trie should be same as original
       assert.deepEqual(fromProof.root(), trie.root())
     }
@@ -124,6 +124,6 @@ describe('walk a sparse trie', async () => {
     })
     assert.fail('Will throw when it meets a missing node in a sparse trie')
   } catch (err) {
-    assert.equal((err as any).message, 'Missing node in DB')
+    assert.equal((err as unknown).message, 'Missing node in DB')
   }
 })

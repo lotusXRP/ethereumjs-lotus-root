@@ -65,7 +65,7 @@ export class Miner {
       ((this.config.chainCommon.consensusConfig() as CliqueConfig).period ?? this.DEFAULT_PERIOD) *
       1000 // defined in ms for setTimeout use
     if (this.config.chainCommon.consensusType() === ConsensusType.ProofOfWork) {
-      this.ethash = new Ethash(new LevelDB(new MemoryLevel()) as any)
+      this.ethash = new Ethash(new LevelDB(new MemoryLevel()) as unknown)
     }
   }
 
@@ -213,7 +213,7 @@ export class Miner {
         freeze: false,
       })
       if (
-        (this.service.chain.blockchain as any).consensus.cliqueCheckRecentlySigned(header) === true
+        (this.service.chain.blockchain as unknown).consensus.cliqueCheckRecentlySigned(header) === true
       ) {
         this.config.logger.info(`Miner: We have too recently signed, waiting for next block`)
         this.assembling = false
@@ -299,7 +299,7 @@ export class Miner {
     )
     let index = 0
     let blockFull = false
-    const receipts: TxReceipt[] = []
+    const receipts: readonly TxReceipt[] = []
     while (index < txs.length && !blockFull && !interrupt) {
       try {
         const txResult = await blockBuilder.addTransaction(txs[index], {

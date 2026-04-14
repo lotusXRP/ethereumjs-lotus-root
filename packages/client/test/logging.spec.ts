@@ -4,15 +4,15 @@ import { getLogger } from '../src/logging.js'
 
 describe('[Logging]', () => {
   const logger = getLogger({ logLevel: 'info', logFile: 'ethereumjs.log', logLevelFile: 'info' })
-  const format = logger.transports.find((t: any) => t.name === 'console')!.format!
+  const format = logger.transports.find((t: unknown) => t.name === 'console')!.format!
 
   it('should have correct transports', () => {
     assert.ok(
-      logger.transports.find((t: any) => t.name === 'console') !== undefined,
+      logger.transports.find((t: unknown) => t.name === 'console') !== undefined,
       'should have stdout transport',
     )
     assert.ok(
-      logger.transports.find((t: any) => t.name === 'file') !== undefined,
+      logger.transports.find((t: unknown) => t.name === 'file') !== undefined,
       'should have file transport',
     )
   })
@@ -20,14 +20,14 @@ describe('[Logging]', () => {
   it('should log error stacks properly', () => {
     try {
       throw new Error('an error')
-    } catch (e: any) {
+    } catch (e: unknown) {
       e.level = 'error'
       assert.ok(
-        /an error\n {4}at/.test((format.transform(e) as any).message),
+        /an error\n {4}at/.test((format.transform(e) as unknown).message),
         'log message should contain stack trace (1)',
       )
       assert.ok(
-        /an error\n {4}at/.test((format.transform({ level: 'error', message: e }) as any).message),
+        /an error\n {4}at/.test((format.transform({ level: 'error', message: e }) as unknown).message),
         'log message should contain stack trace (2)',
       )
     }
@@ -41,7 +41,7 @@ describe('[Logging]', () => {
     const { message } = format.transform({
       level: 'info',
       message: 'test key=value',
-    }) as any
+    }) as unknown
     assert.equal(
       message,
       'test \x1B[38;2;0;128;0mkey\x1B[39m=value ', // cspell:disable-line

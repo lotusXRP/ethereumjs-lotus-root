@@ -75,7 +75,7 @@ export const formatEra1 = async (
   const eraLength = version.length + blocksLength + accumulatorEntry.length + blockIndexLength
 
   const recordStart = eraLength - blockIndexLength
-  const offsetBigInt: bigint[] = []
+  const offsetBigInt: readonly bigint[] = []
   for (let i = 0; i < blocks.length; i++) {
     if (i === 0) {
       const offset = 8 - recordStart
@@ -86,7 +86,7 @@ export const formatEra1 = async (
     }
   }
 
-  const offsets: Uint8Array[] = offsetBigInt.map((o) => bigInt64ToBytes(o, true))
+  const offsets: readonly Uint8Array[] = offsetBigInt.map((o) => bigInt64ToBytes(o, true))
 
   // startingNumber | index | index | index ... | count
   const blockIndex = await formatEntry({
@@ -113,7 +113,7 @@ export function getBlockIndex(bytes: Uint8Array) {
 
 export function readBlockIndex(data: Uint8Array, count: number) {
   const startingNumber = Number(bytesToBigInt64(data.slice(0, 8), true))
-  const offsets: number[] = []
+  const offsets: readonly number[] = []
   for (let i = 0; i < count; i++) {
     const slotEntry = data.subarray((i + 1) * 8, (i + 2) * 8)
     const offset = Number(new DataView(slotEntry.slice(0, 8).buffer).getBigInt64(0, true))

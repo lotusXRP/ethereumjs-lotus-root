@@ -26,7 +26,7 @@ import type { PrometheusMetrics } from '../../src/types.js'
 let prometheusMetrics: PrometheusMetrics | undefined
 
 const setup = () => {
-  const service: any = {
+  const service: unknown = {
     chain: {
       headers: { height: BigInt(0) },
       getCanonicalHeadHeader: () => ({ height: BigInt(0) }),
@@ -105,7 +105,7 @@ const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
 const config = new Config({ accountCache: 10000, storageCache: 1000 })
 
 const handleTxs = async (
-  txs: any[],
+  txs: unknown[],
   failMessage: string,
   stateManager?: MerkleStateManager,
   pool?: TxPool,
@@ -115,13 +115,13 @@ const handleTxs = async (
   }
   try {
     if (stateManager !== undefined) {
-      ;(pool['service'].execution.vm.stateManager as any) = stateManager
+      ;(pool['service'].execution.vm.stateManager as unknown) = stateManager
       pool['service'].execution.vm.stateManager.setStateRoot = async (_root: Uint8Array) => {}
     }
 
     pool.open()
     pool.start()
-    const peer: any = {
+    const peer: unknown = {
       eth: {
         getPooledTransactions: () => {
           return [null, txs]
@@ -143,7 +143,7 @@ const handleTxs = async (
     pool.stop()
     pool.close()
     return true
-  } catch (e: any) {
+  } catch (e: unknown) {
     pool.stop()
     pool.close()
 
@@ -154,7 +154,7 @@ const handleTxs = async (
 
 describe('[TxPool]', async () => {
   const ogStateManagerSetStateRoot = MerkleStateManager.prototype.setStateRoot
-  MerkleStateManager.prototype.setStateRoot = (): any => {}
+  MerkleStateManager.prototype.setStateRoot = (): unknown => {}
 
   const A = {
     address: hexToBytes('0x0b90087d864e82a284dca15923f3776de6bb016f'),
@@ -221,7 +221,7 @@ describe('[TxPool]', async () => {
 
     pool.open()
     pool.start()
-    const peer: any = {
+    const peer: unknown = {
       id: '1',
       versions: [66],
       eth: {
@@ -237,7 +237,7 @@ describe('[TxPool]', async () => {
       },
     }
     let sentToPeer2 = 0
-    const peer2: any = {
+    const peer2: unknown = {
       id: '2',
       eth: {
         versions: [66],
@@ -318,7 +318,7 @@ describe('[TxPool]', async () => {
     const peer = {
       eth: {
         versions: [66],
-        getPooledTransactions: (res: any) => {
+        getPooledTransactions: (res: unknown) => {
           assert.equal(
             res['hashes'].length,
             TX_RETRIEVAL_LIMIT,
@@ -336,7 +336,7 @@ describe('[TxPool]', async () => {
       hashes.push(hexToBytes(`0x${i.toString().padStart(64, '0')}`)) // '0x0000000000000000000000000000000000000000000000000000000000000001',...
     }
 
-    await pool.handleAnnouncedTxHashes(hashes, peer as any, peerPool)
+    await pool.handleAnnouncedTxHashes(hashes, peer as unknown, peerPool)
     pool.stop()
     pool.close()
   })
@@ -346,7 +346,7 @@ describe('[TxPool]', async () => {
 
     pool.open()
     pool.start()
-    const peer: any = {
+    const peer: unknown = {
       eth: {
         versions: [66],
         getPooledTransactions: () => {
@@ -367,7 +367,7 @@ describe('[TxPool]', async () => {
 
     pool.open()
     pool.start()
-    const peer: any = {
+    const peer: unknown = {
       eth: {
         versions: [66],
         getPooledTransactions: () => {
@@ -393,7 +393,7 @@ describe('[TxPool]', async () => {
     pool.open()
     pool.start()
     const txs = [txA01]
-    const peer: any = {
+    const peer: unknown = {
       eth: {
         versions: [66, 67],
         getPooledTransactions: () => {
@@ -403,7 +403,7 @@ describe('[TxPool]', async () => {
     }
     const peerPool = new PeerPool({ config })
     let sentToPeer2 = 0
-    const peer2: any = {
+    const peer2: unknown = {
       id: '2',
       eth: {
         versions: [66, 67],
@@ -421,7 +421,7 @@ describe('[TxPool]', async () => {
     try {
       await pool.add(txA02_Underpriced)
       assert.fail('should fail adding underpriced txn to txpool')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.ok(
         e.message.includes('replacement gas too low'),
         'successfully failed adding underpriced txn',
@@ -459,7 +459,7 @@ describe('[TxPool]', async () => {
     pool.open()
     pool.start()
     const txs = [txA01, txA02_Underpriced]
-    const peer: any = {
+    const peer: unknown = {
       eth: {
         getPooledTransactions: () => {
           return [null, txs]
@@ -550,7 +550,7 @@ describe('[TxPool]', async () => {
     assert.notOk(
       await handleTxs(txs, 'tx nonce too low', {
         getAccount: () => new Account(BigInt(1), BigInt('50000000000000000000')),
-      } as any),
+      } as unknown),
       'successfully rejected tx with invalid nonce',
     )
   })
@@ -574,7 +574,7 @@ describe('[TxPool]', async () => {
     assert.notOk(
       await handleTxs(txs, 'exceeds the max data size', {
         getAccount: () => new Account(BigInt(0), BigInt('50000000000000000000000')),
-      } as any),
+      } as unknown),
       'successfully rejected tx with too much data',
     )
   })
@@ -594,7 +594,7 @@ describe('[TxPool]', async () => {
     assert.notOk(
       await handleTxs(txs, 'insufficient balance', {
         getAccount: () => new Account(BigInt(0), BigInt('0')),
-      } as any),
+      } as unknown),
       'successfully rejected account with too low balance',
     )
   })
@@ -722,7 +722,7 @@ describe('[TxPool]', async () => {
 
     pool.open()
     pool.start()
-    const peer: any = {
+    const peer: unknown = {
       eth: {
         send: () => {},
       },
@@ -744,7 +744,7 @@ describe('[TxPool]', async () => {
 
     pool.open()
     pool.start()
-    let peer: any = {
+    let peer: unknown = {
       eth: {
         getPooledTransactions: () => {
           return [null, [txA01]]
@@ -806,7 +806,7 @@ describe('[TxPool]', async () => {
 
     pool.open()
     pool.start()
-    const peer: any = {
+    const peer: unknown = {
       eth: {
         getPooledTransactions: () => {
           return [null, [txA01, txB01]]

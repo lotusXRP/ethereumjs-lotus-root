@@ -18,7 +18,7 @@ import type { PostByzantiumTxReceipt } from '../../dist/cjs'
 
 const yargs = require('yargs/yargs')
 
-async function runTransition(argsIn: any) {
+async function runTransition(argsIn: unknown) {
   const args = yargs(argsIn)
     .option('state.fork', {
       describe: 'Fork to use',
@@ -79,7 +79,7 @@ async function runTransition(argsIn: any) {
     blockOpts: { putBlockIntoBlockchain: false },
   })
 
-  const receipts: any = []
+  const receipts: unknown = []
 
   let txCounter = 0
 
@@ -102,7 +102,7 @@ async function runTransition(argsIn: any) {
     continueFn!(undefined)
   })
 
-  const rejected: any = []
+  const rejected: unknown = []
 
   let index = 0
   for (const txData of txsData as NestedUint8Array) {
@@ -114,7 +114,7 @@ async function runTransition(argsIn: any) {
         tx = createLegacyTxFromBytesArray(txData as Uint8Array[], { common })
       }
       await builder.addTransaction(tx)
-    } catch (e: any) {
+    } catch (e: unknown) {
       rejected.push({
         index,
         error: e.message,
@@ -139,7 +139,7 @@ async function runTransition(argsIn: any) {
   }
 
   if (rejected.length > 0) {
-    ;(output as any).rejected = rejected
+    ;(output as unknown).rejected = rejected
   }
 
   const outputAlloc = alloc //{}

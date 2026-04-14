@@ -235,12 +235,12 @@ export function createBlockFromRLP(serialized: Uint8Array, opts?: BlockOptions) 
  */
 export function createBlockFromRPC(
   blockParams: JSONRPCBlock,
-  uncles: any[] = [],
+  uncles: unknown[] = [],
   options?: BlockOptions,
 ) {
   const header = createBlockHeaderFromRPC(blockParams, options)
 
-  const transactions: TypedTransaction[] = []
+  const transactions: readonly TypedTransaction[] = []
   const opts = { common: header.common }
   for (const _txParams of blockParams.transactions ?? []) {
     const txParams = normalizeTxParams(_txParams)
@@ -411,7 +411,7 @@ export function createSealedCliqueBlock(
     ...opts,
     ...{ freeze: false, skipConsensusFormatValidation: true },
   })
-  ;(sealedCliqueBlock.header.extraData as any) = generateCliqueBlockExtraData(
+  ;(sealedCliqueBlock.header.extraData as unknown) = generateCliqueBlockExtraData(
     sealedCliqueBlock.header,
     cliqueSigner,
   )

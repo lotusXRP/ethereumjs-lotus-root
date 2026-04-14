@@ -19,7 +19,7 @@ const { BlockFetcher } = await import('../../../src/sync/fetcher/blockfetcher.js
 describe('[BlockFetcher]', async () => {
   it('should start/stop', async () => {
     const config = new Config({ maxPerRequest: 5 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const fetcher = new BlockFetcher({
       config,
@@ -30,19 +30,19 @@ describe('[BlockFetcher]', async () => {
       timeout: 5,
     })
     fetcher.next = () => false
-    assert.notOk((fetcher as any).running, 'not started')
+    assert.notOk((fetcher as unknown).running, 'not started')
     void fetcher.fetch()
-    assert.equal((fetcher as any).in.length, 2, 'added 2 tasks')
+    assert.equal((fetcher as unknown).in.length, 2, 'added 2 tasks')
     await wait(100)
-    assert.ok((fetcher as any).running, 'started')
+    assert.ok((fetcher as unknown).running, 'started')
     fetcher.destroy()
     await wait(100)
-    assert.notOk((fetcher as any).running, 'stopped')
+    assert.notOk((fetcher as unknown).running, 'stopped')
   })
 
   it('enqueueByNumberList()', async () => {
     const config = new Config({ maxPerRequest: 5 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const fetcher = new BlockFetcher({
       config,
@@ -53,7 +53,7 @@ describe('[BlockFetcher]', async () => {
       timeout: 5,
     })
     void fetcher.fetch()
-    assert.equal((fetcher as any).in.length, 2, 'added 2 tasks')
+    assert.equal((fetcher as unknown).in.length, 2, 'added 2 tasks')
     await wait(100)
 
     let blockNumberList = [BigInt(11), BigInt(12)]
@@ -61,13 +61,13 @@ describe('[BlockFetcher]', async () => {
     let max = BigInt(12)
     fetcher.enqueueByNumberList(blockNumberList, min, max)
 
-    assert.equal((fetcher as any).in.length, 3, '1 new task for two subsequent block numbers')
+    assert.equal((fetcher as unknown).in.length, 3, '1 new task for two subsequent block numbers')
 
     blockNumberList = [BigInt(13), BigInt(15)]
     min = BigInt(13)
     max = BigInt(15)
     fetcher.enqueueByNumberList(blockNumberList, min, max)
-    assert.equal((fetcher as any).in.length, 3, 'no new task added only the height changed')
+    assert.equal((fetcher as unknown).in.length, 3, 'no new task added only the height changed')
     assert.equal(
       fetcher.first + fetcher.count - BigInt(1) === BigInt(15),
       true,
@@ -81,7 +81,7 @@ describe('[BlockFetcher]', async () => {
     max = BigInt(51)
     fetcher.enqueueByNumberList(blockNumberList, min, max)
     assert.equal(
-      (fetcher as any).in.length,
+      (fetcher as unknown).in.length,
       11,
       '10 new tasks to catch up to head (1-49, 5 per request), 1 new task for subsequent block numbers (50-51)',
     )
@@ -91,7 +91,7 @@ describe('[BlockFetcher]', async () => {
 
   it('should process', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const fetcher = new BlockFetcher({
       config,
@@ -100,17 +100,17 @@ describe('[BlockFetcher]', async () => {
       first: BigInt(0),
       count: BigInt(0),
     })
-    const blocks: any = [{ header: { number: 1 } }, { header: { number: 2 } }]
-    assert.deepEqual(fetcher.process({ task: { count: 2 } } as any, blocks), blocks, 'got results')
+    const blocks: unknown = [{ header: { number: 1 } }, { header: { number: 2 } }]
+    assert.deepEqual(fetcher.process({ task: { count: 2 } } as unknown, blocks), blocks, 'got results')
     assert.notOk(
-      fetcher.process({ task: { count: 2 } } as any, { blocks: [] } as any),
+      fetcher.process({ task: { count: 2 } } as unknown, { blocks: [] } as unknown),
       'bad results',
     )
   })
 
   it('should adopt correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const fetcher = new BlockFetcher({
       config,
@@ -119,24 +119,24 @@ describe('[BlockFetcher]', async () => {
       first: BigInt(0),
       count: BigInt(0),
     })
-    const blocks: any = [{ header: { number: 1 } }, { header: { number: 2 } }]
+    const blocks: unknown = [{ header: { number: 1 } }, { header: { number: 2 } }]
     const task = { count: 3, first: BigInt(1) }
-    ;(fetcher as any).running = true
+    ;(fetcher as unknown).running = true
     fetcher.enqueueTask(task)
-    const job = (fetcher as any).in.peek()
-    let results = fetcher.process(job as any, blocks)
-    assert.equal((fetcher as any).in.length, 1, 'Fetcher should still have same job')
+    const job = (fetcher as unknown).in.peek()
+    let results = fetcher.process(job as unknown, blocks)
+    assert.equal((fetcher as unknown).in.length, 1, 'Fetcher should still have same job')
     assert.equal(job?.partialResult?.length, 2, 'Should have two partial results')
     assert.equal(results, undefined, 'Process should not return full results yet')
 
-    const remainingBlocks: any = [{ header: { number: 3 } }]
-    results = fetcher.process(job as any, remainingBlocks)
+    const remainingBlocks: unknown = [{ header: { number: 3 } }]
+    results = fetcher.process(job as unknown, remainingBlocks)
     assert.equal(results?.length, 3, 'Should return full results')
   })
 
   it('should find a fetchable peer', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     pool.idle = vi.fn(() => {
       return 'peer0'
     })
@@ -148,12 +148,12 @@ describe('[BlockFetcher]', async () => {
       first: BigInt(0),
       count: BigInt(0),
     })
-    assert.equal(fetcher.peer(), 'peer0' as any, 'found peer')
+    assert.equal(fetcher.peer(), 'peer0' as unknown, 'found peer')
   })
 
   it('should request correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const fetcher = new BlockFetcher({
       config,
@@ -162,7 +162,7 @@ describe('[BlockFetcher]', async () => {
       first: BigInt(0),
       count: BigInt(0),
     })
-    const partialResult: any = [{ header: { number: 1 } }, { header: { number: 2 } }]
+    const partialResult: unknown = [{ header: { number: 1 } }, { header: { number: 2 } }]
 
     const task = { count: 3, first: BigInt(1) }
     const peer = {
@@ -182,7 +182,7 @@ describe('[BlockFetcher]', async () => {
       latest: vi.fn(),
     }
     const job = { peer, partialResult, task }
-    await fetcher.request(job as any)
+    await fetcher.request(job as unknown)
   })
 
   it('should parse bodies correctly', async () => {
@@ -197,7 +197,7 @@ describe('[BlockFetcher]', async () => {
         return Hardfork.Shanghai
       throw new Error('unknown hardfork')
     })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const chain = await Chain.create({ config })
     const fetcher = new BlockFetcher({
       config,
@@ -227,14 +227,14 @@ describe('[BlockFetcher]', async () => {
       latest: vi.fn(),
     }
     const job = { peer, task }
-    const resp = await fetcher.request(job as any)
+    const resp = await fetcher.request(job as unknown)
     assert.equal(resp.length, 1, 'shanghai block should have been returned')
     assert.equal(resp[0].withdrawals?.length, 0, 'should have withdrawals array')
   })
 })
 describe('store()', async () => {
   const config = new Config({ maxPerRequest: 5 })
-  const pool = new PeerPool() as any
+  const pool = new PeerPool() as unknown
   const chain = await Chain.create({ config })
   const fetcher = new BlockFetcher({
     config,
@@ -249,7 +249,7 @@ describe('store()', async () => {
     try {
       await fetcher.store([])
       assert.fail('fetcher store should have errored')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.equal(err.message, 'could not find parent header', 'store() threw on invalid block')
       const { destroyFetcher, banPeer } = fetcher.processStoreError(err, {
         first: BigInt(1),

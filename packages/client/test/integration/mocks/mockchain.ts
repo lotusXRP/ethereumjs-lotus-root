@@ -28,7 +28,7 @@ export class MockChain extends Chain {
 
   async build() {
     const common = this.config.chainCommon
-    const blocks: Block[] = []
+    const blocks: readonly Block[] = []
     for (let number = 0; number < this.height; number++) {
       const block = createBlock(
         {

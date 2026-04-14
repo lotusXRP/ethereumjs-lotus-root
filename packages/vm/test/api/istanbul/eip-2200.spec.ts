@@ -78,7 +78,7 @@ describe('Istanbul: EIP-2200', () => {
         }
         assert.equal(res.execResult.executionGasUsed, BigInt(testCase.used))
         assert.equal(res.execResult.gasRefund!, BigInt(testCase.refund))
-      } catch (e: any) {
+      } catch (e: unknown) {
         assert.fail(e.message)
       }
     }

@@ -48,7 +48,7 @@ describe(method, () => {
       latest: () => {
         return
       },
-    } as any)
+    } as unknown)
 
     client.config.synchronized = false
     assert.equal(client.config.synchronized, false, 'not synchronized yet')
@@ -73,7 +73,7 @@ describe(method, () => {
           hash: () => new Uint8Array(0),
         }
       },
-    } as any)
+    } as unknown)
 
     client.config.synchronized = false
     assert.equal(client.config.synchronized, false, 'not synchronized yet')

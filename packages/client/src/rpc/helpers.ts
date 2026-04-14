@@ -15,11 +15,11 @@ type RPCError = {
 }
 
 export function callWithStackTrace(handler: Function, debug: boolean): RPCMethod {
-  return async (...args: any) => {
+  return async (...args: unknown) => {
     try {
       const res = await handler(...args)
       return res
-    } catch (error: any) {
+    } catch (error: unknown) {
       const e: RPCError = {
         code: error.code ?? INTERNAL_ERROR,
         message: error.message,

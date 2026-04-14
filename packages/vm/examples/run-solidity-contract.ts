@@ -87,7 +87,7 @@ function compileContracts() {
   return output
 }
 
-function getGreeterDeploymentBytecode(solcOutput: any): any {
+function getGreeterDeploymentBytecode(solcOutput: unknown): unknown {
   return solcOutput.contracts['helpers/Greeter.sol'].Greeter.evm.bytecode.object
 }
 
@@ -109,7 +109,7 @@ async function deployContract(
     nonce: await getAccountNonce(vm, senderPrivateKey),
   }
 
-  const tx = createLegacyTx(buildTransaction(txData as any), { common }).sign(senderPrivateKey)
+  const tx = createLegacyTx(buildTransaction(txData as unknown), { common }).sign(senderPrivateKey)
 
   const deploymentResult = await runTx(vm, { tx, block })
 
@@ -134,10 +134,10 @@ async function setGreeting(
   const txData = {
     to: contractAddress,
     data,
-    nonce: await getAccountNonce(vm as any, senderPrivateKey),
+    nonce: await getAccountNonce(vm as unknown, senderPrivateKey),
   }
 
-  const tx = createLegacyTx(buildTransaction(txData as any), { common }).sign(senderPrivateKey)
+  const tx = createLegacyTx(buildTransaction(txData as unknown), { common }).sign(senderPrivateKey)
 
   const setGreetingResult = await runTx(vm, { tx, block })
 

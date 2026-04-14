@@ -295,7 +295,7 @@ export class FullEthereumService extends Service {
    * Returns all protocols required by this service
    */
   get protocols(): Protocol[] {
-    const protocols: Protocol[] = [
+    const protocols: readonly Protocol[] = [
       new EthProtocol({
         config: this.config,
         chain: this.chain,
@@ -317,7 +317,7 @@ export class FullEthereumService extends Service {
    * @param protocol protocol name
    * @param peer peer
    */
-  async handle(message: any, protocol: string, peer: Peer): Promise<any> {
+  async handle(message: unknown, protocol: string, peer: Peer): Promise<any> {
     if (protocol === 'eth') {
       return this.handleEth(message, peer)
     }
@@ -328,7 +328,7 @@ export class FullEthereumService extends Service {
    * @param message message object
    * @param peer peer
    */
-  async handleEth(message: any, peer: Peer): Promise<void> {
+  async handleEth(message: unknown, peer: Peer): Promise<void> {
     switch (message.name) {
       case 'GetBlockHeaders': {
         const { reqId, block, max, skip, reverse } = message.data
@@ -352,7 +352,7 @@ export class FullEthereumService extends Service {
 
       case 'GetBlockBodies': {
         const { reqId, hashes } = message.data
-        const blocks: Block[] = await Promise.all(
+        const blocks: readonly Block[] = await Promise.all(
           hashes.map((hash: Uint8Array) => this.chain.getBlock(hash)),
         )
         const bodies = blocks.map((block) => block.raw().slice(1))

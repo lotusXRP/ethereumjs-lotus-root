@@ -4,7 +4,7 @@ import { fetchFromProvider, getProvider } from '../src/index.js'
 
 const providerUrl = 'https://myfakeprovider.com'
 const fakeEthersProvider = {
-  _getConnection(): any {
+  _getConnection(): unknown {
     const fakeConnection = {
       url: 'localhost:8545',
     }
@@ -31,7 +31,7 @@ describe('getProvider', () => {
 
 describe('fetchFromProvider', () => {
   it('should return the response of the jsonrpc request', async () => {
-    vi.stubGlobal('fetch', async (_url: string, _req: any) => {
+    vi.stubGlobal('fetch', async (_url: string, _req: unknown) => {
       return {
         json: async () => {
           return {
@@ -59,13 +59,13 @@ describe('fetchFromProvider', () => {
         params: ['0xabcd'],
       })
       assert.fail('should throw')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(err.message.includes('fetch'), 'tried to fetch and failed')
     }
   })
 
   it('should throw a formatted error when an error is returned from the RPC', async () => {
-    vi.stubGlobal('fetch', async (_url: string, _req: any) => {
+    vi.stubGlobal('fetch', async (_url: string, _req: unknown) => {
       return {
         text: async () => {
           return 'ERROR'
@@ -79,7 +79,7 @@ describe('fetchFromProvider', () => {
         params: ['0xabcd'],
       })
       assert.fail('should throw')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(err.message.includes('ERROR'), 'received a formatted RPC error')
       assert.ok(err.message.includes('eth_getBalance'), 'error is for correct method')
     }
@@ -87,7 +87,7 @@ describe('fetchFromProvider', () => {
   })
 
   it('handles the corner case of res.text() failing because of a network error not receiving the full response', async () => {
-    vi.stubGlobal('fetch', async (_url: string, _req: any) => {
+    vi.stubGlobal('fetch', async (_url: string, _req: unknown) => {
       return {
         text: async () => {
           throw new Error('network dropped request halfway through')
@@ -101,7 +101,7 @@ describe('fetchFromProvider', () => {
         params: ['0xabcd'],
       })
       assert.fail('should throw')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(err.message.includes('Could not parse error'), 'received a formatted RPC error')
       assert.ok(err.message.includes('eth_getBalance'), 'error is for correct method')
     }

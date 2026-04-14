@@ -13,12 +13,12 @@ import type { RPCMethod } from './types.js'
  * @param names Optional parameter names for error messages, length must be equal to requiredParamsCount
  */
 export function middleware(
-  method: any,
+  method: unknown,
   requiredParamsCount: number,
-  validators: any[] = [],
+  validators: unknown[] = [],
   names: string[] = [],
 ): RPCMethod {
-  return function (params: any[] = []) {
+  return function (params: unknown[] = []) {
     return new Promise((resolve, reject) => {
       if (params.length < requiredParamsCount) {
         const error = {
@@ -46,7 +46,7 @@ export function middleware(
   }
 }
 
-function bytes(bytes: number, params: any[], index: number) {
+function bytes(bytes: number, params: unknown[], index: number) {
   if (typeof params[index] !== 'string') {
     return {
       code: INVALID_PARAMS,
@@ -74,7 +74,7 @@ function bytes(bytes: number, params: any[], index: number) {
   }
 }
 
-function uint(uint: number, params: any[], index: number) {
+function uint(uint: number, params: unknown[], index: number) {
   if (uint % 8 !== 0) {
     // Sanity check
     throw EthereumJSErrorWithoutCode(`Uint should be a multiple of 8, got: ${uint}`)
@@ -116,7 +116,7 @@ export const validators = {
    * @param index index of parameter
    */
   get address() {
-    return (params: any[], index: number) => {
+    return (params: unknown[], index: number) => {
       if (typeof params[index] !== 'string') {
         return {
           code: INVALID_PARAMS,
@@ -148,7 +148,7 @@ export const validators = {
    * @param index index of parameter
    */
   get hex() {
-    return (params: any[], index: number) => {
+    return (params: unknown[], index: number) => {
       if (typeof params[index] !== 'string') {
         return {
           code: INVALID_PARAMS,
@@ -166,39 +166,39 @@ export const validators = {
   },
 
   get bytes8() {
-    return (params: any[], index: number) => bytes(8, params, index)
+    return (params: unknown[], index: number) => bytes(8, params, index)
   },
   get bytes16() {
-    return (params: any[], index: number) => bytes(16, params, index)
+    return (params: unknown[], index: number) => bytes(16, params, index)
   },
   get bytes20() {
-    return (params: any[], index: number) => bytes(20, params, index)
+    return (params: unknown[], index: number) => bytes(20, params, index)
   },
   get bytes32() {
-    return (params: any[], index: number) => bytes(32, params, index)
+    return (params: unknown[], index: number) => bytes(32, params, index)
   },
   get variableBytes32() {
-    return (params: any[], index: number) => bytes(32, params, index)
+    return (params: unknown[], index: number) => bytes(32, params, index)
   },
   get bytes48() {
-    return (params: any[], index: number) => bytes(48, params, index)
+    return (params: unknown[], index: number) => bytes(48, params, index)
   },
   get bytes96() {
-    return (params: any[], index: number) => bytes(96, params, index)
+    return (params: unknown[], index: number) => bytes(96, params, index)
   },
   get bytes256() {
-    return (params: any[], index: number) => bytes(256, params, index)
+    return (params: unknown[], index: number) => bytes(256, params, index)
   },
   get uint64() {
-    return (params: any[], index: number) => uint(64, params, index)
+    return (params: unknown[], index: number) => uint(64, params, index)
   },
   get uint256() {
-    return (params: any[], index: number) => uint(256, params, index)
+    return (params: unknown[], index: number) => uint(256, params, index)
   },
   get blob() {
     // "each blob is FIELD_ELEMENTS_PER_BLOB * BYTES_PER_FIELD_ELEMENT = 4096 * 32 = 131072"
     // See: https://github.com/ethereum/execution-apis/blob/b7c5d3420e00648f456744d121ffbd929862924d/src/engine/experimental/blob-extension.md
-    return (params: any[], index: number) => bytes(131072, params, index)
+    return (params: unknown[], index: number) => bytes(131072, params, index)
   },
 
   /**
@@ -208,7 +208,7 @@ export const validators = {
    *   - @param index The index of the parameter.
    */
   get unsignedInteger() {
-    return (params: any[], index: number) => {
+    return (params: unknown[], index: number) => {
       // This check guards against non-number types, decimal numbers,
       // numbers that are too large (or small) to be represented exactly,
       // NaN, null, and undefined.
@@ -234,7 +234,7 @@ export const validators = {
    * @param index index of parameter
    */
   get blockHash() {
-    return (params: any[], index: number) => {
+    return (params: unknown[], index: number) => {
       if (typeof params[index] !== 'string') {
         return {
           code: INVALID_PARAMS,
@@ -266,7 +266,7 @@ export const validators = {
    * @param index index of parameter
    */
   get blockOption() {
-    return (params: any[], index: number) => {
+    return (params: unknown[], index: number) => {
       if (typeof params[index] !== 'string') {
         return {
           code: INVALID_PARAMS,
@@ -301,7 +301,7 @@ export const validators = {
    * @param index index of parameter
    */
   get bool() {
-    return (params: any[], index: number) => {
+    return (params: unknown[], index: number) => {
       if (typeof params[index] !== 'boolean') {
         return {
           code: INVALID_PARAMS,
@@ -320,7 +320,7 @@ export const validators = {
     // regex from https://stackoverflow.com/questions/5284147/validating-ipv4-addresses-with-regexp
     const ipv4Regex = /^((25[0-5]|(2[0-4]|1\d|[1-9]|)\d)\.?\b){4}$/
 
-    return (params: any[], index: number) => {
+    return (params: unknown[], index: number) => {
       if (!ipv4Regex.test(params[index])) {
         return {
           code: INVALID_PARAMS,
@@ -336,7 +336,7 @@ export const validators = {
    * @param index index of parameter
    */
   get integer() {
-    return (params: any[], index: number) => {
+    return (params: unknown[], index: number) => {
       if (!Number.isInteger(params[index])) {
         return {
           code: INVALID_PARAMS,
@@ -355,7 +355,7 @@ export const validators = {
    */
   get transaction() {
     return (requiredFields: string[] = []) => {
-      return (params: any[], index: number) => {
+      return (params: unknown[], index: number) => {
         if (typeof params[index] !== 'object') {
           return {
             code: INVALID_PARAMS,
@@ -374,7 +374,7 @@ export const validators = {
           }
         }
 
-        const validate = (field: any, validator: Function) => {
+        const validate = (field: unknown, validator: Function) => {
           if (field === undefined) return
           const v = validator([field], 0)
           if (v !== undefined) return v
@@ -411,7 +411,7 @@ export const validators = {
    */
   get withdrawal() {
     return (requiredFields: string[] = ['index', 'validatorIndex', 'address', 'amount']) => {
-      return (params: any[], index: number) => {
+      return (params: unknown[], index: number) => {
         if (typeof params[index] !== 'object') {
           return {
             code: INVALID_PARAMS,
@@ -430,7 +430,7 @@ export const validators = {
           }
         }
 
-        const validate = (field: any, validator: Function) => {
+        const validate = (field: unknown, validator: Function) => {
           if (field === undefined) return
           const v = validator([field], 0)
           if (v !== undefined) return v
@@ -461,7 +461,7 @@ export const validators = {
         'index',
       ],
     ) => {
-      return (params: any[], index: number) => {
+      return (params: unknown[], index: number) => {
         if (typeof params[index] !== 'object') {
           return {
             code: INVALID_PARAMS,
@@ -480,7 +480,7 @@ export const validators = {
           }
         }
 
-        const validate = (field: any, validator: Function) => {
+        const validate = (field: unknown, validator: Function) => {
           if (field === undefined) return
           const v = validator([field], 0)
           if (v !== undefined) return v
@@ -515,7 +515,7 @@ export const validators = {
 
   get withdrawalRequest() {
     return (requiredFields: string[] = ['sourceAddress', 'validatorPubkey', 'amount']) => {
-      return (params: any[], index: number) => {
+      return (params: unknown[], index: number) => {
         if (typeof params[index] !== 'object') {
           return {
             code: INVALID_PARAMS,
@@ -534,7 +534,7 @@ export const validators = {
           }
         }
 
-        const validate = (field: any, validator: Function) => {
+        const validate = (field: unknown, validator: Function) => {
           if (field === undefined) return
           const v = validator([field], 0)
           if (v !== undefined) return v
@@ -563,7 +563,7 @@ export const validators = {
 
   get consolidationRequest() {
     return (requiredFields: string[] = ['sourceAddress', 'sourcePubkey', 'targetPubkey']) => {
-      return (params: any[], index: number) => {
+      return (params: unknown[], index: number) => {
         if (typeof params[index] !== 'object') {
           return {
             code: INVALID_PARAMS,
@@ -582,7 +582,7 @@ export const validators = {
           }
         }
 
-        const validate = (field: any, validator: Function) => {
+        const validate = (field: unknown, validator: Function) => {
           if (field === undefined) return
           const v = validator([field], 0)
           if (v !== undefined) return v
@@ -619,7 +619,7 @@ export const validators = {
    */
   get object() {
     return (form: { [key: string]: Function }) => {
-      return (params: any[], index: number) => {
+      return (params: unknown[], index: number) => {
         if (typeof params[index] !== 'object') {
           return {
             code: INVALID_PARAMS,
@@ -650,7 +650,7 @@ export const validators = {
    */
   get array() {
     return (validator: Function) => {
-      return (params: any[], index: number) => {
+      return (params: unknown[], index: number) => {
         if (!Array.isArray(params[index])) {
           return {
             code: INVALID_PARAMS,
@@ -673,7 +673,7 @@ export const validators = {
    *
    */
   get rewardPercentile() {
-    return (params: any[], i: number) => {
+    return (params: unknown[], i: number) => {
       const ratio = params[i]
       if (typeof ratio !== 'number') {
         return {
@@ -706,7 +706,7 @@ export const validators = {
    *
    */
   get rewardPercentiles() {
-    return (params: any[], index: number) => {
+    return (params: unknown[], index: number) => {
       const field = params[index]
       if (!Array.isArray(field)) {
         return {
@@ -743,7 +743,7 @@ export const validators = {
    */
   get values() {
     return (values: string[]) => {
-      return (params: any[], index: number) => {
+      return (params: unknown[], index: number) => {
         if (!values.includes(params[index])) {
           const valueOptions = '[' + values.map((v) => `"${v}"`).join(', ') + ']'
           return {
@@ -763,8 +763,8 @@ export const validators = {
    *   - @param index index of parameter
    */
   get optional() {
-    return (validator: any) => {
-      return (params: any, index: number) => {
+    return (validator: unknown) => {
+      return (params: unknown, index: number) => {
         if (params[index] === undefined || params[index] === '' || params[index] === null) {
           return
         }
@@ -781,13 +781,13 @@ export const validators = {
    *   - @param index index of parameter
    */
   get either() {
-    return (...validators: any) => {
-      return (params: any, index: number) => {
+    return (...validators: unknown) => {
+      return (params: unknown, index: number) => {
         if (params[index] === undefined) {
           return
         }
-        const results = validators.map((v: any) => v(params, index))
-        const numPassed = results.filter((r: any) => r === undefined).length
+        const results = validators.map((v: unknown) => v(params, index))
+        const numPassed = results.filter((r: unknown) => r === undefined).length
         return numPassed > 0 ? undefined : results[0]
       }
     }

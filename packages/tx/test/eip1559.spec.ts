@@ -49,7 +49,7 @@ describe('[FeeMarket1559Tx]', () => {
       Number.MAX_SAFE_INTEGER + 1,
     ]
     for (const value of values) {
-      const txData: any = {}
+      const txData: unknown = {}
       for (const testCase of cases) {
         if (
           !(

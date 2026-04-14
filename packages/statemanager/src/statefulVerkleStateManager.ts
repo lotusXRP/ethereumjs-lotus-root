@@ -300,7 +300,7 @@ export class StatefulVerkleStateManager implements StateManagerInterface {
     const codeChunks = chunkifyCode(value)
     const chunkStems = await generateCodeStems(codeChunks.length, address, this.verkleCrypto)
 
-    const chunkSuffixes: number[] = generateChunkSuffixes(codeChunks.length)
+    const chunkSuffixes: readonly number[] = generateChunkSuffixes(codeChunks.length)
     // Put the code chunks corresponding to the first stem (up to 128 chunks)
     await this._trie.put(
       chunkStems[0],

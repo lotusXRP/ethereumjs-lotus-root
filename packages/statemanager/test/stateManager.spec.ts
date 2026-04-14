@@ -281,7 +281,7 @@ describe('StateManager -> General', () => {
     try {
       await addMerkleStateProofData(newPartialStateManager2, [proof2, stProof], true)
       assert.fail('cannot reach this')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.ok(e.message.includes('proof does not have the expected trie root'))
     }
 
@@ -296,7 +296,7 @@ describe('StateManager -> General', () => {
     try {
       await fromMerkleStateProof([proof1, zeroAddressProof], true)
       assert.fail('cannot reach this')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.ok(e.message.includes('proof does not have the expected trie root'))
     }
 

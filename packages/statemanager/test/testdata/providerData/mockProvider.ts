@@ -8,11 +8,11 @@ export type SupportedMethods =
   | 'eth_getTransactionByHash'
 
 export type JSONReturnType = {
-  eth_getProof: { id: number; result: any }
-  eth_getStorageAt: { id: number; result: any }
+  eth_getProof: { id: number; result: unknown }
+  eth_getStorageAt: { id: number; result: unknown }
   eth_getCode: { id: number; result: string }
   eth_getBlockByNumber: { id: number; result: JSONBlock }
-  eth_getTransactionByHash: { id: number; result: any }
+  eth_getTransactionByHash: { id: number; result: unknown }
 }
 
 const getProofValues = async (params: [address: string, _: [], blockTag: bigint | string]) => {
@@ -52,7 +52,7 @@ const getTransactionData = async (params: [txHash: string]) => {
 export const getValues = async <Method extends SupportedMethods>(
   method: Method,
   id: number,
-  params: any,
+  params: unknown,
 ): Promise<JSONReturnType[Method]> => {
   switch (method) {
     case 'eth_getProof':

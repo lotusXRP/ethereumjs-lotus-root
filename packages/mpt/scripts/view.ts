@@ -87,7 +87,7 @@ function logNode(trie: MerklePatriciaTrie, node: MPTNode, currentKey: number[]):
   delimiter(3)
 }
 
-export const view = async (testName: string, inputs: any[], root: string) => {
+export const view = async (testName: string, inputs: unknown[], root: string) => {
   const trie = new MerklePatriciaTrie()
   const expect = root
   const testKeys: Map<string, Uint8Array | null> = new Map()
@@ -103,7 +103,7 @@ export const view = async (testName: string, inputs: any[], root: string) => {
     }
     try {
       await trie.put(input[0], input[1])
-    } catch (e: any) {
+    } catch (e: unknown) {
       debugT(`trie.put error: ${e.message}`)
     }
     trie.checkpoint()

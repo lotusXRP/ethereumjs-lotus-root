@@ -124,7 +124,7 @@ export enum SimpleErrors {
   DanglingBytes = 'got dangling bytes in body',
 }
 
-export function validationErrorMsg(type: EOFError, ...args: any) {
+export function validationErrorMsg(type: EOFError, ...args: unknown) {
   switch (type) {
     case EOFError.OutOfBounds: {
       return EOFError.OutOfBounds + ` at pos: ${args[0]}: ${args[1]}`
@@ -182,7 +182,7 @@ export function validationErrorMsg(type: EOFError, ...args: any) {
     }
   }
 }
-export function validationError(type: EOFError, ...args: any): never {
+export function validationError(type: EOFError, ...args: unknown): never {
   switch (type) {
     case EOFError.OutOfBounds: {
       const pos = args[0]

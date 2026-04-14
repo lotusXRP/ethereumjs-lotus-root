@@ -56,7 +56,7 @@ describe('[Utils/Parse]', () => {
   })
 
   it('should set merge to block 0 when terminalTotalDifficultyPassed is true', () => {
-    const mergeAtGenesisData = {} as any
+    const mergeAtGenesisData = {} as unknown
     Object.assign(mergeAtGenesisData, postMergeData)
     mergeAtGenesisData.config.terminalTotalDifficultyPassed = true
     const common = createCommonFromGethGenesis(mergeAtGenesisData, {})

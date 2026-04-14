@@ -40,7 +40,7 @@ import type {
 } from '@ethereumjs/tx'
 import type * as tape from 'tape'
 
-export function format(a: any, toZero: boolean = false, isHex: boolean = false): Uint8Array {
+export function format(a: unknown, toZero: boolean = false, isHex: boolean = false): Uint8Array {
   if (a === '') {
     return new Uint8Array()
   }
@@ -75,10 +75,10 @@ export function format(a: any, toZero: boolean = false, isHex: boolean = false):
  * @param acctData postconditions JSON from tests repo
  */
 export function verifyAccountPostConditions(
-  state: any,
+  state: unknown,
   address: string,
   account: Account,
-  acctData: any,
+  acctData: unknown,
   t: tape.Test,
 ) {
   return new Promise<void>((resolve) => {
@@ -99,7 +99,7 @@ export function verifyAccountPostConditions(
     // validate storage
     const origRoot = state.root()
 
-    const hashedStorage: any = {}
+    const hashedStorage: unknown = {}
     for (const key in acctData.storage) {
       hashedStorage[
         bytesToHex(keccak256(setLengthLeft(hexToBytes(isHexString(key) ? key : `0x${key}`), 32)))
@@ -108,7 +108,7 @@ export function verifyAccountPostConditions(
 
     state.root(account.storageRoot)
     const rs = state.createReadStream()
-    rs.on('data', function (data: any) {
+    rs.on('data', function (data: unknown) {
       let key = bytesToHex(data.key)
       const val = bytesToHex(RLP.decode(data.value) as Uint8Array)
 
@@ -141,12 +141,12 @@ export function verifyAccountPostConditions(
   })
 }
 
-export function dumpState(state: any, cb: Function) {
-  function readAccounts(state: any) {
+export function dumpState(state: unknown, cb: Function) {
+  function readAccounts(state: unknown) {
     return new Promise((resolve) => {
-      const accounts: Account[] = []
+      const accounts: readonly Account[] = []
       const rs = state.createReadStream()
-      rs.on('data', function (data: any) {
+      rs.on('data', function (data: unknown) {
         const rlp = data.value
         const account = createAccountFromRLP(rlp)
         accounts.push(account)
@@ -157,14 +157,14 @@ export function dumpState(state: any, cb: Function) {
     })
   }
 
-  function readStorage(state: any, account: Account) {
+  function readStorage(state: unknown, account: Account) {
     return new Promise((resolve) => {
-      const storage: any = {}
+      const storage: unknown = {}
       const storageTrie = state.copy(false)
       storageTrie.root(account.storageRoot)
       const storageRS = storageTrie.createReadStream()
 
-      storageRS.on('data', function (data: any) {
+      storageRS.on('data', function (data: unknown) {
         storage[bytesToHex(data.key)] = bytesToHex(data.value)
       })
 
@@ -174,8 +174,8 @@ export function dumpState(state: any, cb: Function) {
     })
   }
   // eslint-disable-next-line @typescript-eslint/no-floating-promises
-  readAccounts(state).then(async function (accounts: any) {
-    const results: any = []
+  readAccounts(state).then(async function (accounts: unknown) {
+    const results: unknown = []
     for (let key = 0; key < accounts.length; key++) {
       const result = await readStorage(state, accounts[key])
       results.push(result)
@@ -201,7 +201,7 @@ export function dumpState(state: any, cb: Function) {
  * @returns {Blob4844Tx | FeeMarket1559Tx | AccessList2930Transaction | LegacyTx} Transaction to be passed to runTx() function
  */
 export function makeTx(
-  txData: any,
+  txData: unknown,
   opts?: TxOptions,
 ): EOACode7702Tx | Blob4844Tx | FeeMarket1559Tx | AccessList2930Tx | LegacyTx {
   let tx
@@ -243,10 +243,10 @@ export function makeTx(
   return tx
 }
 
-export async function verifyPostConditions(state: any, testData: any, t: tape.Test) {
+export async function verifyPostConditions(state: unknown, testData: unknown, t: tape.Test) {
   return new Promise<void>((resolve) => {
-    const hashedAccounts: any = {}
-    const keyMap: any = {}
+    const hashedAccounts: unknown = {}
+    const keyMap: unknown = {}
 
     for (const key in testData) {
       const hash = bytesToHex(keccak256(hexToBytes(isHexString(key) ? key : `0x${key}`)))
@@ -254,11 +254,11 @@ export async function verifyPostConditions(state: any, testData: any, t: tape.Te
       keyMap[hash] = key
     }
 
-    const queue: any = []
+    const queue: unknown = []
 
     const stream = state.createReadStream()
 
-    stream.on('data', function (data: any) {
+    stream.on('data', function (data: unknown) {
       const rlp = data.value
       const account = createAccountFromRLP(rlp)
       const key = bytesToHex(data.key)
@@ -289,7 +289,7 @@ export async function verifyPostConditions(state: any, testData: any, t: tape.Te
  * @param {Object} results  to verify
  * @param {Object} testData from tests repo
  */
-export function verifyGas(results: any, testData: any, t: tape.Test) {
+export function verifyGas(results: unknown, testData: unknown, t: tape.Test) {
   const coinbaseAddr = testData.env.currentCoinbase
   const preBal = testData.pre[coinbaseAddr] !== undefined ? testData.pre[coinbaseAddr].balance : 0
 
@@ -307,7 +307,7 @@ export function verifyGas(results: any, testData: any, t: tape.Test) {
   }
 }
 
-export function makeParentBlockHeader(data: any, opts: BlockOptions) {
+export function makeParentBlockHeader(data: unknown, opts: BlockOptions) {
   const {
     parentGasLimit,
     parentGasUsed,
@@ -335,7 +335,7 @@ export function makeParentBlockHeader(data: any, opts: BlockOptions) {
   )
 }
 
-export function makeBlockHeader(data: any, opts?: BlockOptions) {
+export function makeBlockHeader(data: unknown, opts?: BlockOptions) {
   const {
     currentTimestamp,
     currentGasLimit,
@@ -348,7 +348,7 @@ export function makeBlockHeader(data: any, opts?: BlockOptions) {
     currentBaseFee,
     currentRandom,
   } = data
-  const headerData: any = {
+  const headerData: unknown = {
     number: currentNumber,
     coinbase: currentCoinbase,
     parentHash: previousHash ?? parentHash,
@@ -385,7 +385,7 @@ export function makeBlockHeader(data: any, opts?: BlockOptions) {
  * @param opts block options (optional)
  * @returns the block
  */
-export function makeBlockFromEnv(env: any, opts?: BlockOptions): Block {
+export function makeBlockFromEnv(env: unknown, opts?: BlockOptions): Block {
   const header = makeBlockHeader(env, opts)
   return new Block(header)
 }
@@ -395,7 +395,7 @@ export function makeBlockFromEnv(env: any, opts?: BlockOptions): Block {
  * @param state - the state DB/trie
  * @param testData - JSON from tests repo
  */
-export async function setupPreConditions(state: StateManagerInterface, testData: any) {
+export async function setupPreConditions(state: StateManagerInterface, testData: unknown) {
   await state.checkpoint()
   for (const addressStr of Object.keys(testData.pre)) {
     const { nonce, balance, code, storage } = testData.pre[addressStr]

@@ -13,7 +13,7 @@ import type { PrefixedHexString } from '@ethereumjs/util'
 const argv = minimist(process.argv.slice(2))
 const file: string | undefined = argv.file
 
-const forkNames: ForkName[] = [
+const forkNames: readonly ForkName[] = [
   'Prague',
   'Cancun',
   'Shanghai',
@@ -94,7 +94,7 @@ describe('TransactionTests', async () => {
                 `Transaction should be valid on ${forkName}`,
               )
             }
-          } catch (e: any) {
+          } catch (e: unknown) {
             if (shouldBeInvalid) {
               assert.ok(shouldBeInvalid, `Transaction should be invalid on ${forkName}`)
             } else {

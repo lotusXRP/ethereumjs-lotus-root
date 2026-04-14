@@ -30,7 +30,7 @@ import type { HttpClient } from 'jayson/promise'
 const genesisStateRoot = '0x78026f1e4f2ff57c340634f844f47cb241beef4c965be86a483c855793e4b07d'
 const genesisBlockHash = '0x76a519ccb8a2b12d733ad7d88e2d5f4a11d6dc6ca320edccd3b8a3e9081ca1b3'
 
-const originalValidate = (BlockHeader as any).prototype._consensusFormatValidation
+const originalValidate = (BlockHeader as unknown).prototype._consensusFormatValidation
 BlockHeader.prototype['_consensusFormatValidation'] = () => {} //stub
 
 async function genBlockWithdrawals(blockNumber: number) {
@@ -118,7 +118,7 @@ describe(`valid verkle network setup`, async () => {
       savePreimages: true,
     },
   )
-  ;(chain.blockchain as any).validateHeader = () => {}
+  ;(chain.blockchain as unknown).validateHeader = () => {}
 
   const rpc = getRPCClient(server)
   it('genesis should be correctly setup', async () => {

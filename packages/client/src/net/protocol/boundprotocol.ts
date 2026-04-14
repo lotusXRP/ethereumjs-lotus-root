@@ -38,7 +38,7 @@ export class BoundProtocol {
   private sender: Sender
   private versions: number[]
   private timeout: number
-  private _status: any
+  private _status: unknown
   private resolvers: Map<string | number, any>
   private messageQueue: Message[] = []
 
@@ -65,7 +65,7 @@ export class BoundProtocol {
     this.timeout = this.protocol.timeout
     this._status = {}
     this.resolvers = new Map()
-    this.sender.on('message', (message: any) => {
+    this.sender.on('message', (message: unknown) => {
       try {
         if (this.peer.pooled) {
           this.handle(message)
@@ -78,7 +78,7 @@ export class BoundProtocol {
             this.config.events.emit(Event.PROTOCOL_ERROR, error, this.peer)
           }
         }
-      } catch (error: any) {
+      } catch (error: unknown) {
         this.config.events.emit(Event.PROTOCOL_ERROR, error, this.peer)
       }
     })
@@ -87,11 +87,11 @@ export class BoundProtocol {
     )
   }
 
-  get status(): any {
+  get status(): unknown {
     return this._status
   }
 
-  set status(status: any) {
+  set status(status: unknown) {
     Object.assign(this._status, status)
   }
 
@@ -116,7 +116,7 @@ export class BoundProtocol {
     let error
     try {
       data = this.protocol.decode(message, incoming.payload)
-    } catch (e: any) {
+    } catch (e: unknown) {
       error = EthereumJSErrorWithoutCode(`Could not decode message ${message.name}: ${e}`)
     }
     const resolver = this.resolvers.get(incoming.code)
@@ -156,7 +156,7 @@ export class BoundProtocol {
    * @param name message name
    * @param args message arguments
    */
-  send(name: string, args?: any) {
+  send(name: string, args?: unknown) {
     const messages = this.protocol.messages
     const message = messages.find((m) => m.name === name)
     if (message) {
@@ -174,7 +174,7 @@ export class BoundProtocol {
    * @param name message to wait for
    * @param args message arguments
    */
-  async request(name: string, args: any): Promise<any> {
+  async request(name: string, args: unknown): Promise<any> {
     const message = this.send(name, args)
     let lock
     if (
@@ -185,7 +185,7 @@ export class BoundProtocol {
       lock = res.lock
       await res.lock.acquire()
     }
-    const resolver: any = {
+    const resolver: unknown = {
       timeout: null,
       resolve: null,
       reject: null,
@@ -196,11 +196,11 @@ export class BoundProtocol {
       await resolver.lock.acquire()
     }
     return new Promise((resolve, reject) => {
-      resolver.resolve = function (e: any) {
+      resolver.resolve = function (e: unknown) {
         resolver.lock.release()
         resolve(e)
       }
-      resolver.reject = function (e: any) {
+      resolver.reject = function (e: unknown) {
         resolver.lock.release()
         reject(e)
       }

@@ -63,7 +63,7 @@ export async function getPreState(
   return state
 }
 
-export function getBlockchain(blockhashes: any): Mockchain {
+export function getBlockchain(blockhashes: unknown): Mockchain {
   let mockchain = new Mockchain()
   for (const blockNum in blockhashes) {
     const hash = blockhashes[blockNum]

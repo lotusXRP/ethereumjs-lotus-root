@@ -25,7 +25,7 @@ const loadVerkleCrypto = () => Promise.resolve(verkle)
 
 function parseTestCases(
   forkConfigTestSuite: string,
-  testData: any,
+  testData: unknown,
   data: string | undefined,
   gasLimit: string | undefined,
   value: string | undefined,
@@ -33,7 +33,7 @@ function parseTestCases(
   let testCases = []
 
   if (testData['post'][forkConfigTestSuite] !== undefined) {
-    testCases = testData['post'][forkConfigTestSuite].map((testCase: any) => {
+    testCases = testData['post'][forkConfigTestSuite].map((testCase: unknown) => {
       const testIndexes = testCase['indexes']
       const tx = { ...testData.transaction }
       if (data !== undefined && testIndexes['data'] !== data) {
@@ -70,14 +70,14 @@ function parseTestCases(
     })
   }
 
-  testCases = testCases.filter((testCase: any) => {
+  testCases = testCases.filter((testCase: unknown) => {
     return testCase !== null
   })
 
   return testCases
 }
 
-async function runTestCase(options: any, testData: any, t: tape.Test) {
+async function runTestCase(options: unknown, testData: unknown, t: tape.Test) {
   const begin = Date.now()
   // Copy the common object to not create long-lasting
   // references in memory which might prevent GC
@@ -123,7 +123,7 @@ async function runTestCase(options: any, testData: any, t: tape.Test) {
 
   try {
     tx = makeTx(testData.transaction, { common })
-  } catch (e: any) {
+  } catch (e: unknown) {
     execInfo = 'tx instantiation exception'
   }
 
@@ -132,7 +132,7 @@ async function runTestCase(options: any, testData: any, t: tape.Test) {
   const account = await vm.stateManager.getAccount(coinbaseAddress)
   await vm.evm.journal.putAccount(coinbaseAddress, account ?? new Account())
 
-  const stepHandler = (e: InterpreterStep, resolve: any) => {
+  const stepHandler = (e: InterpreterStep, resolve: unknown) => {
     let hexStack = []
     hexStack = e.stack.map((item: bigint) => {
       return '0x' + item.toString(16)
@@ -152,7 +152,7 @@ async function runTestCase(options: any, testData: any, t: tape.Test) {
     resolve?.()
   }
 
-  const afterTxHandler = async (_: any, resolve: any) => {
+  const afterTxHandler = async (_: unknown, resolve: unknown) => {
     const stateRoot = {
       stateRoot: bytesToHex(await vm.stateManager.getStateRoot()),
     }
@@ -171,7 +171,7 @@ async function runTestCase(options: any, testData: any, t: tape.Test) {
       try {
         await runTx(vm, { tx, block })
         execInfo = 'successful tx run'
-      } catch (e: any) {
+      } catch (e: unknown) {
         console.log(e)
         execInfo = `tx runtime error :${e.message}`
       }
@@ -195,12 +195,12 @@ async function runTestCase(options: any, testData: any, t: tape.Test) {
   vm.evm.events!.removeListener('step', stepHandler)
   vm.events.removeListener('afterTx', afterTxHandler)
 
-  common = blockchain = stateTree = stateManager = vm = null as any
+  common = blockchain = stateTree = stateManager = vm = null as unknown
 
   return parseFloat(timeSpent)
 }
 
-export async function runStateTest(options: any, testData: any, t: tape.Test) {
+export async function runStateTest(options: unknown, testData: unknown, t: tape.Test) {
   try {
     const testCases = parseTestCases(
       options.forkConfigTestSuite,
@@ -224,7 +224,7 @@ export async function runStateTest(options: any, testData: any, t: tape.Test) {
         await runTestCase(options, testCase, t)
       }
     }
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.log(e)
     t.fail(`error running test case for fork: ${options.forkConfigTestSuite}`)
   }

@@ -52,7 +52,7 @@ describe('simple mainnet test run', async () => {
     throw e
   }
 
-  const blockHashes: string[] = []
+  const blockHashes: readonly string[] = []
   // ------------Sanity checks--------------------------------
   it(
     'Simple transfer - sanity check',

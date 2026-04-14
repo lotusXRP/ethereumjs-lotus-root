@@ -319,7 +319,7 @@ export class CliqueConsensus implements Consensus {
             equalsBytes(vote[1][2], CLIQUE_NONCE_AUTH)
           )
         })
-        const beneficiaryVotesAUTH: Address[] = []
+        const beneficiaryVotesAUTH: readonly Address[] = []
         for (const vote of votes) {
           const num = beneficiaryVotesAUTH.filter((voteCMP) => {
             return voteCMP.equals(vote[1][0])
@@ -363,7 +363,7 @@ export class CliqueConsensus implements Consensus {
             equalsBytes(vote[1][2], CLIQUE_NONCE_DROP)
           )
         })
-        const beneficiaryVotesDROP: Address[] = []
+        const beneficiaryVotesDROP: readonly Address[] = []
         for (const vote of votes) {
           const num = beneficiaryVotesDROP.filter((voteCMP) => {
             return voteCMP.equals(vote[1][0])
@@ -577,9 +577,9 @@ export class CliqueConsensus implements Consensus {
     ]
     return votes.map((vote) => {
       const blockNum = bytesToBigInt(vote[0] as Uint8Array)
-      const signer = new Address((vote[1] as any)[0])
-      const beneficiary = new Address((vote[1] as any)[1])
-      const nonce = (vote[1] as any)[2]
+      const signer = new Address((vote[1] as unknown)[0])
+      const beneficiary = new Address((vote[1] as unknown)[1])
+      const nonce = (vote[1] as unknown)[2]
       return [blockNum, [signer, beneficiary, nonce]]
     }) as CliqueLatestVotes
   }

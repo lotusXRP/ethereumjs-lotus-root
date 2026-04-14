@@ -45,7 +45,7 @@ export class BinaryTree {
 
   protected DEBUG: boolean
   protected _debug: Debugger = debug('binarytree:#')
-  protected debug: (...args: any) => void
+  protected debug: (...args: unknown) => void
   /**
    * Creates a new binary tree.
    * @param opts Options for instantiating the binary tree
@@ -65,7 +65,7 @@ export class BinaryTree {
     this._root = this.EMPTY_TREE_ROOT
 
     if (opts?.root) {
-      this.root(opts.root as any)
+      this.root(opts.root as unknown)
     }
 
     this.DEBUG =
@@ -78,7 +78,7 @@ export class BinaryTree {
           }
           log(message)
         }
-      : (..._: any) => {}
+      : (..._: unknown) => {}
 
     this.DEBUG &&
       this.debug(`Trie created:
@@ -114,7 +114,7 @@ export class BinaryTree {
     try {
       const value = await this._db.get(root)
       return value !== undefined
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (error.message === 'Missing node in DB') {
         return equalsBytes(root, this.EMPTY_TREE_ROOT)
       } else {
@@ -592,7 +592,7 @@ export class BinaryTree {
    * The `data` event is given an `Object` that has two properties; the `key` and the `value`. Both should be Uint8Arrays.
    * @return Returns a [stream](https://nodejs.org/dist/latest-v12.x/docs/api/stream.html#stream_class_stream_readable) of the contents of the `tree`
    */
-  createReadStream(): any {
+  createReadStream(): unknown {
     throw EthereumJSErrorWithoutCode('Not implemented')
   }
 

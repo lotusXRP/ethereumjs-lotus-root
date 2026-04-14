@@ -24,89 +24,89 @@ describe('[ByteCodeFetcher]', async () => {
 
   it('should start/stop', async () => {
     const config = new Config({ maxPerRequest: 5 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new ByteCodeFetcher({
       config,
       pool,
       hashes: [hexToBytes('0x2034f79e0e33b0ae6bef948532021baceb116adf2616478703bec6b17329f1cc')],
     })
     fetcher.next = () => false
-    assert.notOk((fetcher as any).running, 'not started')
-    assert.equal((fetcher as any).in.length, 0, 'No jobs have yet been added')
-    assert.equal((fetcher as any).hashes.length, 1, 'one codehash have been added')
+    assert.notOk((fetcher as unknown).running, 'not started')
+    assert.equal((fetcher as unknown).in.length, 0, 'No jobs have yet been added')
+    assert.equal((fetcher as unknown).hashes.length, 1, 'one codehash have been added')
     fetcher.enqueueByByteCodeRequestList([
       hexToBytes('0x2034f79e0e33b0ae6bef948532021baceb116adf2616478703bec6b17329f1cc'),
     ])
-    assert.equal((fetcher as any).in.length, 1, 'A new task has been queued')
-    const job = (fetcher as any).in.peek()
+    assert.equal((fetcher as unknown).in.length, 1, 'A new task has been queued')
+    const job = (fetcher as unknown).in.peek()
     assert.equal(job!.task.hashes.length, 2, 'two storageRequests are added to job')
 
     void fetcher.fetch()
     await wait(100)
-    assert.ok((fetcher as any).running, 'started')
+    assert.ok((fetcher as unknown).running, 'started')
     assert.ok(fetcher.write() === false, 'fetcher should not setup a new write pipe')
     fetcher.destroy()
     await wait(100)
-    assert.notOk((fetcher as any).running, 'stopped')
+    assert.notOk((fetcher as unknown).running, 'stopped')
   })
 
   it('should process', () => {
     const config = new Config({})
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new ByteCodeFetcher({
       config,
       pool,
       hashes: [],
     })
 
-    const fullResult: any = [utf8ToBytes('')]
+    const fullResult: unknown = [utf8ToBytes('')]
 
-    const ByteCodeResponse: any = [utf8ToBytes('')]
+    const ByteCodeResponse: unknown = [utf8ToBytes('')]
     ByteCodeResponse.completed = true
     const task = {
       hashes: [utf8ToBytes('')],
     }
-    ;(fetcher as any).running = true
+    ;(fetcher as unknown).running = true
     fetcher.enqueueTask(task)
-    const job = (fetcher as any).in.peek()
+    const job = (fetcher as unknown).in.peek()
     assert.deepEqual(
-      (fetcher.process(job, ByteCodeResponse) as any)[0],
+      (fetcher.process(job, ByteCodeResponse) as unknown)[0],
       fullResult[0],
       'got results',
     )
-    assert.notOk(fetcher.process({} as any, { ByteCodeResponse: [] } as any), 'bad results')
+    assert.notOk(fetcher.process({} as unknown, { ByteCodeResponse: [] } as unknown), 'bad results')
   })
 
   it('should adopt correctly', () => {
     const config = new Config({})
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new ByteCodeFetcher({
       config,
       pool,
       hashes: [],
     })
-    const ByteCodeResponse: any = [utf8ToBytes(''), utf8ToBytes('')]
+    const ByteCodeResponse: unknown = [utf8ToBytes(''), utf8ToBytes('')]
     ByteCodeResponse.completed = false
     const task = {
       hashes: [utf8ToBytes('')],
     }
-    ;(fetcher as any).running = true
+    ;(fetcher as unknown).running = true
     fetcher.enqueueTask(task)
-    const job = (fetcher as any).in.peek()
-    let results = fetcher.process(job as any, ByteCodeResponse)
-    assert.equal((fetcher as any).in.length, 1, 'Fetcher should still have same job')
+    const job = (fetcher as unknown).in.peek()
+    let results = fetcher.process(job as unknown, ByteCodeResponse)
+    assert.equal((fetcher as unknown).in.length, 1, 'Fetcher should still have same job')
     assert.equal(job?.partialResult.length, 2, 'Should have two partial results')
     assert.equal(results, undefined, 'Process should not return full results yet')
-    const remainingBytesCodeData: any = [utf8ToBytes(''), utf8ToBytes(''), utf8ToBytes('')]
+    const remainingBytesCodeData: unknown = [utf8ToBytes(''), utf8ToBytes(''), utf8ToBytes('')]
     remainingBytesCodeData.completed = true
-    results = fetcher.process(job as any, remainingBytesCodeData)
-    assert.equal((results as any).length, 5, 'Should return full results')
+    results = fetcher.process(job as unknown, remainingBytesCodeData)
+    assert.equal((results as unknown).length, 5, 'Should return full results')
   })
 
   it('should request correctly', async () => {
     const config = new Config({})
     const chain = await Chain.create({ config })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const p = new SnapProtocol({ config, chain })
     const fetcher = new ByteCodeFetcher({
       config,
@@ -142,12 +142,12 @@ describe('[ByteCodeFetcher]', async () => {
       latest: vi.fn(),
     }
     const job = { peer, task }
-    const results = await fetcher.request(job as any)
+    const results = await fetcher.request(job as unknown)
     assert.ok(results?.completed === true, 'response processed and matched properly')
-    assert.equal((results![0] as any).size, 5, 'matched code in the response')
+    assert.equal((results![0] as unknown).size, 5, 'matched code in the response')
 
     try {
-      await fetcher.store(results! as any)
+      await fetcher.store(results! as unknown)
       assert.ok(true, 'fetcher stored results successfully')
     } catch (e) {
       assert.fail(`fetcher failed to store results, Error: ${(e as Error).message}`)
@@ -156,7 +156,7 @@ describe('[ByteCodeFetcher]', async () => {
 
   it('should find a fetchable peer', async () => {
     const config = new Config({})
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     pool.idle = vi.fn(() => {
       return 'peer0'
     })
@@ -165,6 +165,6 @@ describe('[ByteCodeFetcher]', async () => {
       pool,
       hashes: [utf8ToBytes('')],
     })
-    assert.equal(fetcher.peer(), 'peer0' as any, 'found peer')
+    assert.equal(fetcher.peer(), 'peer0' as unknown, 'found peer')
   })
 })

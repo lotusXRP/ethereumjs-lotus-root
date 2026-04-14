@@ -40,7 +40,7 @@ describe('VM.runCode: initial program counter', () => {
             `should start the execution at the specified pc or 0, testCases[${i}]`,
           )
         }
-      } catch (e: any) {
+      } catch (e: unknown) {
         err = e
       }
 
@@ -65,10 +65,10 @@ describe('VM.runCode: interpreter', () => {
       gasLimit: BigInt(0xffff),
     }
 
-    let result: any
+    let result: unknown
     try {
       result = await evm.runCode!(runCodeArgs)
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.fail('should not throw error')
     }
     assert.equal(result!.exceptionError!.errorType, 'EvmError')
@@ -97,7 +97,7 @@ describe('VM.runCode: interpreter', () => {
     try {
       await evm.runCode!(runCodeArgs)
       assert.fail('should throw error')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.ok(e.toString().includes('Test'), 'error thrown')
     }
   })
@@ -115,7 +115,7 @@ describe('VM.runCode: RunCodeOptions', () => {
     try {
       await evm.runCode!(runCodeArgs)
       assert.fail('should not accept a negative call value')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('value field cannot be negative'),
         'throws on negative call value',

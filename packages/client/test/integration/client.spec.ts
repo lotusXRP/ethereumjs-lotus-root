@@ -7,7 +7,7 @@ import { Event } from '../../src/types.js'
 import { MockServer } from './mocks/mockserver.js'
 
 const serverConfig = new Config({ accountCache: 10000, storageCache: 1000 })
-const server = new MockServer({ config: serverConfig }) as any
+const server = new MockServer({ config: serverConfig }) as unknown
 const config = new Config({
   server,
   syncmode: SyncMode.Full,
@@ -17,7 +17,7 @@ const config = new Config({
 })
 
 // attach server to centralized event bus
-;(config.server!.config as any).events = config.events
+;(config.server!.config as unknown).events = config.events
 const client = await EthereumClient.create({ config })
 
 describe('client should start/stop/error', async () => {
@@ -26,7 +26,7 @@ describe('client should start/stop/error', async () => {
       assert.equal(err.message, 'err0', 'got error')
     })
   })
-  client.config.events.on(Event.SERVER_LISTENING, (details: any) => {
+  client.config.events.on(Event.SERVER_LISTENING, (details: unknown) => {
     it('should be listening', () => {
       assert.deepEqual(details, { transport: 'mock', url: 'mock://127.0.0.1' }, 'server listening')
     })

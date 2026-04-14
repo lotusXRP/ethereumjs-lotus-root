@@ -571,7 +571,7 @@ export class Config {
       } else if (isBrowser() !== true) {
         // Otherwise start server
         const bootnodes: MultiaddrLike =
-          this.bootnodes ?? (this.chainCommon.bootstrapNodes() as any)
+          this.bootnodes ?? (this.chainCommon.bootstrapNodes() as unknown)
         const dnsNetworks = options.dnsNetworks ?? this.chainCommon.dnsNetworks()
         this.server = new RlpxServer({ config: this, bootnodes, dnsNetworks })
       }
@@ -690,7 +690,7 @@ export class Config {
     let key
     try {
       key = await db.get(dbKey, encodingOpts)
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (error.code === 'LEVEL_NOT_FOUND') {
         // generate and save a new key
         key = genPrivateKey()
@@ -700,7 +700,7 @@ export class Config {
     return key
   }
 
-  superMsg(msgs: string | string[], meta?: any) {
+  superMsg(msgs: string | string[], meta?: unknown) {
     if (typeof msgs === 'string') {
       msgs = [msgs]
     }

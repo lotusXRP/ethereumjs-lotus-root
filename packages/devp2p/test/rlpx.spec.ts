@@ -55,7 +55,7 @@ describe('RLPx', () => {
     const mockServer = {
       listen: vi.fn(),
     }
-    rlpx['_server'] = mockServer as any
+    rlpx['_server'] = mockServer as unknown
 
     rlpx.listen(30303)
 
@@ -86,7 +86,7 @@ describe('RLPx', () => {
       }
     })
     vi.mock('../src/util.js', async () => {
-      const util: any = await vi.importActual('../src/util.js')
+      const util: unknown = await vi.importActual('../src/util.js')
       return {
         ...util,
         createDeferred: vi.fn().mockImplementation(() => {
@@ -113,7 +113,7 @@ describe('RLPx', () => {
       once: vi.fn(),
       on: vi.fn(),
     }
-    rlpx['_server'] = mockServer as any
+    rlpx['_server'] = mockServer as unknown
     const mockPeer = {
       tcpPort: 30303,
       address: '127.0.0.1',
@@ -142,12 +142,12 @@ describe('RLPx', () => {
       address: '127.0.0.1',
       id: new Uint8Array([11, 12, 13, 14, 15]),
     }
-    rlpx['_peers'].set('0b0c0d0e0f', {} as any)
+    rlpx['_peers'].set('0b0c0d0e0f', {} as unknown)
 
     try {
       await rlpx.connect(mockPeer)
       assert.fail('should throw')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.equal(err.message, 'Already connected')
     }
   })

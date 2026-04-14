@@ -183,8 +183,8 @@ function validateOpcodes(
     const inputs = container.body.typeSections[codeSection].inputs
     let maxStackHeight = inputs
     // These arrays track the min/max stack height **before** executing the instruction
-    const stackHeightMin: number[] = [inputs]
-    const stackHeightMax: number[] = [inputs]
+    const stackHeightMin: readonly number[] = [inputs]
+    const stackHeightMax: readonly number[] = [inputs]
 
     // Loop over the entire code section and validate various rules
     // For (most) validation rules, see https://github.com/ipsilon/eof/blob/main/spec/eof.md
@@ -441,7 +441,7 @@ function validateOpcodes(
         for (let i = 1; i <= intermediates; i++) {
           addIntermediate(ptr + i)
         }
-        ptr += intermediates // If the opcode has any intermediates, jump over it
+        ptr += intermediates // If the opcode has unknown intermediates, jump over it
       }
       if (ptr >= code.length) {
         validationError(EOFError.OpcodeIntermediatesOOB)

@@ -28,7 +28,7 @@ describe(method, () => {
       config: new Config({ accountCache: 10000, storageCache: 1000 }),
     })
     //@ts-ignore
-    ;(localPeerClient.service.pool.config.server.dpt as any) = dpt
+    ;(localPeerClient.service.pool.config.server.dpt as unknown) = dpt
 
     const remoteConfig = new Config({ accountCache: 10000, storageCache: 1000, port: peerPort })
     const remoteServer = new RlpxServer({
@@ -36,7 +36,7 @@ describe(method, () => {
       key: privateKey,
     })
     await remoteServer.start()
-    ;(remotePeerClient.service.pool.config as any) = {
+    ;(remotePeerClient.service.pool.config as unknown) = {
       server: remoteServer,
     }
 

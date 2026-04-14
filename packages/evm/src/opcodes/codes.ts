@@ -420,7 +420,7 @@ export type OpcodeMap = OpcodeMapEntry[]
  * @returns {OpcodeList} Opcodes dictionary object.
  */
 export function getOpcodesForHF(common: Common, customOpcodes?: CustomOpcode[]): OpcodeContext {
-  let opcodeBuilder: any = { ...opcodes }
+  let opcodeBuilder: unknown = { ...opcodes }
 
   const handlersCopy = new Map(handlers)
   const dynamicGasHandlersCopy = new Map(dynamicGasHandlers)

@@ -45,7 +45,7 @@ export async function precompile0d(opts: PrecompileInput): Promise<ExecResult> {
   let returnValue
   try {
     returnValue = bls.addG2(opts.data)
-  } catch (e: any) {
+  } catch (e: unknown) {
     return EvmErrorResult(e, opts.gasLimit)
   }
 

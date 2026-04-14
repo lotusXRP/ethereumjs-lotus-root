@@ -354,7 +354,7 @@ export class FullSynchronizer extends Synchronizer {
     if (!data.length || !this.fetcher || this.fetcher.syncErrored) return
     let min = BigInt(-1)
     let newSyncHeight: [Uint8Array, bigint] | undefined
-    const blockNumberList: bigint[] = []
+    const blockNumberList: readonly bigint[] = []
     for (const value of data) {
       const blockNumber = value[1]
       blockNumberList.push(blockNumber)

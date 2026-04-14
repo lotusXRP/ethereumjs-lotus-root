@@ -63,7 +63,7 @@ function getBlockchain(inputEnv: T8NEnv) {
  * @returns Normalized array of txData
  */
 function normalizeTxData(txData: TypedTxData[]) {
-  return txData.map((data: any) => {
+  return txData.map((data: unknown) => {
     if (data.v !== undefined) {
       data.yParity = data.v
     }
@@ -72,7 +72,7 @@ function normalizeTxData(txData: TypedTxData[]) {
     }
 
     if (data.authorizationList !== undefined) {
-      data.authorizationList.map((e: any) => {
+      data.authorizationList.map((e: unknown) => {
         if (e.yParity === undefined) {
           e.yParity = e.v
         }
@@ -177,7 +177,7 @@ export class TransitionTool {
         // Set `allowNoBlobs` to `true`, since the test might not have the blob
         // The 4844-tx at this should still be valid, since it has the `blobHashes` field
         await builder.addTransaction(tx, { allowNoBlobs: true })
-      } catch (e: any) {
+      } catch (e: unknown) {
         this.rejected.push({
           index,
           error: e.message,
@@ -245,7 +245,7 @@ export class TransitionTool {
     for (const log of receipt.logs) {
       this.logs.push(log)
 
-      const entry: any = {
+      const entry: unknown = {
         address: bytesToHex(log[0]),
         topics: log[1].map((e) => bytesToHex(e)),
         data: bytesToHex(log[2]),

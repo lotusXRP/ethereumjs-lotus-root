@@ -35,7 +35,7 @@ const pkey = hexToBytes('0xae557af4ceefda559c924516cabf029bedc36b68109bf8d6183fe
 const sender = bytesToHex(privateToAddress(pkey))
 
 let ejsClient: EthereumClient | null = null
-let beaconSyncRelayer: any = null
+let beaconSyncRelayer: unknown = null
 
 // This account doesn't exist in the genesis so starting balance is zero
 const EOATransferToAccount = '0x3dA33B9A0894b908DdBb00d96399e506515A1009'
@@ -77,7 +77,7 @@ describe('simple mainnet test run', async () => {
     try {
       await waitForELStart(client)
       assert.ok(true, 'geth<>lodestar started successfully')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.fail(e.message + ': geth<>lodestar failed to start')
     }
   }, 60000)
@@ -198,11 +198,11 @@ describe('simple mainnet test run', async () => {
 })
 
 async function createBeaconSyncClient(
-  common?: any,
-  customGenesisState?: any,
-  bootnodes?: any,
-  peerBeaconUrl?: any,
-  datadir?: any,
+  common?: unknown,
+  customGenesisState?: unknown,
+  bootnodes?: unknown,
+  peerBeaconUrl?: unknown,
+  datadir?: unknown,
 ) {
   // Turn on `debug` logs, defaults to all client logging
   debug.enable(process.env.DEBUG_SYNC ?? '')
@@ -218,7 +218,7 @@ async function createBeaconSyncClient(
     maxFetcherJobs: 10,
   })
   const peerConnectedPromise = new Promise((resolve) => {
-    config.events.once(Event.PEER_CONNECTED, (peer: any) => resolve(peer))
+    config.events.once(Event.PEER_CONNECTED, (peer: unknown) => resolve(peer))
   })
 
   const ejsInlineClient = await createInlineClient(config, common, customGenesisState, datadir)
@@ -226,7 +226,7 @@ async function createBeaconSyncClient(
   return { ejsInlineClient, peerConnectedPromise, beaconSyncRelayer }
 }
 
-process.on('uncaughtException', (err: any, origin: any) => {
+process.on('uncaughtException', (err: unknown, origin: unknown) => {
   console.log({ err, origin })
   process.exit()
 })

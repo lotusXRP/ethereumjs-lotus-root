@@ -211,7 +211,7 @@ export async function runBlock(vm: VM, opts: RunBlockOpts): Promise<RunBlockResu
         } txResults=${result.results.length}`,
       )
     }
-  } catch (err: any) {
+  } catch (err: unknown) {
     await vm.evm.journal.revert()
     if (vm.DEBUG) {
       debug(`block checkpoint reverted`)
@@ -623,8 +623,8 @@ async function applyTransactions(vm: VM, block: Block, opts: RunBlockOpts) {
     receiptTrie = new MerklePatriciaTrie({ common: vm.common })
   }
 
-  const receipts: TxReceipt[] = []
-  const txResults: RunTxResult[] = []
+  const receipts: readonly TxReceipt[] = []
+  const txResults: readonly RunTxResult[] = []
 
   /*
    * Process transactions

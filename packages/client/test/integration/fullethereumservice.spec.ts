@@ -19,13 +19,13 @@ const config = new Config({ accountCache: 10000, storageCache: 1000 })
 
 // Stub out setStateRoot since correct state root doesn't exist in mock state.
 
-MerkleStateManager.prototype.setStateRoot = (): any => {}
+MerkleStateManager.prototype.setStateRoot = (): unknown => {}
 
 MerkleStateManager.prototype.shallowCopy = function () {
   return this
 }
 async function setup(): Promise<[MockServer, FullEthereumService]> {
-  const server = new MockServer({ config }) as any
+  const server = new MockServer({ config }) as unknown
   const blockchain = await createBlockchain({
     common: config.chainCommon,
     validateBlocks: false,

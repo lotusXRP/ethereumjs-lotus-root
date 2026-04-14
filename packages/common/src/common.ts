@@ -537,7 +537,7 @@ export class Common {
       const hf = hfChanges[1]
       if ('eips' in hf) {
         // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-        if ((hf['eips'] as any).includes(eip)) {
+        if ((hf['eips'] as unknown).includes(eip)) {
           return this.hardforkBlock(hfChanges[0])
         }
       }
@@ -555,7 +555,7 @@ export class Common {
       const hf = hfChanges[1]
       if ('eips' in hf) {
         // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-        if ((hf['eips'] as any).includes(eip)) {
+        if ((hf['eips'] as unknown).includes(eip)) {
           return this.hardforkTimestamp(hfChanges[0])
         }
       }
@@ -783,7 +783,7 @@ export class Common {
     let value
     for (const hfChanges of this.HARDFORK_CHANGES) {
       if ('consensus' in hfChanges[1]) {
-        value = (hfChanges[1] as any)['consensus']['type']
+        value = (hfChanges[1] as unknown)['consensus']['type']
       }
       if (hfChanges[0] === hardfork) break
     }
@@ -834,7 +834,7 @@ export class Common {
         // The config parameter is named after the respective consensus algorithm
         const config = hfChanges[1]
         const algorithm = config['consensus']!['algorithm']
-        value = (config['consensus'] as any)[algorithm]
+        value = (config['consensus'] as unknown)[algorithm]
       }
       if (hfChanges[0] === hardfork) break
     }

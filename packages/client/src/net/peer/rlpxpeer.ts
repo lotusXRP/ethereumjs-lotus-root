@@ -76,7 +76,7 @@ export class RlpxPeer extends Peer {
    * @param protocols protocol instances
    */
   static capabilities(protocols: Protocol[]): Devp2pCapabilities[] {
-    const capabilities: Devp2pCapabilities[] = []
+    const capabilities: readonly Devp2pCapabilities[] = []
     for (const protocol of protocols) {
       const { name, versions } = protocol
       const keys = versions.map((v: number) => name + String(v))
@@ -117,7 +117,7 @@ export class RlpxPeer extends Peer {
       try {
         await this.bindProtocols(rlpxPeer)
         this.config.events.emit(Event.PEER_CONNECTED, this)
-      } catch (error: any) {
+      } catch (error: unknown) {
         this.config.events.emit(Event.PEER_ERROR, error, this)
       }
     }

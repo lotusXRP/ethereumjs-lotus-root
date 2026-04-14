@@ -14,7 +14,7 @@ describe('DPT', () => {
     '0x012e930448c53e0b73edbbbc433e8a741e978cda79be2be039905f538d6247c2',
   )
 
-  const peers: PeerInfo[] = []
+  const peers: readonly PeerInfo[] = []
 
   for (let i = 1; i <= 5; i++) {
     const id = new Uint8Array([i])
@@ -36,7 +36,7 @@ describe('DPT', () => {
 
   it('should initialize and add peers', async () => {
     const dpt = new DPT(privateKey1, {})
-    dpt['_server'] = new Server() as any
+    dpt['_server'] = new Server() as unknown
     assert.equal(dpt['_dnsAddr'], '8.8.8.8', 'should initialize with default values')
 
     dpt['_server'].ping = vi.fn().mockResolvedValue(peers[0])
@@ -64,7 +64,7 @@ describe('DPT', () => {
 
   it('should only call to confirmed peers on activated flag', async () => {
     const dpt = new DPT(privateKey1, { onlyConfirmed: true })
-    dpt['_server'] = new Server() as any
+    dpt['_server'] = new Server() as unknown
 
     dpt['_server'].ping = vi.fn().mockResolvedValue(peers[0])
     await dpt.addPeer(peers[0])

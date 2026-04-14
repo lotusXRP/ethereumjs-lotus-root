@@ -92,7 +92,7 @@ export function cliqueEpochTransitionSigners(header: BlockHeader): Address[] {
   const end = header.extraData.length - CLIQUE_EXTRA_SEAL
   const signerBytes = header.extraData.subarray(start, end)
 
-  const signerList: Uint8Array[] = []
+  const signerList: readonly Uint8Array[] = []
   const signerLength = 20
   for (let start = 0; start <= signerBytes.length - signerLength; start += signerLength) {
     signerList.push(signerBytes.subarray(start, start + signerLength))
@@ -146,7 +146,7 @@ export function generateCliqueBlockExtraData(
   const minExtraDataLength = CLIQUE_EXTRA_VANITY + CLIQUE_EXTRA_SEAL
   if (header.extraData.length < minExtraDataLength) {
     const remainingLength = minExtraDataLength - header.extraData.length
-    ;(header.extraData as any) = concatBytes(header.extraData, new Uint8Array(remainingLength))
+    ;(header.extraData as unknown) = concatBytes(header.extraData, new Uint8Array(remainingLength))
   }
 
   requireClique(header, 'generateCliqueBlockExtraData')

@@ -702,7 +702,7 @@ export class StatelessVerkleStateManager implements StateManagerInterface {
   // Seems to point to a more general (non-severe) bug and can likely be fixed
   // by having the `statelessVerkle` config option more properly set by the
   // test for the check in the VM execution to call into this method
-  generateCanonicalGenesis(_initState: any): Promise<void> {
+  generateCanonicalGenesis(_initState: unknown): Promise<void> {
     return Promise.resolve()
   }
 }

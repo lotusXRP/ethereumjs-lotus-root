@@ -108,8 +108,8 @@ export class EthProtocol extends Protocol {
     {
       name: 'NewBlockHashes',
       code: 0x01,
-      encode: (hashes: any[]) => hashes.map((hn) => [hn[0], bigIntToUnpaddedBytes(hn[1])]),
-      decode: (hashes: any[]) => hashes.map((hn) => [hn[0], bytesToBigInt(hn[1])]),
+      encode: (hashes: unknown[]) => hashes.map((hn) => [hn[0], bigIntToUnpaddedBytes(hn[1])]),
+      decode: (hashes: unknown[]) => hashes.map((hn) => [hn[0], bytesToBigInt(hn[1])]),
     },
     {
       name: 'Transactions',
@@ -150,7 +150,7 @@ export class EthProtocol extends Protocol {
           intToUnpaddedBytes(!reverse ? 0 : 1),
         ],
       ],
-      decode: ([reqId, [block, max, skip, reverse]]: any) => ({
+      decode: ([reqId, [block, max, skip, reverse]]: unknown) => ({
         reqId: bytesToBigInt(reqId),
         block: block.length === 32 ? block : bytesToBigInt(block),
         max: bytesToInt(max),
@@ -270,7 +270,7 @@ export class EthProtocol extends Protocol {
 
         return [bigIntToUnpaddedBytes(reqId), serializedTxs]
       },
-      decode: ([reqId, txs]: [Uint8Array, any[]]) => {
+      decode: ([reqId, txs]: [Uint8Array, unknown[]]) => {
         const common = this.config.chainCommon.copy()
         common.setHardforkBy({
           blockNumber:
@@ -388,7 +388,7 @@ export class EthProtocol extends Protocol {
   /**
    * Encodes status into ETH status message payload
    */
-  encodeStatus(): any {
+  encodeStatus(): unknown {
     return {
       chainId: bigIntToUnpaddedBytes(this.chain.chainId),
       td: bigIntToUnpaddedBytes(this.chain.blocks.td),
@@ -402,7 +402,7 @@ export class EthProtocol extends Protocol {
    * Decodes ETH status message payload into a status object
    * @param status status message payload
    */
-  decodeStatus(status: any): any {
+  decodeStatus(status: unknown): unknown {
     return {
       chainId: bytesToBigInt(status.chainId),
       td: bytesToBigInt(status.td),

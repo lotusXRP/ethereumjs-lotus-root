@@ -57,7 +57,7 @@ export function emitEVMProfile(logs: EVMPerformanceLogOutput[], profileTitle: st
   }
 
   // Step one: calculate the length of each column
-  const colLength: number[] = []
+  const colLength: readonly number[] = []
 
   for (const entry of logs) {
     let ins = 0

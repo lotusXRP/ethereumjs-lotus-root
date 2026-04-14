@@ -10,7 +10,7 @@ const { bytesToHex, hexToBytes } = utils
 describe('official tests', () => {
   for (const [testName, test] of Object.entries(rlpTestData.tests)) {
     it(`should pass ${testName}`, () => {
-      let incoming: any = test.in
+      let incoming: unknown = test.in
       // if we are testing a big number
       if (incoming[0] === '#') {
         incoming = numberToBytes(BigInt(incoming.slice(1))) // eslint-disable-line
@@ -151,8 +151,8 @@ const gethCases = [
   { input: 'C50183040404', value: ['01', '040404'] },
 ]
 
-function arrToStringArr(arr: any): any {
-  return arr.map((a: any) => {
+function arrToStringArr(arr: unknown): unknown {
+  return arr.map((a: unknown) => {
     if (Array.isArray(a)) {
       return arrToStringArr(a)
     }
@@ -175,7 +175,7 @@ describe('geth tests', () => {
           )
         } else {
           assert.deepEqual(
-            bytesToHex(Uint8Array.from(output as any)),
+            bytesToHex(Uint8Array.from(output as unknown)),
             gethCase.value,
             `invalid output: ${gethCase.input}`,
           )

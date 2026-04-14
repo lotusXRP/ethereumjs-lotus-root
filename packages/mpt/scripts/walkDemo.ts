@@ -7,7 +7,7 @@ const testNames = Object.keys(trieTests.tests) as Array<keyof typeof trieTests.t
 process.env.DEBUG = '*'
 const run = async () => {
   for (const testName of testNames) {
-    const test: any = trieTests.tests[testName]
+    const test: unknown = trieTests.tests[testName]
     await view(testName as string, test.in, test.root)
   }
 }

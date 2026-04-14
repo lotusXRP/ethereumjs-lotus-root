@@ -9,7 +9,7 @@ import { postMergeData } from './testdata/post-merge.js'
 
 import type { Blockchain } from '../src/blockchain.js'
 
-async function getBlockchain(gethGenesis: any): Promise<Blockchain> {
+async function getBlockchain(gethGenesis: unknown): Promise<Blockchain> {
   const common = createCommonFromGethGenesis(gethGenesis, { chain: 'kiln' })
   const genesisState = parseGethGenesisState(gethGenesis)
   const blockchain = await createBlockchain({

@@ -111,7 +111,7 @@ export class ByteCodeFetcher extends Fetcher<JobTask, Uint8Array[], Uint8Array> 
     // Cross reference the requested bytecodes with the response to find gaps
     // that the serving node is missing
     const receivedCodes: Map<String, Uint8Array> = new Map()
-    const missingCodeHashes: Uint8Array[] = []
+    const missingCodeHashes: readonly Uint8Array[] = []
 
     // While results are in the same order as requested hashes but there could be gaps/misses in the results
     // if the node doesn't has the bytecode. We need an index to move forward through the hashes which are
@@ -228,7 +228,7 @@ export class ByteCodeFetcher extends Fetcher<JobTask, Uint8Array[], Uint8Array> 
    */
   tasks(maxTasks = this.config.maxFetcherJobs): JobTask[] {
     const max = this.config.maxPerRequest
-    const tasks: JobTask[] = []
+    const tasks: readonly JobTask[] = []
     while (tasks.length < maxTasks && this.hashes.length > 0) {
       tasks.push({ hashes: this.hashes.splice(0, max) })
     }

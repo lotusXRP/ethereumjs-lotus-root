@@ -319,7 +319,7 @@ export class NobleBLS implements EVMBLSInterface {
 
     // NOTE: check for point of infinity should happen only after all points parsed (in case they are malformed)
     for (const { g1, g2 } of pairs) {
-      const _g2 = g2 as unknown as any
+      const _g2 = g2 as unknown as unknown
       // EIP: "If any input is the infinity point, pairing result will be 1"
       if (g1.equals(G1_ZERO) || (_g2.equals(G2_ZERO) as boolean)) {
         return BLS_ONE_BUFFER

@@ -41,17 +41,17 @@ describe('[BaseTransaction]', () => {
   // EIP-2930 is not enabled in Common by default (2021-03-06)
   const common = new Common({ chain: Mainnet, hardfork: Hardfork.London })
 
-  const legacyTxs: LegacyTx[] = []
+  const legacyTxs: readonly LegacyTx[] = []
   for (const tx of txsData.slice(0, 4)) {
     legacyTxs.push(createLegacyTx(tx.data as LegacyTxData, { common }))
   }
 
-  const eip2930Txs: AccessList2930Tx[] = []
+  const eip2930Txs: readonly AccessList2930Tx[] = []
   for (const tx of eip2930TxsData) {
     eip2930Txs.push(createAccessList2930Tx(tx.data as AccessList2930TxData, { common }))
   }
 
-  const eip1559Txs: FeeMarket1559Tx[] = []
+  const eip1559Txs: readonly FeeMarket1559Tx[] = []
   for (const tx of eip1559TxsData) {
     eip1559Txs.push(createFeeMarket1559Tx(tx.data as FeeMarketEIP1559TxData, { common }))
   }
@@ -173,10 +173,10 @@ describe('[BaseTransaction]', () => {
         `${txType.name}: tx should not be frozen when freeze deactivated in options`,
       )
 
-      tx = txType.create.bytesArray(txType.values as any, { common })
+      tx = txType.create.bytesArray(txType.values as unknown, { common })
       assert.ok(Object.isFrozen(tx), `${txType.name}: tx should be frozen by default`)
 
-      tx = txType.create.bytesArray(txType.values as any, { common, freeze: false })
+      tx = txType.create.bytesArray(txType.values as unknown, { common, freeze: false })
       assert.ok(
         !Object.isFrozen(tx),
         `${txType.name}: tx should not be frozen when freeze deactivated in options`,
@@ -185,12 +185,12 @@ describe('[BaseTransaction]', () => {
   })
 
   it('createWithdrawalFromBytesArray()', () => {
-    let rlpData: any = legacyTxs[0].raw()
+    let rlpData: unknown = legacyTxs[0].raw()
     rlpData[0] = toBytes('0x0')
     try {
       createLegacyTxFromBytesArray(rlpData)
       assert.fail('should have thrown when nonce has leading zeroes')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('nonce cannot have leading zeroes'),
         'should throw with nonce with leading zeroes',
@@ -201,7 +201,7 @@ describe('[BaseTransaction]', () => {
     try {
       createLegacyTxFromBytesArray(rlpData)
       assert.fail('should have thrown when v has leading zeroes')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('v cannot have leading zeroes'),
         'should throw with v with leading zeroes',
@@ -212,7 +212,7 @@ describe('[BaseTransaction]', () => {
     try {
       createAccessList2930TxFromBytesArray(rlpData)
       assert.fail('should have thrown when gasLimit has leading zeroes')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('gasLimit cannot have leading zeroes'),
         'should throw with gasLimit with leading zeroes',
@@ -223,7 +223,7 @@ describe('[BaseTransaction]', () => {
     try {
       create1559FeeMarketTxFromBytesArray(rlpData)
       assert.fail('should have thrown when maxPriorityFeePerGas has leading zeroes')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('maxPriorityFeePerGas cannot have leading zeroes'),
         'should throw with maxPriorityFeePerGas with leading zeroes',
@@ -269,7 +269,7 @@ describe('[BaseTransaction]', () => {
     for (const txType of txTypes) {
       for (const tx of txType.txs) {
         assert.ok(
-          txType.create.bytesArray(tx.raw() as any, { common }),
+          txType.create.bytesArray(tx.raw() as unknown, { common }),
           `${txType.name}: should do roundtrip raw() -> createWithdrawalFromBytesArray()`,
         )
       }
@@ -289,7 +289,7 @@ describe('[BaseTransaction]', () => {
       for (const txFixture of txType.fixtures.slice(0, 4)) {
         // set `s` to a single zero
         txFixture.data.s = '0x' + '0'
-        const tx = txType.create.txData((txFixture as any).data, { common })
+        const tx = txType.create.txData((txFixture as unknown).data, { common })
         assert.equal(tx.verifySignature(), false, `${txType.name}: signature should not be valid`)
         assert.ok(
           tx.getValidationErrors().includes('Invalid Signature'),
@@ -385,7 +385,7 @@ describe('[BaseTransaction]', () => {
         if (privateKey !== undefined) {
           let signedTx = tx.sign(hexToBytes(`0x${privateKey}`))
           signedTx = JSON.parse(JSON.stringify(signedTx)) // deep clone
-          ;(signedTx as any).s = SECP256K1_ORDER + BigInt(1)
+          ;(signedTx as unknown).s = SECP256K1_ORDER + BigInt(1)
           assert.throws(
             () => {
               signedTx.getSenderPublicKey()
@@ -439,7 +439,7 @@ describe('[BaseTransaction]', () => {
   it('valueBoundaryCheck()', () => {
     try {
       valueBoundaryCheck({ a: MAX_INTEGER }, 256, true)
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('equal or exceed MAX_INTEGER'),
         'throws when value equals or exceeds MAX_INTEGER',
@@ -447,12 +447,12 @@ describe('[BaseTransaction]', () => {
     }
     try {
       valueBoundaryCheck({ a: MAX_INTEGER + BigInt(1) }, 256, false)
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(err.message.includes('exceed MAX_INTEGER'), 'throws when value exceeds MAX_INTEGER')
     }
     try {
       valueBoundaryCheck({ a: BigInt(0) }, 100, false)
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('unimplemented bits value'),
         'throws when bits value other than 64 or 256 provided',
@@ -460,12 +460,12 @@ describe('[BaseTransaction]', () => {
     }
     try {
       valueBoundaryCheck({ a: MAX_UINT64 + BigInt(1) }, 64, false)
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(err.message.includes('2^64'), 'throws when 64 bit integer exceeds MAX_UINT64')
     }
     try {
       valueBoundaryCheck({ a: MAX_UINT64 }, 64, true)
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('2^64'),
         'throws when 64 bit integer equals or exceeds MAX_UINT64',

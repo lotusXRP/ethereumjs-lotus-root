@@ -47,7 +47,7 @@ describe(method, async () => {
 
     // deploy contract
     let ranBlock: Block | undefined = undefined
-    execution.vm.events.once('afterBlock', (result: any) => (ranBlock = result.block))
+    execution.vm.events.once('afterBlock', (result: unknown) => (ranBlock = result.block))
     const result = await runBlock(execution.vm, {
       block,
       generate: true,

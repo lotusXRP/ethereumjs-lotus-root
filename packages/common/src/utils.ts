@@ -30,7 +30,7 @@ function formatNonce(nonce: string): PrefixedHexString {
  * @param json object representing the Geth genesis file
  * @returns genesis parameters in a `CommonOpts` compliant object
  */
-function parseGethParams(json: any) {
+function parseGethParams(json: unknown) {
   const {
     name,
     config,
@@ -46,7 +46,7 @@ function parseGethParams(json: any) {
     timestamp: unparsedTimestamp,
   }: {
     name: string
-    config: any
+    config: unknown
     difficulty: PrefixedHexString
     mixHash: PrefixedHexString
     gasLimit: PrefixedHexString
@@ -287,7 +287,7 @@ function parseGethParams(json: any) {
  * @param name optional chain name
  * @returns parsed params
  */
-export function parseGethGenesis(json: any, name?: string) {
+export function parseGethGenesis(json: unknown, name?: string) {
   try {
     const required = ['config', 'difficulty', 'gasLimit', 'nonce', 'alloc']
     if (required.some((field) => !(field in json))) {
@@ -304,7 +304,7 @@ export function parseGethGenesis(json: any, name?: string) {
       finalJSON.name = name
     }
     return parseGethParams(finalJSON)
-  } catch (e: any) {
+  } catch (e: unknown) {
     throw EthereumJSErrorWithoutCode(`Error parsing parameters file: ${e.message}`)
   }
 }

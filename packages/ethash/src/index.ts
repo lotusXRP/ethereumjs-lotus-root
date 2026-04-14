@@ -231,7 +231,7 @@ export class Ethash {
         ) %
           Math.floor(n / mixhashes)) *
         mixhashes
-      const newdata: Uint8Array[] = []
+      const newdata: readonly Uint8Array[] = []
       for (let j = 0; j < mixhashes; j++) {
         newdata.push(this.calcDatasetItem(p + j))
       }

@@ -71,7 +71,7 @@ export class Server {
     if (this.started) {
       return false
     }
-    const protocols: Protocol[] = Array.from(this.protocols)
+    const protocols: readonly Protocol[] = Array.from(this.protocols)
     await Promise.all(protocols.map((p) => p.open()))
     this.started = true
     this.config.logger.info(`Started ${this.name} server maxPeers=${this.config.maxPeers}`)
@@ -118,5 +118,5 @@ export class Server {
     // don't do anything by default
   }
 
-  async connect(_peerId: string, _stream?: any) {}
+  async connect(_peerId: string, _stream?: unknown) {}
 }

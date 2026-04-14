@@ -116,7 +116,7 @@ export class Admin {
    * @param params An object containing an address, tcpPort, and udpPort for target server to connect to
    */
   async addPeer(params: [Object]) {
-    const service = this._client.service as any as FullEthereumService
+    const service = this._client.service as unknown as FullEthereumService
     const server = service.pool.config.server as RlpxServer
     const dpt = server.dpt
 
@@ -130,7 +130,7 @@ export class Admin {
         port: peerInfo.tcpPort as number,
       })
       service.pool.add(rlpxPeer)
-    } catch (err: any) {
+    } catch (err: unknown) {
       throw {
         code: INTERNAL_ERROR,
         message: `failed to add peer: ${JSON.stringify(params)}`,

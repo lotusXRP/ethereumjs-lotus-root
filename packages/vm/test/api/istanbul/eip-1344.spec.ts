@@ -32,7 +32,7 @@ describe('Istanbul: EIP-1344', () => {
           assert.ok(res.exceptionError === undefined)
           assert.equal(testCase.chainId, bytesToBigInt(res.returnValue))
         }
-      } catch (e: any) {
+      } catch (e: unknown) {
         assert.fail(e.message)
       }
     }

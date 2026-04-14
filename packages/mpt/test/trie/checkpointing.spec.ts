@@ -67,7 +67,7 @@ describe('trie: checkpointing', () => {
     },
   ]
 
-  const trieEval = async (trie: MerklePatriciaTrie, value: any) => {
+  const trieEval = async (trie: MerklePatriciaTrie, value: unknown) => {
     const actualValue = await trie.get(key)
     const pass = actualValue === null ? value === null : equalsBytes(actualValue, value)
     return pass

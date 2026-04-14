@@ -55,7 +55,7 @@ export async function parseBlockTuple({
   bodyEntry: e2StoreEntry
   receiptsEntry: e2StoreEntry
   totalDifficultyEntry: e2StoreEntry
-}): Promise<{ header: any; body: any; receipts: any; totalDifficulty: any }> {
+}): Promise<{ header: unknown; body: unknown; receipts: unknown; totalDifficulty: unknown }> {
   const header = await parseEntry(headerEntry)
   const body = await parseEntry(bodyEntry)
   const receipts = await parseEntry(receiptsEntry)
@@ -78,7 +78,7 @@ export function readBlockTupleAtOffset(bytes: Uint8Array, recordStart: number, o
   return { headerEntry, bodyEntry, receiptsEntry, totalDifficultyEntry, length: totalLength }
 }
 
-export function blockFromTuple({ header, body }: { header: any; body: any }) {
+export function blockFromTuple({ header, body }: { header: unknown; body: unknown }) {
   const valuesArray = [header.data, body.data.txs, body.data.uncles, body.data.withdrawals]
   const block = createBlockFromBytesArray(valuesArray as BlockBytes, { setHardfork: true })
   return block

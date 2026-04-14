@@ -55,7 +55,7 @@ describe(method, () => {
     block.transactions[0] = tx
 
     let ranBlock: Block | undefined = undefined
-    vm.events.once('afterBlock', (result: any) => (ranBlock = result.block))
+    vm.events.once('afterBlock', (result: unknown) => (ranBlock = result.block))
     await runBlock(vm, { block, generate: true, skipBlockValidation: true })
     await vm.blockchain.putBlock(ranBlock!)
 
@@ -113,7 +113,7 @@ describe(method, () => {
     block.transactions[2] = tx3
 
     let ranBlock: Block | undefined = undefined
-    vm.events.once('afterBlock', (result: any) => (ranBlock = result.block))
+    vm.events.once('afterBlock', (result: unknown) => (ranBlock = result.block))
     await runBlock(vm, { block, generate: true, skipBlockValidation: true })
     await vm.blockchain.putBlock(ranBlock!)
 

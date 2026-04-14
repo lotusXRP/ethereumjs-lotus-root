@@ -29,7 +29,7 @@ import type { EVMBLSInterface } from '../../types.js'
  * @param verifyOrder Perform the subgroup check (defaults to true)
  * @returns MCL G1 point
  */
-function BLS12_381_ToG1Point(input: Uint8Array, mcl: any, verifyOrder = true): any {
+function BLS12_381_ToG1Point(input: Uint8Array, mcl: unknown, verifyOrder = true): unknown {
   if (equalsBytes(input, BLS_G1_INFINITY_POINT_BYTES)) {
     return new mcl.G1()
   }
@@ -66,7 +66,7 @@ function BLS12_381_ToG1Point(input: Uint8Array, mcl: any, verifyOrder = true): a
 
 // input: a mcl G1 point
 // output: a 128-byte Uint8Array
-function BLS12_381_FromG1Point(input: any): Uint8Array {
+function BLS12_381_FromG1Point(input: unknown): Uint8Array {
   // TODO: figure out if there is a better way to decode these values.
   const decodeStr = input.getStr(16) //return a string of pattern "1 <x_coord> <y_coord>"
   const decoded = decodeStr.match(/"?[0-9a-f]+"?/g) // match above pattern.
@@ -84,7 +84,7 @@ function BLS12_381_FromG1Point(input: any): Uint8Array {
 // input: two 64-byte buffers
 // output: a mcl Fp2 point
 
-function BLS12_381_ToFp2Point(fpXCoordinate: Uint8Array, fpYCoordinate: Uint8Array, mcl: any): any {
+function BLS12_381_ToFp2Point(fpXCoordinate: Uint8Array, fpYCoordinate: Uint8Array, mcl: unknown): unknown {
   // check if the coordinates are in the field
   if (bytesToBigInt(fpXCoordinate) >= BLS_FIELD_MODULUS) {
     throw new EvmError(ERROR.BLS_12_381_FP_NOT_IN_FIELD)
@@ -114,7 +114,7 @@ function BLS12_381_ToFp2Point(fpXCoordinate: Uint8Array, fpYCoordinate: Uint8Arr
  * @param verifyOrder Perform the subgroup check (defaults to true)
  * @returns MCL G2 point
  */
-function BLS12_381_ToG2Point(input: Uint8Array, mcl: any, verifyOrder = true): any {
+function BLS12_381_ToG2Point(input: Uint8Array, mcl: unknown, verifyOrder = true): unknown {
   if (equalsBytes(input, BLS_G2_INFINITY_POINT_BYTES)) {
     return new mcl.G2()
   }
@@ -158,7 +158,7 @@ function BLS12_381_ToG2Point(input: Uint8Array, mcl: any, verifyOrder = true): a
 
 // input: a mcl G2 point
 // output: a 256-byte Uint8Array
-function BLS12_381_FromG2Point(input: any): Uint8Array {
+function BLS12_381_FromG2Point(input: unknown): Uint8Array {
   // TODO: figure out if there is a better way to decode these values.
   const decodeStr = input.getStr(16) //return a string of pattern "1 <x_coord_1> <x_coord_2> <y_coord_1> <y_coord_2>"
   if (decodeStr === '0') {
@@ -177,7 +177,7 @@ function BLS12_381_FromG2Point(input: any): Uint8Array {
 // input: a 32-byte hex scalar Uint8Array
 // output: a mcl Fr point
 
-function BLS12_381_ToFrPoint(input: Uint8Array, mcl: any): any {
+function BLS12_381_ToFrPoint(input: Uint8Array, mcl: unknown): unknown {
   const mclHex = mcl.fromHexStr(bytesToUnprefixedHex(input))
   const Fr = new mcl.Fr()
   Fr.setBigEndianMod(mclHex)
@@ -187,7 +187,7 @@ function BLS12_381_ToFrPoint(input: Uint8Array, mcl: any): any {
 // input: a 64-byte buffer
 // output: a mcl Fp point
 
-function BLS12_381_ToFpPoint(fpCoordinate: Uint8Array, mcl: any): any {
+function BLS12_381_ToFpPoint(fpCoordinate: Uint8Array, mcl: unknown): unknown {
   // check if point is in field
   if (bytesToBigInt(fpCoordinate) >= BLS_FIELD_MODULUS) {
     throw new EvmError(ERROR.BLS_12_381_FP_NOT_IN_FIELD)
@@ -208,9 +208,9 @@ function BLS12_381_ToFpPoint(fpCoordinate: Uint8Array, mcl: any): any {
  * a more performant WASM variant. See EVM `bls` constructor option on how to use.
  */
 export class MCLBLS implements EVMBLSInterface {
-  protected readonly _mcl: any
+  protected readonly _mcl: unknown
 
-  constructor(mcl: any) {
+  constructor(mcl: unknown) {
     this._mcl = mcl
   }
 

@@ -42,7 +42,7 @@ const sender = bytesToHex(privateToAddress(pkey))
 let senderBalance = BigInt(customGenesisState[sender][0])
 
 let ejsClient: EthereumClient | null = null
-let beaconSyncRelayer: any = null
+let beaconSyncRelayer: unknown = null
 let snapCompleted: Promise<unknown> | undefined = undefined
 let stateManager: MerkleStateManager | undefined = undefined
 
@@ -51,11 +51,11 @@ const EOATransferToAccount = '0x3dA33B9A0894b908DdBb00d96399e506515A1009'
 let EOATransferToBalance = BigInt(0)
 
 async function createSnapClient(
-  common: any,
-  customGenesisState: any,
-  bootnodes: any,
-  peerBeaconUrl: any,
-  datadir: any,
+  common: unknown,
+  customGenesisState: unknown,
+  bootnodes: unknown,
+  peerBeaconUrl: unknown,
+  datadir: unknown,
 ) {
   // Turn on `debug` logs, defaults to all client logging
   debug.enable(process.env.DEBUG_SNAP ?? '')
@@ -77,7 +77,7 @@ async function createSnapClient(
     maxFetcherJobs: 10,
   })
   const peerConnectedPromise = new Promise((resolve) => {
-    config.events.once(Event.PEER_CONNECTED, (peer: any) => resolve(peer))
+    config.events.once(Event.PEER_CONNECTED, (peer: unknown) => resolve(peer))
   })
   const snapSyncCompletedPromise = new Promise((resolve) => {
     config.events.once(
@@ -223,7 +223,7 @@ describe('simple mainnet test run', async () => {
           // call sync if not has been called yet
           void ejsClient.service.synchronizer?.sync()
           await Promise.race([
-            (snapCompleted as any).then(([root, syncedStateManager]: [any, any]) => {
+            (snapCompleted as unknown).then(([root, syncedStateManager]: [any, any]) => {
               syncedSnapRoot = root
               stateManager = syncedStateManager
             }),
@@ -255,8 +255,8 @@ describe('simple mainnet test run', async () => {
         undefined,
         undefined,
         BigInt(0),
-      ] as any
-      ;(customGenesisState[sender][0] as any) = `0x${senderBalance.toString(16)}`
+      ] as unknown
+      ;(customGenesisState[sender][0] as unknown) = `0x${senderBalance.toString(16)}`
     }
 
     for (const addressString of Object.keys(customGenesisState)) {
@@ -282,7 +282,7 @@ describe('simple mainnet test run', async () => {
   }, 60_000)
 })
 
-process.on('uncaughtException', (err: any, origin: any) => {
+process.on('uncaughtException', (err: unknown, origin: unknown) => {
   console.log({ err, origin })
   process.exit()
 })

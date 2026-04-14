@@ -51,7 +51,7 @@ describe('simple merkle proofs generation and verification', () => {
     try {
       await verifyMerkleProof(utf8ToBytes('key1aa'), proof)
       assert.fail('expected error: Invalid proof provided')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.equal(e.message, 'Invalid proof provided')
     }
 
@@ -61,7 +61,7 @@ describe('simple merkle proofs generation and verification', () => {
     try {
       await verifyMerkleProof(utf8ToBytes('key2bb'), proof)
       assert.fail('expected error: Invalid proof provided')
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.equal(e.message, 'Invalid proof provided')
     }
 
@@ -76,7 +76,7 @@ describe('simple merkle proofs generation and verification', () => {
     try {
       await createMPTFromProof(proof, { root: trie.root() })
       assert.fail(`expected error: 'The provided proof does not have the expected trie root'`)
-    } catch (e: any) {
+    } catch (e: unknown) {
       assert.equal(e.message, 'The provided proof does not have the expected trie root')
     }
   })

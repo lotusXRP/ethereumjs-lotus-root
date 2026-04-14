@@ -156,8 +156,8 @@ describe('EVM -> custom precompiles', () => {
     })
     const evmCopy = evm.shallowCopy()
     assert.deepEqual(
-      (evm as any)._customPrecompiles,
-      (evmCopy as any)._customPrecompiles,
+      (evm as unknown)._customPrecompiles,
+      (evmCopy as unknown)._customPrecompiles,
       'evm.shallowCopy() successfully copied customPrecompiles option',
     )
   })

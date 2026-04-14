@@ -125,8 +125,8 @@ export class StorageFetcher extends Fetcher<JobTask, StorageData[][], StorageDat
             slots[slots.length - 1].hash,
           )}`,
         )
-      const keys = slots.map((slot: any) => slot.hash)
-      const values = slots.map((slot: any) => slot.body)
+      const keys = slots.map((slot: unknown) => slot.hash)
+      const values = slots.map((slot: unknown) => slot.body)
       return await verifyMerkleRangeProof(
         stateRoot,
         origin,
@@ -168,7 +168,7 @@ export class StorageFetcher extends Fetcher<JobTask, StorageData[][], StorageDat
         origin = bigIntToBytes(first + BIGINT_1)
       }
       return setLengthLeft(origin, 32)
-    } catch (e: any) {
+    } catch (e: unknown) {
       this.DEBUG && this.debug(e)
     }
     return new Uint8Array(0)
@@ -295,7 +295,7 @@ export class StorageFetcher extends Fetcher<JobTask, StorageData[][], StorageDat
 
         this.DEBUG && this.debug(`Empty range was requested - Terminating task`)
         // response contains empty object so that task can be terminated in store phase and not reenqueued
-        return Object.assign([], [Object.create(null) as any], { completed: true })
+        return Object.assign([], [Object.create(null) as unknown], { completed: true })
       }
       this.DEBUG && this.debug(`Peer rejected storage request`)
       return undefined
@@ -416,7 +416,7 @@ export class StorageFetcher extends Fetcher<JobTask, StorageData[][], StorageDat
     job: Job<JobTask, StorageData[][], StorageData[]>,
     result: StorageDataResponse,
   ): StorageData[][] | undefined {
-    const accountSlots = (result[0] as any)[0]
+    const accountSlots = (result[0] as unknown)[0]
     const highestReceivedhash = accountSlots[accountSlots.length - 1].hash
     let updateHighestReceivedHash = false
     const request = job.task.storageRequests[0]
@@ -482,7 +482,7 @@ export class StorageFetcher extends Fetcher<JobTask, StorageData[][], StorageDat
           accountHash = result.requests[0].accountHash
         }
         const storageTrie = this.stateManager['_getStorageTrie'](accountHash)
-        for (const slot of slotArray as any) {
+        for (const slot of slotArray as unknown) {
           slotCount++
           // what we have is hashed account and not its pre-image, so we skipKeyTransform
           storagePromises.push(storageTrie.put(slot.hash, slot.body, true))
@@ -533,7 +533,7 @@ export class StorageFetcher extends Fetcher<JobTask, StorageData[][], StorageDat
     count = TOTAL_RANGE_END,
     maxTasks = this.config.maxFetcherJobs,
   ): JobTask[] {
-    const tasks: JobTask[] = []
+    const tasks: readonly JobTask[] = []
     let storageRequest = undefined
     let whereFirstWas = first
     let startedWith = first

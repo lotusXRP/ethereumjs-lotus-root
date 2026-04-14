@@ -67,7 +67,7 @@ function evp_kdf(data: Uint8Array, salt: Uint8Array, opts?: Partial<EvpKdfOpts>)
     return block
   }
 
-  const ret: Uint8Array[] = []
+  const ret: readonly Uint8Array[] = []
   let i = 0
   while (concatBytes(...ret).length < params.keysize + params.ivsize) {
     ret[i] = iter(i === 0 ? new Uint8Array() : ret[i - 1])

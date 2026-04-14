@@ -88,7 +88,7 @@ const F: Signer = {
 
 const initWithSigners = async (signers: Signer[], common?: Common) => {
   common = common ?? COMMON
-  const blocks: Block[] = []
+  const blocks: readonly Block[] = []
 
   const extraData = concatBytes(
     new Uint8Array(32),
@@ -218,9 +218,9 @@ describe('Clique: Initialization', () => {
 
   it('should throw if signer in epoch checkpoint is not active', async () => {
     const { blockchain } = await initWithSigners([A])
-    ;(blockchain as any)._validateBlocks = false
+    ;(blockchain as unknown)._validateBlocks = false
     // _validateConsensus needs to be true to trigger this test condition
-    ;(blockchain as any)._validateConsensus = true
+    ;(blockchain as unknown)._validateConsensus = true
     const number = (COMMON.consensusConfig() as CliqueConfig).epoch
     const unauthorizedSigner = createAddressFromString('0x00a839de7922491683f547a67795204763ff8237')
     const extraData = concatBytes(
@@ -236,7 +236,7 @@ describe('Clique: Initialization', () => {
     try {
       await blockchain.putBlock(block)
       assert.fail('should fail')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok(
         error.message.includes('checkpoint signer not found in active signers list'),
         'correct error',
@@ -267,7 +267,7 @@ describe('Clique: Initialization', () => {
     try {
       await blockchain.putBlock(block)
       assert.fail('should fail')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok(
         error.message.includes('difficulty for clique block must be INTURN (2) or NOTURN (1)'),
         'correct error',
@@ -293,7 +293,7 @@ describe('Clique: Initialization', () => {
     try {
       await blockchain.putBlock(block)
       assert.fail('should fail')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok(error.message.includes('invalid clique difficulty'), 'correct error')
     }
   })
@@ -665,7 +665,7 @@ describe('Clique: Initialization', () => {
     try {
       await addNextBlock(blockchain, blocks, B)
       assert.fail('should throw error')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok(
         error.message.includes('invalid PoA block signature (clique)'),
         'correct error thrown',
@@ -679,7 +679,7 @@ describe('Clique: Initialization', () => {
     try {
       await addNextBlock(blockchain, blocks, A)
       assert.fail('should throw error')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok(error.message.includes('recently signed'), 'correct error thrown')
     }
   })
@@ -708,7 +708,7 @@ describe('Clique: Initialization', () => {
     try {
       await addNextBlock(blockchain, blocks, A, undefined, undefined, common)
       assert.fail('should throw error')
-    } catch (error: any) {
+    } catch (error: unknown) {
       assert.ok(error.message.includes('recently signed'), 'correct error thrown')
     }
   })

@@ -5,7 +5,7 @@ import type { LegacyTxData } from '@ethereumjs/tx'
 export const encodeFunction = (
   method: string,
   params?: {
-    types: any[]
+    types: unknown[]
     values: unknown[]
   },
 ): string => {
@@ -20,7 +20,7 @@ export const encodeFunction = (
 export const encodeDeployment = (
   bytecode: string,
   params?: {
-    types: any[]
+    types: unknown[]
     values: unknown[]
   },
 ) => {

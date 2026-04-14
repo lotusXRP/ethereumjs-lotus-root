@@ -118,7 +118,7 @@ export class SnapProtocol extends Protocol {
           bigIntToUnpaddedBytes(bytes),
         ]
       },
-      decode: ([reqId, root, origin, limit, bytes]: any) => {
+      decode: ([reqId, root, origin, limit, bytes]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           root,
@@ -150,11 +150,11 @@ export class SnapProtocol extends Protocol {
           proof,
         ]
       },
-      decode: ([reqId, accounts, proof]: any) => {
+      decode: ([reqId, accounts, proof]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           accounts: accounts.map(
-            ([hash, body]: any) =>
+            ([hash, body]: unknown) =>
               ({
                 hash,
                 body: this.convertSlimBody === true ? accountBodyFromSlim(body) : body,
@@ -179,7 +179,7 @@ export class SnapProtocol extends Protocol {
           bigIntToUnpaddedBytes(bytes),
         ]
       },
-      decode: ([reqId, root, accounts, origin, limit, bytes]: any) => {
+      decode: ([reqId, root, accounts, origin, limit, bytes]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           root,
@@ -211,11 +211,11 @@ export class SnapProtocol extends Protocol {
           proof,
         ]
       },
-      decode: ([reqId, slots, proof]: any) => {
+      decode: ([reqId, slots, proof]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
-          slots: slots.map((accSlots: any) =>
-            accSlots.map(([hash, body]: any) => ({ hash, body }) as StorageData),
+          slots: slots.map((accSlots: unknown) =>
+            accSlots.map(([hash, body]: unknown) => ({ hash, body }) as StorageData),
           ),
           proof,
         }
@@ -233,7 +233,7 @@ export class SnapProtocol extends Protocol {
           bigIntToUnpaddedBytes(bytes),
         ]
       },
-      decode: ([reqId, hashes, bytes]: any) => {
+      decode: ([reqId, hashes, bytes]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           hashes,
@@ -248,7 +248,7 @@ export class SnapProtocol extends Protocol {
       encode: ({ reqId, codes }: { reqId: bigint; codes: Uint8Array[] }) => {
         return [bigIntToUnpaddedBytes(reqId ?? ++this.nextReqId), codes]
       },
-      decode: ([reqId, codes]: any) => {
+      decode: ([reqId, codes]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           codes,
@@ -268,7 +268,7 @@ export class SnapProtocol extends Protocol {
           bigIntToUnpaddedBytes(bytes),
         ]
       },
-      decode: ([reqId, root, paths, bytes]: any) => {
+      decode: ([reqId, root, paths, bytes]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           root,
@@ -284,7 +284,7 @@ export class SnapProtocol extends Protocol {
       encode: ({ reqId, nodes }: { reqId: bigint; nodes: Uint8Array[] }) => {
         return [bigIntToUnpaddedBytes(reqId ?? ++this.nextReqId), nodes]
       },
-      decode: ([reqId, nodes]: any) => {
+      decode: ([reqId, nodes]: unknown) => {
         return {
           reqId: bytesToBigInt(reqId),
           nodes,

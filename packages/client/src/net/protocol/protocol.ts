@@ -13,7 +13,7 @@ export interface ProtocolOptions {
 export type Message = {
   name: string
   code: number
-  payload?: any
+  payload?: unknown
   // TODO: check semantics of this field
   response?: number
   // TODO: check if this should be optional
@@ -66,11 +66,11 @@ export class Protocol {
     const status = this.encodeStatus()
     sender.sendStatus(status)
     return new Promise((resolve, reject) => {
-      let timeout: any = setTimeout(() => {
+      let timeout: unknown = setTimeout(() => {
         timeout = null
         reject(EthereumJSErrorWithoutCode(`Handshake timed out after ${this.timeout}ms`))
       }, this.timeout)
-      const handleStatus = (status: any) => {
+      const handleStatus = (status: unknown) => {
         if (timeout !== null && timeout !== 0) {
           clearTimeout(timeout)
           resolve(this.decodeStatus(status))
@@ -108,7 +108,7 @@ export class Protocol {
   /**
    * Encodes status into status message payload. Must be implemented by subclass.
    */
-  encodeStatus(): any {
+  encodeStatus(): unknown {
     throw EthereumJSErrorWithoutCode('Unimplemented')
   }
 
@@ -117,7 +117,7 @@ export class Protocol {
    * by subclass.
    * @param _status status message payload
    */
-  decodeStatus(_status: any): Object {
+  decodeStatus(_status: unknown): Object {
     throw EthereumJSErrorWithoutCode('Unimplemented')
   }
 
@@ -126,7 +126,7 @@ export class Protocol {
    * @param message message definition
    * @param args message arguments
    */
-  encode(message: Message, args: any): any {
+  encode(message: Message, args: unknown): unknown {
     if (message.encode) {
       return message.encode(args)
     }
@@ -138,7 +138,7 @@ export class Protocol {
    * @param message message definition
    * @param payload message payload
    */
-  decode(message: Message, payload: any): any {
+  decode(message: Message, payload: unknown): unknown {
     if (message.decode) {
       return message.decode(payload)
     }

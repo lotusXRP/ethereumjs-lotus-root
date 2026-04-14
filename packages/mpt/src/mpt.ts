@@ -75,7 +75,7 @@ export class MerklePatriciaTrie {
   /** Debug logging */
   protected DEBUG: boolean
   protected _debug: Debugger = debug('mpt:#')
-  protected debug: (...args: any) => void
+  protected debug: (...args: unknown) => void
 
   /**
    * Creates a new trie.
@@ -113,7 +113,7 @@ export class MerklePatriciaTrie {
           }
           log(message)
         }
-      : (..._: any) => {}
+      : (..._: unknown) => {}
 
     this.database(opts?.db ?? new MapDB<string, Uint8Array>(), valueEncoding)
 
@@ -173,7 +173,7 @@ export class MerklePatriciaTrie {
     try {
       const value = await this.lookupNode(root)
       return value !== null
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (error.message === 'Missing node in DB') {
         return equalsBytes(root, this.EMPTY_TRIE_ROOT)
       } else {
@@ -282,7 +282,7 @@ export class MerklePatriciaTrie {
     const { node, stack } = await this.findPath(appliedKey)
 
     let ops: BatchDBOp[] = []
-    // Only delete if the `key` currently has any value
+    // Only delete if the `key` currently has unknown value
     if (this._opts.useNodePruning && node !== null) {
       const deleteHashes = stack.map((e) => this.hash(e.serialize()))
       // Just as with `put`, the stack items all will have their keyHashes updated
@@ -329,7 +329,7 @@ export class MerklePatriciaTrie {
   ): Promise<Path> {
     const targetKey = bytesToNibbles(key)
     const keyLen = targetKey.length
-    const stack: MPTNode[] = Array.from({ length: keyLen })
+    const stack: readonly MPTNode[] = Array.from({ length: keyLen })
     let progress = 0
     for (let i = 0; i < partialPath.stack.length - 1; i++) {
       stack[i] = partialPath.stack[i]
@@ -421,7 +421,7 @@ export class MerklePatriciaTrie {
           ['find_path'],
         )
       await this.walkTrie(start, onFound)
-    } catch (error: any) {
+    } catch (error: unknown) {
       if (error.message !== 'Missing node in DB' || throwIfMissing) {
         throw error
       }
@@ -546,7 +546,7 @@ export class MerklePatriciaTrie {
     keyRemainder: Nibbles,
     stack: MPTNode[],
   ): Promise<void> {
-    const toSave: BatchDBOp[] = []
+    const toSave: readonly BatchDBOp[] = []
     const lastNode = stack.pop()
     if (!lastNode) {
       throw EthereumJSErrorWithoutCode('Stack underflow')
@@ -709,7 +709,7 @@ export class MerklePatriciaTrie {
     let lastNode = stack.pop()
     if (lastNode === undefined) throw EthereumJSErrorWithoutCode('missing last node')
     let parentNode = stack.pop()
-    const opStack: BatchDBOp[] = []
+    const opStack: readonly BatchDBOp[] = []
 
     let key = bytesToNibbles(k)
 

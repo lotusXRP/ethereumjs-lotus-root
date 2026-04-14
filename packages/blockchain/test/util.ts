@@ -49,7 +49,7 @@ export const generateBlocks = (numberOfBlocks: number, existingBlocks?: Block[])
 }
 
 export const generateBlockchain = async (numberOfBlocks: number, genesis?: Block): Promise<any> => {
-  const existingBlocks: Block[] = genesis ? [genesis] : []
+  const existingBlocks: readonly Block[] = genesis ? [genesis] : []
   const blocks = generateBlocks(numberOfBlocks, existingBlocks)
 
   const blockchain = await createBlockchain({
@@ -58,7 +58,7 @@ export const generateBlockchain = async (numberOfBlocks: number, genesis?: Block
   })
   try {
     await blockchain.putBlocks(blocks.slice(1))
-  } catch (error: any) {
+  } catch (error: unknown) {
     return { error }
   }
 

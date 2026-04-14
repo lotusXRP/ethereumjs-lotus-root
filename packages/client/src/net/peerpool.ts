@@ -133,7 +133,7 @@ export class PeerPool {
    * Connected peers
    */
   get peers(): Peer[] {
-    const connectedPeers: Peer[] = Array.from(this.pool.values())
+    const connectedPeers: readonly Peer[] = Array.from(this.pool.values())
     return connectedPeers
   }
 

@@ -80,7 +80,7 @@ export function createSealedCliqueBlockHeader(
     ...opts,
     ...{ skipConsensusFormatValidation: true },
   })
-  ;(sealedCliqueBlockHeader.extraData as any) = generateCliqueBlockExtraData(
+  ;(sealedCliqueBlockHeader.extraData as unknown) = generateCliqueBlockExtraData(
     sealedCliqueBlockHeader,
     cliqueSigner,
   )

@@ -43,8 +43,8 @@ describe('VM events', () => {
       skipBlockValidation: true,
     })
 
-    assert.deepEqual((emitted as any).receipts, [])
-    assert.deepEqual((emitted as any).results, [])
+    assert.deepEqual((emitted as unknown).receipts, [])
+    assert.deepEqual((emitted as unknown).results, [])
   })
 
   it('should emit the Transaction before running it', async () => {
@@ -70,8 +70,8 @@ describe('VM events', () => {
     const vm = await createVM()
     const address = createAddressFromPrivateKey(privKey)
     await vm.stateManager.putAccount(address, new Account(BigInt(0), BigInt(0x11111111)))
-    let emitted: any
-    vm.events.on('afterTx', (val: any) => {
+    let emitted: unknown
+    vm.events.on('afterTx', (val: unknown) => {
       emitted = val
     })
 
@@ -91,7 +91,7 @@ describe('VM events', () => {
     const vm = await createVM()
     const address = createAddressFromPrivateKey(privKey)
     await vm.stateManager.putAccount(address, new Account(BigInt(0), BigInt(0x11111111)))
-    let emitted: any
+    let emitted: unknown
     vm.evm.events!.on('beforeMessage', (val, resolve) => {
       emitted = val
       resolve?.()
@@ -114,7 +114,7 @@ describe('VM events', () => {
     const vm = await createVM()
     const address = createAddressFromPrivateKey(privKey)
     await vm.stateManager.putAccount(address, new Account(BigInt(0), BigInt(0x11111111)))
-    let emitted: any
+    let emitted: unknown
     vm.evm.events!.on('afterMessage', (val, resolve) => {
       emitted = val
       resolve?.()
@@ -135,7 +135,7 @@ describe('VM events', () => {
   it('should emit InterpreterStep on each step', async () => {
     const vm = await createVM()
 
-    let lastEmitted: any
+    let lastEmitted: unknown
     vm.evm.events!.on('step', (val, resolve) => {
       lastEmitted = val
       resolve?.()
@@ -158,7 +158,7 @@ describe('VM events', () => {
   it('should emit a NewContractEvent on new contracts', async () => {
     const vm = await createVM()
 
-    let emitted: any
+    let emitted: unknown
     vm.evm.events!.on('newContract', (val, resolve) => {
       emitted = val
       resolve?.()

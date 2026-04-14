@@ -1,5 +1,5 @@
 declare module testdouble {
-  export const td: any
-  export function timers(): any
-  export function object(peer: string): any
+  export const td: unknown
+  export function timers(): unknown
+  export function object(peer: string): unknown
 }

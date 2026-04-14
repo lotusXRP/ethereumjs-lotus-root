@@ -27,7 +27,7 @@ describe('JSON-RPC call', () => {
     try {
       await rpc.request(req, [])
       assert.fail('should error when request not authenticated by JWT')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.equal(err.code, 401, 'unauthorized request')
     }
   })
@@ -44,7 +44,7 @@ describe('JSON-RPC call', () => {
     try {
       await rpc.request(req, [])
       assert.fail('should have thrown an error')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.equal(err.code, 401, 'errored with invalid token')
     }
   })
@@ -63,7 +63,7 @@ describe('JSON-RPC call', () => {
     try {
       await rpc.request(req, [])
       assert.fail('should have thrown an error')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.equal(err.code, 401, 'errored with invalid token')
       assert.equal(err.message, 'Unauthorized: Error: Signature verification failed')
     }
@@ -104,7 +104,7 @@ describe('JSON-RPC call', () => {
     try {
       await rpc.request(req, [])
       assert.fail('should have thrown an error')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.equal(err.code, 401, 'errored with valid but stale token')
       assert.ok(err.message.includes('Stale jwt'), 'valid but stale token')
     }
@@ -113,7 +113,7 @@ describe('JSON-RPC call', () => {
   it('auth protected server with unprotected method without token', async () => {
     const server = startRPC({}, undefined, {
       jwtSecret,
-      unlessFn: (req: any) => req.body.method.includes('unprotected_'),
+      unlessFn: (req: unknown) => req.body.method.includes('unprotected_'),
     })
 
     const rpc = Client.http({
@@ -131,7 +131,7 @@ describe('JSON-RPC call', () => {
   it('auth protected server with protected method without token', async () => {
     const server = startRPC({}, undefined, {
       jwtSecret,
-      unlessFn: (req: any) => !(req.body.method as string).includes('protected_'),
+      unlessFn: (req: unknown) => !(req.body.method as string).includes('protected_'),
     })
 
     const rpc = Client.http({
@@ -141,7 +141,7 @@ describe('JSON-RPC call', () => {
     try {
       await rpc.request('protected_METHOD_DOES_NOT_EXIST', ['0x1', true])
       assert.fail('should have thrown')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.equal(err.code, 401, 'errored with unauthorized')
       assert.ok(err.message.includes('Missing auth header'), 'no auth token provided')
     }
@@ -152,7 +152,7 @@ describe('JSON-RPC call', () => {
     const token = encode(claims, jwtSecret as never as string, 'HS256' as TAlgorithm)
     const server = startRPC({}, undefined, {
       jwtSecret,
-      unlessFn: (req: any) => !(req.body.method as string).includes('protected_'),
+      unlessFn: (req: unknown) => !(req.body.method as string).includes('protected_'),
     })
 
     const rpc = Client.http({

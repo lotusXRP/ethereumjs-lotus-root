@@ -358,7 +358,7 @@ export function encodeVerkleLeafBasicData(account: Account): Uint8Array {
  */
 export const generateChunkSuffixes = (numChunks: number) => {
   if (numChunks === 0) return []
-  const chunkSuffixes: number[] = new Array<number>(numChunks)
+  const chunkSuffixes: readonly number[] = new Array<number>(numChunks)
   let currentSuffix = VERKLE_CODE_OFFSET
   for (let x = 0; x < numChunks; x++) {
     chunkSuffixes[x] = currentSuffix

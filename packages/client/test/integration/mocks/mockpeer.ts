@@ -67,7 +67,7 @@ export class MockPeer extends Peer {
     const receiver = new EventEmitter()
     const pushableFn: Pushable = pushable()
     pipe(pushableFn, stream)
-    void pipe(stream, async (source: any) => {
+    void pipe(stream, async (source: unknown) => {
       for await (const data of source) {
         setTimeout(() => {
           receiver.emit('data', data)

@@ -39,7 +39,7 @@ export function createCustomCommon(
  * @returns Common
  */
 export function createCommonFromGethGenesis(
-  genesisJSON: any,
+  genesisJSON: unknown,
   { chain, eips, genesisHash, hardfork, params, customCrypto }: GethConfigOpts,
 ): Common {
   const genesisParams = parseGethGenesis(genesisJSON, chain)

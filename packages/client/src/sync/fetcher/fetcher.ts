@@ -245,8 +245,8 @@ export abstract class Fetcher<JobTask, JobResult, StorageItem> extends Readable 
       reenqueue = true
     }
     if (result !== undefined) {
-      if ('length' in (result as any)) {
-        if ((result as any).length === 0) {
+      if ('length' in (result as unknown)) {
+        if ((result as unknown).length === 0) {
           resultSet = 'empty'
           reenqueue = true
         }
@@ -452,7 +452,7 @@ export abstract class Fetcher<JobTask, JobResult, StorageItem> extends Readable 
         }
         this.finished += jobItems.length
         cb()
-      } catch (error: any) {
+      } catch (error: unknown) {
         this.config.logger.warn(`Error storing received block or header result: ${error}`)
         const { destroyFetcher, banPeer, stepBack } = this.processStoreError(
           error,

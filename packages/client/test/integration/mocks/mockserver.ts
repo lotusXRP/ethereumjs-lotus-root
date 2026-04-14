@@ -34,12 +34,12 @@ export class MockServer extends Server {
     await super.start()
     await this.wait(1)
 
-    this.server = createServer(this.location) as any
+    this.server = createServer(this.location) as unknown
     this.config.events.emit(Event.SERVER_LISTENING, {
       transport: this.name,
       url: `mock://${this.location}`,
     })
-    ;(this.server as any).on('connection', async ({ id, stream }: { id: string; stream: any }) => {
+    ;(this.server as unknown).on('connection', async ({ id, stream }: { id: string; stream: unknown }) => {
       await this.connect(id, stream)
     })
     return true

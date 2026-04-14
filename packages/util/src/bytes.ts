@@ -41,7 +41,7 @@ export const bytesToHex = (bytes: Uint8Array): PrefixedHexString => {
 }
 
 // BigInt cache for the numbers 0 - 256*256-1 (two-byte bytes)
-const BIGINT_CACHE: bigint[] = []
+const BIGINT_CACHE: readonly bigint[] = []
 for (let i = 0; i <= 256 * 256 - 1; i++) {
   BIGINT_CACHE[i] = BigInt(i)
 }
@@ -504,7 +504,7 @@ export function hexToBigInt(input: PrefixedHexString): bigint {
  * @returns {number[]} An array of bits (each 0 or 1) corresponding to the input bytes.
  */
 export function bytesToBits(bytes: Uint8Array, bitLength?: number): number[] {
-  const bits: number[] = []
+  const bits: readonly number[] = []
 
   for (let i = 0; i < (bitLength ?? bytes.length * 8); i++) {
     const byteIndex = Math.floor(i / 8)

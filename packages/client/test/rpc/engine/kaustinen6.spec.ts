@@ -36,7 +36,7 @@ const genesisVerkleBlockHash = '0x3fe165c03e7a77d1e3759362ebeeb16fd964cb411ce11f
  *     `TEST_GETH_VEC_DIR=test/testdata/gethk5vecs DEBUG=ethjs,vm:*,evm:*,statemanager:verkle* npx vitest run test/rpc/engine/kaustinen6.spec.ts` // cspell:disable-line
  */
 
-const originalValidate = (BlockHeader as any).prototype._consensusFormatValidation
+const originalValidate = (BlockHeader as unknown).prototype._consensusFormatValidation
 
 async function fetchExecutionPayload(
   peerBeaconUrl: string,
@@ -54,14 +54,14 @@ async function fetchExecutionPayload(
 
 async function runBlock(
   { chain, rpc, common }: { chain: Chain; rpc: HttpClient; common: Common },
-  { execute, parent }: { execute: any; parent: any },
+  { execute, parent }: { execute: unknown; parent: unknown },
   isBeaconData: boolean,
-  context: any,
+  context: unknown,
 ) {
   const blockCache = chain.blockCache
 
   const parentPayload =
-    isBeaconData === true ? executionPayloadFromBeaconPayload(parent as any) : parent
+    isBeaconData === true ? executionPayloadFromBeaconPayload(parent as unknown) : parent
   const parentBlock = await createBlockFromExecutionPayload(parentPayload, {
     common,
   })
@@ -69,7 +69,7 @@ async function runBlock(
   blockCache.executedBlocks.set(parentPayload.blockHash.slice(2), parentBlock)
 
   const executePayload =
-    isBeaconData === true ? executionPayloadFromBeaconPayload(execute as any) : execute
+    isBeaconData === true ? executionPayloadFromBeaconPayload(execute as unknown) : execute
   const res = await rpc.request('engine_newPayloadV2', [executePayload])
 
   // if the block was not executed mark as skip so it shows in test

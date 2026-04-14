@@ -32,65 +32,65 @@ describe('[TrieNodeFetcher]', async () => {
 
   it('should start/stop', async () => {
     const config = new Config({ maxPerRequest: 5 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new TrieNodeFetcher({
       config,
       pool,
       root: new Uint8Array(0),
     })
     fetcher.next = () => false
-    assert.notOk((fetcher as any).running, 'not started')
-    assert.equal((fetcher as any).in.length, 0, 'No jobs have yet been added')
+    assert.notOk((fetcher as unknown).running, 'not started')
+    assert.equal((fetcher as unknown).in.length, 0, 'No jobs have yet been added')
     assert.equal(
-      (fetcher as any).pathToNodeRequestData.length,
+      (fetcher as unknown).pathToNodeRequestData.length,
       1,
       'one node request has been added',
     )
 
     void fetcher.fetch()
     await wait(100)
-    assert.ok((fetcher as any).running, 'started')
+    assert.ok((fetcher as unknown).running, 'started')
     assert.ok(fetcher.write() === false, 'fetcher should not setup a new write pipe')
     fetcher.destroy()
     await wait(100)
-    assert.notOk((fetcher as any).running, 'stopped')
+    assert.notOk((fetcher as unknown).running, 'stopped')
   })
 
   it('should process', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new TrieNodeFetcher({
       config,
       pool,
       root: new Uint8Array(0),
     })
-    const fullResult: any = [Uint8Array.from([0]), Uint8Array.from([1])]
-    const NodeDataResponse: any = [Uint8Array.from([0]), Uint8Array.from([1])]
+    const fullResult: unknown = [Uint8Array.from([0]), Uint8Array.from([1])]
+    const NodeDataResponse: unknown = [Uint8Array.from([0]), Uint8Array.from([1])]
     NodeDataResponse.completed = true
     const task = {
       pathStrings: ['0', '1'],
       paths: [[Uint8Array.from([0])], [Uint8Array.from([1])]],
     }
-    ;(fetcher as any).running = true
+    ;(fetcher as unknown).running = true
     fetcher.enqueueTask(task)
-    const job = (fetcher as any).in.peek()
+    const job = (fetcher as unknown).in.peek()
     assert.deepEqual(
-      (fetcher.process(job, NodeDataResponse) as any)[0],
+      (fetcher.process(job, NodeDataResponse) as unknown)[0],
       fullResult[0],
       'got results',
     )
-    assert.notOk(fetcher.process({} as any, { NodeDataResponse: [] } as any), 'bad results')
+    assert.notOk(fetcher.process({} as unknown, { NodeDataResponse: [] } as unknown), 'bad results')
   })
 
   it('should request correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new TrieNodeFetcher({
       config,
       pool,
       root: new Uint8Array(0),
     })
-    const partialResult: any = [Uint8Array.from([0]), Uint8Array.from([1])]
+    const partialResult: unknown = [Uint8Array.from([0]), Uint8Array.from([1])]
 
     const task = {
       pathStrings: ['0', '1'],
@@ -112,13 +112,13 @@ describe('[TrieNodeFetcher]', async () => {
       latest: vi.fn(),
     }
     const job = { peer, partialResult, task }
-    await fetcher.request(job as any)
+    await fetcher.request(job as unknown)
   })
 
   it('should generate child paths for node correctly', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
     const chain = await Chain.create({ config })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const p = new SnapProtocol({ config, chain })
     const fetcher = new TrieNodeFetcher({
       config,
@@ -156,7 +156,7 @@ describe('[TrieNodeFetcher]', async () => {
       paths: [[Uint8Array.from([0])]],
     }
     const job = { peer, partialResult: [], task }
-    const requestResult = (await fetcher.request(job as any)) as any
+    const requestResult = (await fetcher.request(job as unknown)) as unknown
     assert.equal(
       requestResult[0][0],
       res.nodes[0],
@@ -175,23 +175,23 @@ describe('[TrieNodeFetcher]', async () => {
   })
   it('should not throw if undefined', async () => {
     const config = new Config()
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new TrieNodeFetcher({
       config,
       pool,
       root: new Uint8Array(),
     })
     try {
-      await fetcher.store(undefined as any)
+      await fetcher.store(undefined as unknown)
       assert.ok('should run without error')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.fail(err.message)
     }
   })
 
   it('should find a fetchable peer', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     pool.idle = vi.fn(() => {
       return 'peer0'
     })
@@ -200,12 +200,12 @@ describe('[TrieNodeFetcher]', async () => {
       pool,
       root: new Uint8Array(0),
     })
-    assert.equal(fetcher.peer(), 'peer0' as any, 'found peer')
+    assert.equal(fetcher.peer(), 'peer0' as unknown, 'found peer')
   })
 
   it('should return an array of tasks with pathStrings and paths', async () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new TrieNodeFetcher({
       config,
       pool,
@@ -228,7 +228,7 @@ describe('[TrieNodeFetcher]', async () => {
 
   it('should return an object with pathStrings', () => {
     const config = new Config({ accountCache: 10000, storageCache: 1000 })
-    const pool = new PeerPool() as any
+    const pool = new PeerPool() as unknown
     const fetcher = new TrieNodeFetcher({
       config,
       pool,

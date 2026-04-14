@@ -31,9 +31,9 @@ describe('Miner', () => {
     const miner = e.getMiner(block.header)
     assert.equal(await miner.iterate(1), undefined, 'iterations can return undefined')
 
-    assert.equal((miner as any).currentNonce, BigInt(1), 'miner saves current nonce')
+    assert.equal((miner as unknown).currentNonce, BigInt(1), 'miner saves current nonce')
     await miner.iterate(1)
-    assert.equal((miner as any).currentNonce, BigInt(2), 'miner successfully iterates over nonces')
+    assert.equal((miner as unknown).currentNonce, BigInt(2), 'miner successfully iterates over nonces')
 
     const solution = await miner.iterate(-1)
 
@@ -51,11 +51,11 @@ describe('Miner', () => {
 
     const validBlockResult = await e.verifyPOW(validBlock)
     assert.ok(validBlockResult, 'successfully mined block')
-    assert.ok((miner as any).solution !== undefined, 'cached the solution')
+    assert.ok((miner as unknown).solution !== undefined, 'cached the solution')
   }, 200000)
 
   it('Check if it is possible to mine Blocks and BlockHeaders', async () => {
-    const e = new Ethash(cacheDb as any)
+    const e = new Ethash(cacheDb as unknown)
 
     const block = createBlock(
       {
@@ -81,7 +81,7 @@ describe('Miner', () => {
   }, 60000)
 
   it('Check if it is possible to stop the miner', async () => {
-    const e = new Ethash(cacheDb as any)
+    const e = new Ethash(cacheDb as unknown)
 
     const block = createBlock(
       {
@@ -101,9 +101,9 @@ describe('Miner', () => {
   })
 
   it('Check if it is possible to stop the miner', () => {
-    const e = new Ethash(cacheDb as any)
+    const e = new Ethash(cacheDb as unknown)
 
-    const block: any = {}
+    const block: unknown = {}
 
     assert.throws(
       () => {
@@ -116,7 +116,7 @@ describe('Miner', () => {
   })
 
   it('Should keep common when mining blocks or headers', async () => {
-    const e = new Ethash(cacheDb as any)
+    const e = new Ethash(cacheDb as unknown)
 
     const block = createBlock(
       {

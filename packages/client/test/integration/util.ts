@@ -38,7 +38,7 @@ export async function setup(
     storageCache: 1000,
   })
 
-  const server = new MockServer({ config, location }) as any
+  const server = new MockServer({ config, location }) as unknown
   const consensusDict: ConsensusDict = {}
   consensusDict[ConsensusAlgorithm.Clique] = new CliqueConsensus()
   const blockchain = await createBlockchain({

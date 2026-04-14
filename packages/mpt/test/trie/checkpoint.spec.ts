@@ -35,7 +35,7 @@ describe('testing checkpoints', () => {
   it('should deactivate cache on copy()', async () => {
     const trie = new MerklePatriciaTrie({ cacheSize: 100 })
     trieCopy = trie.shallowCopy()
-    assert.equal((trieCopy as any)._opts.cacheSize, 0)
+    assert.equal((trieCopy as unknown)._opts.cacheSize, 0)
   })
 
   it('should create a checkpoint', () => {

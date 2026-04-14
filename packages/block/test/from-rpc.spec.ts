@@ -187,7 +187,7 @@ describe('[fromJSONRPCProvider]', () => {
     const realFetch = fetch
     //@ts-expect-error -- Typescript doesn't like us to replace global values
     // eslint-disable-next-line no-global-assign
-    fetch = async (_url: string, req: any) => {
+    fetch = async (_url: string, req: unknown) => {
       const json = JSON.parse(req.body)
       if (json.params[0] === '0x1850b014065b23d804ecf71a8a4691d076ca87c2e6fb8fe81ee20a4d8e884c24') {
         const { infura15571241withTransactionsData: txData } = await import(
@@ -225,7 +225,7 @@ describe('[fromJSONRPCProvider]', () => {
     try {
       await createBlockFromJSONRPCProvider(provider, bytesToHex(randomBytes(32)), {})
       assert.fail('should throw')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.ok(
         err.message.includes('No block data returned from provider'),
         'returned correct error message',

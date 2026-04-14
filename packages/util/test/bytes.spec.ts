@@ -90,7 +90,7 @@ describe('unpadHex', () => {
   })
   it('should throw if input is not hex-prefixed', () => {
     assert.throws(function () {
-      unpadHex('0000000006600' as any)
+      unpadHex('0000000006600' as unknown)
     })
   })
 })
@@ -234,7 +234,7 @@ describe('toBytes', () => {
     // 'toArray'
     assert.deepEqual(
       toBytes({
-        toBytes(): any {
+        toBytes(): unknown {
           return Uint8Array.from([1])
         },
       }),
@@ -243,7 +243,7 @@ describe('toBytes', () => {
   })
   it('should fail', () => {
     assert.throws(function () {
-      toBytes({ test: 1 } as any)
+      toBytes({ test: 1 } as unknown)
     })
     assert.throws(function () {
       toBytes(BigInt(-10))
@@ -251,8 +251,8 @@ describe('toBytes', () => {
   })
 
   it('should fail with non 0x-prefixed hex strings', () => {
-    assert.throws(() => toBytes('11' as any), '11')
-    assert.throws(() => toBytes('' as any))
+    assert.throws(() => toBytes('11' as unknown), '11')
+    assert.throws(() => toBytes('' as unknown))
     assert.throws(() => toBytes('0xR'), '0xR')
   })
 
@@ -444,7 +444,7 @@ describe('bigIntToHex', () => {
 describe('hexToBytes', () => {
   it('should throw on non-prefixed strings', () => {
     assert.throws(() => {
-      hexToBytes('aabbcc112233' as any)
+      hexToBytes('aabbcc112233' as unknown)
     })
   })
 
@@ -525,29 +525,29 @@ describe('matchingBytesLength', () => {
 
 describe('matchingBitsLength', () => {
   it('should return 0 when both arrays are empty', () => {
-    const bits1: number[] = []
-    const bits2: number[] = []
+    const bits1: readonly number[] = []
+    const bits2: readonly number[] = []
     assert.equal(matchingBitsLength(bits1, bits2), 0)
   })
 
   it('should return 0 when one of the arrays is empty', () => {
-    const bits1: number[] = [1, 0, 1, 1, 0, 0, 1, 1] // Example bits
-    const bits2: number[] = []
+    const bits1: readonly number[] = [1, 0, 1, 1, 0, 0, 1, 1] // Example bits
+    const bits2: readonly number[] = []
     assert.equal(matchingBitsLength(bits1, bits2), 0)
   })
 
   it('should return 0 when arrays have no matching bits in the first byte', () => {
     // 0xff = 11111111, 0x7f = 01111111: first bit mismatches.
-    const bits1: number[] = [1, 1, 1, 1, 1, 1, 1, 1] // 0xff
-    const bits2: number[] = [0, 1, 1, 1, 1, 1, 1, 1] // 0x7f
+    const bits1: readonly number[] = [1, 1, 1, 1, 1, 1, 1, 1] // 0xff
+    const bits2: readonly number[] = [0, 1, 1, 1, 1, 1, 1, 1] // 0x7f
     assert.equal(matchingBitsLength(bits1, bits2), 0)
   })
 
   it('should return correct count for partially matching bits in the first byte', () => {
     // 0xff = 11111111, 0xf0 = 11110000:
     // The first four bits match, then the 5th bit mismatches.
-    const bits1: number[] = [1, 1, 1, 1, 1, 1, 1, 1] // 0xff
-    const bits2: number[] = [1, 1, 1, 1, 0, 0, 0, 0] // 0xf0
+    const bits1: readonly number[] = [1, 1, 1, 1, 1, 1, 1, 1] // 0xff
+    const bits2: readonly number[] = [1, 1, 1, 1, 0, 0, 0, 0] // 0xf0
     assert.equal(matchingBitsLength(bits1, bits2), 4)
   })
 
@@ -555,7 +555,7 @@ describe('matchingBitsLength', () => {
     // First byte: 0xaa (10101010) matches exactly.
     // Second byte: 0xff (11111111) vs 0xf0 (11110000) match for the first 4 bits.
     // Total matching bits: 8 (from the first byte) + 4 = 12.
-    const bits1: number[] = [
+    const bits1: readonly number[] = [
       1,
       0,
       1,
@@ -573,7 +573,7 @@ describe('matchingBitsLength', () => {
       1,
       1, // 0xff
     ]
-    const bits2: number[] = [
+    const bits2: readonly number[] = [
       1,
       0,
       1,
@@ -596,7 +596,7 @@ describe('matchingBitsLength', () => {
 
   it('should handle arrays with same elements but different lengths', () => {
     // The first three bytes match exactly (3 * 8 = 24 bits), even if the second array is longer.
-    const bits1: number[] = [
+    const bits1: readonly number[] = [
       0,
       0,
       0,
@@ -622,7 +622,7 @@ describe('matchingBitsLength', () => {
       1,
       0, // 0x56
     ]
-    const bits2: number[] = [
+    const bits2: readonly number[] = [
       0,
       0,
       0,
@@ -664,7 +664,7 @@ describe('matchingBitsLength', () => {
     // Third byte: 0x56 = 01010110, 0x00 = 00000000.
     // Bit-by-bit in the third byte: the most significant bit (bit 7) is 0 in both, then bit 6: 1 vs 0 (mismatch).
     // Total matching bits: 16 (first two bytes) + 1 (first bit of third byte) = 17.
-    const bits1: number[] = [
+    const bits1: readonly number[] = [
       0,
       0,
       0,
@@ -690,7 +690,7 @@ describe('matchingBitsLength', () => {
       1,
       0, // 0x56
     ]
-    const bits2: number[] = [
+    const bits2: readonly number[] = [
       0,
       0,
       0,
@@ -721,8 +721,8 @@ describe('matchingBitsLength', () => {
 
   it('should handle arrays with a large number of elements', () => {
     const length = 100000 * 8 // Convert to bits
-    const arr1: number[] = []
-    const arr2: number[] = []
+    const arr1: readonly number[] = []
+    const arr2: readonly number[] = []
     for (let i = 0; i < length; i++) {
       arr1.push(i % 2) // Alternating 0,1 pattern
       arr2.push(i % 2) // Same pattern
@@ -735,7 +735,7 @@ describe('matchingBitsLength', () => {
 describe('bytesToBits', () => {
   it('should return an empty array for an empty Uint8Array', () => {
     const input = new Uint8Array([])
-    const expected: number[] = []
+    const expected: readonly number[] = []
     assert.deepEqual(bytesToBits(input), expected)
   })
 
@@ -784,7 +784,7 @@ describe('bytesToBits', () => {
 
 describe('bitsToBytes', () => {
   it('should return an empty Uint8Array for an empty bits array', () => {
-    const input: number[] = []
+    const input: readonly number[] = []
     const expected = new Uint8Array([])
     assert.deepEqual(bitsToBytes(input), expected)
   })
@@ -850,8 +850,8 @@ describe('Round-trip conversion from bytes to bits', () => {
 
 describe('equalsBits', () => {
   it('should return true for two empty bit arrays', () => {
-    const bits1: number[] = []
-    const bits2: number[] = []
+    const bits1: readonly number[] = []
+    const bits2: readonly number[] = []
     assert.isTrue(equalsBits(bits1, bits2))
   })
 

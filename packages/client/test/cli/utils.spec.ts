@@ -88,7 +88,7 @@ describe('generateClientConfig', () => {
     try {
       await generateClientConfig(opts)
       assert.fail('Expected generateClientConfig to throw error when mining without an account')
-    } catch (err: any) {
+    } catch (err: unknown) {
       assert.match(err.message, /Please provide an account to mine blocks/)
     }
   })

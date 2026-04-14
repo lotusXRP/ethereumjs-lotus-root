@@ -40,7 +40,7 @@ describe('Istanbul: EIP-1884', () => {
           assert.ok(res.exceptionError === undefined)
           assert.ok(BigInt(testCase.selfbalance!) === bytesToBigInt(res.returnValue))
         }
-      } catch (e: any) {
+      } catch (e: unknown) {
         assert.fail(e.message)
       }
     }

@@ -6,7 +6,7 @@ import { baseSetup, createClient, createManager, getRPCClient, startRPC } from '
 
 const method = 'net_version'
 
-function compareResult(result: any, chainId: any) {
+function compareResult(result: unknown, chainId: unknown) {
   assert.equal(typeof result, 'string', 'result should be a string')
   assert.notEqual(result.length, 0, 'result string should not be empty')
 

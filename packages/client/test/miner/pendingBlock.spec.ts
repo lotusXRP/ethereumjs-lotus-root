@@ -60,7 +60,7 @@ common
   .map((hf) => {
     hf.timestamp = undefined
   })
-const txGauge: any = {
+const txGauge: unknown = {
   inc: () => {},
 }
 const config = new Config({
@@ -76,7 +76,7 @@ const setup = () => {
     getAccount: () => new Account(BigInt(0), BigInt('50000000000000000000')),
     setStateRoot: async () => {},
   }
-  const service: any = {
+  const service: unknown = {
     chain: {
       headers: { height: BigInt(0) },
       getCanonicalHeadHeader: () => createBlockHeader({}, { common }),
@@ -176,7 +176,7 @@ describe('[PendingBlock]', async () => {
     assert.equal(pendingBlock.pendingPayloads.size, 1, 'should set the pending payload')
     const payload = pendingBlock.pendingPayloads.get(bytesToHex(payloadId))
     assert.equal(
-      (payload as any).transactions.filter(
+      (payload as unknown).transactions.filter(
         (tx: TypedTransaction) => bytesToHex(tx.hash()) === bytesToHex(txA011.hash()),
       ).length,
       1,
@@ -192,7 +192,7 @@ describe('[PendingBlock]', async () => {
     assert.equal(block?.header.number, BigInt(1), 'should have built block number 1')
     assert.equal(block?.transactions.length, 2, 'should include txs from pool')
     assert.equal(
-      (payload as any).transactions.filter(
+      (payload as unknown).transactions.filter(
         (tx: TypedTransaction) => bytesToHex(tx.hash()) === bytesToHex(txB011.hash()),
       ).length,
       1,

@@ -69,7 +69,7 @@ describe('[Util/RPC]', () => {
       methodConfig,
       rpcDebug: 'eth',
       logger,
-      rpcDebugVerbose: undefined as any,
+      rpcDebugVerbose: undefined as unknown,
     })
     const httpServer = createRPCServerListener({
       server,

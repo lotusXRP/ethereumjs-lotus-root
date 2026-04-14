@@ -43,7 +43,7 @@ describe(method, () => {
     )
 
     let ranBlock: Block | undefined = undefined
-    vm.events.once('afterBlock', (result: any) => (ranBlock = result.block))
+    vm.events.once('afterBlock', (result: unknown) => (ranBlock = result.block))
     await runBlock(vm, { block, generate: true, skipBlockValidation: true })
     await vm.blockchain.putBlock(ranBlock!)
     const service = client.service
@@ -68,10 +68,10 @@ describe(method, () => {
       { common: service.chain.config.chainCommon },
     )
 
-    vm.events.once('afterBlock', (result: any) => (ranBlock = result.block))
+    vm.events.once('afterBlock', (result: unknown) => (ranBlock = result.block))
     await runBlock(vm, { block: londonBlock, generate: true, skipBlockValidation: true })
     await vm.blockchain.putBlock(ranBlock!)
-    ;(service.txPool as any).validate = () => {}
+    ;(service.txPool as unknown).validate = () => {}
     await service.txPool.add(createTx({ type: 2 }, {}).sign(randomBytes(32)))
 
     const res = await rpc.request(method, [])
